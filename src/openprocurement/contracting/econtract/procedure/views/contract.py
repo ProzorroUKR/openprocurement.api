@@ -29,6 +29,7 @@ from openprocurement.contracting.econtract.procedure.state.contract_access impor
     ContractAccessState,
 )
 from openprocurement.tender.core.procedure.utils import save_tender
+from openprocurement.tender.core.utils import set_tender_time_offset
 
 
 @resource(
@@ -78,6 +79,7 @@ class EContractPostResource(ContractBaseResource):
         contract = self.request.validated["data"]
         tender = get_tender_by_id(self.request, contract.get("tender_id"), raise_error=True)
         request_init_tender(self.request, tender)
+        set_tender_time_offset(tender)
         prev_contract = self._find_previous_contract(tender, contract)
         contract["config"] = deepcopy(prev_contract.get("config"))
         request_init_contract(self.request, contract, contract_src={})

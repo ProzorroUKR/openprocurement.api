@@ -2,8 +2,9 @@ import logging
 
 from aiohttp import web
 
-from openprocurement.api.constants import ProcurementMethodType
-from prozorro_cdb.api.context import get_now_async
+from openprocurement.api.constants import SANDBOX_MODE, ProcurementMethodType
+from openprocurement.tender.core.utils import get_tender_time_offset
+from prozorro_cdb.api.context import get_now_async, set_time_offset_async
 from prozorro_cdb.api.database.store import get_mongodb
 from prozorro_cdb.violation_report.database.schema.agreement import Agreement
 from prozorro_cdb.violation_report.database.schema.contract import Contract
@@ -31,6 +32,8 @@ async def get_pq_tender_or_error(tender_id: str) -> Tender:
         raise web.HTTPNotFound(text="Tender not found.")
     if tender["procurementMethodType"] != ProcurementMethodType.PRICE_QUOTATION:
         raise web.HTTPBadRequest(text="priceQuotation procedure expected.")
+    # violation reports live in the virtual clock of their tender (sandbox time_offset)
+    set_time_offset_async(get_tender_time_offset(tender))
     return Tender.model_validate(tender)
 
 
@@ -60,6 +63,10 @@ async def get_violation_report_or_404(violation_report_id: str) -> ViolationRepo
     obj = await db.violation_report.get(violation_report_id)
     if obj is None:
         raise web.HTTPNotFound(text="Violation Report not found.")
+    if SANDBOX_MODE:
+        # violation reports live in the virtual clock of their tender (sandbox time_offset)
+        tender = await db.tender.get(obj["tender_id"], first_revision_only=True)
+        set_time_offset_async(get_tender_time_offset(tender))
     return ViolationReportDBModel.model_validate(obj)
 
 

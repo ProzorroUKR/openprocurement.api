@@ -8,7 +8,7 @@ from typing import Literal, get_args, get_origin
 from dateorro import calc_datetime
 
 from openprocurement.api.constants import TENDER_CRITERIA_RULES, WORKING_DAYS, ProcurementMethodType
-from openprocurement.api.context import get_request_now
+from openprocurement.api.context import get_request_now, set_request_time_offset
 from openprocurement.api.mask import mask_object_data
 from openprocurement.api.utils import (
     calculate_date,
@@ -21,6 +21,7 @@ from openprocurement.api.validation import validate_json_data
 LOGGER = getLogger("openprocurement.tender.core")
 
 ACCELERATOR_RE = re.compile(r".accelerator=(?P<accelerator>\d+)")
+TIME_OFFSET_RE = re.compile(r"(?:^|[\s,])time_offset=(?P<time_offset>\d+)\b")
 SIGNATURE_VERIFICATION_DISABLED_FLAG = "signature-verification-disabled"
 
 
@@ -129,6 +130,40 @@ def get_tender_accelerator(context):
         if re_obj and "accelerator" in re_obj.groupdict():
             return int(re_obj.groupdict()["accelerator"])
     return None
+
+
+def get_tender_time_offset(tender) -> timedelta | None:
+    """
+    sandbox: virtual clock of the tender, "time_offset=<seconds>" in procurementMethodDetails
+    the tender lives (and stores all its dates) in real time + time_offset,
+    the services working with the tender (chronograph, auction, ...) must use the same clock
+    """
+    details = (tender or {}).get("procurementMethodDetails")
+    if details and isinstance(details, str):
+        re_obj = TIME_OFFSET_RE.search(details)
+        if re_obj:
+            seconds = int(re_obj.group("time_offset"))
+            if seconds:
+                return timedelta(seconds=seconds)
+    return None
+
+
+def set_tender_time_offset(tender):
+    set_request_time_offset(get_tender_time_offset(tender))
+
+
+def get_details_tokens_without_time_offset(details) -> set[str]:
+    tokens = {token.strip() for token in (details or "").split(",")}
+    return {token for token in tokens if token and not token.startswith("time_offset=")}
+
+
+def set_details_time_offset(details, seconds: int) -> str:
+    """procurementMethodDetails with time_offset=<seconds> (the other tokens and their order are kept)"""
+    tokens = [token.strip() for token in (details or "").split(",")]
+    tokens = [token for token in tokens if token and not token.startswith("time_offset=")]
+    if seconds:
+        tokens.append(f"time_offset={seconds}")
+    return ", ".join(tokens)
 
 
 def tender_signature_verification_disabled(tender):

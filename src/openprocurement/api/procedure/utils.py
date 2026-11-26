@@ -16,7 +16,7 @@ from openprocurement.api.constants import (
     FUNDER_PROGRAM_SCHEME,
     FUNDER_PROGRAMS,
 )
-from openprocurement.api.context import get_request_now
+from openprocurement.api.context import get_request_now, get_request_real_now
 from openprocurement.api.utils import (
     context_unpack,
     handle_store_exceptions,
@@ -87,7 +87,7 @@ def prepare_patch(changes, orig, patch, basepath=""):
 
 def save_object(request, obj_name, modified: bool = True, insert: bool = False) -> bool:
     obj = request.validated[obj_name]
-    old_date_modified = obj.get("dateModified", get_request_now().isoformat())
+    old_date_modified = obj.get("dateModified", get_request_real_now().isoformat())
     with handle_store_exceptions(request):
         collection = getattr(request.registry.mongodb, f"{obj_name}s")
         collection.save(obj, insert=insert, modified=modified)

@@ -160,6 +160,20 @@ class TendersResource(TenderBaseResource):
         permission="edit_tender",
     )
     def patch(self):
+        if self.state.is_tender_time_offset_patch_request():
+            # sandbox: moving the tender virtual clock
+            self.state.validate_tender_time_offset_patch_request()
+            tender = self.request.validated["tender"] = self.request.validated["data"]
+            if save_tender(self.request):
+                self.LOGGER.info(
+                    f"Updated tender {tender['_id']} time_offset",
+                    extra=context_unpack(self.request, {"MESSAGE_ID": "tender_patch"}),
+                )
+            return {
+                "data": self.serializer_class(tender).data,
+                "config": tender["config"],
+            }
+
         self.state.validate_tender_patch_request()
         updated = self.request.validated["data"]
         tender = self.request.validated["tender"]

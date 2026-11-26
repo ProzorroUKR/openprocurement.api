@@ -3,6 +3,7 @@ from uuid import uuid4
 
 from pydantic import Field, computed_field, field_validator
 
+from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.models.base import Model, validate_uniq_id
 from openprocurement.api.procedure.models.period import Period
 from openprocurement.api.procedure.models.value import ContractValue
@@ -10,7 +11,6 @@ from openprocurement.api.procedure.types import (
     MD5,
     IsoDateTime,
 )
-from openprocurement.api.utils import get_now
 from openprocurement.contracting.core.procedure.models.change import BaseChange
 from openprocurement.contracting.core.procedure.models.item import Item
 from openprocurement.contracting.core.procedure.models.milestone import (
@@ -62,7 +62,7 @@ class PostChange(BaseChange):
 
     @computed_field
     def date(self) -> Any:
-        return get_now().isoformat()
+        return get_request_now().isoformat()
 
 
 class Change(BaseChange):

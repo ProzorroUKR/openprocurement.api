@@ -15,6 +15,7 @@ from openprocurement.api.constants import (
     RATIONALE_TYPES_DECREE_1178,
     RATIONALE_TYPES_LAW_922,
     ROUTE_PREFIX,
+    SANDBOX_MODE,
     TENDERS_CONTRACT_CHANGE_BASED_ON_DECREE_1178,
     TZ,
     ProcurementMethodType,
@@ -2690,6 +2691,203 @@ def guarantee(self):
         response.json["errors"][0],
         {"description": {"valueAddedTaxIncluded": "Rogue field"}, "location": "body", "name": "guarantee"},
     )
+
+
+def tender_time_offset(self):
+    if not SANDBOX_MODE:  # procurementMethodDetails is the sandbox only field
+        return
+
+    # the tender is created in its virtual clock: the input periods are validated against real now + time_offset
+    time_offset = timedelta(days=10)
+    data = deepcopy(self.initial_data)
+    data["procurementMethodDetails"] = f"quick, accelerator=1440, time_offset={int(time_offset.total_seconds())}"
+    for period_name in ("enquiryPeriod", "tenderPeriod"):
+        data[period_name]["endDate"] = (parse_date(data[period_name]["endDate"]) + time_offset).isoformat()
+    real_now = get_now()
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
+    self.assertEqual(response.status, "201 Created")
+    tender = response.json["data"]
+    owner_token = response.json["access"]["token"]
+    self.assertGreaterEqual(parse_date(tender["date"]), real_now + time_offset)
+    self.assertGreaterEqual(parse_date(tender["enquiryPeriod"]["startDate"]), real_now + time_offset)
+    # the root dateModified stays real (clients track the updates by it)
+    self.assertLess(parse_date(tender["dateModified"]), real_now + time_offset)
+
+    # the owner moves the clock forward in any status, the tender patch rules aren't applied
+    self.tender_id = tender["id"]
+    self.set_status("active.auction")
+    response = self.check_chronograph()  # set_status doesn't calculate next_check
+    tender = response.json["data"]
+    self.assertEqual(tender["status"], "active.auction")
+    next_check = parse_date(tender["next_check"])
+
+    response = self.app.patch_json(
+        f"/tenders/{tender['id']}?acc_token={owner_token}",
+        {"data": {"procurementMethodDetails": "time_offset=1728000, accelerator=1440, quick"}},
+    )
+    self.assertEqual(response.status, "200 OK")
+    self.assertEqual(
+        response.json["data"]["procurementMethodDetails"],
+        "time_offset=1728000, accelerator=1440, quick",
+    )
+    self.assertEqual(response.json["data"]["status"], "active.auction")
+    self.assertEqual(response.json["data"]["enquiryPeriod"], tender["enquiryPeriod"])
+    self.assertEqual(response.json["data"]["tenderPeriod"], tender["tenderPeriod"])
+
+    response = self.app.get(f"/tenders/{tender['id']}")
+    self.assertEqual(response.json["data"]["procurementMethodDetails"], "time_offset=1728000, accelerator=1440, quick")
+    # next_check is real (the chronograph service doesn't know the tender clock): it comes earlier by the delta
+    self.assertEqual(
+        parse_date(response.json["data"]["next_check"]),
+        next_check - timedelta(seconds=1728000 - 864000),
+    )
+
+    # the clock can't be moved back
+    response = self.app.patch_json(
+        f"/tenders/{tender['id']}?acc_token={owner_token}",
+        {"data": {"procurementMethodDetails": "quick, accelerator=1440, time_offset=864000"}},
+        status=422,
+    )
+    self.assertEqual(
+        response.json["errors"],
+        [{"location": "body", "name": "procurementMethodDetails", "description": "time_offset can't be decreased"}],
+    )
+
+    # only the owner moves the clock
+    response = self.app.patch_json(
+        f"/tenders/{tender['id']}",
+        {"data": {"procurementMethodDetails": "quick, accelerator=1440, time_offset=2592000"}},
+        status=403,
+    )
+    self.assertEqual(response.status, "403 Forbidden")
+
+    # other changes of procurementMethodDetails go the usual way (not allowed in active.auction)
+    response = self.app.patch_json(
+        f"/tenders/{tender['id']}?acc_token={owner_token}",
+        {"data": {"procurementMethodDetails": "quick, accelerator=720, time_offset=2592000"}},
+        status=403,
+    )
+    self.assertEqual(response.status, "403 Forbidden")
+
+
+def tender_time_offset_endpoint(self):
+    data = deepcopy(self.initial_data)
+    if SANDBOX_MODE:  # procurementMethodDetails is the sandbox only field
+        data["procurementMethodDetails"] = "quick, accelerator=1440"
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
+    self.assertEqual(response.status, "201 Created")
+    tender = response.json["data"]
+    owner_token = response.json["access"]["token"]
+
+    if not SANDBOX_MODE:  # the virtual clock is the sandbox only feature
+        error = [
+            {"location": "body", "name": "data", "description": "Tender time offset is available only in the sandbox"}
+        ]
+        response = self.app.get(f"/tenders/{tender['id']}/time_offset", status=403)
+        self.assertEqual(response.json["errors"], error)
+        response = self.app.post_json(
+            f"/tenders/{tender['id']}/time_offset?acc_token={owner_token}",
+            {"data": {"time_offset": 3600}},
+            status=403,
+        )
+        self.assertEqual(response.json["errors"], error)
+        return
+
+    self.tender_id = tender["id"]
+    self.set_status("active.tendering")
+    tender = self.check_chronograph().json["data"]  # set_status doesn't calculate next_check
+    self.assertEqual(tender["status"], "active.tendering")
+    next_check = parse_date(tender["next_check"])
+
+    real_now = get_now()
+    response = self.app.get(f"/tenders/{tender['id']}/time_offset")
+    self.assertEqual(response.status, "200 OK")
+    self.assertEqual(response.json["data"]["time_offset"], 0)
+    self.assertGreaterEqual(parse_date(response.json["data"]["now"]), real_now)
+
+    # the offset in seconds
+    response = self.app.post_json(
+        f"/tenders/{tender['id']}/time_offset?acc_token={owner_token}",
+        {"data": {"time_offset": 3600}},
+    )
+    self.assertEqual(response.status, "200 OK")
+    self.assertEqual(response.json["data"]["time_offset"], 3600)
+    self.assertGreaterEqual(parse_date(response.json["data"]["now"]), real_now + timedelta(hours=1))
+
+    response = self.app.get(f"/tenders/{tender['id']}")
+    self.assertEqual(response.json["data"]["procurementMethodDetails"], "quick, accelerator=1440, time_offset=3600")
+    # next_check is real: it comes earlier by the offset
+    self.assertEqual(parse_date(response.json["data"]["next_check"]), next_check - timedelta(hours=1))
+    # the root dateModified stays real (clients track the updates by it)
+    self.assertGreaterEqual(parse_date(response.json["data"]["dateModified"]), real_now)
+    self.assertLess(parse_date(response.json["data"]["dateModified"]), real_now + timedelta(hours=1))
+    self.assertEqual(response.json["data"]["tenderPeriod"], tender["tenderPeriod"])
+
+    # the date the tender should live at: the offset is calculated from the real time
+    target = get_now() + timedelta(days=2)
+    response = self.app.post_json(
+        f"/tenders/{tender['id']}/time_offset?acc_token={owner_token}",
+        {"data": {"now": target.isoformat()}},
+    )
+    self.assertEqual(response.status, "200 OK")
+    time_offset = response.json["data"]["time_offset"]
+    self.assertGreaterEqual(time_offset, 2 * 24 * 3600)
+    self.assertLess(time_offset, 2 * 24 * 3600 + 60)
+    self.assertGreaterEqual(parse_date(response.json["data"]["now"]), target)
+
+    response = self.app.get(f"/tenders/{tender['id']}")
+    self.assertEqual(
+        response.json["data"]["procurementMethodDetails"],
+        f"quick, accelerator=1440, time_offset={time_offset}",
+    )
+
+    # the clock can't be moved back
+    response = self.app.post_json(
+        f"/tenders/{tender['id']}/time_offset?acc_token={owner_token}",
+        {"data": {"now": get_now().isoformat()}},
+        status=422,
+    )
+    self.assertEqual(
+        response.json["errors"],
+        [{"location": "body", "name": "now", "description": "time_offset can't be decreased"}],
+    )
+    response = self.app.post_json(
+        f"/tenders/{tender['id']}/time_offset?acc_token={owner_token}",
+        {"data": {"time_offset": 3600}},
+        status=422,
+    )
+    self.assertEqual(
+        response.json["errors"],
+        [{"location": "body", "name": "time_offset", "description": "time_offset can't be decreased"}],
+    )
+
+    # one of time_offset and now
+    response = self.app.post_json(
+        f"/tenders/{tender['id']}/time_offset?acc_token={owner_token}",
+        {"data": {}},
+        status=422,
+    )
+    self.assertEqual(
+        response.json["errors"],
+        [{"location": "body", "name": "time_offset", "description": ["time_offset or now is required"]}],
+    )
+    response = self.app.post_json(
+        f"/tenders/{tender['id']}/time_offset?acc_token={owner_token}",
+        {"data": {"time_offset": 2592000, "now": target.isoformat()}},
+        status=422,
+    )
+    self.assertEqual(
+        response.json["errors"],
+        [{"location": "body", "name": "now", "description": ["time_offset and now can't be used together"]}],
+    )
+
+    # only the owner moves the clock
+    response = self.app.post_json(
+        f"/tenders/{tender['id']}/time_offset",
+        {"data": {"time_offset": 2592000}},
+        status=403,
+    )
+    self.assertEqual(response.status, "403 Forbidden")
 
 
 def patch_not_author(self):

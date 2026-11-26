@@ -3,8 +3,9 @@ from logging import getLogger
 from pyramid.request import Request
 from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
 
+from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.utils import get_items, set_item
-from openprocurement.api.utils import context_unpack, get_now, json_view
+from openprocurement.api.utils import context_unpack, json_view
 from openprocurement.tender.core.procedure.serializers.criterion_rg_requirement import (
     PutCancelledRequirementSerializer,
     RequirementSerializer,
@@ -143,7 +144,7 @@ class BaseRequirementResource(TenderBaseResource):
         ):
             return {"data": (self.serializer_class(requirement).data,)}
 
-        now = get_now().isoformat()
+        now = get_request_now().isoformat()
         if updated_requirement.get("status") != "cancelled":
             updated_requirement["datePublished"] = now
             if "dateModified" in updated_requirement:

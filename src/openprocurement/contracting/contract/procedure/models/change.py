@@ -3,12 +3,12 @@ from uuid import uuid4
 
 from pydantic import Field, computed_field, field_validator
 
+from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.models.base import validate_uniq
 from openprocurement.api.procedure.types import (
     MD5,
     IsoDateTime,
 )
-from openprocurement.api.utils import get_now
 from openprocurement.contracting.core.procedure.models.change import BaseChange
 
 
@@ -26,7 +26,7 @@ class PostChange(BaseChange):
 
     @computed_field
     def date(self) -> Any:
-        return get_now().isoformat()
+        return get_request_now().isoformat()
 
 
 class PatchChange(BaseChange):

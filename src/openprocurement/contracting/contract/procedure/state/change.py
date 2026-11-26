@@ -1,6 +1,7 @@
+from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.state.base import BaseState
 from openprocurement.api.procedure.utils import parse_date
-from openprocurement.api.utils import get_now, raise_operation_error
+from openprocurement.api.utils import raise_operation_error
 from openprocurement.contracting.contract.procedure.models.change import Change, PatchChange, PostChange
 from openprocurement.contracting.core.procedure.state.change import (
     ContractChangeStateMixin,
@@ -32,7 +33,7 @@ class ChangeState(ContractRequestRulesMixin, BaseState, ContractChangeStateMixin
 
     def validate_change_date_signed_not_in_future(self, change):
         date_signed = change.get("dateSigned")
-        if date_signed and parse_date(date_signed) > get_now():
+        if date_signed and parse_date(date_signed) > get_request_now():
             raise_operation_error(
                 self.request,
                 ["Contract signature date can't be in the future"],
@@ -57,7 +58,7 @@ class ChangeState(ContractRequestRulesMixin, BaseState, ContractChangeStateMixin
 
     def change_status_up(self, before_status, after_status, data):
         self.validate_update_contract_change_status(self.request)
-        data["date"] = get_now()
+        data["date"] = get_request_now()
 
     def validate_change_date_signed(self, data):
         contract = self.request.validated["contract"]

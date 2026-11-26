@@ -6,7 +6,11 @@ from unittest.mock import MagicMock, patch
 
 from cornice.errors import Errors
 
-from openprocurement.api.context import set_request, set_request_now
+from openprocurement.api.context import (
+    set_request,
+    set_request_now,
+    set_request_time_offset,
+)
 from openprocurement.api.procedure.errors import DataValidationError as ModelValidationError
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.constants import TenderMilestoneType
@@ -37,6 +41,7 @@ def create_tender_instance(model, data):
     request = MagicMock()
     request.registry.mongodb.get_next_sequence_value.return_value = 1
     set_request(request)
+    set_request_time_offset(None)
     set_request_now(get_now())
     request.validated = {"tender": data}
 
@@ -60,6 +65,7 @@ def check_milestones_required(data, required=True, delivery_financing=True):
     request.errors = Errors()
     request.registry.mongodb.get_next_sequence_value.return_value = 1
     set_request(request)
+    set_request_time_offset(None)
     set_request_now(get_now())
     tender_data = PostTender.validate_data(data)
     request.validated = {"tender": tender_data}

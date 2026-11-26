@@ -19,7 +19,7 @@ from pymongo.monitoring import CommandListener
 from pymongo.read_concern import ReadConcern
 from pymongo.write_concern import WriteConcern
 
-from openprocurement.api.context import get_db_session, get_request, get_request_now
+from openprocurement.api.context import get_db_session, get_request, get_request_now, get_request_real_now
 from openprocurement.api.exceptions import MongodbResourceConflict
 from openprocurement.api.utils import update_logging_context
 
@@ -329,7 +329,8 @@ class MongodbStore:
         if insert:
             data["dateCreated"] = get_request_now().isoformat()
         if modified:
-            data["dateModified"] = get_request_now().isoformat()
+            # real time even for a tender with the sandbox time_offset: clients track the updates by it
+            data["dateModified"] = get_request_real_now().isoformat()
             pipeline.append(
                 {
                     "$set": {

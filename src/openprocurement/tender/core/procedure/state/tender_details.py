@@ -19,6 +19,7 @@ from openprocurement.api.constants import (
     MINIMAL_STEP_VALIDATION_PRESCISSION,
     MINIMAL_STEP_VALIDATION_UPPER_LIMIT,
     PROFILE_REQUIRED_MIN_VALUE_AMOUNT,
+    SANDBOX_MODE,
     TENDER_CONFIG_JSONSCHEMAS,
     TENDER_EXTRA_CONFIG_JSONSCHEMAS,
     TENDER_PERIOD_START_DATE_STALE_MINUTES,
@@ -73,7 +74,7 @@ from openprocurement.api.utils import (
     request_fetch_plans,
     request_fetch_root_tender_for_tender,
 )
-from openprocurement.api.validation import validate_tender_first_revision_date
+from openprocurement.api.validation import validate_json_data, validate_tender_first_revision_date
 from openprocurement.contracting.core.procedure.serializers.rationale_types import (
     get_change_rationale_types_reference,
 )
@@ -138,6 +139,9 @@ from openprocurement.tender.core.procedure.validation import (
 from openprocurement.tender.core.utils import (
     calculate_tender_full_date,
     get_criteria_rules,
+    get_details_tokens_without_time_offset,
+    get_tender_time_offset,
+    set_tender_time_offset,
 )
 from openprocurement.tender.limited.constants import LimitedProcurementMethodType
 
@@ -295,6 +299,8 @@ class TenderDetailsRequestMixin(BaseState):
         return models.get(self.request.validated["tender"].get("status", ""), self.patch_data_model)
 
     def validate_tender_post_request(self):
+        # the tender is created in its virtual clock (sandbox time_offset), the input data is validated in it too
+        set_tender_time_offset(validate_json_data(self.request))
         self.validate_input_data(self.get_post_data_model())
         pmt = self.request.validated["data"].get("procurementMethodType")
         validate_procurement_method_type_allowed_by_law_4888(pmt)
@@ -317,6 +323,41 @@ class TenderDetailsRequestMixin(BaseState):
             self.validate_tender_patch_allowed()
         self.validate_patch_input_data(self.get_tender_patch_data_model())
         self.validate_patch_data_simple(self.get_data_model(), "tender")
+
+    def is_tender_time_offset_patch_request(self) -> bool:
+        """
+        sandbox: PATCH {"procurementMethodDetails": ...} that changes only time_offset moves the tender
+        virtual clock; it's allowed in any status and doesn't run the tender patch rules (bids invalidation etc.)
+        """
+        if not SANDBOX_MODE:
+            return False
+        json_data = validate_json_data(self.request)
+        if set(json_data) != {"procurementMethodDetails"}:
+            return False
+        details_after = json_data["procurementMethodDetails"]
+        details_before = get_tender().get("procurementMethodDetails")
+        if not isinstance(details_after, str) or details_after == details_before:
+            return False
+        return get_details_tokens_without_time_offset(details_after) == get_details_tokens_without_time_offset(
+            details_before
+        )
+
+    def validate_tender_time_offset_patch_request(self):
+        if self.request.authenticated_role not in self.tender_patch_owner_check_exempt_roles:
+            self.validate_item_owner("tender")
+        tender = get_tender()
+        details = self.request.validated["json_data"]["procurementMethodDetails"]
+        time_offset_before = get_tender_time_offset(tender) or timedelta()
+        time_offset_after = get_tender_time_offset({"procurementMethodDetails": details}) or timedelta()
+        if time_offset_after < time_offset_before:
+            raise_operation_error(
+                self.request,
+                "time_offset can't be decreased",
+                status=422,
+                name="procurementMethodDetails",
+            )
+        updated = self.request.validated["data"] = {**tender, "procurementMethodDetails": details}
+        self.move_next_check(updated, time_offset_before)
 
     def validate_tender_period_patch_allowed(self, before, after):
         statuses = self.tender_period_patch_allowed_statuses

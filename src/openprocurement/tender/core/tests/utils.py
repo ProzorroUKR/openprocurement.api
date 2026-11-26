@@ -18,7 +18,11 @@ from openprocurement.tender.core.procedure.utils import (
     generate_tender_id,
     get_contract_template_names_for_classification_ids,
 )
-from openprocurement.tender.core.utils import calculate_tender_full_date
+from openprocurement.tender.core.utils import (
+    calculate_tender_full_date,
+    get_details_tokens_without_time_offset,
+    get_tender_time_offset,
+)
 from openprocurement.tender.open.procedure.utils import get_open_tendering_variant
 
 
@@ -203,6 +207,26 @@ class TestCalculateTenderBusinessDate(TestUtilsBase):
         context = {"procurementMethodDetails": "quick, accelerator=1440", "procurementMethodType": "negotiation"}
         business_date = calculate_tender_full_date(date_obj, delta_obj, tender=context, working_days=True)
         self.assertEqual(business_date, datetime(2021, 10, 7, 0, 7))
+
+    def test_tender_time_offset(self):
+        self.assertIsNone(get_tender_time_offset(None))
+        self.assertIsNone(get_tender_time_offset({}))
+        self.assertIsNone(get_tender_time_offset({"procurementMethodDetails": "quick, accelerator=1440"}))
+        self.assertIsNone(get_tender_time_offset({"procurementMethodDetails": "time_offset=0"}))
+        self.assertIsNone(get_tender_time_offset({"procurementMethodDetails": "quick, my_time_offset=60"}))
+        self.assertIsNone(get_tender_time_offset({"procurementMethodDetails": "time_offset=-60"}))
+        self.assertEqual(
+            get_tender_time_offset({"procurementMethodDetails": "time_offset=86400"}),
+            timedelta(days=1),
+        )
+        self.assertEqual(
+            get_tender_time_offset({"procurementMethodDetails": "quick, accelerator=1440, time_offset=90"}),
+            timedelta(seconds=90),
+        )
+        self.assertEqual(
+            get_details_tokens_without_time_offset("quick,  time_offset=90,accelerator=1440"),
+            {"quick", "accelerator=1440"},
+        )
 
 
 def suite():

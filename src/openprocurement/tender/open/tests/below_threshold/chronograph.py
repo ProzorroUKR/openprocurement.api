@@ -20,6 +20,7 @@ from openprocurement.tender.open.tests.below_threshold.chronograph_blanks import
     switch_to_qualification,
     switch_to_qualification_one_bid,
     switch_to_tendering_by_tender_period_start_date,
+    switch_to_tendering_by_time_offset,
     switch_to_unsuccessful,
 )
 from openprocurement.tender.core.tests.utils import change_auth
@@ -28,6 +29,7 @@ from openprocurement.tender.core.tests.utils import change_auth
 class TenderSwitchTenderingResourceTest(TenderContentWebTest):
     initial_status = "active.enquires"
     test_switch_to_tendering_by_tender_period_start_date = snitch(switch_to_tendering_by_tender_period_start_date)
+    test_switch_to_tendering_by_time_offset = snitch(switch_to_tendering_by_time_offset)
 
 
 class TenderSwitchQualificationResourceTest(TenderContentWebTest):

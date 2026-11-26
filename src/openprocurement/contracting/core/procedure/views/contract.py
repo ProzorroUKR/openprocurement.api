@@ -12,6 +12,7 @@ from openprocurement.contracting.core.procedure.serializers.contract import (
 )
 from openprocurement.contracting.core.procedure.state.contract import ContractState
 from openprocurement.contracting.core.procedure.views.base import ContractBaseResource
+from openprocurement.tender.core.utils import set_tender_time_offset
 
 
 @resource(
@@ -52,6 +53,7 @@ class ContractResource(ContractBaseResource):
         if not contract.get("contractChangeRationaleTypes"):
             tender_doc = get_tender_by_id(self.request, contract["tender_id"])
             request_init_tender(self.request, tender_doc)
+            set_tender_time_offset(tender_doc)
         return {
             "data": self.serializer_class(contract, tender=self.request.validated.get("tender")).data,
             "config": contract["config"],

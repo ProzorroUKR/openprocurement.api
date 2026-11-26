@@ -1,10 +1,10 @@
 from simplejson import JSONDecodeError
 
 from openprocurement.api.auth import AccreditationPermission, check_user_accreditations
+from openprocurement.api.context import get_request_now
 from openprocurement.api.utils import (
     error_handler,
     get_first_revision_date,
-    get_now,
     raise_operation_error,
 )
 
@@ -70,7 +70,7 @@ def validate_accreditation_level_owner(request, owner, location, name, action):
 
 def validate_tender_first_revision_date(request, validation_date, message="Forbidden"):
     tender = request.validated["tender"]
-    tender_creation_date = get_first_revision_date(tender, default=get_now())
+    tender_creation_date = get_first_revision_date(tender, default=get_request_now())
     if tender_creation_date < validation_date:
         raise_operation_error(request, message)
 
