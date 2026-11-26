@@ -16,7 +16,7 @@ from openprocurement.framework.core.procedure.state.document import (
 )
 from openprocurement.framework.core.procedure.state.framework import FrameworkState
 from openprocurement.framework.core.procedure.utils import save_object
-from openprocurement.framework.core.utils import request_create_or_update_object
+from openprocurement.framework.core.utils import request_create_or_update_object, set_framework_time_offset
 from openprocurement.tender.core.procedure.documents import get_file
 from openprocurement.tender.core.procedure.serializers.document import (
     DocumentSerializer,
@@ -93,6 +93,7 @@ class FrameworkBaseResource(BaseResource):  # TODO: make more specific classes
         self.fetch_object(self.request, self.request.matchdict, "qualification", request_init_qualification)
         self.fetch_object(self.request, self.request.matchdict, "submission", request_init_submission)
         self.fetch_object(self.request, self.request.matchdict, "agreement", request_init_agreement)
+        set_framework_time_offset(self.request.validated.get("framework"))
 
     def save_all_objects(self):
         with atomic_transaction():

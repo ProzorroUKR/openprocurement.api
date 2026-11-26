@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openprocurement.api 2.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 00:35+0200\n"
+"POT-Creation-Date: 2026-11-27 01:40+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -18,8 +18,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-msgid "Віртуальний годинник тендера в пісочниці"
-msgstr "Virtual clock of the tender for sandbox"
+msgid "Віртуальний годинник у пісочниці"
+msgstr "Virtual clock for sandbox"
 
 msgid "Для тестування процедур закупівель на пісочниці тендер може жити у віртуальному часі: \"поточний час\" тендера зсувається вперед відносно реального часу. Це дозволяє пройти всі етапи процедури, не чекаючи завершення періодів."
 msgstr "For testing procurement procedures in the sandbox a tender can live in the virtual time: the \"current time\" of the tender is moved forward relative to the real time. It allows passing all the stages of a procedure without waiting for the periods to end."
@@ -70,4 +70,33 @@ msgstr "The request is allowed in any tender status and doesn't apply other tend
 #, python-brace-format
 msgid "Змінити зсув можна також запитом `PATCH /tenders/{id}` з єдиним полем `procurementMethodDetails`, у якому змінено лише значення ``time_offset``."
 msgstr "The offset can also be changed with `PATCH /tenders/{id}` request that contains the only field `procurementMethodDetails` where only the ``time_offset`` value is changed."
+
+msgid "Фреймворки"
+msgstr "Frameworks"
+
+msgid "Фреймворк теж може жити у віртуальному часі. Зсув зберігається в полі `frameworkDetails` у вигляді ``time_offset=<секунди>`` і задається під час створення фреймворку або пізніше. Заявки, кваліфікації та угода фреймворку (разом з її контрактами і віхами) використовують годинник фреймворку. Як і для тендерів, кореневе поле `dateModified` і поле `next_check` фреймворку та угоди записуються в реальному часі."
+msgstr "A framework can live in the virtual time too. The offset is stored in `frameworkDetails` field as ``time_offset=<seconds>`` and is set on the framework creation or later. The submissions, qualifications and the agreement of the framework (with its contracts and milestones) use the framework clock. As for tenders, the root `dateModified` field and `next_check` field of the framework and the agreement are stored in the real time."
+
+#, python-brace-format
+msgid "Для керування зсувом є ендпоінт `/frameworks/{id}/time_offset` (лише на пісочниці). Поточний зсув і поточний час фреймворку:"
+msgstr "There is the endpoint `/frameworks/{id}/time_offset` to manage the offset (sandbox only). The current offset and the current framework time:"
+
+msgid "Власник фреймворку \"перемотує\" час запитом `POST` з полем ``time_offset`` (секунди) або ``now`` (дата, яка має настати для фреймворку):"
+msgstr "The framework owner \"fast-forwards\" the time with `POST` request with ``time_offset`` (seconds) or ``now`` (the date that should come for the framework) field:"
+
+msgid "Розрахований зсув записується в `frameworkDetails` фреймворку і його угоди, `next_check` фреймворку та угоди зсувається на ту саму величину. Зменшити зсув неможливо:"
+msgstr "The calculated offset is written to `frameworkDetails` of the framework and its agreement, `next_check` of the framework and the agreement is moved by the same delta. The offset can't be decreased:"
+
+#, python-brace-format
+msgid "Змінити зсув можна також запитом `PATCH /frameworks/{id}` з єдиним полем `frameworkDetails`, у якому змінено лише значення ``time_offset``."
+msgstr "The offset can also be changed with `PATCH /frameworks/{id}` request that contains the only field `frameworkDetails` where only the ``time_offset`` value is changed."
+
+msgid "Угоди та відбіркові тендери"
+msgstr "Agreements and selection tenders"
+
+msgid "Угода, створена тендером `closeFrameworkAgreementUA`, живе в годиннику цього тендера: при зміні угоди (наприклад, при створенні та підписанні змін) використовується ``time_offset`` з `procurementMethodDetails` тендера. Угода фреймворку живе в годиннику фреймворку."
+msgstr "An agreement created by a `closeFrameworkAgreementUA` tender lives in the clock of this tender: the agreement changes (e.g. creating and signing changes) use ``time_offset`` of `procurementMethodDetails` of the tender. An agreement of a framework lives in the framework clock."
+
+msgid "Тендер, що відбирає учасників з угоди (наприклад, `closeFrameworkAgreementSelectionUA`, `competitiveOrdering`, `priceQuotation`), створюється в годиннику угоди або пізнішому, бо дати угоди записані в її годиннику. Якщо в `procurementMethodDetails` тендера не вказано ``time_offset``, тендер отримує зсув угоди. Зсув, менший за зсув угоди, заборонено. Після створення відбірковий тендер має власний годинник і не перемотується разом з угодою."
+msgstr "A tender selecting participants from an agreement (e.g. `closeFrameworkAgreementSelectionUA`, `competitiveOrdering`, `priceQuotation`) is created in the clock of the agreement or a later one because the agreement dates are stored in its clock. If there is no ``time_offset`` in `procurementMethodDetails` of the tender, the tender gets the agreement offset. An offset less than the agreement one is forbidden. After the creation the selection tender has its own clock and isn't moved with the agreement."
 

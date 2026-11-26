@@ -7,9 +7,9 @@ from openprocurement.api.procedure.types import IsoDateTime
 
 class PostTimeOffset(Model):
     """
-    sandbox: moving the tender virtual clock, one of
+    sandbox: moving the virtual clock of an object (tender, framework), one of
     time_offset - the offset in seconds,
-    now - the date the tender should "live" at (the offset is calculated from the real time)
+    now - the date the object should "live" at (the offset is calculated from the real time)
     """
 
     time_offset: int | None = Field(None, ge=0)

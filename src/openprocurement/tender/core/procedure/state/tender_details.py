@@ -19,7 +19,6 @@ from openprocurement.api.constants import (
     MINIMAL_STEP_VALIDATION_PRESCISSION,
     MINIMAL_STEP_VALIDATION_UPPER_LIMIT,
     PROFILE_REQUIRED_MIN_VALUE_AMOUNT,
-    SANDBOX_MODE,
     TENDER_CONFIG_JSONSCHEMAS,
     TENDER_EXTRA_CONFIG_JSONSCHEMAS,
     TENDER_PERIOD_START_DATE_STALE_MINUTES,
@@ -60,13 +59,20 @@ from openprocurement.api.procedure.state.base import (
     ConfigMixin,
     validate_json_schema,
 )
+from openprocurement.api.procedure.state.time_offset import TimeOffsetStateMixin
 from openprocurement.api.procedure.types import validate_md5
 from openprocurement.api.procedure.utils import validate_funders_match_plan_programs
 from openprocurement.api.procedure.validation import (
     validate_items_classifications_prefixes,
 )
+from openprocurement.api.time_offset import (
+    get_agreement_time_offset,
+    get_details_time_offset,
+    set_details_time_offset,
+)
 from openprocurement.api.utils import (
     error_handler,
+    get_agreement_by_id,
     get_first_revision_date,
     get_tender_category,
     get_tender_profile,
@@ -139,8 +145,6 @@ from openprocurement.tender.core.procedure.validation import (
 from openprocurement.tender.core.utils import (
     calculate_tender_full_date,
     get_criteria_rules,
-    get_details_tokens_without_time_offset,
-    get_tender_time_offset,
     set_tender_time_offset,
 )
 from openprocurement.tender.limited.constants import LimitedProcurementMethodType
@@ -263,8 +267,12 @@ class TenderConfigMixin(ConfigMixin):
             )
 
 
-class TenderDetailsRequestMixin(BaseState):
+class TenderDetailsRequestMixin(TimeOffsetStateMixin):
     """request data models, accreditation and patch permissions"""
+
+    # sandbox: the tender virtual clock
+    time_offset_object_name = "tender"
+    time_offset_details_field = "procurementMethodDetails"
 
     post_data_model = PostTender
     patch_data_model = PatchTender
@@ -299,8 +307,10 @@ class TenderDetailsRequestMixin(BaseState):
         return models.get(self.request.validated["tender"].get("status", ""), self.patch_data_model)
 
     def validate_tender_post_request(self):
+        json_data = validate_json_data(self.request)
+        self.validate_tender_agreement_time_offset(json_data)
         # the tender is created in its virtual clock (sandbox time_offset), the input data is validated in it too
-        set_tender_time_offset(validate_json_data(self.request))
+        set_tender_time_offset(json_data)
         self.validate_input_data(self.get_post_data_model())
         pmt = self.request.validated["data"].get("procurementMethodType")
         validate_procurement_method_type_allowed_by_law_4888(pmt)
@@ -324,40 +334,37 @@ class TenderDetailsRequestMixin(BaseState):
         self.validate_patch_input_data(self.get_tender_patch_data_model())
         self.validate_patch_data_simple(self.get_data_model(), "tender")
 
-    def is_tender_time_offset_patch_request(self) -> bool:
+    def validate_tender_agreement_time_offset(self, json_data):
         """
-        sandbox: PATCH {"procurementMethodDetails": ...} that changes only time_offset moves the tender
-        virtual clock; it's allowed in any status and doesn't run the tender patch rules (bids invalidation etc.)
+        sandbox: a tender selecting from an agreement (cfaselectionua, competitiveOrdering, priceQuotation, ...)
+        is created in the clock of the agreement or later: the dates of the agreement are in its clock.
+        No time_offset in procurementMethodDetails: the tender gets the agreement one, a lesser one is forbidden.
         """
-        if not SANDBOX_MODE:
-            return False
-        json_data = validate_json_data(self.request)
-        if set(json_data) != {"procurementMethodDetails"}:
-            return False
-        details_after = json_data["procurementMethodDetails"]
-        details_before = get_tender().get("procurementMethodDetails")
-        if not isinstance(details_after, str) or details_after == details_before:
-            return False
-        return get_details_tokens_without_time_offset(details_after) == get_details_tokens_without_time_offset(
-            details_before
+        agreements = (
+            [json_data["agreement"]] if isinstance(json_data.get("agreement"), dict) else json_data.get("agreements")
         )
-
-    def validate_tender_time_offset_patch_request(self):
-        if self.request.authenticated_role not in self.tender_patch_owner_check_exempt_roles:
-            self.validate_item_owner("tender")
-        tender = get_tender()
-        details = self.request.validated["json_data"]["procurementMethodDetails"]
-        time_offset_before = get_tender_time_offset(tender) or timedelta()
-        time_offset_after = get_tender_time_offset({"procurementMethodDetails": details}) or timedelta()
-        if time_offset_after < time_offset_before:
+        agreement_id = agreements[0].get("id") if agreements and isinstance(agreements[0], dict) else None
+        if not agreement_id:
+            return
+        agreement = get_agreement_by_id(self.request, agreement_id, raise_error=False)
+        agreement_time_offset = get_agreement_time_offset(self.request, agreement)
+        if not agreement_time_offset:
+            return
+        details = json_data.get("procurementMethodDetails")
+        time_offset = get_details_time_offset(details)
+        seconds = int(agreement_time_offset.total_seconds())
+        if time_offset is None:
+            json_data["procurementMethodDetails"] = set_details_time_offset(details, seconds)
+        elif time_offset < agreement_time_offset:
             raise_operation_error(
                 self.request,
-                "time_offset can't be decreased",
+                f"time_offset can't be less than the agreement one ({seconds})",
                 status=422,
                 name="procurementMethodDetails",
             )
-        updated = self.request.validated["data"] = {**tender, "procurementMethodDetails": details}
-        self.move_next_check(updated, time_offset_before)
+
+    def get_time_offset_owner_check_exempt_roles(self) -> tuple:
+        return self.tender_patch_owner_check_exempt_roles
 
     def validate_tender_period_patch_allowed(self, before, after):
         statuses = self.tender_period_patch_allowed_statuses

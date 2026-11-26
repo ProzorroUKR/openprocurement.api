@@ -160,9 +160,9 @@ class TendersResource(TenderBaseResource):
         permission="edit_tender",
     )
     def patch(self):
-        if self.state.is_tender_time_offset_patch_request():
+        if self.state.is_time_offset_patch_request():
             # sandbox: moving the tender virtual clock
-            self.state.validate_tender_time_offset_patch_request()
+            self.state.validate_time_offset_patch_request()
             tender = self.request.validated["tender"] = self.request.validated["data"]
             if save_tender(self.request):
                 self.LOGGER.info(

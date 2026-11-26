@@ -124,15 +124,6 @@ class ChronographEventsMixin:
         elif "next_check" in data:
             del data["next_check"]
 
-    def move_next_check(self, data, time_offset_before: timedelta | None):
-        """
-        sandbox: the tender clock (time_offset) is moved forward, the tender events are the same,
-        so next_check (real time) comes earlier by the same delta (the procedure events aren't recalculated)
-        """
-        if data.get("next_check"):
-            delta = (get_tender_time_offset(data) or timedelta()) - (time_offset_before or timedelta())
-            data["next_check"] = (datetime.fromisoformat(data["next_check"]) - delta).isoformat()
-
     def run_time_events(self, data):
         now = get_request_now()
         for date, handler in self.get_events(data):

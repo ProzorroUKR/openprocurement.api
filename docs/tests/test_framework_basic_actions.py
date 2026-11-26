@@ -1,6 +1,7 @@
 import os
 from copy import deepcopy
 from datetime import timedelta
+from unittest.mock import patch
 
 from openprocurement.api.constants import FrameworkType
 from openprocurement.api.utils import calculate_date, get_now
@@ -16,6 +17,7 @@ from tests.base.constants import DOCS_URL
 from tests.base.test import DumpsWebTestApp, MockWebTestMixin
 
 TARGET_DIR_QUESTIONS = "docs/source/frameworks/basic-actions/http/questions/"
+TARGET_DIR_TIME_OFFSET = "docs/source/frameworks/basic-actions/http/time-offset/"
 
 test_framework_dps_data = deepcopy(test_framework_dps_data)
 test_framework_dps_config = deepcopy(test_framework_dps_config)
@@ -119,3 +121,48 @@ class QuestionsFrameworkOpenResourceTest(BaseFrameworkCoreWebTest, MockWebTestMi
                 "Allowed to update question only before enquiryPeriod.clarificationsUntil",
                 response.json["errors"][0]["description"],
             )
+
+    def test_docs_time_offset(self):
+        # the virtual clock of the framework is the sandbox only feature
+        sandbox_mode = patch("openprocurement.api.procedure.state.time_offset.SANDBOX_MODE", True)
+        sandbox_mode.start()
+        self.addCleanup(sandbox_mode.stop)
+
+        self.app.authorization = ("Basic", ("broker", ""))
+        data = deepcopy(self.initial_data)
+        data["qualificationPeriod"]["endDate"] = calculate_date(get_now(), timedelta(days=400)).isoformat()
+        self.create_framework(data=data)
+        framework = self.activate_framework().json["data"]
+
+        with open(TARGET_DIR_TIME_OFFSET + "framework-time-offset-get.http", "w") as self.app.file_obj:
+            response = self.app.get(f"/frameworks/{self.framework_id}/time_offset")
+            self.assertEqual(response.status, "200 OK")
+            self.assertEqual(response.json["data"]["time_offset"], 0)
+
+        with open(TARGET_DIR_TIME_OFFSET + "framework-time-offset-post-seconds.http", "w") as self.app.file_obj:
+            response = self.app.post_json(
+                f"/frameworks/{self.framework_id}/time_offset?acc_token={self.framework_token}",
+                {"data": {"time_offset": 86400}},
+            )
+            self.assertEqual(response.status, "200 OK")
+            self.assertEqual(response.json["data"]["time_offset"], 86400)
+
+        with open(TARGET_DIR_TIME_OFFSET + "framework-time-offset-post-now.http", "w") as self.app.file_obj:
+            response = self.app.post_json(
+                f"/frameworks/{self.framework_id}/time_offset?acc_token={self.framework_token}",
+                {"data": {"now": framework["enquiryPeriod"]["endDate"]}},
+            )
+            self.assertEqual(response.status, "200 OK")
+
+        with open(TARGET_DIR_TIME_OFFSET + "framework-time-offset-get-after.http", "w") as self.app.file_obj:
+            response = self.app.get(f"/frameworks/{self.framework_id}/time_offset")
+            self.assertEqual(response.status, "200 OK")
+            self.assertGreaterEqual(response.json["data"]["now"], framework["enquiryPeriod"]["endDate"])
+
+        with open(TARGET_DIR_TIME_OFFSET + "framework-time-offset-post-decrease.http", "w") as self.app.file_obj:
+            response = self.app.post_json(
+                f"/frameworks/{self.framework_id}/time_offset?acc_token={self.framework_token}",
+                {"data": {"time_offset": 86400}},
+                status=422,
+            )
+            self.assertEqual(response.json["errors"][0]["description"], "time_offset can't be decreased")

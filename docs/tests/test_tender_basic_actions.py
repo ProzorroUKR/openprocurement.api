@@ -4466,7 +4466,7 @@ class TenderBelowThresholdResourceTest(BelowThresholdBaseTenderWebTest, MockWebT
 
     def test_docs_time_offset(self):
         # the virtual clock of the tender is the sandbox only feature
-        sandbox_mode = patch("openprocurement.tender.core.procedure.state.tender_time_offset.SANDBOX_MODE", True)
+        sandbox_mode = patch("openprocurement.api.procedure.state.time_offset.SANDBOX_MODE", True)
         sandbox_mode.start()
         self.addCleanup(sandbox_mode.stop)
 

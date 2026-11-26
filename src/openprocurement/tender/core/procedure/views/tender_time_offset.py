@@ -6,7 +6,6 @@ from openprocurement.api.utils import context_unpack, json_view
 from openprocurement.tender.core.procedure.state.tender_time_offset import TenderTimeOffsetState
 from openprocurement.tender.core.procedure.utils import save_tender
 from openprocurement.tender.core.procedure.views.base import TenderBaseResource
-from openprocurement.tender.core.utils import set_tender_time_offset
 
 LOGGER = getLogger(__name__)
 
@@ -28,7 +27,7 @@ class TenderTimeOffsetResource(TenderBaseResource):
 
     @json_view(permission="view_tender")
     def get(self):
-        self.state.validate_tender_time_offset_get_request()
+        self.state.validate_time_offset_get_request()
         return {"data": self.state.get_time_offset_data(self.request.validated["tender"])}
 
     @json_view(
@@ -36,10 +35,8 @@ class TenderTimeOffsetResource(TenderBaseResource):
         permission="edit_tender",
     )
     def post(self):
-        self.state.validate_tender_time_offset_post_request()
+        self.state.validate_time_offset_post_request()
         tender = self.request.validated["tender"] = self.request.validated["data"]
-        # the tender is saved in its new clock
-        set_tender_time_offset(tender)
         if save_tender(self.request):
             LOGGER.info(
                 f"Updated tender {tender['_id']} time_offset: {tender['procurementMethodDetails']}",

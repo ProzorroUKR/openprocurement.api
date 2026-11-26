@@ -1,7 +1,7 @@
 .. _time_offset:
 
-Віртуальний годинник тендера в пісочниці
-========================================
+Віртуальний годинник у пісочниці
+================================
 
 Для тестування процедур закупівель на пісочниці тендер може жити у віртуальному часі: "поточний час" тендера зсувається вперед відносно реального часу. Це дозволяє пройти всі етапи процедури, не чекаючи завершення періодів.
 
@@ -49,3 +49,38 @@
    :code:
 
 Змінити зсув можна також запитом `PATCH /tenders/{id}` з єдиним полем `procurementMethodDetails`, у якому змінено лише значення ``time_offset``.
+
+Фреймворки
+----------
+
+Фреймворк теж може жити у віртуальному часі. Зсув зберігається в полі `frameworkDetails` у вигляді ``time_offset=<секунди>`` і задається під час створення фреймворку або пізніше. Заявки, кваліфікації та угода фреймворку (разом з її контрактами і віхами) використовують годинник фреймворку. Як і для тендерів, кореневе поле `dateModified` і поле `next_check` фреймворку та угоди записуються в реальному часі.
+
+Для керування зсувом є ендпоінт `/frameworks/{id}/time_offset` (лише на пісочниці). Поточний зсув і поточний час фреймворку:
+
+.. http:example:: ../frameworks/basic-actions/http/time-offset/framework-time-offset-get.http
+   :code:
+
+Власник фреймворку "перемотує" час запитом `POST` з полем ``time_offset`` (секунди) або ``now`` (дата, яка має настати для фреймворку):
+
+.. http:example:: ../frameworks/basic-actions/http/time-offset/framework-time-offset-post-seconds.http
+   :code:
+
+.. http:example:: ../frameworks/basic-actions/http/time-offset/framework-time-offset-post-now.http
+   :code:
+
+.. http:example:: ../frameworks/basic-actions/http/time-offset/framework-time-offset-get-after.http
+   :code:
+
+Розрахований зсув записується в `frameworkDetails` фреймворку і його угоди, `next_check` фреймворку та угоди зсувається на ту саму величину. Зменшити зсув неможливо:
+
+.. http:example:: ../frameworks/basic-actions/http/time-offset/framework-time-offset-post-decrease.http
+   :code:
+
+Змінити зсув можна також запитом `PATCH /frameworks/{id}` з єдиним полем `frameworkDetails`, у якому змінено лише значення ``time_offset``.
+
+Угоди та відбіркові тендери
+---------------------------
+
+Угода, створена тендером `closeFrameworkAgreementUA`, живе в годиннику цього тендера: при зміні угоди (наприклад, при створенні та підписанні змін) використовується ``time_offset`` з `procurementMethodDetails` тендера. Угода фреймворку живе в годиннику фреймворку.
+
+Тендер, що відбирає учасників з угоди (наприклад, `closeFrameworkAgreementSelectionUA`, `competitiveOrdering`, `priceQuotation`), створюється в годиннику угоди або пізнішому, бо дати угоди записані в її годиннику. Якщо в `procurementMethodDetails` тендера не вказано ``time_offset``, тендер отримує зсув угоди. Зсув, менший за зсув угоди, заборонено. Після створення відбірковий тендер має власний годинник і не перемотується разом з угодою.

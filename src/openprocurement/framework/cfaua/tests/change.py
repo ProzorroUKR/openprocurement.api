@@ -7,6 +7,7 @@ from openprocurement.framework.cfaua.tests.base import (
     BaseAgreementTest,
 )
 from openprocurement.framework.cfaua.tests.change_blanks import (
+    agreement_cfaua_time_offset,
     activate_change_after_1_cancelled,
     change_date_signed,
     change_date_signed_very_old_agreements_data,
@@ -47,6 +48,7 @@ class AgreementChangesResourceTest(BaseAgreementContentWebTest):
         date_signed_on_change_creation_for_very_old_agreements_data
     )
     test_activate_change_after_1_cancelled = snitch(activate_change_after_1_cancelled)
+    test_agreement_cfaua_time_offset = snitch(agreement_cfaua_time_offset)
 
 
 def suite():

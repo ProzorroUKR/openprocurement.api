@@ -10,11 +10,14 @@ from openprocurement.api.constants import (
 from openprocurement.api.constants_env import PROCUREMENT_ENTITY_KIND_VALIDATION_FROM
 from openprocurement.api.context import get_request, get_request_now
 from openprocurement.api.procedure.state.base import BaseState, ConfigMixin
+from openprocurement.api.procedure.state.time_offset import TimeOffsetStateMixin
 from openprocurement.api.procedure.validation import (
     validate_items_classifications_prefixes,
     validate_patch_input_data_from_resolved_model,
 )
-from openprocurement.api.utils import raise_operation_error
+from openprocurement.api.time_offset import set_details_time_offset
+from openprocurement.api.utils import raise_operation_error, request_fetch_agreement
+from openprocurement.api.validation import validate_json_data
 from openprocurement.framework.core.constants import (
     ENQUIRY_PERIOD_DURATION,
     MAX_QUALIFICATION_DURATION,
@@ -32,6 +35,7 @@ from openprocurement.framework.core.procedure.state.submission import Submission
 from openprocurement.framework.core.utils import (
     calculate_framework_full_date,
     framework_created_after,
+    set_framework_time_offset,
 )
 from openprocurement.tender.core.procedure.utils import dt_from_iso
 
@@ -70,8 +74,12 @@ class FrameworkConfigMixin(ConfigMixin):
         super().validate_config(data)
 
 
-class FrameworkState(FrameworkConfigMixin, FrameworkChronographEventsMixing, BaseState):
+class FrameworkState(FrameworkConfigMixin, FrameworkChronographEventsMixing, TimeOffsetStateMixin, BaseState):
     # post_data_model / data_model: the framework models of the procedure
+
+    # sandbox: the framework virtual clock
+    time_offset_object_name = "framework"
+    time_offset_details_field = "frameworkDetails"
 
     framework_create_accreditations: tuple = (
         AccreditationLevel.ACCR_1,
@@ -97,6 +105,8 @@ class FrameworkState(FrameworkConfigMixin, FrameworkChronographEventsMixing, Bas
     # --- request validation (called from the views) ---
 
     def validate_framework_post_request(self):
+        # the framework is created in its virtual clock (sandbox time_offset), the input data is validated in it too
+        set_framework_time_offset(validate_json_data(self.request))
         self.validate_input_data(self.get_post_data_model())
         self.validate_config_data()
         self.validate_accreditation_level(
@@ -113,6 +123,19 @@ class FrameworkState(FrameworkConfigMixin, FrameworkChronographEventsMixing, Bas
             self.validate_item_owner("framework")
         validate_patch_input_data_from_resolved_model()(self.request)
         self.validate_patch_data(self.get_data_model(), item_name="framework")
+
+    def on_time_offset_change(self, data, delta: timedelta):
+        super().on_time_offset_change(data, delta)
+        # the agreement of the framework lives in the framework clock as well
+        # (it has a copy of frameworkDetails and its own next_check)
+        if delta and data.get("agreementID"):
+            request_fetch_agreement(self.request, data["agreementID"])
+            agreement = self.request.validated["agreement"]
+            agreement["frameworkDetails"] = set_details_time_offset(
+                agreement.get("frameworkDetails"),
+                int(self.get_time_offset(data).total_seconds()),
+            )
+            self.shift_next_check(agreement, delta)
 
     def status_up(self, before, after, data):
         super().status_up(before, after, data)

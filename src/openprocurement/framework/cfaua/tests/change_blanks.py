@@ -2,6 +2,8 @@ from copy import deepcopy
 from datetime import timedelta
 from unittest.mock import patch
 
+from openprocurement.api.constants import SANDBOX_MODE
+from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.tests.utils import change_auth
 
@@ -1228,3 +1230,45 @@ def activate_change_after_1_cancelled(self, mocked_state_get_now, mocked_core_ge
             }
         ],
     )
+
+
+def agreement_cfaua_time_offset(self):
+    if not SANDBOX_MODE:  # the virtual clock is the sandbox only feature
+        return
+
+    # the agreement lives in the clock of the closeFrameworkAgreementUA tender that created it
+    time_offset = timedelta(days=10)
+    tenders = self.mongodb.tenders.collection
+    tenders.replace_one(
+        {"_id": self.agreement["tender_id"]},
+        {"procurementMethodDetails": f"quick, time_offset={int(time_offset.total_seconds())}"},
+        upsert=True,
+    )
+    self.addCleanup(tenders.delete_one, {"_id": self.agreement["tender_id"]})
+
+    real_now = get_now()
+    response = self.app.post_json(
+        "/agreements/{}/changes?acc_token={}".format(self.agreement["id"], self.agreement_token),
+        {"data": deepcopy(self.initial_change)},
+    )
+    self.assertEqual(response.status, "201 Created")
+    change = response.json["data"]
+    self.assertGreaterEqual(parse_date(change["date"]), real_now + time_offset)
+
+    # signed in the tender clock: in the future by the real clock, but not by the tender one
+    response = self.app.patch_json(
+        "/agreements/{}/changes/{}?acc_token={}".format(self.agreement["id"], change["id"], self.agreement_token),
+        {
+            "data": {
+                "status": "active",
+                "dateSigned": (real_now + time_offset / 2).isoformat(),
+                "modifications": [{"itemId": self.agreement["items"][0]["id"], "factor": 0.9}],
+            }
+        },
+    )
+    self.assertEqual(response.status, "200 OK")
+    self.assertEqual(response.json["data"]["status"], "active")
+
+    # the root dateModified stays real
+    response = self.app.get("/agreements/{}".format(self.agreement["id"]))
+    self.assertLess(parse_date(response.json["data"]["dateModified"]), real_now + time_offset)

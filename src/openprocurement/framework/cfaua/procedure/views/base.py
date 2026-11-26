@@ -1,5 +1,7 @@
 from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
 
+from openprocurement.api.context import set_request_time_offset
+from openprocurement.api.time_offset import get_agreement_time_offset
 from openprocurement.api.utils import request_init_agreement
 from openprocurement.api.views.base import BaseResource
 from openprocurement.framework.cfaua.procedure.serializers.agreement import (
@@ -35,4 +37,7 @@ class AgreementBaseResource(BaseResource):
             # getting agreement
             match_dict = request.matchdict
             if match_dict and match_dict.get("agreement_id"):
-                request_init_agreement(request, request.agreement_doc)
+                agreement = request_init_agreement(request, request.agreement_doc)
+                if request.method not in ("GET", "HEAD"):
+                    # sandbox: the agreement lives in the clock of the tender that created it
+                    set_request_time_offset(get_agreement_time_offset(request, agreement))
