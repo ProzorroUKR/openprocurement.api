@@ -1,0 +1,15 @@
+GET /api/2.5/tenders/5d5b4edde6844a969e52f2395368c0d3/time_offset HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "time_offset": 0,
+    "now": "2027-01-01T00:00:00+02:00"
+  }
+}
+
