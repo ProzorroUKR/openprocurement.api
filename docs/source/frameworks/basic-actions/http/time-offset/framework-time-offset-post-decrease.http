@@ -1,0 +1,26 @@
+POST /api/2.5/frameworks/76c5b3edcc764cb380e9270239a8eb69/time_offset?acc_token=8adb4507b0da46c5be31f8a22dfaf6fd HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "time_offset": 86400
+  }
+}
+
+
+HTTP/1.0 422 Unprocessable Entity
+Content-Type: application/json
+
+{
+  "status": "error",
+  "errors": [
+    {
+      "location": "body",
+      "name": "time_offset",
+      "description": "time_offset can't be decreased"
+    }
+  ]
+}
+

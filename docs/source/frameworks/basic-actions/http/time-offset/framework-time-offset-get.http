@@ -1,0 +1,15 @@
+GET /api/2.5/frameworks/76c5b3edcc764cb380e9270239a8eb69/time_offset HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "time_offset": 0,
+    "now": "2023-01-01T00:00:00+02:00"
+  }
+}
+
