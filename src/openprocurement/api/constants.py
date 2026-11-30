@@ -232,6 +232,11 @@ LAW_4888_CRITERIA = {
     for criterion in LAW_4888_SELECTION_CRITERIA + LAW_4888_EXCLUSION_CRITERIA + LAW_4888_OTHER_CRITERIA
 }
 
+LAW_4888_CRITERIA_REQUIREMENT_GROUPS = {
+    classification_id: len(criterion.get("requirementGroups") or [])
+    for classification_id, criterion in LAW_4888_CRITERIA.items()
+}
+
 # additional criteria
 CRITERION_LIFE_CYCLE_COST_IDS = {criterion["classification"]["id"] for criterion in standards.load("criteria/LCC.json")}
 DECREE_1178 = {criterion["classification"]["id"] for criterion in standards.load("criteria/decree_1178.json")}

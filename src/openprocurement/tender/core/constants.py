@@ -100,7 +100,7 @@ CRITERION_EVIDENCE_DOCUMENT_TYPES: dict[str, TenderDocumentType] = {
     **dict.fromkeys(ARTICLE_21_EXCLUDING_SUBCONTRACTING, TenderDocumentType.ELIGIBILITY_CRITERIA),
     CRITERION_SUBCONTRACTING_PROPORTION: TenderDocumentType.EVALUATION_CRITERIA,
     CRITERION_LOCALIZATION: TenderDocumentType.ELIGIBILITY_CRITERIA,
-    CRITERION_TECHNICAL_FEATURES: TenderDocumentType.BIDDING_DOCUMENTS,
+    CRITERION_TECHNICAL_FEATURES: TenderDocumentType.TECHNICAL_SPECIFICATIONS,
     CRITERION_BID_VALIDITY_PERIOD: TenderDocumentType.BIDDING_DOCUMENTS,
     CRITERION_BID_GUARANTEE: TenderDocumentType.BIDDING_DOCUMENTS,
     CRITERION_CONTRACT_GUARANTEE: TenderDocumentType.BIDDING_DOCUMENTS,
@@ -136,6 +136,10 @@ BID_EVIDENCE_DOCUMENT_RULES: dict[str, dict] = {
     CRITERION_LOCALIZATION: {
         "documentType": TenderDocumentType.ELIGIBILITY_DOCUMENTS,
         "containers": ("eligibilityDocuments",),
+    },
+    CRITERION_TECHNICAL_FEATURES: {
+        "documentType": TenderDocumentType.TECHNICAL_SPECIFICATIONS,
+        "containers": ("documents",),
     },
     **dict.fromkeys(
         (

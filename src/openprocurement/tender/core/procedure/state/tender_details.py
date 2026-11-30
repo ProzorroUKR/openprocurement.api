@@ -16,6 +16,7 @@ from openprocurement.api.constants import (
     CRITERION_LIFE_CYCLE_COST_IDS,
     GUARANTEE_ALLOWED_TENDER_TYPES,
     LAW_4888_CRITERIA,
+    LAW_4888_CRITERIA_REQUIREMENT_GROUPS,
     MINIMAL_STEP_VALIDATION_LOWER_LIMIT,
     MINIMAL_STEP_VALIDATION_PRESCISSION,
     MINIMAL_STEP_VALIDATION_UPPER_LIMIT,
@@ -1690,6 +1691,9 @@ class TenderCriteriaRulesMixin(BaseState):
     criterion_category_value_range_check = False
     # the criterion fields that must match the standards dictionary, by criterion classification id
     criterion_standards_fields: dict[str, tuple[str, ...]] = {}
+    # every criterion must have a requirement group, every group must have a requirement, and the number
+    # of the groups of the law 4888 criteria must match the standards dictionary
+    criterion_requirement_groups_check = False
 
     def validate_award_criteria_change(self, after, before):
         if before.get("awardCriteria") != after.get("awardCriteria"):
@@ -1828,6 +1832,41 @@ class TenderCriteriaRulesMixin(BaseState):
                     get_request(),
                     f"Tender contains criteria that don't exist in market object for item {item['id']}: "
                     f"{', '.join(sorted(criteria_diff))}",
+                )
+
+    def validate_criteria_requirement_groups(self, tender):
+        if not self.criterion_requirement_groups_check:
+            return
+        for criterion in tender.get("criteria") or []:
+            classification_id = (criterion.get("classification") or {}).get("id")
+            requirement_groups = criterion.get("requirementGroups") or []
+            if not requirement_groups:
+                raise_operation_error(
+                    get_request(),
+                    f"Criterion {classification_id} must contain at least one requirement group",
+                )
+            for requirement_group in requirement_groups:
+                if not (requirement_group.get("requirements") or []):
+                    raise_operation_error(
+                        get_request(),
+                        f"Requirement group {requirement_group.get('id')} of criterion {classification_id} "
+                        f"must contain at least one requirement",
+                    )
+
+            standards_count = LAW_4888_CRITERIA_REQUIREMENT_GROUPS.get(classification_id)
+            if standards_count is None or not check_requirements_active(criterion):
+                continue
+            groups_count = sum(
+                1
+                for group in requirement_groups
+                if any(
+                    requirement.get("status", "active") == "active" for requirement in group.get("requirements") or []
+                )
+            )
+            if groups_count != standards_count:
+                raise_operation_error(
+                    get_request(),
+                    f"Criterion {classification_id} must contain {standards_count} requirement groups from standards",
                 )
 
     def validate_award_criteria(self, tender, on_post=False):
@@ -2856,6 +2895,7 @@ class BaseTenderDetailsMixin(
                 self.validate_change_item_profile_or_category(after, before, force_validate=True)
                 self.validate_notice_doc_required(after)
                 self.validate_required_criteria(before, after)
+                self.validate_criteria_requirement_groups(after)
                 self.validate_criteria_requirement_from_market(after.get("criteria", []))
             else:
                 for field in ("minimalStep", "minimalStepPercentage", "yearlyPaymentsPercentageRange"):

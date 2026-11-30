@@ -239,6 +239,7 @@ class OpenTenderingTenderDetailsState(TenderDetailsMixin, OpenTenderingTenderSta
     criterion_evidence_document_required = True
     criterion_evidence_document_types = CRITERION_EVIDENCE_DOCUMENT_TYPES
     criterion_evidence_title_required = True
+    criterion_requirement_groups_check = True
     criterion_standards_fields = CRITERION_STANDARDS_FIELDS
     criterion_category_value_range_check = True
 

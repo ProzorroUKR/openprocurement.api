@@ -511,29 +511,28 @@ class BidRequirementResponsesRulesMixin(RequirementResponsesRulesMixin):
             if tender["status"] not in awarded_status:
                 raise_operation_error(request, f"available only in {awarded_status} statuses")
             bid_id = request.validated["bid"]["id"]
-            active_award = None
-            for award in tender.get("awards", ""):
-                if award["status"] == "active" and award["bid_id"] == bid_id:
-                    active_award = award
-                    break
-            if active_award is None:
-                raise_operation_error(request, "Winner criteria available only with active award")
             if self.evidence_requires_pending_contract:
                 self.validate_evidence_contract_pending(tender, criterion, bid_id)
+            else:
+                self.validate_evidence_award_active(tender, bid_id)
         self.validate_req_response_object_status("tender", valid_statuses)
 
+    def validate_evidence_award_active(self, tender: dict, bid_id: str) -> None:
+        """the winner changes the evidences while their award is active"""
+        for award in tender.get("awards", ""):
+            if award["status"] == "active" and award["bid_id"] == bid_id:
+                return
+        raise_operation_error(self.request, "Winner criteria available only with active award")
+
     def validate_evidence_contract_pending(self, tender: dict, criterion: dict, bid_id: str) -> None:
-        """the winner changes the evidences until the contract of the awarded lot is signed"""
+        """the winner changes the evidences until the contract of the awarded lot is signed,
+        the status of the award itself does not matter"""
         lot_id = criterion.get("relatedItem") if criterion.get("relatesTo") == "lot" else None
         award_ids = {
             award["id"]
             for award in tender.get("awards", "")
-            if award["status"] == "active"
-            and award["bid_id"] == bid_id
-            and (lot_id is None or award.get("lotID") == lot_id)
+            if award["bid_id"] == bid_id and (lot_id is None or award.get("lotID") == lot_id)
         }
-        if not award_ids:
-            raise_operation_error(self.request, "Winner criteria available only with active award")
         for contract in tender.get("contracts", ""):
             if contract.get("awardID") in award_ids and contract.get("status") == "pending":
                 return
