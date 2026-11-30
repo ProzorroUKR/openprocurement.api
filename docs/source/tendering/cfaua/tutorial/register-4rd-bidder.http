@@ -136,12 +136,12 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/1a7d51312dc14819
         "description_en": "Cases for state awards",
         "unit": {
           "name": "item",
+          "code": "KGM",
           "value": {
             "amount": 48.5,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 5.0,
         "relatedLot": "1045105100a341998426114b17a5c1ff"
@@ -152,12 +152,12 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/1a7d51312dc14819
         "description_en": "Cases for state awards",
         "unit": {
           "name": "item",
+          "code": "GRM",
           "value": {
             "amount": 48.5,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "GRM"
+          }
         },
         "quantity": 5.0,
         "relatedLot": "1045105100a341998426114b17a5c1ff"

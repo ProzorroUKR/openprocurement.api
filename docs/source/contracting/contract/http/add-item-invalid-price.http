@@ -24,12 +24,12 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "quantity": 20,
         "unit": {
           "name": "кг",
+          "code": "KGM",
           "value": {
             "amount": 9,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "deliveryAddress": {
           "streetAddress": "вул. Банкова 1",
@@ -86,12 +86,12 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "quantity": 5.0,
         "unit": {
           "name": "кг",
+          "code": "KGM",
           "value": {
             "amount": 20.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "deliveryAddress": {
           "streetAddress": "вул. Банкова 1",
@@ -124,12 +124,12 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "quantity": 20,
         "unit": {
           "name": "кг",
+          "code": "KGM",
           "value": {
             "amount": 4.5,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "deliveryAddress": {
           "streetAddress": "вул. Банкова 1",

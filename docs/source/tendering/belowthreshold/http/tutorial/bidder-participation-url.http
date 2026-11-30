@@ -14,12 +14,12 @@ Content-Type: application/json
         "description": "папір",
         "unit": {
           "name": "кілограм",
+          "code": "KGM",
           "value": {
             "amount": 100.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 5.0,
         "relatedLot": "5227f13a086749289688875271b008a3"

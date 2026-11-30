@@ -6,6 +6,12 @@ from uuid import uuid4
 from dateutil.parser import parse
 
 from openprocurement.api.utils import calculate_date, get_now
+from openprocurement.contracting.core.procedure.models.guarantee import (
+    GUARANTEE_CRITERION_CLASSIFICATION_ID,
+    GUARANTEE_DURATION_REQUIREMENT_TITLE,
+    GUARANTEE_FORM_REQUIREMENT_TITLE,
+    GUARANTEE_SIZE_REQUIREMENT_TITLE,
+)
 from openprocurement.contracting.core.tests.data import (
     test_contract_data,
     test_signer_info,
@@ -16,6 +22,7 @@ from openprocurement.tender.open.tests.below_threshold.base import (
     BaseTenderWebTest as BaseBelowWebTest,
 )
 from openprocurement.tender.open.tests.below_threshold.base import (
+    test_tender_below_data,
     test_tender_below_multi_buyers_data,
     test_tender_below_supplier,
 )
@@ -149,6 +156,7 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin):
         )
         # switch to active.qualification
         self.set_status("active.qualification")
+
         # get awards
         self.app.authorization = ("Basic", ("broker", ""))
         response = self.app.get(f"/tenders/{tender_id}/awards?acc_token={tender_token}")
@@ -867,6 +875,89 @@ class MultiContractsTenderResourceTest(BaseBelowWebTest, MockWebTestMixin):
         with open(TARGET_DIR + "get-multi-contracts-cancelled.http", "w") as self.app.file_obj:
             response = self.app.get("/contracts?opt_fields=status")
             self.assertEqual(response.status, "200 OK")
+
+    def test_docs_contract_guarantee(self):
+        """a standalone tender/contract, kept separate so the other contract examples above are unaffected"""
+        self.app.authorization = ("Basic", ("broker", ""))
+
+        tender_data = deepcopy(test_tender_below_data)
+        for item in tender_data["items"]:
+            item["deliveryDate"] = {
+                "startDate": calculate_date(get_now(), timedelta(days=2)).isoformat(),
+                "endDate": calculate_date(get_now(), timedelta(days=5)).isoformat(),
+            }
+        tender_data.update(
+            {
+                "enquiryPeriod": {"endDate": calculate_date(get_now(), timedelta(days=7)).isoformat()},
+                "tenderPeriod": {"endDate": calculate_date(get_now(), timedelta(days=14)).isoformat()},
+            }
+        )
+        response = self.app.post_json("/tenders", {"data": tender_data, "config": self.initial_config})
+        self.assertEqual(response.status, "201 Created")
+        self.tender_id = response.json["data"]["id"]
+        self.owner_token = response.json["access"]["token"]
+
+        self.process_tender_to_qualification()
+
+        # winner answers the requirements of the contract guarantee criterion
+        # (source=winner, so the answers are attached to the bid after it becomes the winner)
+        guarantee_requirements = [
+            {"id": uuid4().hex, "title": GUARANTEE_FORM_REQUIREMENT_TITLE, "status": "active"},
+            {
+                "id": uuid4().hex,
+                "title": GUARANTEE_SIZE_REQUIREMENT_TITLE,
+                "status": "active",
+                "unit": {"code": "P1"},
+            },
+            {
+                "id": uuid4().hex,
+                "title": GUARANTEE_DURATION_REQUIREMENT_TITLE,
+                "status": "active",
+                "unit": {"code": "DAY"},
+            },
+        ]
+        guarantee_responses = [
+            {"requirement": {"id": guarantee_requirements[0]["id"]}, "values": ["Банківська гарантія"]},
+            {"requirement": {"id": guarantee_requirements[1]["id"]}, "value": 5},
+            {"requirement": {"id": guarantee_requirements[2]["id"]}, "value": 30},
+        ]
+
+        tender_document = self.mongodb.tenders.get(self.tender_id)
+        tender_document.setdefault("criteria", []).append(
+            {
+                "id": uuid4().hex,
+                "source": "winner",
+                "classification": {"id": GUARANTEE_CRITERION_CLASSIFICATION_ID},
+                "requirementGroups": [{"id": uuid4().hex, "requirements": guarantee_requirements}],
+            }
+        )
+        winner_bid = next(b for b in tender_document["bids"] if b["id"] == self.bid_id)
+        winner_bid["requirementResponses"] = (winner_bid.get("requirementResponses") or []) + guarantee_responses
+        self.mongodb.tenders.save(tender_document)
+
+        # get awards
+        response = self.app.get(f"/tenders/{self.tender_id}/awards?acc_token={self.owner_token}")
+        award_id = [i["id"] for i in response.json["data"] if i["status"] == "pending"][0]
+
+        # set award as active
+        self.add_sign_doc(self.tender_id, self.owner_token, docs_url=f"/awards/{award_id}/documents")
+        response = self.app.patch_json(
+            f"/tenders/{self.tender_id}/awards/{award_id}?acc_token={self.owner_token}",
+            {"data": {"status": "active", "qualified": True}},
+        )
+        self.assertEqual(response.status, "200 OK")
+
+        self.process_tender_to_awarded()
+
+        # get contract id
+        response = self.app.get(f"/tenders/{self.tender_id}/contracts")
+        contract_id = response.json["data"][0]["id"]
+
+        self.app.authorization = None
+        with open(TARGET_DIR + "contract-guarantee.http", "w") as self.app.file_obj:
+            response = self.app.get(f"/contracts/{contract_id}")
+        self.assertEqual(response.status, "200 OK")
+        self.assertEqual(response.json["data"]["guarantee"]["type"]["code"], "guarantor")
 
     def process_tender_to_qualification(self):
         # switch to active.tendering

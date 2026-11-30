@@ -1,8 +1,9 @@
+
 msgid ""
 msgstr ""
 "Project-Id-Version: openprocurement.api 0.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-11 11:33+0200\n"
+"POT-Creation-Date: 2026-11-16 14:21+0200\n"
 "PO-Revision-Date: 2018-08-17 15:13+0300\n"
 "Last-Translator: Zoriana Zaiats <sorenabell@quintagroup.com>\n"
 "Language-Team: Ukrainian <info@quintagroup.com>\n"
@@ -169,6 +170,15 @@ msgstr "List of :ref:`ConfidentialDocument` objects"
 
 msgid "|ocdsDescription| Усі документи та додатки пов’язані з договором, включно з будь-якими повідомленнями."
 msgstr "|ocdsDescription| All documents and attachments related to the contract, including any notices."
+
+msgid "guarantee"
+msgstr ""
+
+msgid "Об’єкт :ref:`GuarantorGuarantee` або :ref:`DepositGuarantee`, генерується автоматично, лише для читання"
+msgstr ":ref:`GuarantorGuarantee` or :ref:`DepositGuarantee` object, auto-generated, read-only"
+
+msgid "Забезпечення виконання договору. Заповнюється автоматично при створенні договору на основі відповідей переможця (`requirementResponses` відповідного біда) на вимоги критерію `CRITERION.OTHER.CONTRACT.GUARANTEE`. Відсутнє, якщо переможець не надав відповідних відповідей."
+msgstr ""
 
 msgid "date"
 msgstr ""

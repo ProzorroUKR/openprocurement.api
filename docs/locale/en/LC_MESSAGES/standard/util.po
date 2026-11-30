@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openprocurement.api 0.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-09 13:53+0300\n"
+"POT-Creation-Date: 2026-11-16 14:21+0200\n"
 "PO-Revision-Date: 2018-09-12 16:36+0300\n"
 "Last-Translator: Zoriana Zaiats <sorenabell@quintagroup.com>\n"
 "Language-Team: Ukrainian <info@quintagroup.com>\n"
@@ -129,9 +129,11 @@ msgstr ""
 msgid "Можливі значення:"
 msgstr "Possible values:"
 
+#, python-format
 msgid "from 0.8 to 1 (from 80% to 100% respectively) if fundingKind:other."
 msgstr ""
 
+#, python-format
 msgid "from 0 to x, where x can vary from 0 to 0.8 (from 0% to x% respectively) if fundingKind:budget."
 msgstr ""
 
@@ -401,4 +403,73 @@ msgstr "Legal justification for usage of reporting, negotiation or negotiation.q
 
 msgid "description"
 msgstr ""
+
+msgid "GuarantorGuarantee"
+msgstr ""
+
+msgid ":ref:`GuaranteeType`, обов’язковий"
+msgstr ":ref:`GuaranteeType`, required"
+
+msgid "`type.code` дорівнює `guarantor`."
+msgstr ""
+
+msgid "form"
+msgstr ""
+
+msgid "Вид забезпечення (банківська гарантія, порука тощо)."
+msgstr ""
+
+msgid "size"
+msgstr ""
+
+msgid ":ref:`GuaranteeSize`, обов’язковий"
+msgstr ":ref:`GuaranteeSize`, required"
+
+msgid "Розмір забезпечення."
+msgstr ""
+
+msgid ":ref:`GuaranteeDuration`, обов’язковий"
+msgstr ":ref:`GuaranteeDuration`, required"
+
+msgid "Строк дії забезпечення після закінчення строку дії договору."
+msgstr ""
+
+msgid "DepositGuarantee"
+msgstr ""
+
+msgid "`type.code` дорівнює `deposit`."
+msgstr ""
+
+msgid "iban"
+msgstr ""
+
+msgid "IBAN рахунку замовника для зарахування коштів забезпечення."
+msgstr ""
+
+msgid "GuaranteeType"
+msgstr ""
+
+msgid "Можливі значення: `guarantor`, `deposit`."
+msgstr ""
+
+msgid "name_en"
+msgstr ""
+
+msgid "GuaranteeSize"
+msgstr ""
+
+msgid "value"
+msgstr ""
+
+msgid "unit"
+msgstr ""
+
+msgid "object, обов’язково"
+msgstr "object, required"
+
+msgid "GuaranteeDuration"
+msgstr ""
+
+msgid "integer, обов’язково"
+msgstr "integer, required"
 

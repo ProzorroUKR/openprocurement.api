@@ -16,6 +16,8 @@ from openprocurement.contracting.core.tests.contract_blanks import (
     contract_administrator_change,
     contract_cancelled,
     contract_date_signed,
+    contract_guarantee_deposit,
+    contract_guarantee_guarantor,
     contract_items_change,
     contract_status_change,
     contract_tender_fields,
@@ -73,6 +75,8 @@ class ContractTenderFieldsTest(BaseContractWebTest):
         BaseContractTest.setUp(self)
 
     test_contract_tender_without_main_procurement_category = snitch(contract_tender_without_main_procurement_category)
+    test_contract_guarantee_guarantor = snitch(contract_guarantee_guarantor)
+    test_contract_guarantee_deposit = snitch(contract_guarantee_deposit)
 
 
 class ContractResource4BrokersTest(BaseContractContentWebTest):

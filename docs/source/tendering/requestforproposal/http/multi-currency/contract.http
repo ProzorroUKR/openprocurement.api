@@ -37,12 +37,12 @@ Content-Type: application/json
         "quantity": 1.0,
         "unit": {
           "name": "папір",
+          "code": "KGM",
           "value": {
             "amount": 200.0,
             "currency": "USD",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "deliveryAddress": {
           "streetAddress": "вул. Банкова 1",

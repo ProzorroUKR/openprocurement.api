@@ -26,6 +26,16 @@ from openprocurement.contracting.core.procedure.models.contract import (
     Item as ContractItem,
 )
 from openprocurement.contracting.core.procedure.models.document import PostDocument
+from openprocurement.contracting.core.procedure.models.guarantee import (
+    GUARANTEE_CRITERION_CLASSIFICATION_ID,
+    GUARANTEE_DURATION_REQUIREMENT_TITLE,
+    GUARANTEE_FORM_REQUIREMENT_TITLE,
+    GUARANTEE_IBAN_REQUIREMENT_TITLE,
+    GUARANTEE_SIZE_REQUIREMENT_TITLE,
+    GUARANTEE_TYPE_DEPOSIT,
+    GUARANTEE_TYPE_GUARANTOR,
+    GUARANTEE_TYPE_NAMES,
+)
 from openprocurement.contracting.core.procedure.serializers.contract import (
     ContractBaseSerializer,
 )
@@ -39,7 +49,10 @@ from openprocurement.tender.core.procedure.documents import (
 from openprocurement.tender.core.procedure.serializers.tender import (
     TenderBaseSerializer,
 )
-from openprocurement.tender.core.procedure.utils import prepare_tender_item_for_contract
+from openprocurement.tender.core.procedure.utils import (
+    get_requirement_obj,
+    prepare_tender_item_for_contract,
+)
 
 LOGGER = getLogger(__name__)
 
@@ -273,6 +286,58 @@ def set_attributes_to_contract_items(tender, response_holders, contract):
             item["attributes"] = items_attributes[item["id"]]
 
 
+def get_requirement_response_value(rr):
+    if "values" in rr:
+        return rr["values"][0]
+    return rr.get("value", "")
+
+
+def get_guarantee_requirement_responses(bid, tender, lot_id):
+    responses_by_title = {}
+    for requirement_response in bid.get("requirementResponses", ""):
+        requirement_id = requirement_response.get("requirement", {}).get("id")
+        if not requirement_id:
+            continue
+        requirement, _, criterion = get_requirement_obj(requirement_id, tender)
+        if not requirement:
+            continue
+        if criterion.get("classification", {}).get("id") != GUARANTEE_CRITERION_CLASSIFICATION_ID:
+            continue
+        if criterion.get("relatesTo") == "lot" and criterion.get("relatedItem") != lot_id:
+            continue
+        responses_by_title[requirement["title"]] = {**requirement_response, "unit": requirement.get("unit")}
+    return responses_by_title
+
+
+def build_contract_guarantee(bid, tender, lot_id):
+    guarantee = {}
+    responses_by_title = get_guarantee_requirement_responses(bid, tender, lot_id)
+
+    if GUARANTEE_FORM_REQUIREMENT_TITLE in responses_by_title:
+        guarantee["type"] = {"code": GUARANTEE_TYPE_GUARANTOR, **GUARANTEE_TYPE_NAMES[GUARANTEE_TYPE_GUARANTOR]}
+        guarantee["form"] = get_requirement_response_value(responses_by_title[GUARANTEE_FORM_REQUIREMENT_TITLE])
+
+    elif GUARANTEE_IBAN_REQUIREMENT_TITLE in responses_by_title:
+        guarantee["type"] = {"code": GUARANTEE_TYPE_DEPOSIT, **GUARANTEE_TYPE_NAMES[GUARANTEE_TYPE_DEPOSIT]}
+        guarantee["iban"] = get_requirement_response_value(responses_by_title[GUARANTEE_IBAN_REQUIREMENT_TITLE])
+
+    if GUARANTEE_SIZE_REQUIREMENT_TITLE in responses_by_title:
+        size_rr = responses_by_title[GUARANTEE_SIZE_REQUIREMENT_TITLE]
+        guarantee["size"] = {
+            "value": get_requirement_response_value(size_rr),
+            "unit": size_rr["unit"],
+        }
+
+    if GUARANTEE_DURATION_REQUIREMENT_TITLE in responses_by_title:
+        duration_rr = responses_by_title[GUARANTEE_DURATION_REQUIREMENT_TITLE]
+        guarantee["duration"] = {
+            "value": get_requirement_response_value(duration_rr),
+            "unit": duration_rr["unit"],
+        }
+
+    return guarantee
+
+
 def get_buyer(tender, contract):
     if contract.get("buyerID"):
         for i in tender.get("buyers", ""):
@@ -308,6 +373,10 @@ def get_additional_contract_data(request, contract, tender, award, buyer):
         "tenderID": tender["tenderID"],
         "owner": tender["owner"],
     }
+
+    guarantee = build_contract_guarantee(bid, tender, award.get("lotID"))
+    if guarantee.get("type"):
+        contract_data["guarantee"] = guarantee
 
     if tender.get("mainProcurementCategory"):
         contract_data["mainProcurementCategory"] = tender["mainProcurementCategory"]

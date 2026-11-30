@@ -79,12 +79,12 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/8dc20a5f5fcf4f6b
         "description": "папір",
         "unit": {
           "name": "кілограм",
+          "code": "KGM",
           "value": {
             "amount": 100.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 5.0,
         "relatedLot": "c8c942c988fd4533879fbcfab446faad"

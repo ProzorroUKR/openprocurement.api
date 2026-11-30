@@ -149,12 +149,12 @@ Content-Type: application/json
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
+          "code": "KGM",
           "value": {
             "amount": 500.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 1.0,
         "relatedLot": "38ee279db3fd4027900b0f50f22169f3"

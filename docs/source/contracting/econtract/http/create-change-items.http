@@ -30,12 +30,12 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "quantity": 9,
           "unit": {
             "name": "кг",
+            "code": "KGM",
             "value": {
               "amount": 30.0,
               "currency": "UAH",
               "valueAddedTaxIncluded": false
-            },
-            "code": "KGM"
+            }
           },
           "deliveryAddress": {
             "streetAddress": "вул. Банкова 1",
@@ -92,12 +92,12 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "quantity": 5.0,
           "unit": {
             "name": "кг",
+            "code": "KGM",
             "value": {
               "amount": 30.0,
               "currency": "UAH",
               "valueAddedTaxIncluded": false
-            },
-            "code": "KGM"
+            }
           },
           "deliveryAddress": {
             "streetAddress": "вул. Банкова 1",
@@ -130,12 +130,12 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "quantity": 15,
           "unit": {
             "name": "кг",
+            "code": "KGM",
             "value": {
               "amount": 2,
               "currency": "UAH",
               "valueAddedTaxIncluded": false
-            },
-            "code": "KGM"
+            }
           },
           "deliveryAddress": {
             "streetAddress": "вул. Банкова 1",
@@ -210,12 +210,12 @@ Content-Type: application/json
           "quantity": 9.0,
           "unit": {
             "name": "кг",
+            "code": "KGM",
             "value": {
               "amount": 30.0,
               "currency": "UAH",
               "valueAddedTaxIncluded": false
-            },
-            "code": "KGM"
+            }
           },
           "deliveryAddress": {
             "streetAddress": "вул. Банкова 1",
@@ -272,12 +272,12 @@ Content-Type: application/json
           "quantity": 5.0,
           "unit": {
             "name": "кг",
+            "code": "KGM",
             "value": {
               "amount": 30.0,
               "currency": "UAH",
               "valueAddedTaxIncluded": false
-            },
-            "code": "KGM"
+            }
           },
           "deliveryAddress": {
             "streetAddress": "вул. Банкова 1",
@@ -311,12 +311,12 @@ Content-Type: application/json
           "quantity": 15.0,
           "unit": {
             "name": "кг",
+            "code": "KGM",
             "value": {
               "amount": 2.0,
               "currency": "UAH",
               "valueAddedTaxIncluded": false
-            },
-            "code": "KGM"
+            }
           },
           "deliveryAddress": {
             "streetAddress": "вул. Банкова 1",

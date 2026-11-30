@@ -35,12 +35,12 @@ Content-Type: application/json
         "quantity": 10.0,
         "unit": {
           "name": "кг",
+          "code": "KGM",
           "value": {
             "amount": 40.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "deliveryAddress": {
           "streetAddress": "вул. Банкова 1",
@@ -97,12 +97,12 @@ Content-Type: application/json
         "quantity": 5.0,
         "unit": {
           "name": "кг",
+          "code": "KGM",
           "value": {
             "amount": 20.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "deliveryAddress": {
           "streetAddress": "вул. Банкова 1",

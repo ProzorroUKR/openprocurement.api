@@ -123,6 +123,14 @@
 .. http:example:: http/contract-view.http
    :code:
 
+Забезпечення виконання договору
+--------------------------------
+
+Якщо переможець надав відповіді на вимоги критерію `CRITERION.OTHER.CONTRACT.GUARANTEE`, на основі цих відповідей автоматично заповнюється поле `guarantee` договору:
+
+.. http:example:: http/contract-guarantee.http
+   :code:
+
 Отримання доступу
 -----------------
 

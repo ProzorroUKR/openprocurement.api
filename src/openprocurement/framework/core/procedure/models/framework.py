@@ -26,7 +26,7 @@ from openprocurement.api.procedure.models.organization import (
     Organization as BaseOrganization,
 )
 from openprocurement.api.procedure.models.period import PeriodEndRequired
-from openprocurement.api.procedure.models.unit import Unit
+from openprocurement.api.procedure.models.unit import ItemUnit
 from openprocurement.api.procedure.types import (
     IsoDateTime,
 )
@@ -51,7 +51,7 @@ class Item(BaseItem):
     additionalClassifications: list[BaseAdditionalClassification] = []
     deliveryDate: PeriodEndRequired
     deliveryAddress: Address
-    unit: Unit
+    unit: ItemUnit
 
 
 class DKClassification(BaseClassification):

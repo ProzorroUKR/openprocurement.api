@@ -34,12 +34,12 @@ Content-Type: application/json
         "quantity": 0.0,
         "unit": {
           "name": "кг",
+          "code": "KGM",
           "value": {
             "amount": 47.6,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "deliveryAddress": {
           "streetAddress": "Приховано",

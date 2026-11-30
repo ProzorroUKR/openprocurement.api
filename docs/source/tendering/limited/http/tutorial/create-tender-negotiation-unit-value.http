@@ -214,12 +214,12 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/59a4275771034adc
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
+          "code": "KGM",
           "value": {
             "amount": 100000.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 5.0,
         "classification": {

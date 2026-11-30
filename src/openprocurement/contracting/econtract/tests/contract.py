@@ -6,6 +6,8 @@ from openprocurement.api.tests.base import snitch
 from openprocurement.contracting.core.tests.base import BaseContractTest
 from openprocurement.contracting.core.tests.contract_blanks import (
     cancel_tender_award,
+    contract_guarantee_deposit,
+    contract_guarantee_guarantor,
     contract_tender_fields,
     contract_tender_without_main_procurement_category,
     create_contract_transfer_token,
@@ -56,6 +58,8 @@ class EContractTenderFieldsTest(BaseEContractWebTest):
         BaseContractTest.setUp(self)
 
     test_contract_tender_without_main_procurement_category = snitch(contract_tender_without_main_procurement_category)
+    test_contract_guarantee_guarantor = snitch(contract_guarantee_guarantor)
+    test_contract_guarantee_deposit = snitch(contract_guarantee_deposit)
 
 
 class ContractResource4BrokersTest(BaseEContractContentWebTest):

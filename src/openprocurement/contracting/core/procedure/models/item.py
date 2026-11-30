@@ -12,7 +12,7 @@ from openprocurement.api.procedure.models.item import (
 )
 from openprocurement.api.procedure.models.item import Item as BaseItem
 from openprocurement.api.procedure.models.period import Period
-from openprocurement.api.procedure.models.unit import Unit
+from openprocurement.api.procedure.models.unit import ItemUnit, Unit
 from openprocurement.api.procedure.types import (
     MD5,
 )
@@ -52,7 +52,7 @@ class Attribute(Model):
 class Item(BaseItem):
     classification: CPVClassification
     additionalClassifications: list[AdditionalClassification] = []
-    unit: Unit | None = None
+    unit: ItemUnit | None = None
     deliveryAddress: Address | None = None
     deliveryDate: Period | None = None
     relatedLot: MD5 | None = None

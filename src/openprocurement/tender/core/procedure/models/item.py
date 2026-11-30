@@ -28,7 +28,7 @@ from openprocurement.api.procedure.models.item import (
     validate_ccce_ua,
 )
 from openprocurement.api.procedure.models.period import Period
-from openprocurement.api.procedure.models.unit import Unit
+from openprocurement.api.procedure.models.unit import ItemUnit
 from openprocurement.api.procedure.types import (
     MD5,
 )
@@ -41,7 +41,7 @@ class BaseItem(Model):
     description: str
     description_en: str | None = None
     description_ru: str | None = None
-    unit: Unit | None = None
+    unit: ItemUnit | None = None
     quantity: float | None = Field(None, ge=0)
     relatedLot: MD5 | None = None
 

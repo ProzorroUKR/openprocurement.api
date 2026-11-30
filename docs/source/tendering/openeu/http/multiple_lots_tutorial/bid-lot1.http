@@ -82,12 +82,12 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/272120ac6b1841b9
         "description_en": "Services in school canteens",
         "unit": {
           "name": "кілограм",
+          "code": "KGM",
           "value": {
             "amount": 500.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 1.0,
         "relatedLot": "1b50f3b6b2154a6fa4f7bc3f602a746e"
