@@ -253,12 +253,6 @@ msgstr "``source`` defines who answers the requirements of the criterion: ``tend
 msgid "в ``openTendering`` обов'язковими є всі критерії статті 21, крім ``CRITERION.EXCLUSION.NATIONAL.ANTI-CORRUPTION``; критерій субпідряду обов'язковий лише для ``mainProcurementCategory`` = ``works`` або ``services``;"
 msgstr "in ``openTendering`` all the article 21 criteria are required except ``CRITERION.EXCLUSION.NATIONAL.ANTI-CORRUPTION``; the subcontracting criterion is required only for ``mainProcurementCategory`` = ``works`` or ``services``;"
 
-msgid "Інші обов'язкові критерії"
-msgstr "Other required criteria"
-
-msgid "Крім критеріїв статей 20 і 21, обов'язковими можуть бути й інші критерії з довідника ``criteria/law_4888/tender/other_criteria.json`` - їх перелік залежить від процедури і визначається довідником ``criteria/rules/<procurementMethodType>.json`` у `standards <https://github.com/ProzorroUKR/standards/tree/master/criteria/rules>`__. Наприклад, для ``openTendering`` такими є ``CRITERION.OTHER.BID.LANGUAGE`` - мова тендерної пропозиції та ``CRITERION.OTHER.BID.VALIDITY_PERIOD`` - строк її дії; обидва мають ``relatesTo`` - ``tender``, тому додаються один раз на закупівлю:"
-msgstr "Apart from the article 20 and article 21 criteria, other criteria from the ``criteria/law_4888/tender/other_criteria.json`` dictionary can be required as well - the list of them depends on the procedure and is defined by the ``criteria/rules/<procurementMethodType>.json`` codelist in `standards <https://github.com/ProzorroUKR/standards/tree/master/criteria/rules>`__. For example, in ``openTendering`` these are ``CRITERION.OTHER.BID.LANGUAGE`` - the language of the bid and ``CRITERION.OTHER.BID.VALIDITY_PERIOD`` - its validity period; both have ``relatesTo`` - ``tender``, so they are added once per tender:"
-
 msgid "Перевірка обов'язкових критеріїв по лотах"
 msgstr "Checking the required criteria per lot"
 
@@ -282,6 +276,30 @@ msgstr "Let's add a selection criterion to the first lot only and try to publish
 
 msgid "Додамо критерій відбору до другого лоту:"
 msgstr "Let's add a selection criterion to the second lot:"
+
+msgid "Групи вимог"
+msgstr "The requirement groups"
+
+msgid "Критерії 4888 замовник переносить із довідника повністю: кількість груп вимог (``requirementGroups``) критерію має збігатися з довідником ``criteria/law_4888`` у `standards <https://github.com/ProzorroUKR/standards/tree/master/criteria/law_4888>`__, тому викинути одну з них не можна."
+msgstr "The procuring entity copies the law 4888 criteria from the dictionary in full: the number of the requirement groups (``requirementGroups``) of a criterion must match the ``criteria/law_4888`` dictionary in `standards <https://github.com/ProzorroUKR/standards/tree/master/criteria/law_4888>`__, so one of them cannot be dropped."
+
+msgid "Більшість критеріїв мають одну групу вимог, але є критерії з двома взаємовиключними групами - наприклад, для резидента і нерезидента (``CRITERION.EXCLUSION.NATIONAL.OTHER``, ``CRITERION.EXCLUSION.NATIONAL.ANTI-CORRUPTION``) або за наявністю залучених спроможностей субпідрядника (``CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.MANAGEMENT.SUBCONTRACTING_PROPORTION``)."
+msgstr "Most of the criteria have a single requirement group, but there are criteria with two mutually exclusive groups - for example, for a resident and a non-resident (``CRITERION.EXCLUSION.NATIONAL.OTHER``, ``CRITERION.EXCLUSION.NATIONAL.ANTI-CORRUPTION``) or by the presence of the subcontractor capacities involved (``CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.MANAGEMENT.SUBCONTRACTING_PROPORTION``)."
+
+msgid "Перевірка виконується при оголошенні закупівлі, а не при створенні критерію, тому групи вимог можна додавати окремими запитами - крім критеріїв, ``classification.id`` яких починається з ``CRITERION.EXCLUSION``: вони після створення не змінюються. Групи, усі вимоги яких переведені у статус ``cancelled``, не враховуються."
+msgstr "The check is performed when the tender is published, not when the criterion is created, so the requirement groups can be added by separate requests - except for the criteria whose ``classification.id`` starts with ``CRITERION.EXCLUSION``: they are not changed after creation. The groups whose requirements are all in the ``cancelled`` status are not counted."
+
+msgid "Там само, при оголошенні закупівлі, перевіряється, що кожен критерій має хоча б одну групу вимог, а кожна група - хоча б одну вимогу (``requirements``)."
+msgstr "At the same point, when the tender is published, it is checked that every criterion has at least one requirement group and every group has at least one requirement (``requirements``)."
+
+msgid "Додамо критерій субпідряду до другого лоту лише з однією групою вимог - сам критерій створюється:"
+msgstr "Let's add the subcontracting criterion to the second lot with a single requirement group only - the criterion itself is created:"
+
+msgid "Але оголосити закупівлю з ним не вдасться:"
+msgstr "But the tender cannot be published with it:"
+
+msgid "Додамо групу вимог, якої бракує:"
+msgstr "Let's add the missing requirement group:"
 
 msgid "Тепер закупівлю можна оголосити:"
 msgstr "Now the tender can be published:"
@@ -327,6 +345,24 @@ msgstr "the article 21 exclusion criteria"
 
 msgid "``eligibilityCriteria``"
 msgstr "``eligibilityCriteria``"
+
+msgid "``CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.LOCAL_ORIGIN_LEVEL``"
+msgstr "``CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.LOCAL_ORIGIN_LEVEL``"
+
+msgid "``CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES``"
+msgstr "``CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES``"
+
+msgid "``technicalSpecifications``"
+msgstr "``technicalSpecifications``"
+
+msgid "``CRITERION.OTHER.BID.VALIDITY_PERIOD``, ``CRITERION.OTHER.BID.GUARANTEE``, ``CRITERION.OTHER.CONTRACT.GUARANTEE``"
+msgstr "``CRITERION.OTHER.BID.VALIDITY_PERIOD``, ``CRITERION.OTHER.BID.GUARANTEE``, ``CRITERION.OTHER.CONTRACT.GUARANTEE``"
+
+msgid "``biddingDocuments``"
+msgstr "``biddingDocuments``"
+
+msgid "``CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES``"
+msgstr "``CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES``"
 
 msgid "Правила перевіряються в усіх запитах, які створюють або змінюють докази: POST та PATCH критеріїв, груп вимог, вимог і доказів, а також PUT вимоги у статусах ``active.enquiries`` та ``active.tendering``."
 msgstr "The rules are checked in all the requests that create or change evidences: POST and PATCH of criteria, requirement groups, requirements and evidences, as well as PUT of a requirement in the ``active.enquiries`` and ``active.tendering`` statuses."
@@ -391,8 +427,11 @@ msgstr "``...SUBCONTRACTING_PROPORTION``"
 msgid "``qualificationDocuments`` пропозиції"
 msgstr "``qualificationDocuments`` of the bid"
 
-msgid "критерії статті 21 з ``source`` ``procuringEntity``"
-msgstr "the article 21 criteria with ``source`` ``procuringEntity``"
+msgid "``CRITERION.OTHER.BID.VALIDITY_PERIOD``, ``CRITERION.OTHER.BID.GUARANTEE``, ``CRITERION.OTHER.CONTRACT.GUARANTEE``, ``CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES``"
+msgstr "``CRITERION.OTHER.BID.VALIDITY_PERIOD``, ``CRITERION.OTHER.BID.GUARANTEE``, ``CRITERION.OTHER.CONTRACT.GUARANTEE``, ``CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES``"
+
+msgid "критерії статті 21 з ``source`` ``procuringEntity`` та ``CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.LOCAL_ORIGIN_LEVEL``"
+msgstr "the article 21 criteria with ``source`` ``procuringEntity`` and ``CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.LOCAL_ORIGIN_LEVEL``"
 
 msgid "``documents`` рішення про визначення переможця або попередньої кваліфікації"
 msgstr "``documents`` of the award or the qualification"

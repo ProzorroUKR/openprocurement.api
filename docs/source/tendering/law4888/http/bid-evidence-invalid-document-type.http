@@ -23,113 +23,99 @@ Host: lb-api-sandbox.prozorro.gov.ua
       },
       {
         "requirement": {
-          "id": "86d4451f29244bd493f104b2232febac"
+          "id": "36e62ded37054a09804999a9da1f99d1"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "6287b2f15e274c8ebbc12534a20cfbaa"
+          "id": "d259ec9aae03451995e60e2bc83b178e"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "8c70701e46534907bdbc3a8ce0a7853d"
+          "id": "6005928146034c05aa27a672d0273512"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "7f54bbb808df41138b007885d0dca1de"
+          "id": "50cbf566b88f49909c5a470141b20bcc"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "d7e41a0d86bd4149b06e839ddbd7b250"
+          "id": "b190d0ceda3d4bd2afb62ba112e46a14"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "0e9e96b6a9a74b03b789cc309eda4281"
+          "id": "c2fa9ab02ec542538b6217a03ad902ba"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "739d8bc0ce7540049d1d23185dd66711"
+          "id": "0b80e750780542668b0d70ece6a1c1bc"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "4967b7a487ba473abf5a6ceede0e5915"
+          "id": "f19d9694f0d1435c99b52eaa12628701"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "b595d381372d4adcb7fe53af989780ca"
+          "id": "ad575c3286d948dc9c5a603ce19cd0fa"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "6c16f39455ad41e6824122b7e160fee7"
+          "id": "086a35588a3e40bcbe8879f80baf3b81"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "2b03eb48dc7943d1bfd17e5d8e9e6a41"
+          "id": "9d4be1010351484db70f23b657aeff86"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "0655f853ea4c4403b1da56806bb42001"
+          "id": "417eafd0ea3c49c7a762c32cd15e5b43"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "01a3b91533874e6b895ce73aee037eec"
+          "id": "b8499f79b69e4c3c8766de224ce7908d"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "ff693291fa094d2698eb350cd3983531"
+          "id": "e050ca1e78db4990b10edf8442021e40"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "7624b50eed3e48998333f01733d2b308"
+          "id": "8c42f327dd594885996fbd3cddd1662b"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "72afd8f82bb64b59877a8b327b5ad9db"
+          "id": "97c58f0d96834768940818f434187269"
         },
         "value": true
-      },
-      {
-        "requirement": {
-          "id": "e033c445b9704527b7b8e4d66d98f3d0"
-        },
-        "value": 90
-      },
-      {
-        "requirement": {
-          "id": "c498cabd8eaf4893b40e70fccf79f4b3"
-        },
-        "values": [
-          "ukr"
-        ]
       },
       {
         "requirement": {

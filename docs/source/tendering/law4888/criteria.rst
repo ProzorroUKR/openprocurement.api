@@ -134,20 +134,6 @@
   ``criteria/rules/<procurementMethodType>.json`` у `standards
   <https://github.com/ProzorroUKR/standards/tree/master/criteria/rules>`_.
 
-Інші обов'язкові критерії
--------------------------
-
-Крім критеріїв статей 20 і 21, обов'язковими можуть бути й інші критерії з довідника
-``criteria/law_4888/tender/other_criteria.json`` - їх перелік залежить від процедури і визначається
-довідником ``criteria/rules/<procurementMethodType>.json`` у `standards
-<https://github.com/ProzorroUKR/standards/tree/master/criteria/rules>`__. Наприклад, для ``openTendering``
-такими є ``CRITERION.OTHER.BID.LANGUAGE`` - мова тендерної пропозиції та
-``CRITERION.OTHER.BID.VALIDITY_PERIOD`` - строк її дії; обидва мають ``relatesTo`` - ``tender``, тому
-додаються один раз на закупівлю:
-
-.. http:example:: http/add-other-criteria.http
-   :code:
-
 Перевірка обов'язкових критеріїв по лотах
 -----------------------------------------
 
@@ -168,6 +154,42 @@
 Додамо критерій відбору до другого лоту:
 
 .. http:example:: http/add-selection-criteria-second-lot.http
+   :code:
+
+Групи вимог
+-----------
+
+Критерії 4888 замовник переносить із довідника повністю: кількість груп вимог (``requirementGroups``)
+критерію має збігатися з довідником ``criteria/law_4888`` у `standards
+<https://github.com/ProzorroUKR/standards/tree/master/criteria/law_4888>`__, тому викинути одну з них не
+можна.
+
+Більшість критеріїв мають одну групу вимог, але є критерії з двома взаємовиключними групами - наприклад,
+для резидента і нерезидента (``CRITERION.EXCLUSION.NATIONAL.OTHER``,
+``CRITERION.EXCLUSION.NATIONAL.ANTI-CORRUPTION``) або за наявністю залучених спроможностей субпідрядника
+(``CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.MANAGEMENT.SUBCONTRACTING_PROPORTION``).
+
+Перевірка виконується при оголошенні закупівлі, а не при створенні критерію, тому групи вимог можна
+додавати окремими запитами - крім критеріїв, ``classification.id`` яких починається з
+``CRITERION.EXCLUSION``: вони після створення не змінюються. Групи, усі вимоги яких переведені у статус
+``cancelled``, не враховуються.
+
+Там само, при оголошенні закупівлі, перевіряється, що кожен критерій має хоча б одну групу вимог, а кожна
+група - хоча б одну вимогу (``requirements``).
+
+Додамо критерій субпідряду до другого лоту лише з однією групою вимог - сам критерій створюється:
+
+.. http:example:: http/add-subcontracting-criteria-second-lot.http
+   :code:
+
+Але оголосити закупівлю з ним не вдасться:
+
+.. http:example:: http/activate-tender-without-requirement-group.http
+   :code:
+
+Додамо групу вимог, якої бракує:
+
+.. http:example:: http/add-requirement-group.http
    :code:
 
 Тепер закупівлю можна оголосити:
@@ -209,6 +231,15 @@
    * - критерії відмови в участі статті 21
      - ``eligibilityCriteria``
    * - ``CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.MANAGEMENT.SUBCONTRACTING_PROPORTION``
+     - ``evaluationCriteria``
+   * - ``CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.LOCAL_ORIGIN_LEVEL``
+     - ``eligibilityCriteria``
+   * - ``CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES``
+     - ``technicalSpecifications``
+   * - ``CRITERION.OTHER.BID.VALIDITY_PERIOD``, ``CRITERION.OTHER.BID.GUARANTEE``,
+       ``CRITERION.OTHER.CONTRACT.GUARANTEE``
+     - ``biddingDocuments``
+   * - ``CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES``
      - ``evaluationCriteria``
 
 Правила перевіряються в усіх запитах, які створюють або змінюють докази: POST та PATCH критеріїв, груп
@@ -279,7 +310,19 @@
    * - ``...SUBCONTRACTING_PROPORTION``
      - ``qualificationDocuments`` пропозиції
      - ``qualificationDocuments``
-   * - критерії статті 21 з ``source`` ``procuringEntity``
+   * - ``CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.LOCAL_ORIGIN_LEVEL``
+     - ``eligibilityDocuments`` пропозиції
+     - ``eligibilityDocuments``
+   * - ``CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES``
+     - ``documents`` пропозиції
+     - ``technicalSpecifications``
+   * - ``CRITERION.OTHER.BID.VALIDITY_PERIOD``, ``CRITERION.OTHER.BID.GUARANTEE``,
+       ``CRITERION.OTHER.CONTRACT.GUARANTEE``,
+       ``CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES``
+     - ``documents`` пропозиції
+     - ``qualificationDocuments``
+   * - критерії статті 21 з ``source`` ``procuringEntity`` та
+       ``CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.LOCAL_ORIGIN_LEVEL``
      - ``documents`` рішення про визначення переможця або попередньої кваліфікації
      - ``eligibilityDocuments``
 
