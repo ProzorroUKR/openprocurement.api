@@ -1368,12 +1368,12 @@ Content-Type: application/json
             "description": "Послуги шкільних їдалень",
             "unit": {
               "name": "папір",
+              "code": "KGM",
               "value": {
                 "amount": 500.0,
                 "currency": "UAH",
                 "valueAddedTaxIncluded": false
-              },
-              "code": "KGM"
+              }
             },
             "quantity": 1.0,
             "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
@@ -1384,12 +1384,12 @@ Content-Type: application/json
             "description_en": "Services in school canteens",
             "unit": {
               "name": "кілограм",
+              "code": "KGM",
               "value": {
                 "amount": 500.0,
                 "currency": "UAH",
                 "valueAddedTaxIncluded": false
-              },
-              "code": "KGM"
+              }
             },
             "quantity": 1.0,
             "relatedLot": "3194f121981f430d8b33954c50021373"
@@ -1689,12 +1689,12 @@ Content-Type: application/json
             "description": "Послуги шкільних їдалень",
             "unit": {
               "name": "папір",
+              "code": "KGM",
               "value": {
                 "amount": 500.0,
                 "currency": "UAH",
                 "valueAddedTaxIncluded": false
-              },
-              "code": "KGM"
+              }
             },
             "quantity": 1.0,
             "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
@@ -1705,12 +1705,12 @@ Content-Type: application/json
             "description_en": "Services in school canteens",
             "unit": {
               "name": "кілограм",
+              "code": "KGM",
               "value": {
                 "amount": 500.0,
                 "currency": "UAH",
                 "valueAddedTaxIncluded": false
-              },
-              "code": "KGM"
+              }
             },
             "quantity": 1.0,
             "relatedLot": "3194f121981f430d8b33954c50021373"

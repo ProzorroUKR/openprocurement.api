@@ -12,7 +12,6 @@ class Unit(Model):
     name: str | None = None
     name_en: str | None = None
     name_ru: str | None = None
-    value: Value | None = None
     code: str
 
     @field_validator("code")
@@ -21,3 +20,7 @@ class Unit(Model):
         if code not in UNIT_CODES:
             raise ValueError("Code should be one of valid unit codes.")
         return code
+
+
+class ItemUnit(Unit):
+    value: Value | None = None

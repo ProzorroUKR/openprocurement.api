@@ -14,12 +14,12 @@ Content-Type: application/json
         "description": "Комп’ютерне обладнання",
         "unit": {
           "name": "кг",
+          "code": "KGM",
           "value": {
             "amount": 94.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 5.0,
         "product": "a1a8ab99dc9244f1bba8d83b39543926"

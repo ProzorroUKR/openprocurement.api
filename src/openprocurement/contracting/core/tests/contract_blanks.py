@@ -8,6 +8,15 @@ from openprocurement.api.constants import (
     ROUTE_PREFIX,
 )
 from openprocurement.api.utils import calculate_date, get_now
+from openprocurement.contracting.core.procedure.models.guarantee import (
+    GUARANTEE_CRITERION_CLASSIFICATION_ID,
+    GUARANTEE_DURATION_REQUIREMENT_TITLE,
+    GUARANTEE_FORM_REQUIREMENT_TITLE,
+    GUARANTEE_IBAN_REQUIREMENT_TITLE,
+    GUARANTEE_SIZE_REQUIREMENT_TITLE,
+    GUARANTEE_TYPE_DEPOSIT,
+    GUARANTEE_TYPE_GUARANTOR,
+)
 from openprocurement.contracting.core.tests.data import test_signer_info
 from openprocurement.contracting.core.tests.utils import create_contract
 from openprocurement.tender.core.tests.utils import change_auth, set_items_unit
@@ -2296,6 +2305,68 @@ def contract_tender_without_main_procurement_category(self):
     contract_doc = self.mongodb.contracts.get(self.contract_id)
     self.assertEqual(contract_doc["tenderID"], tender_doc["tenderID"])
     self.assertNotIn("mainProcurementCategory", contract_doc)
+
+
+def contract_guarantee_guarantor(self):
+    self.set_bid_guarantee_responses(
+        [
+            {
+                "requirement": {"id": uuid4().hex, "title": GUARANTEE_FORM_REQUIREMENT_TITLE},
+                "classification": {"id": GUARANTEE_CRITERION_CLASSIFICATION_ID},
+                "values": ["Банківська гарантія"],
+            },
+            {
+                "requirement": {"id": uuid4().hex, "title": GUARANTEE_SIZE_REQUIREMENT_TITLE},
+                "classification": {"id": GUARANTEE_CRITERION_CLASSIFICATION_ID},
+                "value": 5,
+                "unit": {"code": "P1"},
+            },
+            {
+                "requirement": {"id": uuid4().hex, "title": GUARANTEE_DURATION_REQUIREMENT_TITLE},
+                "classification": {"id": GUARANTEE_CRITERION_CLASSIFICATION_ID},
+                "value": 30,
+                "unit": {"code": "DAY"},
+            },
+        ]
+    )
+    self.activate_award()
+
+    self.assertEqual(self.contract["guarantee"]["type"]["code"], GUARANTEE_TYPE_GUARANTOR)
+    self.assertEqual(self.contract["guarantee"]["form"], "Банківська гарантія")
+    self.assertEqual(self.contract["guarantee"]["size"]["value"], 5)
+    self.assertEqual(self.contract["guarantee"]["duration"]["value"], 30)
+    self.assertNotIn("iban", self.contract["guarantee"])
+
+    contract_doc = self.mongodb.contracts.get(self.contract_id)
+    self.assertEqual(contract_doc["guarantee"]["type"]["code"], GUARANTEE_TYPE_GUARANTOR)
+
+
+def contract_guarantee_deposit(self):
+    self.set_bid_guarantee_responses(
+        [
+            {
+                "requirement": {"id": uuid4().hex, "title": GUARANTEE_IBAN_REQUIREMENT_TITLE},
+                "classification": {"id": GUARANTEE_CRITERION_CLASSIFICATION_ID},
+                "values": ["UA213223130000026007233566001"],
+            },
+            {
+                "requirement": {"id": uuid4().hex, "title": GUARANTEE_SIZE_REQUIREMENT_TITLE},
+                "classification": {"id": GUARANTEE_CRITERION_CLASSIFICATION_ID},
+                "value": 10,
+                "unit": {"code": "P1"},
+            },
+        ]
+    )
+    self.activate_award()
+
+    self.assertEqual(self.contract["guarantee"]["type"]["code"], GUARANTEE_TYPE_DEPOSIT)
+    self.assertEqual(self.contract["guarantee"]["iban"], "UA213223130000026007233566001")
+    self.assertEqual(self.contract["guarantee"]["size"]["value"], 10)
+    self.assertNotIn("form", self.contract["guarantee"])
+    self.assertNotIn("duration", self.contract["guarantee"])
+
+    contract_doc = self.mongodb.contracts.get(self.contract_id)
+    self.assertEqual(contract_doc["guarantee"]["type"]["code"], GUARANTEE_TYPE_DEPOSIT)
 
 
 def patch_contract_tender_fields_forbidden(self):

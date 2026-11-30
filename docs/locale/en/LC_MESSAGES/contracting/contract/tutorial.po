@@ -1,8 +1,9 @@
+
 msgid ""
 msgstr ""
 "Project-Id-Version: openprocurement.api 2.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-11 11:33+0200\n"
+"POT-Creation-Date: 2026-11-16 15:53+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -61,15 +62,23 @@ msgstr "*Contract id is the same in both tender and contract system.*"
 msgid "Спробуємо доступитись до URL створеного об’єкта:"
 msgstr "Let's access the URL of the created object:"
 
+msgid "Забезпечення виконання договору"
+msgstr "Contract performance guarantee"
+
+msgid "Якщо переможець надав відповіді на вимоги критерію `CRITERION.OTHER.CONTRACT.GUARANTEE`, на основі цих відповідей автоматично заповнюється поле `guarantee` договору:"
+msgstr "If the winner has answered the requirements of the `CRITERION.OTHER.CONTRACT.GUARANTEE` criterion, the `guarantee` field of the contract is automatically filled in based on these responses:"
+
 msgid "Отримання доступу"
 msgstr "Getting access"
 
 msgid "**ЗАСТЕРЕЖЕННЯ:** Наразі цей метод є застарілим(пізніше буде видаленим), ви можете проводити всі дії над договором використовуючи ``tender_token``."
 msgstr "**WARNING:** Now that method is deprecated(later it will be deleted), you can use for all contract operation ``tender_token``."
 
+#, python-brace-format
 msgid "Для того, щоб отримати права для майбутнього редагування договору, необхідно використати таку в’юшку ``PATCH: /contracts/{id}/credentials?acc_token={tender_token}`` з API ключем майданчика, де була згенерована закупівля."
 msgstr "In order to get rights for future contract editing, you need to use this view ``PATCH: /contracts/{id}/credentials?acc_token={tender_token}`` with the API key of the eMall (broker), where tender was generated."
 
+#, python-brace-format
 msgid "В ``PATCH: /contracts/{id}/credentials?acc_token={tender_token}``:"
 msgstr "In the ``PATCH: /contracts/{id}/credentials?acc_token={tender_token}``:"
 
@@ -250,6 +259,7 @@ msgstr "You can make changes to the contract in cases described in the 4th part 
 msgid "**Істотні умови договору** можуть бути змінені поданням нового об’єкта :ref:`change` в контейнер `Contract.changes`."
 msgstr "**Essential contract terms** can be modified by the submission of a new :ref:`change` object to the `Contract.changes` container."
 
+#, python-brace-format
 msgid "Всі зміни `change` обробляються точкою входу (endpoint) `/contracts/{id}/changes`."
 msgstr "All `changes` are processed by the endpoint `/contracts/{id}/changes`."
 
@@ -286,6 +296,7 @@ msgstr "Document has to be added in two stages:"
 msgid "ви повинні завантажити документ"
 msgstr "you should upload document"
 
+#, python-brace-format
 msgid "ви повинні задати властивості документа: ``\"documentOf\": \"change\"`` та ``\"relatedItem\": \"{change.id}\"``, щоб \"прив’язати\" завантажений документ до зміни `change`:"
 msgstr "you should set document properties ``\"documentOf\": \"change\"`` and ``\"relatedItem\": \"{change.id}\"`` in order to bind the uploaded document to the `change`:"
 

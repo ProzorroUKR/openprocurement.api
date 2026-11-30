@@ -11,12 +11,12 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
+          "code": "KGM",
           "value": {
             "amount": 50000,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 5.0,
         "classification": {

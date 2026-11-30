@@ -13,6 +13,7 @@ from openprocurement.api.procedure.types import IsoDateTime
 from openprocurement.contracting.core.procedure.models.access import AccessDetails
 from openprocurement.contracting.core.procedure.models.change import Change
 from openprocurement.contracting.core.procedure.models.document import Document
+from openprocurement.contracting.core.procedure.models.guarantee import GuaranteeField
 from openprocurement.contracting.core.procedure.models.implementation import (
     Implementation,
 )
@@ -73,6 +74,7 @@ class PostContract(Model):
     description_ru: str | None = None
     period: Period | None = None
     value: ContractValueField | None = None
+    guarantee: GuaranteeField | None = None
     items: list[Item] | None = None
     buyer: Buyer
     suppliers: list[Supplier] | None = Field(None, min_length=1, max_length=1)
@@ -153,6 +155,7 @@ class Contract(RootModel):
     documents: list[Document] | None = None
     amountPaid: AmountPaid | None = None
     value: ContractValueField | None = None
+    guarantee: GuaranteeField | None = None
     contractChangeRationaleTypes: Any = None
     bid_owner: str | None = None
     bid_token: str | None = None

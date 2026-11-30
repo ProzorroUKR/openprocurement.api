@@ -443,3 +443,111 @@ CauseDetails
     рядок, багатомовний
 
     Обгрунтування використання звітів, \”звичайної\” переговорної процедури або переговорної процедури за нагальною потребою.
+
+.. index:: Guarantee, GuarantorGuarantee
+.. _GuarantorGuarantee:
+
+GuarantorGuarantee
+===================
+
+Схема
+-----
+
+:type:
+    :ref:`GuaranteeType`, обов’язковий
+
+    `type.code` дорівнює `guarantor`.
+
+:form:
+    рядок, обов’язковий
+
+    Вид забезпечення (банківська гарантія, порука тощо).
+
+:size:
+    :ref:`GuaranteeSize`, обов’язковий
+
+    Розмір забезпечення.
+
+:duration:
+    :ref:`GuaranteeDuration`, обов’язковий
+
+    Строк дії забезпечення після закінчення строку дії договору.
+
+.. index:: Guarantee, DepositGuarantee
+.. _DepositGuarantee:
+
+DepositGuarantee
+=================
+
+Схема
+-----
+
+:type:
+    :ref:`GuaranteeType`, обов’язковий
+
+    `type.code` дорівнює `deposit`.
+
+:size:
+    :ref:`GuaranteeSize`, обов’язковий
+
+    Розмір забезпечення.
+
+:iban:
+    рядок, обов’язковий
+
+    IBAN рахунку замовника для зарахування коштів забезпечення.
+
+.. _GuaranteeType:
+
+GuaranteeType
+=============
+
+Схема
+-----
+
+:code:
+    рядок, обов’язковий
+
+    Можливі значення: `guarantor`, `deposit`.
+
+:name:
+    рядок
+
+:name_en:
+    рядок
+
+.. _GuaranteeSize:
+
+GuaranteeSize
+=============
+
+Схема
+-----
+
+:value:
+    float, обов’язково
+
+:unit:
+    object, обов’язково
+
+    :code: рядок, обов’язковий
+    :name: рядок
+    :name_en: рядок
+
+.. _GuaranteeDuration:
+
+GuaranteeDuration
+==================
+
+Схема
+-----
+
+:value:
+    integer, обов’язково
+
+:unit:
+    object, обов’язково
+
+    :code: рядок, обов’язковий
+    :name: рядок
+    :name_en: рядок

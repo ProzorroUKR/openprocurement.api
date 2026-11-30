@@ -280,12 +280,12 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/3231afae3f2e4f57
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
+          "code": "KGM",
           "value": {
             "amount": 60000.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 5.0,
         "relatedLot": "85412ba2cbf342cabfe1c9386aeee93b",
@@ -318,12 +318,12 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/3231afae3f2e4f57
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
+          "code": "KGM",
           "value": {
             "amount": 100000.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 2.0,
         "relatedLot": "5de38758cc1b4ed981450ad5cc5b86bb",

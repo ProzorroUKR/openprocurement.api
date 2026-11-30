@@ -76,12 +76,12 @@ Content-Type: application/json
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
+          "code": "KGM",
           "value": {
             "amount": 500.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 1.0,
         "relatedLot": "d1aa5102c7d0487a9585026d214b0853"
@@ -92,12 +92,12 @@ Content-Type: application/json
         "description_en": "Services in school canteens",
         "unit": {
           "name": "кілограм",
+          "code": "KGM",
           "value": {
             "amount": 500.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 1.0,
         "relatedLot": "fd8c8091adb44f9fa9416fdca8d24dda"

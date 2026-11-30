@@ -53,12 +53,12 @@ Content-Type: application/json
         "description_en": "Cases for state awards",
         "unit": {
           "name": "item",
+          "code": "KGM",
           "value": {
             "amount": 50.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 5.0,
         "relatedLot": "1045105100a341998426114b17a5c1ff"
@@ -69,12 +69,12 @@ Content-Type: application/json
         "description_en": "Cases for state awards",
         "unit": {
           "name": "item",
+          "code": "GRM",
           "value": {
             "amount": 50.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "GRM"
+          }
         },
         "quantity": 5.0,
         "relatedLot": "1045105100a341998426114b17a5c1ff"

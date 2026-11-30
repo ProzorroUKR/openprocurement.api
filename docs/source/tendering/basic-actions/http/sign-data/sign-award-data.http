@@ -91,12 +91,12 @@ Content-Type: application/json
               "description_en": "Services in school canteens",
               "unit": {
                 "name": "кілограм",
+                "code": "KGM",
                 "value": {
                   "amount": 250.0,
                   "currency": "UAH",
                   "valueAddedTaxIncluded": false
-                },
-                "code": "KGM"
+                }
               },
               "quantity": 1.0,
               "relatedLot": "8a51791b85224c01ad4b295719149b7a"
@@ -107,12 +107,12 @@ Content-Type: application/json
               "description_en": "Services in school canteens",
               "unit": {
                 "name": "упаковка",
+                "code": "PK",
                 "value": {
                   "amount": 250.0,
                   "currency": "UAH",
                   "valueAddedTaxIncluded": false
-                },
-                "code": "PK"
+                }
               },
               "quantity": 1.0,
               "relatedLot": "8a51791b85224c01ad4b295719149b7a"
@@ -196,12 +196,12 @@ Content-Type: application/json
               "description_en": "Services in school canteens",
               "unit": {
                 "name": "кілограм",
+                "code": "KGM",
                 "value": {
                   "amount": 249.5,
                   "currency": "UAH",
                   "valueAddedTaxIncluded": false
-                },
-                "code": "KGM"
+                }
               },
               "quantity": 1.0,
               "relatedLot": "8a51791b85224c01ad4b295719149b7a"
@@ -212,12 +212,12 @@ Content-Type: application/json
               "description_en": "Services in school canteens",
               "unit": {
                 "name": "упаковка",
+                "code": "PK",
                 "value": {
                   "amount": 249.5,
                   "currency": "UAH",
                   "valueAddedTaxIncluded": false
-                },
-                "code": "PK"
+                }
               },
               "quantity": 1.0,
               "relatedLot": "8a51791b85224c01ad4b295719149b7a"

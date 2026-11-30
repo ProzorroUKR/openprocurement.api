@@ -152,6 +152,12 @@ msgstr "Let’s see what listing of contracts in contracting module reveals us:"
 msgid "Спробуємо отримати створений об’єкт по URL:"
 msgstr "Let's access the URL of the created object:"
 
+msgid "Забезпечення виконання договору"
+msgstr "Contract performance guarantee"
+
+msgid "Якщо переможець надав відповіді на вимоги критерію `CRITERION.OTHER.CONTRACT.GUARANTEE`, на основі цих відповідей автоматично заповнюється поле `guarantee` договору:"
+msgstr "If the winner has answered the requirements of the `CRITERION.OTHER.CONTRACT.GUARANTEE` criterion, the `guarantee` field of the contract is automatically filled in based on these responses:"
+
 msgid "Отримання доступу"
 msgstr "Getting access"
 

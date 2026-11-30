@@ -15,12 +15,12 @@ Content-Type: application/json
         "description_en": "Services in school canteens",
         "unit": {
           "name": "кілограм",
+          "code": "KGM",
           "value": {
             "amount": 500.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 1.0,
         "relatedLot": "1b50f3b6b2154a6fa4f7bc3f602a746e"

@@ -11,12 +11,12 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
+          "code": "KGM",
           "value": {
             "amount": 100000,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 3,
         "relatedLot": "85412ba2cbf342cabfe1c9386aeee93b",
@@ -49,12 +49,12 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
+          "code": "KGM",
           "value": {
             "amount": 100000.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 2.0,
         "relatedLot": "5de38758cc1b4ed981450ad5cc5b86bb",
@@ -273,12 +273,12 @@ Content-Type: application/json
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
+          "code": "KGM",
           "value": {
             "amount": 100000.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 3.0,
         "relatedLot": "85412ba2cbf342cabfe1c9386aeee93b",
@@ -311,12 +311,12 @@ Content-Type: application/json
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
+          "code": "KGM",
           "value": {
             "amount": 100000.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 2.0,
         "relatedLot": "5de38758cc1b4ed981450ad5cc5b86bb",

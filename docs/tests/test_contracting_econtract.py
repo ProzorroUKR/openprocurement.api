@@ -6,6 +6,11 @@ from uuid import uuid4
 
 from openprocurement.api.tests.base import test_signer_info
 from openprocurement.api.utils import calculate_date, get_now
+from openprocurement.contracting.core.procedure.models.guarantee import (
+    GUARANTEE_CRITERION_CLASSIFICATION_ID,
+    GUARANTEE_IBAN_REQUIREMENT_TITLE,
+    GUARANTEE_SIZE_REQUIREMENT_TITLE,
+)
 from openprocurement.contracting.core.tests.data import test_contract_data
 from openprocurement.tender.core.tests.mock import patch_market
 from openprocurement.tender.core.tests.utils import change_auth, set_items_unit, set_tender_criteria
@@ -855,3 +860,158 @@ class TenderPQResourceTest(BasePQWebTest, MockWebTestMixin):
                 f"/contracts/{self.contract_id}/termination_details?acc_token={buyer_token_2}",
                 status=403,
             )
+
+    @patch_market(
+        {
+            "id": "1" * 32,
+            "relatedCategory": "655360-30230000-889652",
+            "criteria": deepcopy(test_tender_pq_criteria_1),
+        },
+        test_tender_pq_category,
+    )
+    def test_docs_contract_guarantee(self):
+        """a standalone tender/contract, kept separate so the other contract examples above are unaffected"""
+        tender_data = deepcopy(test_tender_pq_data)
+        tender_data["procuringEntity"]["identifier"]["id"] = "00037257"
+        self.app.authorization = ("Basic", ("broker", ""))
+
+        tender_data["items"].append(deepcopy(tender_data["items"][0]))
+        tender_data["items"][0]["quantity"] = 10
+        for item in tender_data["items"]:
+            item["id"] = uuid4().hex
+            item["deliveryDate"] = {
+                "startDate": calculate_date(get_now(), timedelta(days=2)).isoformat(),
+                "endDate": calculate_date(get_now(), timedelta(days=5)).isoformat(),
+            }
+        tender_criteria = criteria_drop_uuids(deepcopy(test_tender_pq_criteria_1))
+        set_tender_criteria(tender_criteria, tender_data.get("lots", []), tender_data.get("items", []))
+        tender_data.update(
+            {
+                "tenderPeriod": {"endDate": calculate_date(get_now(), timedelta(days=14)).isoformat()},
+                "criteria": tender_criteria,
+            }
+        )
+        tender_data["agreement"] = {"id": self.agreement_id}
+        tender_data["contractTemplateName"] = "GENERAL.0001.01"
+        tender_data["procuringEntity"]["signerInfo"] = test_signer_info
+        tender_data["procuringEntity"]["contract_owner"] = "broker6"
+
+        response = self.app.post_json("/tenders", {"data": tender_data, "config": self.initial_config})
+        self.assertEqual(response.status, "201 Created")
+        tender_id = self.tender_id = response.json["data"]["id"]
+        tender_token = response.json["access"]["token"]
+        tender_items = response.json["data"]["items"]
+
+        response = self.set_status(
+            "active.tendering",
+            extra={"auctionPeriod": {"startDate": calculate_date(get_now(), timedelta(days=10)).isoformat()}},
+        )
+        tender = response.json["data"]
+
+        self.app.authorization = ("Basic", ("broker", ""))
+        supplier = deepcopy(test_tender_pq_supplier)
+        supplier["contract_owner"] = "broker6"
+        supplier["signerInfo"] = test_signer_info
+        product = {"id": "1" * 32, "status": "active"}
+        with patch(
+            "openprocurement.api.utils.requests.get",
+            Mock(return_value=Mock(status_code=200, json=Mock(return_value={"data": product}))),
+        ):
+            bid, _ = self.create_bid(
+                self.tender_id,
+                {
+                    "tenderers": [supplier],
+                    "value": {"amount": 500},
+                    "requirementResponses": copy_criteria_req_id(tender["criteria"], test_tender_pq_response_1),
+                    "items": [
+                        {
+                            "id": tender_items[0]["id"],
+                            "description": "Комп’ютерне обладнання для біда",
+                            "quantity": 10,
+                            "unit": {
+                                "name": "кг",
+                                "code": "KGM",
+                                "value": {"amount": 40, "valueAddedTaxIncluded": False},
+                            },
+                            "product": product["id"],
+                        },
+                        {
+                            "id": tender_items[1]["id"],
+                            "description": "Комп’ютерне обладнання",
+                            "quantity": 5,
+                            "unit": {
+                                "name": "кг",
+                                "code": "KGM",
+                                "value": {"amount": 20, "valueAddedTaxIncluded": False},
+                            },
+                            "product": product["id"],
+                        },
+                    ],
+                },
+            )
+        bid_id = bid["id"]
+
+        # switch to active.qualification
+        self.set_status("active.qualification")
+
+        # winner answers the requirements of the contract guarantee criterion (deposit type)
+        # (source=winner, so the answers are attached to the bid after it becomes the winner)
+        # Stored requirement responses only carry `requirement.id` (`title`/`classification`/`unit`
+        # are GET-serialization-only enrichments), so a matching criterion/requirement is injected
+        # into the tender for the response ids to resolve against.
+        guarantee_requirements = [
+            {"id": uuid4().hex, "title": GUARANTEE_IBAN_REQUIREMENT_TITLE, "status": "active"},
+            {
+                "id": uuid4().hex,
+                "title": GUARANTEE_SIZE_REQUIREMENT_TITLE,
+                "status": "active",
+                "unit": {"code": "P1"},
+            },
+        ]
+        guarantee_responses = [
+            {"requirement": {"id": guarantee_requirements[0]["id"]}, "values": ["UA213223130000026007233566001"]},
+            {"requirement": {"id": guarantee_requirements[1]["id"]}, "value": 10},
+        ]
+
+        tender_document = self.mongodb.tenders.get(self.tender_id)
+        tender_document.setdefault("criteria", []).append(
+            {
+                "id": uuid4().hex,
+                "source": "winner",
+                "classification": {"id": GUARANTEE_CRITERION_CLASSIFICATION_ID},
+                "requirementGroups": [{"id": uuid4().hex, "requirements": guarantee_requirements}],
+            }
+        )
+        winner_bid = next(b for b in tender_document["bids"] if b["id"] == bid_id)
+        winner_bid["requirementResponses"] = (winner_bid.get("requirementResponses") or []) + guarantee_responses
+        self.mongodb.tenders.save(tender_document)
+
+        # get awards
+        self.app.authorization = ("Basic", ("broker", ""))
+        response = self.app.get(f"/tenders/{tender_id}/awards?acc_token={tender_token}")
+        award_id = [i["id"] for i in response.json["data"] if i["status"] == "pending"][0]
+
+        # set award as active
+        self.add_sign_doc(tender_id, tender_token, docs_url=f"/awards/{award_id}/documents")
+        pdf_data = {
+            "url": self.generate_docservice_url(),
+            "format": "application/pdf",
+            "hash": "md5:" + "0" * 32,
+            "title": "contract.pdf",
+        }
+        upload_mock_path = "openprocurement.tender.core.procedure.contracting.upload_contract_pdf"
+        with patch(upload_mock_path) as mock_upload_contract_pdf:
+            mock_upload_contract_pdf.return_value = {"data": pdf_data}
+            self.app.patch_json(
+                f"/tenders/{tender_id}/awards/{award_id}?acc_token={tender_token}",
+                {"data": {"status": "active", "qualified": True}},
+            )
+
+        # get contract id
+        response = self.app.get(f"/tenders/{tender_id}")
+        contract_id = response.json["data"]["contracts"][-1]["id"]
+
+        with open(TARGET_DIR + "contract-guarantee.http", "w") as self.app.file_obj:
+            response = self.app.get(f"/contracts/{contract_id}")
+        self.assertEqual(response.status, "200 OK")
+        self.assertEqual(response.json["data"]["guarantee"]["type"]["code"], "deposit")

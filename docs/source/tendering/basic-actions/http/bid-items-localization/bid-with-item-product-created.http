@@ -85,12 +85,12 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/abd1ff84bd1b48f6
         "description_ru": "футляры к государственным наградам",
         "unit": {
           "name": "кілограм",
+          "code": "KGM",
           "value": {
             "amount": 100.0,
             "currency": "UAH",
             "valueAddedTaxIncluded": false
-          },
-          "code": "KGM"
+          }
         },
         "quantity": 5.0,
         "relatedLot": "e27c57149aec47619df5f8c0aec68c62",

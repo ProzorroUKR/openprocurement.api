@@ -19,7 +19,7 @@ from openprocurement.api.procedure.models.item import (
     validate_ccce_ua,
 )
 from openprocurement.api.procedure.models.period import Period
-from openprocurement.api.procedure.models.unit import Unit
+from openprocurement.api.procedure.models.unit import ItemUnit
 
 
 class AdditionalClassification(Classification):
@@ -35,7 +35,7 @@ class Item(Model):
     id: str = Field(min_length=1, default_factory=lambda: uuid4().hex)
     classification: CPVClassification
     additionalClassifications: list[AdditionalClassification] = []
-    unit: Unit | None = None  # Description of the unit which the good comes in e.g. hours, kilograms
+    unit: ItemUnit | None = None  # Description of the unit which the good comes in e.g. hours, kilograms
     quantity: float | None = Field(None, ge=0)  # The number of units required
     deliveryAddress: Address | None = None
     deliveryDate: Period | None = None

@@ -1,8 +1,12 @@
 import os
 from copy import deepcopy
+from uuid import uuid4
 
 from openprocurement.api.procedure.utils import apply_data_patch
 from openprocurement.api.utils import get_now
+from openprocurement.contracting.core.procedure.models.guarantee import (
+    GUARANTEE_CRITERION_CLASSIFICATION_ID,
+)
 from openprocurement.contracting.core.tests.data import test_signer_info
 from openprocurement.tender.pricequotation.tests.base import (
     TenderContentWebTest as BaseCoreWebTest,
@@ -76,6 +80,33 @@ class BaseContractWebTest(BaseContractTest):
             {"data": {"value": {**self.contract["value"], "amountNet": 440, "valueAddedTaxIncluded": True}}},
         )
         self.contract = response.json["data"]
+
+    def set_bid_guarantee_responses(self, responses):
+        tender_document = self.mongodb.tenders.get(self.tender_id)
+        bid = next(b for b in tender_document["bids"] if b["id"] == self.award["bid_id"])
+
+        requirements = []
+        stored_responses = []
+        for response in responses:
+            requirement = {"id": response["requirement"]["id"], "title": response["requirement"]["title"]}
+            if "unit" in response:
+                requirement["unit"] = response["unit"]
+            requirements.append({**requirement, "status": "active"})
+            stored_responses.append(
+                {k: v for k, v in response.items() if k not in ("classification", "unit")}
+                | {"requirement": {"id": requirement["id"]}}
+            )
+
+        tender_document.setdefault("criteria", []).append(
+            {
+                "id": uuid4().hex,
+                "source": "winner",
+                "classification": {"id": GUARANTEE_CRITERION_CLASSIFICATION_ID},
+                "requirementGroups": [{"id": uuid4().hex, "requirements": requirements}],
+            }
+        )
+        bid["requirementResponses"] = stored_responses
+        self.mongodb.tenders.save(tender_document)
 
     def save_contract_changes(self):
         if self.contract_document_patch:

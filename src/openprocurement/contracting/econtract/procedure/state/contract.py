@@ -199,7 +199,7 @@ class EContractState(ContractState):
             )
 
     def prepare_contract(self, before, after):
-        for field_name in ("owner", "transfer_token", "access", "contractChangeRationaleTypes"):
+        for field_name in ("owner", "transfer_token", "access", "contractChangeRationaleTypes", "guarantee"):
             after[field_name] = before.get(field_name)
         if "id" not in after and "_id" not in after:
             after["id"] = uuid4().hex
