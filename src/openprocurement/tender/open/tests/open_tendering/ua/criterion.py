@@ -10,9 +10,13 @@ from openprocurement.tender.core.tests.base import (
 from openprocurement.tender.core.tests.utils import set_tender_criteria
 from openprocurement.tender.open.tests.open_tendering.ua.criterion_blanks import (
     activate_tender_with_cancelled_selection_criterion_requirements,
+    activate_tender_with_empty_requirement_group,
+    activate_tender_with_invalid_criterion_requirement_groups,
     activate_tender_with_selection_criteria_per_lot,
     criterion_evidence_document_type,
     criterion_evidence_title_required,
+    criterion_from_market_category_value_range,
+    criterion_standards_fields,
 )
 from openprocurement.tender.open.tests.open_tendering.ua.base import (
     BaseTenderOpenTenderingUAContentWebTest,
@@ -60,6 +64,7 @@ from openprocurement.tender.open.tests.above_threshold_ua.criterion_blanks impor
 class TenderCriteriaBaseTestMixin:
     required_criteria = []
     exclusion_criteria_classification_id = None
+    other_criteria_classification_id = None
 
     def setUp(self):
         super().setUp()
@@ -84,6 +89,7 @@ class TenderCriteriaBaseTestMixin:
         )
         for criterion in response.json["data"]:
             if criterion["classification"]["id"].startswith("CRITERION.OTHER.BID.VALIDITY_PERIOD"):
+                self.other_criteria_classification_id = criterion["classification"]["id"]
                 self.criteria_id = criterion["id"]
                 self.rg_id = criterion["requirementGroups"][0]["id"]
                 self.requirement_id = criterion["requirementGroups"][0]["requirements"][0]["id"]
@@ -148,7 +154,7 @@ class TenderCriteriaRGRequirementEvidenceTestMixin(TenderCriteriaBaseTestMixin):
     def setUp(self):
         super().setUp()
         self.test_evidence_data = self.set_criteria_evidences_doc(
-            deepcopy(self.test_evidence_data), classification_id=self.exclusion_criteria_classification_id
+            deepcopy(self.test_evidence_data), classification_id=self.other_criteria_classification_id
         )
 
 
@@ -174,6 +180,7 @@ class TenderTechFeatureCriteriaTestMixin:
     test_criterion_from_market_category_expected_items_narrowing = snitch(
         criterion_from_market_category_expected_items_narrowing
     )
+    test_criterion_from_market_category_value_range = snitch(criterion_from_market_category_value_range)
     test_delete_tender_criteria = snitch(delete_tender_criteria)
 
 
@@ -195,6 +202,11 @@ class TenderOpenTenderingUACriteriaTest(
     test_activate_tender_with_tech_item = snitch(activate_tender_with_tech_item)
     test_criterion_evidence_title_required = snitch(criterion_evidence_title_required)
     test_criterion_evidence_document_type = snitch(criterion_evidence_document_type)
+    test_criterion_standards_fields = snitch(criterion_standards_fields)
+    test_activate_tender_with_invalid_criterion_requirement_groups = snitch(
+        activate_tender_with_invalid_criterion_requirement_groups
+    )
+    test_activate_tender_with_empty_requirement_group = snitch(activate_tender_with_empty_requirement_group)
 
 
 class TenderOpenTenderingUASelectionCriteriaPerLotTest(
