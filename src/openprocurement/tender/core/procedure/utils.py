@@ -25,6 +25,7 @@ from openprocurement.api.constants import (
 from openprocurement.api.constants_env import (
     BID_ITEMS_REQUIRED_FROM,
     CRITERION_REQUIREMENT_STATUSES_FROM,
+    LAW_4888_TENDERS_FROM,
     RELEASE_2020_04_19,
 )
 from openprocurement.api.context import get_json_data, get_request_now
@@ -58,6 +59,7 @@ from openprocurement.tender.competitivedialogue.constants import (
 from openprocurement.tender.core.constants import (
     AUCTION_STAND_STILL_TIME,
     BIDDER_TIME,
+    LAW_4888_PROCUREMENT_METHOD_TYPES_ENABLED,
     SERVICE_TIME,
 )
 from openprocurement.tender.core.procedure.context import get_bid, get_request
@@ -320,6 +322,14 @@ def tender_created_in(dt_from, dt_to, tender=None):
 
 def tender_created_after_2020_rules(tender=None):
     return tender_created_after(RELEASE_2020_04_19, tender)
+
+
+def is_law_4888_tender(tender=None):
+    """checks whether the tender has to use the validations of the new law 4888"""
+    tender = tender or get_tender()
+    if tender.get("procurementMethodType") in LAW_4888_PROCUREMENT_METHOD_TYPES_ENABLED:
+        return True
+    return tender_created_after(LAW_4888_TENDERS_FROM, tender)
 
 
 def filter_features(features, items, lot_ids=None):
