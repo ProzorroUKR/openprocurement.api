@@ -24,6 +24,7 @@ from openprocurement.tender.cfaselectionua.tests.base import (
 )
 from openprocurement.tender.cfaselectionua.tests.tender_blanks import (
     create_tender,
+    create_tender_agreement_time_offset,
     create_tender_draft,
     create_tender_from_agreement_with_changes,
     create_tender_from_agreement_with_features,
@@ -78,6 +79,7 @@ class TenderResourceTestMixin:
     test_listing = snitch(listing)
     test_switch_tender_to_draft_pending = snitch(switch_tender_to_draft_pending)
     test_create_tender_draft = snitch(create_tender_draft)
+    test_create_tender_agreement_time_offset = snitch(create_tender_agreement_time_offset)
     test_create_tender = snitch(create_tender)
     test_create_tender_central = snitch(create_tender_central)
     test_create_tender_central_invalid = snitch(create_tender_central_invalid)

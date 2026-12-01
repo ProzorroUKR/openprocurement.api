@@ -7,7 +7,7 @@ from uuid import uuid4
 
 from pyramid.exceptions import URLDecodeError
 
-from openprocurement.api.constants import TZ
+from openprocurement.api.constants import SANDBOX_MODE, TZ
 from openprocurement.api.context import set_request_now
 from openprocurement.api.procedure.models.organization import ProcuringEntityKind
 from openprocurement.api.procedure.utils import parse_date
@@ -18,7 +18,15 @@ from openprocurement.tender.core.procedure.utils import (
     generate_tender_id,
     get_contract_template_names_for_classification_ids,
 )
-from openprocurement.tender.core.utils import calculate_tender_full_date
+from openprocurement.api.time_offset import (
+    get_agreement_time_offset,
+    get_details_tokens_without_time_offset,
+    set_details_time_offset,
+)
+from openprocurement.tender.core.utils import (
+    calculate_tender_full_date,
+    get_tender_time_offset,
+)
 from openprocurement.tender.open.procedure.utils import get_open_tendering_variant
 
 
@@ -203,6 +211,39 @@ class TestCalculateTenderBusinessDate(TestUtilsBase):
         context = {"procurementMethodDetails": "quick, accelerator=1440", "procurementMethodType": "negotiation"}
         business_date = calculate_tender_full_date(date_obj, delta_obj, tender=context, working_days=True)
         self.assertEqual(business_date, datetime(2021, 10, 7, 0, 7))
+
+    def test_tender_time_offset(self):
+        self.assertIsNone(get_tender_time_offset(None))
+        self.assertIsNone(get_tender_time_offset({}))
+        self.assertIsNone(get_tender_time_offset({"procurementMethodDetails": "quick, accelerator=1440"}))
+        self.assertIsNone(get_tender_time_offset({"procurementMethodDetails": "time_offset=0"}))
+        self.assertIsNone(get_tender_time_offset({"procurementMethodDetails": "quick, my_time_offset=60"}))
+        self.assertIsNone(get_tender_time_offset({"procurementMethodDetails": "time_offset=-60"}))
+        self.assertEqual(
+            get_tender_time_offset({"procurementMethodDetails": "time_offset=86400"}),
+            timedelta(days=1),
+        )
+        self.assertEqual(
+            get_tender_time_offset({"procurementMethodDetails": "quick, accelerator=1440, time_offset=90"}),
+            timedelta(seconds=90),
+        )
+        self.assertEqual(
+            get_details_tokens_without_time_offset("quick,  time_offset=90,accelerator=1440"),
+            {"quick", "accelerator=1440"},
+        )
+        self.assertEqual(
+            set_details_time_offset("quick, time_offset=90, accelerator=1440", 3600),
+            "quick, accelerator=1440, time_offset=3600",
+        )
+        self.assertEqual(set_details_time_offset("quick, time_offset=90", 0), "quick")
+        self.assertEqual(set_details_time_offset(None, 60), "time_offset=60")
+        # the agreement of a framework has a copy of frameworkDetails (the sandbox only)
+        framework_agreement = {"frameworkID": "f" * 32, "frameworkDetails": "quick, time_offset=60"}
+        self.assertEqual(
+            get_agreement_time_offset(None, framework_agreement),
+            timedelta(seconds=60) if SANDBOX_MODE else None,
+        )
+        self.assertIsNone(get_agreement_time_offset(None, {"frameworkID": "f" * 32}))
 
 
 def suite():

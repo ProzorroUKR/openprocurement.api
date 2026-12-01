@@ -4,8 +4,9 @@ from logging import getLogger
 from dateorro import calc_datetime
 
 from openprocurement.api.constants import WORKING_DAYS, AgreementType, FrameworkType
-from openprocurement.api.context import get_request_now
+from openprocurement.api.context import get_request_now, set_request_time_offset
 from openprocurement.api.procedure.context import get_framework
+from openprocurement.api.time_offset import get_details_time_offset
 from openprocurement.api.utils import (
     calculate_full_date,
     context_unpack,
@@ -203,3 +204,11 @@ def request_create_or_update_object(request, obj_name):
 def framework_created_after(dt):
     framework_created = get_first_revision_date(get_framework(), default=get_request_now())
     return framework_created > dt
+
+
+def set_framework_time_offset(framework):
+    """
+    sandbox: the request works in the virtual clock of the framework (time_offset=<seconds> in frameworkDetails),
+    the derived objects (submissions, qualifications, agreements) live in it as well
+    """
+    set_request_time_offset(get_details_time_offset((framework or {}).get("frameworkDetails")))

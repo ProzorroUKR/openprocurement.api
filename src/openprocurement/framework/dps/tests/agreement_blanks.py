@@ -6,6 +6,7 @@ from datetime import timedelta
 from ciso8601 import parse_datetime
 from freezegun import freeze_time
 
+from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.mask import MASK_STRING, MASK_STRING_EN
 from openprocurement.api.tests.base import change_auth
 from openprocurement.api.utils import calculate_date, get_now
@@ -1448,3 +1449,52 @@ def patch_agreement_remove_field(self):
 
     agreement_doc = self.mongodb.agreements.get(self.agreement_id)
     self.assertNotIn("terminationDetails", agreement_doc)
+
+
+def agreement_time_offset(self):
+    if not SANDBOX_MODE:  # the virtual clock is the sandbox only feature
+        return
+
+    agreement = self.get_agreement().json["data"]
+    next_check = parse_datetime(agreement["next_check"])
+
+    # the agreement lives in the clock of its framework
+    response = self.app.post_json(
+        f"/frameworks/{self.framework_id}/time_offset?acc_token={self.framework_token}",
+        {"data": {"time_offset": 3600}},
+    )
+    self.assertEqual(response.status, "200 OK")
+    agreement = self.get_agreement().json["data"]
+    # frameworkDetails is a private field of the agreement (a copy of the framework one)
+    self.assertTrue(self.mongodb.agreements.get(self.agreement_id)["frameworkDetails"].endswith("time_offset=3600"))
+    # next_check is real (the chronograph service doesn't know the framework clock): it comes earlier by the offset
+    self.assertEqual(parse_datetime(agreement["next_check"]), next_check - timedelta(hours=1))
+
+    # the derived objects are created in the framework clock
+    real_now = get_now()
+    response = self.app.post_json(
+        f"/agreements/{self.agreement_id}/contracts/{self.contract_id}/milestones?acc_token={self.framework_token}",
+        {"data": deepcopy(ban_milestone_data)},
+    )
+    self.assertEqual(response.status, "201 Created")
+    milestone = response.json["data"]
+    self.assertGreaterEqual(parse_datetime(milestone["dateModified"]), real_now + timedelta(hours=1))
+    self.assertGreaterEqual(
+        parse_datetime(milestone["dueDate"]) - real_now,
+        timedelta(days=CONTRACT_BAN_DURATION, hours=1),
+    )
+
+    # the agreement chronograph keeps next_check in real time: the closest event minus the offset
+    agreement = self.check_chronograph().json["data"]
+    events = [agreement["period"]["endDate"]] + [
+        milestone["dueDate"]
+        for contract in agreement["contracts"]
+        for milestone in contract.get("milestones", [])
+        if milestone.get("dueDate") and milestone["status"] == "scheduled"
+    ]
+    self.assertEqual(
+        parse_datetime(agreement["next_check"]),
+        parse_datetime(min(events)) - timedelta(hours=1),
+    )
+    # the root dateModified stays real
+    self.assertLess(parse_datetime(agreement["dateModified"]), real_now + timedelta(hours=1))

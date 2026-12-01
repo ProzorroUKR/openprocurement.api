@@ -1,5 +1,5 @@
 from contextvars import ContextVar
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Any
 
 from aiohttp.web import Request
@@ -10,6 +10,7 @@ request_id_var = ContextVar("request_id")
 request_var = ContextVar("request_var")
 request_logging_var = ContextVar("request_logging_var")
 now_var = ContextVar("now_var")
+time_offset_var: ContextVar[timedelta | None] = ContextVar("time_offset_var", default=None)
 
 
 def get_request_async() -> Request:
@@ -40,9 +41,26 @@ def url_to_absolute(url, add_prefix: bool = True):
 
 def set_now_async():
     now_var.set(datetime.now(tz=TZ))
+    time_offset_var.set(None)
+
+
+def set_time_offset_async(time_offset: timedelta | None):
+    """
+    sandbox: virtual clock of the object the request works with (time_offset=<seconds> in procurementMethodDetails),
+    see openprocurement.api.context.set_request_time_offset
+    """
+    time_offset_var.set(time_offset)
+
+
+def get_real_now_async() -> datetime:
+    """the real request time, not shifted by the sandbox time_offset, see openprocurement.api.context"""
+    return now_var.get()
 
 
 def get_now_async() -> datetime:
+    time_offset = time_offset_var.get()
+    if time_offset:
+        return now_var.get() + time_offset
     return now_var.get()
 
 

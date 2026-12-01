@@ -32,7 +32,11 @@ from openprocurement.tender.core.procedure.utils import (
     tender_created_after_2020_rules,
     tender_created_in,
 )
-from openprocurement.tender.core.utils import calculate_tender_date, calculate_tender_full_date
+from openprocurement.tender.core.utils import (
+    calculate_tender_date,
+    calculate_tender_full_date,
+    get_tender_time_offset,
+)
 
 LOGGER = getLogger(__name__)
 
@@ -112,6 +116,10 @@ class ChronographEventsMixin:
         # next_check is field that shows tender's expectation to be triggered at a certain time
         next_check = self.get_next_check(data)
         if next_check is not None:
+            # sandbox: the events are in the tender clock (time_offset), next_check is in real time,
+            # so the chronograph service comes when the event is due by the tender clock
+            if time_offset := get_tender_time_offset(data):
+                next_check = (datetime.fromisoformat(next_check) - time_offset).isoformat()
             data["next_check"] = next_check
         elif "next_check" in data:
             del data["next_check"]

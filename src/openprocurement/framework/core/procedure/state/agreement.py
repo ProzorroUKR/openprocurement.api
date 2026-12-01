@@ -21,7 +21,7 @@ from openprocurement.framework.core.procedure.models.agreement import (
 from openprocurement.framework.core.procedure.state.chronograph import (
     AgreementChronographEventsMixing,
 )
-from openprocurement.framework.core.utils import generate_agreement_id
+from openprocurement.framework.core.utils import generate_agreement_id, set_framework_time_offset
 
 LOGGER = getLogger(__name__)
 
@@ -48,6 +48,7 @@ class AgreementState(BaseState, AgreementChronographEventsMixing):
         request = self.request
         framework_id = request.validated["data"].get("frameworkID", request.validated["agreement"].get("frameworkID"))
         request_init_framework(request, get_framework_by_id(request, framework_id))
+        set_framework_time_offset(request.validated["framework"])
 
     def validate_agreement_status(self, obj_name="object"):
         status = self.request.validated["agreement"]["status"]

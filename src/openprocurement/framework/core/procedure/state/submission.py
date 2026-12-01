@@ -12,6 +12,7 @@ from openprocurement.api.utils import (
 )
 from openprocurement.api.validation import OPERATIONS
 from openprocurement.framework.core.procedure.models.submission import PatchSubmission
+from openprocurement.framework.core.utils import set_framework_time_offset
 from openprocurement.tender.core.procedure.utils import dt_from_iso
 
 LOGGER = getLogger(__name__)
@@ -97,12 +98,14 @@ class SubmissionState(SubmissionConfigMixin, BaseState):
                 name="frameworkID",
             )
         request_init_framework(self.request, framework)
+        set_framework_time_offset(framework)
 
     def fetch_submission_framework(self):
         """the framework of the updated submission (request.validated["framework"])"""
         request = self.request
         framework_id = request.validated["data"].get("frameworkID", request.validated["submission"]["frameworkID"])
         request_init_framework(request, get_framework_by_id(request, framework_id))
+        set_framework_time_offset(request.validated["framework"])
 
     def validate_submission_period(self):
         framework = self.request.validated["framework"]

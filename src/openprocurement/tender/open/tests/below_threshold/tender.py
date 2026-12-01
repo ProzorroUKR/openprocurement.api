@@ -46,6 +46,8 @@ from openprocurement.tender.open.tests.below_threshold.tender_blanks import (
     patch_items_related_buyer_id,
     patch_not_author,
     patch_tender,
+    tender_time_offset,
+    tender_time_offset_endpoint,
     patch_tender_draft,
     patch_tender_jsonpatch,
     patch_tender_lots_none,
@@ -159,6 +161,8 @@ class TenderResourceTest(BaseTenderWebTest, TenderResourceTestMixin):
     test_tender_items_negative_quantity = snitch(tender_items_negative_quantity)
     test_patch_tender_jsonpatch = snitch(patch_tender_jsonpatch)
     test_patch_tender = snitch(patch_tender)
+    test_tender_time_offset = snitch(tender_time_offset)
+    test_tender_time_offset_endpoint = snitch(tender_time_offset_endpoint)
     test_create_tender_remove_field = snitch(create_tender_remove_field)
     test_patch_tender_remove_field = snitch(patch_tender_remove_field)
     test_required_field_deletion = snitch(required_field_deletion)

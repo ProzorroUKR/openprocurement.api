@@ -31,7 +31,6 @@ from openprocurement.api.utils import (
     calculate_full_date,
     context_unpack,
     get_first_revision_date,
-    get_now,
     raise_operation_error,
     request_fetch_root_tender_for_tender,
 )
@@ -1188,7 +1187,7 @@ class ContractState(
                     name="dateSigned",
                     status=422,
                 )
-        if date_signed > get_now():
+        if date_signed > get_request_now():
             raise_operation_error(
                 self.request,
                 ["Contract signature date can't be in the future"],

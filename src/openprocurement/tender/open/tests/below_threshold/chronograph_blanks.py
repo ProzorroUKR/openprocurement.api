@@ -2,6 +2,7 @@ from datetime import timedelta
 
 from freezegun import freeze_time
 
+from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import get_now
 from openprocurement.tender.open.tests.below_threshold.base import (
@@ -29,6 +30,40 @@ def switch_to_tendering_by_tender_period_start_date(self):
     response = self.check_chronograph()
     self.assertEqual((response.status, response.content_type), ("200 OK", "application/json"))
     self.assertEqual(response.json["data"]["status"], "active.tendering")  # now changed
+
+
+def switch_to_tendering_by_time_offset(self):
+    if not SANDBOX_MODE:  # procurementMethodDetails is the sandbox only field
+        return
+
+    self.set_status("active.enquiries")
+    response = self.check_chronograph()
+    self.assertEqual(response.json["data"]["status"], "active.enquiries")  # not changed
+    tender = response.json["data"]
+
+    # the owner moves the tender clock beyond the tender period start, no tender dates are changed,
+    # next_check (real time, the chronograph service doesn't know the tender clock) comes earlier by the offset
+    time_offset = int((parse_date(tender["tenderPeriod"]["startDate"]) - get_now()).total_seconds()) + 60
+    details = self.app.get(f"/tenders/{self.tender_id}").json["data"]["procurementMethodDetails"]
+    details = f"{details}, time_offset={time_offset}"
+    response = self.app.patch_json(
+        f"/tenders/{self.tender_id}?acc_token={self.tender_token}",
+        {"data": {"procurementMethodDetails": details}},
+    )
+    self.assertEqual(response.status, "200 OK")
+    self.assertEqual(response.json["data"]["status"], "active.enquiries")
+    self.assertEqual(response.json["data"]["tenderPeriod"], tender["tenderPeriod"])
+    next_check = parse_date(response.json["data"]["next_check"])
+    self.assertEqual(next_check, parse_date(tender["next_check"]) - timedelta(seconds=time_offset))
+    self.assertLess(next_check, get_now())
+
+    # chronograph (it comes at next_check in real time) switches the tender in its virtual clock
+    response = self.check_chronograph()
+    self.assertEqual(response.json["data"]["status"], "active.tendering")
+    self.assertEqual(response.json["data"]["tenderPeriod"], tender["tenderPeriod"])
+    # the root dateModified stays real (clients track the updates by it)
+    response = self.app.get(f"/tenders/{self.tender_id}")
+    self.assertLess(parse_date(response.json["data"]["dateModified"]), parse_date(tender["tenderPeriod"]["startDate"]))
 
 
 # TenderSwitchQualificationResourceTest

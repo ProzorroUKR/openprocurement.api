@@ -2,12 +2,12 @@ from typing import Any, Literal
 
 from pydantic import Field
 
+from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.models.base import Model
 from openprocurement.api.procedure.models.period import Period
 from openprocurement.api.procedure.types import (
     IsoDateTime,
 )
-from openprocurement.api.utils import get_now
 from openprocurement.framework.core.procedure.models.base import FrameworkRootModel
 from openprocurement.framework.core.procedure.models.document import (
     Document,
@@ -25,7 +25,7 @@ class Qualification(FrameworkRootModel):
     submissionID: str
     frameworkID: str
     status: Literal["pending", "active", "unsuccessful"] = "pending"
-    date: IsoDateTime = Field(default_factory=get_now)
+    date: IsoDateTime = Field(default_factory=get_request_now)
     dateCreated: IsoDateTime | None = None
     dateModified: IsoDateTime | None = None
     framework_owner: str | None = None

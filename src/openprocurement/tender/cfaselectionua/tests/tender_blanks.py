@@ -2490,3 +2490,54 @@ def milestones_mismatch(self):
         response.json["data"]["unsuccessfulReason"],
         ["Agreement milestones does not match tender milestones"],
     )
+
+
+def create_tender_agreement_time_offset(self):
+    if not SANDBOX_MODE:  # the virtual clock is the sandbox only feature
+        return
+
+    # the agreement lives in the clock of the closeFrameworkAgreementUA tender that created it
+    agreement = self.mongodb.agreements.get(self.agreement_id)
+    time_offset = 864000
+    tenders = self.mongodb.tenders.collection
+    tenders.replace_one(
+        {"_id": agreement["tender_id"]},
+        {"procurementMethodDetails": f"quick, accelerator=1440, time_offset={time_offset}"},
+        upsert=True,
+    )
+    self.addCleanup(tenders.delete_one, {"_id": agreement["tender_id"]})
+
+    data = deepcopy(self.initial_data)
+    data["agreements"] = [{"id": self.agreement_id}]
+    data["status"] = "draft"
+
+    # no time_offset: the tender is created in the clock of the agreement
+    real_now = get_now()
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
+    self.assertEqual(response.status, "201 Created")
+    tender = response.json["data"]
+    self.assertEqual(tender["procurementMethodDetails"], f"quick, accelerator=1440, time_offset={time_offset}")
+    self.assertGreaterEqual(parse_date(tender["date"]), real_now + timedelta(seconds=time_offset))
+
+    # a lesser time_offset is forbidden: the dates of the agreement are in its clock
+    data["procurementMethodDetails"] = "quick, accelerator=1440, time_offset=60"
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config}, status=422)
+    self.assertEqual(
+        response.json["errors"],
+        [
+            {
+                "location": "body",
+                "name": "procurementMethodDetails",
+                "description": f"time_offset can't be less than the agreement one ({time_offset})",
+            }
+        ],
+    )
+
+    # a later clock is allowed
+    data["procurementMethodDetails"] = f"quick, accelerator=1440, time_offset={time_offset + 3600}"
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
+    self.assertEqual(response.status, "201 Created")
+    self.assertEqual(
+        response.json["data"]["procurementMethodDetails"],
+        f"quick, accelerator=1440, time_offset={time_offset + 3600}",
+    )

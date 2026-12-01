@@ -4,6 +4,7 @@ from openprocurement.api.tests.base import snitch
 from openprocurement.framework.core.tests.base import ban_milestone_data_with_documents
 from openprocurement.framework.dps.tests.agreement_blanks import (
     agreement_chronograph_milestones,
+    agreement_time_offset,
     change_agreement,
     create_agreement,
     create_agreement_config_restricted,
@@ -82,6 +83,7 @@ class TestAgreementResource(AgreementContentWebTest):
 
     # Chronograph
     test_agreement_chronograph_milestones = snitch(agreement_chronograph_milestones)
+    test_agreement_time_offset = snitch(agreement_time_offset)
     test_patch_agreement_terminated_status = snitch(patch_agreement_terminated_status)
     test_patch_agreement_manually_to_terminated_status = snitch(patch_agreement_manually_to_terminated_status)
     test_patch_agreement_remove_field = snitch(patch_agreement_remove_field)

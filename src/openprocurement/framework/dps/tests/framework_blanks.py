@@ -5,12 +5,13 @@ from uuid import uuid4
 
 from freezegun import freeze_time
 
-from openprocurement.api.constants import PERIOD_CHANGE_CAUSES, ROUTE_PREFIX
+from openprocurement.api.constants import PERIOD_CHANGE_CAUSES, ROUTE_PREFIX, SANDBOX_MODE
 from openprocurement.api.context import set_request_now
 from openprocurement.api.procedure.models.organization import (
     ProcuringEntityKind,
 )
 from openprocurement.api.tests.base import change_auth
+from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.framework.core.constants import (
     AGREEMENT_TERMINATION_DETAILS_NOT_ENOUGH_SUBMISSIONS,
@@ -18,7 +19,9 @@ from openprocurement.framework.core.constants import (
 from openprocurement.framework.core.tests.base import (
     get_framework_unsuccessful_status_check_date,
     test_framework_item_data,
+    test_submission_config,
 )
+from openprocurement.framework.dps.tests.base import test_submission_data
 
 
 def simple_add_framework(self):
@@ -2257,3 +2260,139 @@ def patch_framework_remove_field(self):
     framework_doc = self.mongodb.frameworks.get(framework["id"])
     self.assertNotIn("title_en", framework_doc)
     self.assertNotIn("additionalClassifications", framework_doc)
+
+
+def framework_time_offset(self):
+    if not SANDBOX_MODE:  # the virtual clock is the sandbox only feature
+        self.create_framework()
+        error = [
+            {
+                "location": "body",
+                "name": "data",
+                "description": "Framework time offset is available only in the sandbox",
+            }
+        ]
+        response = self.app.get(f"/frameworks/{self.framework_id}/time_offset", status=403)
+        self.assertEqual(response.json["errors"], error)
+        response = self.app.post_json(
+            f"/frameworks/{self.framework_id}/time_offset?acc_token={self.framework_token}",
+            {"data": {"time_offset": 3600}},
+            status=403,
+        )
+        self.assertEqual(response.json["errors"], error)
+        return
+
+    # the framework is created in its virtual clock: the input periods are validated against real now + time_offset
+    time_offset = timedelta(days=10)
+    data = deepcopy(self.initial_data)
+    data["frameworkDetails"] = f"quick, time_offset={int(time_offset.total_seconds())}"
+    data["qualificationPeriod"]["endDate"] = (
+        parse_date(data["qualificationPeriod"]["endDate"]) + time_offset
+    ).isoformat()
+    real_now = get_now()
+    response = self.create_framework(data=data)
+    self.assertEqual(response.status, "201 Created")
+    framework = response.json["data"]
+    self.assertGreaterEqual(parse_date(framework["date"]), real_now + time_offset)
+    # the root dateModified stays real (clients track the updates by it)
+    self.assertLess(parse_date(framework["dateModified"]), real_now + time_offset)
+
+    response = self.app.get(f"/frameworks/{self.framework_id}/time_offset")
+    self.assertEqual(response.status, "200 OK")
+    self.assertEqual(response.json["data"]["time_offset"], int(time_offset.total_seconds()))
+    self.assertGreaterEqual(parse_date(response.json["data"]["now"]), real_now + time_offset)
+
+    framework = self.activate_framework().json["data"]
+    self.assertGreaterEqual(parse_date(framework["period"]["startDate"]), real_now + time_offset)
+    next_check = parse_date(framework["next_check"])
+    # next_check is real (the chronograph service doesn't know the framework clock)
+    self.assertLess(
+        next_check, parse_date(framework["qualificationPeriod"]["endDate"]) - time_offset + timedelta(seconds=1)
+    )
+
+    # the offset in seconds
+    response = self.app.post_json(
+        f"/frameworks/{self.framework_id}/time_offset?acc_token={self.framework_token}",
+        {"data": {"time_offset": int(time_offset.total_seconds()) + 3600}},
+    )
+    self.assertEqual(response.status, "200 OK")
+    self.assertEqual(response.json["data"]["time_offset"], int(time_offset.total_seconds()) + 3600)
+
+    response = self.app.get(f"/frameworks/{self.framework_id}")
+    self.assertEqual(
+        response.json["data"]["frameworkDetails"],
+        f"quick, time_offset={int(time_offset.total_seconds()) + 3600}",
+    )
+    self.assertEqual(response.json["data"]["qualificationPeriod"], framework["qualificationPeriod"])
+    # next_check comes earlier by the delta
+    self.assertEqual(parse_date(response.json["data"]["next_check"]), next_check - timedelta(hours=1))
+    next_check = parse_date(response.json["data"]["next_check"])
+
+    # the date the framework should live at
+    target = get_now() + timedelta(days=20)
+    response = self.app.post_json(
+        f"/frameworks/{self.framework_id}/time_offset?acc_token={self.framework_token}",
+        {"data": {"now": target.isoformat()}},
+    )
+    self.assertEqual(response.status, "200 OK")
+    seconds = response.json["data"]["time_offset"]
+    self.assertGreaterEqual(seconds, 20 * 24 * 3600)
+    self.assertLess(seconds, 20 * 24 * 3600 + 60)
+    self.assertGreaterEqual(parse_date(response.json["data"]["now"]), target)
+    response = self.app.get(f"/frameworks/{self.framework_id}")
+    delta = timedelta(seconds=seconds) - time_offset - timedelta(hours=1)
+    self.assertEqual(parse_date(response.json["data"]["next_check"]), next_check - delta)
+    next_check = parse_date(response.json["data"]["next_check"])
+
+    # PATCH that changes only time_offset of frameworkDetails moves the clock too
+    response = self.app.patch_json(
+        f"/frameworks/{self.framework_id}?acc_token={self.framework_token}",
+        {"data": {"frameworkDetails": f"quick, time_offset={seconds + 3600}"}},
+    )
+    self.assertEqual(response.status, "200 OK")
+    self.assertEqual(response.json["data"]["frameworkDetails"], f"quick, time_offset={seconds + 3600}")
+    self.assertEqual(parse_date(response.json["data"]["next_check"]), next_check - timedelta(hours=1))
+    seconds += 3600
+
+    # the clock can't be moved back
+    response = self.app.post_json(
+        f"/frameworks/{self.framework_id}/time_offset?acc_token={self.framework_token}",
+        {"data": {"now": get_now().isoformat()}},
+        status=422,
+    )
+    self.assertEqual(
+        response.json["errors"],
+        [{"location": "body", "name": "now", "description": "time_offset can't be decreased"}],
+    )
+    response = self.app.patch_json(
+        f"/frameworks/{self.framework_id}?acc_token={self.framework_token}",
+        {"data": {"frameworkDetails": "quick, time_offset=60"}},
+        status=422,
+    )
+    self.assertEqual(
+        response.json["errors"],
+        [{"location": "body", "name": "frameworkDetails", "description": "time_offset can't be decreased"}],
+    )
+
+    # only the owner moves the clock
+    response = self.app.post_json(
+        f"/frameworks/{self.framework_id}/time_offset",
+        {"data": {"time_offset": seconds + 3600}},
+        status=403,
+    )
+    self.assertEqual(response.status, "403 Forbidden")
+    response = self.app.patch_json(
+        f"/frameworks/{self.framework_id}",
+        {"data": {"frameworkDetails": f"quick, time_offset={seconds + 3600}"}},
+        status=403,
+    )
+    self.assertEqual(response.status, "403 Forbidden")
+
+    # the derived objects live in the framework clock
+    real_now = get_now()
+    submission_data = deepcopy(test_submission_data)
+    submission_data["frameworkID"] = self.framework_id
+    response = self.app.post_json("/submissions", {"data": submission_data, "config": test_submission_config})
+    self.assertEqual(response.status, "201 Created")
+    self.assertGreaterEqual(parse_date(response.json["data"]["date"]), real_now + timedelta(seconds=seconds))
+    self.assertLess(parse_date(response.json["data"]["dateModified"]), real_now + timedelta(seconds=seconds))

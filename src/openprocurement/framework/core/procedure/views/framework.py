@@ -110,6 +110,16 @@ class FrameworksResource(FrameworkBaseResource):
         }
 
     def patch(self):
+        if self.state.is_time_offset_patch_request():
+            # sandbox: moving the framework virtual clock
+            self.state.validate_time_offset_patch_request()
+            framework = self.request.validated["framework"] = self.request.validated["data"]
+            self.save_all_objects()
+            return {
+                "data": self.serializer_class(framework).data,
+                "config": framework["config"],
+            }
+
         self.state.validate_framework_patch_request()
         updated = self.request.validated["data"]
         framework = self.request.validated["framework"]

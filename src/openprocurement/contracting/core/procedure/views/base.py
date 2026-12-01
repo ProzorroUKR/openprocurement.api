@@ -6,6 +6,7 @@ from openprocurement.api.utils import (
 )
 from openprocurement.api.views.base import BaseResource
 from openprocurement.contracting.core.procedure.state.contract import ContractState
+from openprocurement.tender.core.utils import set_tender_time_offset
 
 
 class ContractBaseResource(BaseResource):
@@ -42,3 +43,5 @@ class ContractBaseResource(BaseResource):
 
                 if request.method not in ("GET", "HEAD"):
                     request_fetch_tender(request, contract_doc["tender_id"])
+                    # contracts live in the virtual clock of their tender (sandbox time_offset)
+                    set_tender_time_offset(request.validated.get("tender"))

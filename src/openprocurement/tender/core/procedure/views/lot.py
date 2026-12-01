@@ -3,10 +3,10 @@ from logging import getLogger
 from pyramid.request import Request
 from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
 
+from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.utils import get_items, set_item
 from openprocurement.api.utils import (
     context_unpack,
-    get_now,
     json_view,
     update_logging_context,
 )
@@ -60,7 +60,7 @@ class TenderLotResource(TenderBaseResource):
 
         tender = self.request.validated["tender"]
         lot = self.request.validated["data"]
-        lot["date"] = get_now().isoformat()
+        lot["date"] = get_request_now().isoformat()
 
         if "lots" not in tender:
             tender["lots"] = []

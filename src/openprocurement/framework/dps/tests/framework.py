@@ -8,6 +8,7 @@ from openprocurement.framework.dps.tests.base import (
     test_framework_dps_data,
 )
 from openprocurement.framework.dps.tests.framework_blanks import (
+    framework_time_offset,
     accreditation_level,
     additional_classifications_deletion,
     complete_status,
@@ -59,6 +60,7 @@ class FrameworkResourceTest(BaseFrameworkWebTest):
     min_qualification_duration = 365
 
     test_listing_changes = snitch(listing_changes)
+    test_framework_time_offset = snitch(framework_time_offset)
     test_listing_draft = snitch(listing_draft)
     test_listing = snitch(listing)
     test_create_framework_draft = snitch(create_framework_draft)

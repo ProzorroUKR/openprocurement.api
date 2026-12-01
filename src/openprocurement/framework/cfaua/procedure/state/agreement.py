@@ -1,8 +1,10 @@
 from openprocurement.api.auth import AccreditationLevel
-from openprocurement.api.context import get_request
+from openprocurement.api.context import get_request, set_request_time_offset
 from openprocurement.api.procedure.state.base import BaseState, ConfigMixin
 from openprocurement.api.procedure.validation import validate_patch_input_data_from_resolved_model
+from openprocurement.api.time_offset import get_agreement_time_offset
 from openprocurement.api.utils import raise_operation_error
+from openprocurement.api.validation import validate_json_data
 from openprocurement.framework.cfaua.procedure.models.agreement import (
     Agreement,
     PatchActiveAgreement,
@@ -33,6 +35,8 @@ class AgreementState(BaseState, AgreementConfigMixin):
     # --- request validation (called from the views) ---
 
     def validate_agreement_post_request(self):
+        # sandbox: the agreement is created in the clock of its tender
+        set_request_time_offset(get_agreement_time_offset(self.request, validate_json_data(self.request)))
         self.validate_input_data(self.get_post_data_model())
         self.validate_config_data()
         self.validate_accreditation_level(

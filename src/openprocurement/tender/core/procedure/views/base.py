@@ -3,7 +3,7 @@ from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
 from openprocurement.api.utils import request_fetch_agreement, request_init_tender
 from openprocurement.api.views.base import BaseResource
 from openprocurement.tender.core.procedure.state.tender import TenderState
-from openprocurement.tender.core.utils import ProcurementMethodTypePredicate
+from openprocurement.tender.core.utils import ProcurementMethodTypePredicate, set_tender_time_offset
 
 
 class TenderBaseResource(BaseResource):
@@ -37,6 +37,7 @@ class TenderBaseResource(BaseResource):
             match_dict = request.matchdict
             if match_dict and match_dict.get("tender_id"):
                 tender = request_init_tender(request, request.tender_doc)
+                set_tender_time_offset(tender)
 
                 if request.method not in ("GET", "HEAD"):
                     if tender["config"]["hasPreSelectionAgreement"] is True:

@@ -1,7 +1,7 @@
-from datetime import timedelta
+from datetime import datetime, timedelta
 from logging import getLogger
 
-from openprocurement.api.context import get_request, get_request_now
+from openprocurement.api.context import get_request, get_request_now, get_request_time_offset
 from openprocurement.api.utils import context_unpack
 from openprocurement.framework.core.constants import (
     AGREEMENT_TERMINATION_DETAILS_NOT_ENOUGH_SUBMISSIONS,
@@ -20,6 +20,10 @@ class BaseChronographEventsMixing:
         # next_check is field that shows object's expectation to be triggered at a certain time
         next_check = self.get_next_check(data)
         if next_check is not None:
+            # sandbox: the events are in the framework clock (time_offset), next_check is in real time,
+            # so the chronograph service comes when the event is due by the framework clock
+            if time_offset := get_request_time_offset():
+                next_check = (datetime.fromisoformat(next_check) - time_offset).isoformat()
             data["next_check"] = next_check
         elif "next_check" in data:
             del data["next_check"]

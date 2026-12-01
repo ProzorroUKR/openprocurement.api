@@ -4464,6 +4464,51 @@ class TenderBelowThresholdResourceTest(BelowThresholdBaseTenderWebTest, MockWebT
                 {"data": test_lcc_tender_criteria},
             )
 
+    def test_docs_time_offset(self):
+        # the virtual clock of the tender is the sandbox only feature
+        sandbox_mode = patch("openprocurement.api.procedure.state.time_offset.SANDBOX_MODE", True)
+        sandbox_mode.start()
+        self.addCleanup(sandbox_mode.stop)
+
+        self.app.authorization = ("Basic", ("broker", ""))
+        response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
+        self.assertEqual(response.status, "201 Created")
+        tender = response.json["data"]
+        owner_token = response.json["access"]["token"]
+
+        with open(TARGET_DIR + "time-offset/tender-time-offset-get.http", "w") as self.app.file_obj:
+            response = self.app.get(f"/tenders/{tender['id']}/time_offset")
+            self.assertEqual(response.status, "200 OK")
+            self.assertEqual(response.json["data"]["time_offset"], 0)
+
+        with open(TARGET_DIR + "time-offset/tender-time-offset-post-seconds.http", "w") as self.app.file_obj:
+            response = self.app.post_json(
+                f"/tenders/{tender['id']}/time_offset?acc_token={owner_token}",
+                {"data": {"time_offset": 86400}},
+            )
+            self.assertEqual(response.status, "200 OK")
+            self.assertEqual(response.json["data"]["time_offset"], 86400)
+
+        with open(TARGET_DIR + "time-offset/tender-time-offset-post-now.http", "w") as self.app.file_obj:
+            response = self.app.post_json(
+                f"/tenders/{tender['id']}/time_offset?acc_token={owner_token}",
+                {"data": {"now": tender["tenderPeriod"]["endDate"]}},
+            )
+            self.assertEqual(response.status, "200 OK")
+
+        with open(TARGET_DIR + "time-offset/tender-time-offset-get-after.http", "w") as self.app.file_obj:
+            response = self.app.get(f"/tenders/{tender['id']}/time_offset")
+            self.assertEqual(response.status, "200 OK")
+            self.assertGreaterEqual(response.json["data"]["now"], tender["tenderPeriod"]["endDate"])
+
+        with open(TARGET_DIR + "time-offset/tender-time-offset-post-decrease.http", "w") as self.app.file_obj:
+            response = self.app.post_json(
+                f"/tenders/{tender['id']}/time_offset?acc_token={owner_token}",
+                {"data": {"time_offset": 86400}},
+                status=422,
+            )
+            self.assertEqual(response.json["errors"][0]["description"], "time_offset can't be decreased")
+
 
 class TenderPQResourceTest(BasePQWebTest, MockWebTestMixin):
     AppClass = DumpsWebTestApp

@@ -17,7 +17,7 @@ from pymongo.asynchronous.collection import AsyncCollection
 from pymongo.read_concern import ReadConcern
 from pymongo.write_concern import WriteConcern
 
-from prozorro_cdb.api.context import get_now_async, get_request_logging_context
+from prozorro_cdb.api.context import get_now_async, get_real_now_async, get_request_logging_context
 
 logger = getLogger("{}.init".format(__name__))
 
@@ -264,7 +264,8 @@ class MongodbStore:
         if insert:
             data["dateCreated"] = now.isoformat()  # TODO: THIS IS STATE CLASS RESPONSIBILITY
         if modified:
-            data["dateModified"] = now.isoformat()  # TODO: THIS IS STATE CLASS RESPONSIBILITY
+            # real time even with the sandbox time_offset: clients track the updates by it
+            data["dateModified"] = get_real_now_async().isoformat()  # TODO: THIS IS STATE CLASS RESPONSIBILITY
             pipeline.append(
                 {
                     "$set": {
