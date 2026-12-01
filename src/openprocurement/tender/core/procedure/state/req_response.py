@@ -12,9 +12,12 @@ from openprocurement.api.procedure.value_types import TYPEMAP
 from openprocurement.api.utils import error_handler, raise_operation_error
 from openprocurement.api.validation import validate_tender_first_revision_date
 from openprocurement.tender.core.constants import (
+    BID_EVIDENCE_DOCUMENT_RULES,
     CRITERION_LOCALIZATION,
     CRITERION_TECHNICAL_FEATURES,
     EVIDENCE_DOCUMENT_CONTAINERS,
+    PROCURING_ENTITY_EVIDENCE_DOCUMENT_RULES,
+    QUALIFICATION_ACTIVATION_BLOCKING_CRITERIA,
     ReqStatuses,
 )
 from openprocurement.tender.core.procedure.context import get_bid
@@ -27,6 +30,7 @@ from openprocurement.tender.core.procedure.utils import (
     bid_in_invalid_status,
     get_criterion_requirement,
     get_requirement_obj,
+    is_law_4888_tender,
     tender_created_after,
     tender_created_before,
 )
@@ -62,8 +66,6 @@ class RequirementResponsesRulesMixin(BaseState):
     requirement_responses_error_path_strip = 0
     # by criterion classification id: the `documentType` and the `containers` of the document of an evidence
     evidence_document_rules: dict[str, dict] = {}
-    # openTendering: a positive answer to these criteria excludes the bidder, so the parent object can't become active
-    activation_blocking_criteria: set = set()
 
     def validate_requirement_responses_change(self, before: dict, after: dict) -> None:
         """
@@ -206,7 +208,7 @@ class RequirementResponsesRulesMixin(BaseState):
         """the bid checks that every criterion is answered; awards and qualifications have no such rule"""
 
     def validate_activation_blocking_responses(self, parent: dict) -> None:
-        if not self.activation_blocking_criteria or parent.get("status") != "active":
+        if parent.get("status") != "active" or not is_law_4888_tender():
             return
         blocking_ids: set[str] = set()
         for req_response in parent.get("requirementResponses") or []:
@@ -214,7 +216,7 @@ class RequirementResponsesRulesMixin(BaseState):
                 continue
             *_, criterion = get_requirement_obj(req_response["requirement"]["id"])
             classification_id = ((criterion or {}).get("classification") or {}).get("id") or ""
-            if classification_id in self.activation_blocking_criteria:
+            if classification_id in QUALIFICATION_ACTIVATION_BLOCKING_CRITERIA:
                 blocking_ids.add(classification_id)
         if blocking_ids:
             raise_operation_error(
@@ -322,7 +324,7 @@ class RequirementResponsesRulesMixin(BaseState):
         if related_doc:
             *_, criterion = get_requirement_obj(req_response["requirement"]["id"])
             classification_id = ((criterion or {}).get("classification") or {}).get("id") or ""
-            rule = self.evidence_document_rules.get(classification_id) or {}
+            rule = (self.evidence_document_rules.get(classification_id) or {}) if is_law_4888_tender() else {}
             doc_id = related_doc["id"]
             document = None
             for container in rule.get("containers") or EVIDENCE_DOCUMENT_CONTAINERS:
@@ -478,6 +480,7 @@ class BidRequirementResponsesRulesMixin(RequirementResponsesRulesMixin):
 
     requirement_responses_parent_obj_name = "bid"
     req_response_owner_item = "bid"
+    evidence_document_rules = BID_EVIDENCE_DOCUMENT_RULES
     # tender statuses in which the responses can be changed on the responses endpoints
     # (an active 24h milestone allows it regardless)
     req_response_allowed_tender_statuses: tuple = ("draft", "draft.pending", "draft.stage2", "active.tendering")
@@ -510,21 +513,32 @@ class BidRequirementResponsesRulesMixin(RequirementResponsesRulesMixin):
             if tender["status"] not in awarded_status:
                 raise_operation_error(request, f"available only in {awarded_status} statuses")
             bid_id = request.validated["bid"]["id"]
-            active_award = None
-            for award in tender.get("awards", ""):
-                if award["status"] == "active" and award["bid_id"] == bid_id:
-                    active_award = award
-                    break
-            if active_award is None:
-                raise_operation_error(request, "Winner criteria available only with active award")
-            current_contract = None
-            for contract in tender.get("contracts", ""):
-                if contract.get("awardId") == active_award["id"]:
-                    current_contract = contract
-                    break
-            if current_contract and current_contract.status == "pending":
-                raise_operation_error(request, "forbidden if contract not in status `pending`")
+            if is_law_4888_tender(tender):
+                self.validate_evidence_contract_pending(tender, criterion, bid_id)
+            else:
+                self.validate_evidence_award_active(tender, bid_id)
         self.validate_req_response_object_status("tender", valid_statuses)
+
+    def validate_evidence_award_active(self, tender: dict, bid_id: str) -> None:
+        """the winner changes the evidences while their award is active"""
+        for award in tender.get("awards", ""):
+            if award["status"] == "active" and award["bid_id"] == bid_id:
+                return
+        raise_operation_error(self.request, "Winner criteria available only with active award")
+
+    def validate_evidence_contract_pending(self, tender: dict, criterion: dict, bid_id: str) -> None:
+        """the winner changes the evidences until the contract of the awarded lot is signed,
+        the status of the award itself does not matter"""
+        lot_id = criterion.get("relatedItem") if criterion.get("relatesTo") == "lot" else None
+        award_ids = {
+            award["id"]
+            for award in tender.get("awards", "")
+            if award["bid_id"] == bid_id and (lot_id is None or award.get("lotID") == lot_id)
+        }
+        for contract in tender.get("contracts", ""):
+            if contract.get("awardID") in award_ids and contract.get("status") == "pending":
+                return
+        raise_operation_error(self.request, "forbidden if contract not in status `pending`")
 
     def requirement_responses_parent_on_patch(self):
         self.on_patch(self.request.validated["bid_src"], get_bid())
@@ -650,6 +664,7 @@ class AwardRequirementResponsesRulesMixin(RequirementResponsesRulesMixin):
 
     requirement_responses_parent_obj_name = "award"
     req_response_owner_exempt_roles: dict = {"POST": (), "PATCH": (), "DELETE": ("Administrator",)}
+    evidence_document_rules = PROCURING_ENTITY_EVIDENCE_DOCUMENT_RULES
     # tender statuses in which the responses can be changed on the responses endpoints
     req_response_allowed_tender_statuses: tuple = ("active.qualification", "active")
 
@@ -668,6 +683,7 @@ class QualificationRequirementResponsesRulesMixin(RequirementResponsesRulesMixin
     requirement_responses_parent_obj_name = "qualification"
     # qualification statuses in which the responses can be changed on the responses endpoints
     req_response_allowed_qualification_statuses: tuple = ("pending",)
+    evidence_document_rules = PROCURING_ENTITY_EVIDENCE_DOCUMENT_RULES
 
     def validate_req_response_operation_allowed(self):
         self.validate_req_response_object_status("qualification", self.req_response_allowed_qualification_statuses)

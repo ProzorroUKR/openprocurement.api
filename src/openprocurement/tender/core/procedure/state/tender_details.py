@@ -15,6 +15,8 @@ from openprocurement.api.constants import (
     CPV_PREFIX_LENGTH_TO_NAME,
     CRITERION_LIFE_CYCLE_COST_IDS,
     GUARANTEE_ALLOWED_TENDER_TYPES,
+    LAW_4888_CRITERIA,
+    LAW_4888_CRITERIA_REQUIREMENT_GROUPS,
     MINIMAL_STEP_VALIDATION_LOWER_LIMIT,
     MINIMAL_STEP_VALIDATION_PRESCISSION,
     MINIMAL_STEP_VALIDATION_UPPER_LIMIT,
@@ -53,7 +55,6 @@ from openprocurement.api.constants_env import (
 from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.context import get_agreement, get_object, get_tender
 from openprocurement.api.procedure.errors import ValidationError
-from openprocurement.api.procedure.models.document import TenderDocumentType
 from openprocurement.api.procedure.models.organization import ProcuringEntityKind
 from openprocurement.api.procedure.state.base import (
     BaseState,
@@ -90,7 +91,9 @@ from openprocurement.tender.core.constants import (
     AGREEMENT_IDENTIFIER_MESSAGE,
     AGREEMENT_NOT_FOUND_MESSAGE,
     AGREEMENT_STATUS_MESSAGE,
+    CRITERION_EVIDENCE_DOCUMENT_TYPES,
     CRITERION_LOCALIZATION,
+    CRITERION_STANDARDS_FIELDS,
     CRITERION_TECHNICAL_FEATURES,
     DEFAULT_WORKING_DAYS_CONFIG,
     SELECTION_CRITERIA_RULES,
@@ -116,6 +119,7 @@ from openprocurement.tender.core.procedure.state.utils import (
 from openprocurement.tender.core.procedure.utils import (
     dt_from_iso,
     get_contract_template_names_for_classification_ids,
+    is_law_4888_tender,
     set_mode_test_titles,
     tender_created_after,
     tender_created_after_2020_rules,
@@ -1756,14 +1760,6 @@ class TenderCriteriaRulesMixin(BaseState):
     requirement_replacement = False
     # pq: any requirement / evidence change is limited to criterion_allowed_tender_statuses as well
     requirement_status_check_always = False
-    # the required criteria are checked for every lot, not for the tender as a whole (law 4888 tenders)
-    required_criteria_per_lot_check = False
-    # a criterion evidence of the `document` type must reference a tender document (law 4888 tenders)
-    criterion_evidence_document_required = False
-    # the documentType of the referenced document, by criterion classification id (missing = any type)
-    criterion_evidence_document_types: dict[str, TenderDocumentType] = {}
-    # a criterion evidence must have a non empty title (law 4888 tenders)
-    criterion_evidence_title_required = False
 
     def validate_award_criteria_change(self, after, before):
         if before.get("awardCriteria") != after.get("awardCriteria"):
@@ -1835,7 +1831,7 @@ class TenderCriteriaRulesMixin(BaseState):
                     f"Tender must contain one of {label} criteria: {', '.join(sorted(selection_criteria_ids))}",
                 )
 
-        if self.required_criteria_per_lot_check and after.get("lots"):
+        if is_law_4888_tender(after) and after.get("lots"):
             for lot_id, lot_criteria_ids in self.get_lot_criteria_ids(after).items():
                 lot_criteria_ids_diff = required_criteria_ids - lot_criteria_ids
                 if lot_criteria_ids_diff:
@@ -1902,6 +1898,41 @@ class TenderCriteriaRulesMixin(BaseState):
                     get_request(),
                     f"Tender contains criteria that don't exist in market object for item {item['id']}: "
                     f"{', '.join(sorted(criteria_diff))}",
+                )
+
+    def validate_criteria_requirement_groups(self, tender):
+        if not is_law_4888_tender(tender):
+            return
+        for criterion in tender.get("criteria") or []:
+            classification_id = (criterion.get("classification") or {}).get("id")
+            requirement_groups = criterion.get("requirementGroups") or []
+            if not requirement_groups:
+                raise_operation_error(
+                    get_request(),
+                    f"Criterion {classification_id} must contain at least one requirement group",
+                )
+            for requirement_group in requirement_groups:
+                if not (requirement_group.get("requirements") or []):
+                    raise_operation_error(
+                        get_request(),
+                        f"Requirement group {requirement_group.get('id')} of criterion {classification_id} "
+                        f"must contain at least one requirement",
+                    )
+
+            standards_count = LAW_4888_CRITERIA_REQUIREMENT_GROUPS.get(classification_id)
+            if standards_count is None or not check_requirements_active(criterion):
+                continue
+            groups_count = sum(
+                1
+                for group in requirement_groups
+                if any(
+                    requirement.get("status", "active") == "active" for requirement in group.get("requirements") or []
+                )
+            )
+            if groups_count != standards_count:
+                raise_operation_error(
+                    get_request(),
+                    f"Criterion {classification_id} must contain {standards_count} requirement groups from standards",
                 )
 
     def validate_award_criteria(self, tender, on_post=False):
@@ -2040,6 +2071,7 @@ class TenderCriteriaRulesMixin(BaseState):
             self.validate_criteria_object_id(tender, ["criteria"], criterion)
             self.validate_criterion_classification(tender, criterion)
             self.validate_criterion_relates_to(tender, criterion)
+            self.validate_criterion_standards_fields(tender, criterion)
             self.validate_criterion_related_item(tender, criterion)
         self.validate_criterion_source(diff.added + diff.changed_after)
         self._validate_criterion_uniq(diff.added, previous_criteria=diff.kept)
@@ -2272,10 +2304,11 @@ class TenderCriteriaRulesMixin(BaseState):
                 requirement,
             )
         documents = {document["id"]: document for document in tender.get("documents") or []}
-        document_type = self.criterion_evidence_document_types.get(classification_id)
+        law_4888 = is_law_4888_tender(tender)
+        document_type = CRITERION_EVIDENCE_DOCUMENT_TYPES.get(classification_id) if law_4888 else None
         error_path = ["criteria", "requirementGroups", "requirements", "eligibleEvidences", "relatedDocument"]
         for evidence in evidences:
-            if self.criterion_evidence_title_required and not (evidence.get("title") or "").strip():
+            if law_4888 and not (evidence.get("title") or "").strip():
                 self.raise_evidence_error(
                     ["criteria", "requirementGroups", "requirements", "eligibleEvidences", "title"],
                     "This field is required.",
@@ -2283,7 +2316,7 @@ class TenderCriteriaRulesMixin(BaseState):
                 )
             related_document = evidence.get("relatedDocument")
             if not related_document:
-                if self.criterion_evidence_document_required and evidence.get("type") == "document":
+                if law_4888 and evidence.get("type") == "document":
                     self.raise_evidence_error(error_path, "This field is required.", requirement)
                 continue
             document = documents.get(related_document["id"])
@@ -2394,6 +2427,26 @@ class TenderCriteriaRulesMixin(BaseState):
             if value != "item":
                 self.raise_criteria_error(
                     ["criteria", "relatesTo"], [f"{classification['id']} criteria relatesTo should be `item`"]
+                )
+
+    def validate_criterion_standards_fields(self, tender: dict, criterion: dict) -> None:
+        if not is_law_4888_tender(tender):
+            return
+        classification_id = (criterion.get("classification") or {}).get("id")
+        if not classification_id:
+            return
+        fields = CRITERION_STANDARDS_FIELDS.get(classification_id)
+        standards_criterion = LAW_4888_CRITERIA.get(classification_id)
+        if not fields or not standards_criterion:
+            return
+        for field in fields:
+            standards_value = standards_criterion.get(field)
+            if not standards_value:
+                continue
+            if criterion.get(field) != standards_value:
+                self.raise_criteria_error(
+                    ["criteria", field],
+                    [f"{classification_id} criteria {field} should be `{standards_value}`"],
                 )
 
     def validate_criterion_related_item(self, tender: dict, criterion: dict) -> None:
@@ -2940,6 +2993,7 @@ class BaseTenderDetailsMixin(
         self.validate_change_item_profile_or_category(after, before, force_validate=True)
         self.validate_notice_doc_required(after)
         self.validate_required_criteria(before, after)
+        self.validate_criteria_requirement_groups(after)
         self.validate_criteria_requirement_from_market(after.get("criteria", []))
 
     def after_activation(self, tender, check_status=True):
