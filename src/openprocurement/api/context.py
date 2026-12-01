@@ -10,44 +10,41 @@ from openprocurement.api.constants import TZ
 thread_context = threading.local()
 
 
-def get_request() -> Request:
+def get_request() -> Request | None:
     return getattr(thread_context, "request", None)
 
 
-def set_request(request):
+def set_request(request: Request | None) -> None:
     thread_context.request = request
 
 
-def get_json_data() -> list | dict:
-    bid = thread_context.request.validated.get("json_data")
-    return bid
+def get_json_data() -> list | dict | None:
+    """the request json data (request.validated["json_data"]), inside a request only"""
+    return thread_context.request.validated.get("json_data")
 
 
-def get_data() -> list | dict:
-    bid = thread_context.request.validated.get("data")
-    return bid
+def get_data() -> list | dict | None:
+    """the request validated data (request.validated["data"]), inside a request only"""
+    return thread_context.request.validated.get("data")
 
 
 def get_local_cache() -> dict:
-    if not hasattr(thread_context.request, "cache"):
-        thread_context.request.cache = {}
-    return thread_context.request.cache
+    """a cache that lives as long as the request, inside a request only"""
+    request = thread_context.request
+    if getattr(request, "cache", None) is None:
+        request.cache = {}
+    return request.cache
 
 
-def set_request_now(now=None):
-    """
-    request time
-    we set it once at the request begging and use everywhere
-    """
+def set_request_now(now: datetime | None = None) -> None:
+    """the request time: it's set once at the beginning of the request and used everywhere"""
     thread_context.now = now or datetime.now(TZ)
 
 
-def set_request_time_offset(time_offset: timedelta | None):
+def set_request_time_offset(time_offset: timedelta | None) -> None:
     """
-    sandbox: virtual clock of the object the request works with (time_offset=<seconds> in procurementMethodDetails)
+    sandbox: the virtual clock of the object the request works with (time_offset=<seconds> in its details)
     get_request_now() returns the real request time shifted by it.
-    It's stored on the request (not in thread_context) because cornice inits a resource twice
-    and set_request_now() is called on every init, after the object is loaded.
     """
     request = get_request()
     if request is not None:
@@ -67,15 +64,17 @@ def get_request_real_now() -> datetime:
 
 
 def get_request_now() -> datetime:
+    """the request time, shifted by the sandbox time_offset"""
+    now = get_request_real_now()
     time_offset = get_request_time_offset()
     if time_offset:
-        return thread_context.now + time_offset
-    return thread_context.now
+        return now + time_offset
+    return now
 
 
 def get_db_session() -> ClientSession | None:
     return getattr(thread_context, "db_session", None)
 
 
-def set_db_session(db_session: ClientSession | None):
+def set_db_session(db_session: ClientSession | None) -> None:
     thread_context.db_session = db_session
