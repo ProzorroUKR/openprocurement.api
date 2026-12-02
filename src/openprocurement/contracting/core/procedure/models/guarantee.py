@@ -55,7 +55,7 @@ class GuarantorGuarantee(BaseGuarantee):
 
 
 class DepositGuarantee(BaseGuarantee):
-    iban: str = Field(min_length=15, max_length=33)
+    iban: str
 
 
 GUARANTEE_TYPE_CLASS_NAMES = {
