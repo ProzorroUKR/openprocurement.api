@@ -4417,6 +4417,15 @@ class TenderBelowThresholdResourceTest(BelowThresholdBaseTenderWebTest, MockWebT
                 {"data": {"contractTemplateName": None, "procuringEntity": self.initial_data["procuringEntity"]}},
             )
 
+        lot = deepcopy(test_lots[0])
+        lot["value"] = self.initial_data["value"]
+        response = self.app.post_json(f"/tenders/{self.tender_id}/lots?acc_token={self.tender_token}", {"data": lot})
+        lot_id = response.json["data"]["id"]
+        items = deepcopy(self.app.get(f"/tenders/{self.tender_id}").json["data"]["items"])
+        for item in items:
+            item["relatedLot"] = lot_id
+        self.app.patch_json(f"/tenders/{self.tender_id}?acc_token={self.tender_token}", {"data": {"items": items}})
+
         self.set_status("active.pre-qualification")
 
         with open(

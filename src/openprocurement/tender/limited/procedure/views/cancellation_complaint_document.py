@@ -29,3 +29,14 @@ class NegotiationCancellationComplaintDocumentResource(CancellationComplaintDocu
 )
 class NegotiationQuickCancellationComplaintDocumentResource(CancellationComplaintDocumentResource):
     state_class = NegotiationCancellationComplaintDocumentState
+
+
+@resource(
+    name="negotiatedWithoutPriorNotice:Tender Cancellation Complaint Documents",
+    collection_path="/tenders/{tender_id}/cancellations/{cancellation_id}/complaints/{complaint_id}/documents",
+    path="/tenders/{tender_id}/cancellations/{cancellation_id}/complaints/{complaint_id}/documents/{document_id}",
+    procurementMethodType=ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
+    description="Tender negotiatedWithoutPriorNotice cancellation complaint documents",
+)
+class NegotiatedWithoutPriorNoticeCancellationComplaintDocumentResource(CancellationComplaintDocumentResource):
+    pass

@@ -18,6 +18,8 @@ competitiveDialogueUA.stage2,true,true
 esco,true,true
 negotiation,true,true
 negotiation.quick,true,true
+negotiatedWithoutPriorNotice.accelerated,false,false
+negotiatedWithoutPriorNotice.standard,false,false
 priceQuotation,true,true
 reporting,true,true
 simple.defense,true,true

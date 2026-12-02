@@ -25,3 +25,13 @@ class NegotiationChronographResource(TenderChronographResource):
 )
 class NegotiationQuickChronographResource(TenderChronographResource):
     state_class = NegotiationTenderState
+
+
+@resource(
+    name="negotiatedWithoutPriorNotice:Tender Chronograph",
+    path="/tenders/{tender_id}/chronograph",
+    procurementMethodType=ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
+    description="Tender chronograph",
+)
+class NegotiatedWithoutPriorNoticeChronographResource(TenderChronographResource):
+    pass

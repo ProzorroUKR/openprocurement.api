@@ -26,3 +26,14 @@ class NegotiationAwardComplaintAppealResource(BaseAwardComplaintAppealResource):
 )
 class NegotiationQuickAwardComplaintAppealResource(BaseAwardComplaintAppealResource):
     pass
+
+
+@resource(
+    name="negotiatedWithoutPriorNotice:Tender Award Complaint Appeals",
+    collection_path="/tenders/{tender_id}/awards/{award_id}/complaints/{complaint_id}/appeals",
+    path="/tenders/{tender_id}/awards/{award_id}/complaints/{complaint_id}/appeals/{appeal_id}",
+    procurementMethodType=ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
+    description="Tender award complaint appeals",
+)
+class NegotiatedWithoutPriorNoticeAwardComplaintAppealResource(BaseAwardComplaintAppealResource):
+    pass

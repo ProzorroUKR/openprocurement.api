@@ -6,6 +6,7 @@ from openprocurement.tender.limited.procedure.serializers.tender import (
     LimitedTenderBaseSerializer,
 )
 from openprocurement.tender.limited.procedure.state.tender_details import (
+    NegotiatedWithoutPriorNoticeTenderDetailsState,
     NegotiationQuickTenderDetailsState,
     NegotiationTenderDetailsState,
     ReportingTenderDetailsState,
@@ -49,3 +50,15 @@ class NegotiationTenderResource(TendersResource):
 class NegotiationQuickTenderResource(TendersResource):
     state_class = NegotiationQuickTenderDetailsState
     serializer_class = LimitedTenderBaseSerializer
+
+
+@resource(
+    name="negotiatedWithoutPriorNotice:Tenders",
+    collection_path="/tenders",
+    path="/tenders/{tender_id}",
+    procurementMethodType=ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
+    description="negotiatedWithoutPriorNotice tenders",
+    accept="application/json",
+)
+class NegotiatedWithoutPriorNoticeTenderResource(TendersResource):
+    state_class = NegotiatedWithoutPriorNoticeTenderDetailsState

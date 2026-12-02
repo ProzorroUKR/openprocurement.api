@@ -26,3 +26,14 @@ class NegotiationCancellationComplaintPostResource(BaseCancellationComplaintPost
 )
 class NegotiationQuickCancellationComplaintPostResource(BaseCancellationComplaintPostResource):
     pass
+
+
+@resource(
+    name="negotiatedWithoutPriorNotice:Tender Cancellation Complaint Posts",
+    collection_path="/tenders/{tender_id}/cancellations/{cancellation_id}/complaints/{complaint_id}/posts",
+    path="/tenders/{tender_id}/cancellations/{cancellation_id}/complaints/{complaint_id}/posts/{post_id}",
+    procurementMethodType=ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
+    description="Tender cancellation complaint posts",
+)
+class NegotiatedWithoutPriorNoticeCancellationComplaintPostResource(BaseCancellationComplaintPostResource):
+    pass

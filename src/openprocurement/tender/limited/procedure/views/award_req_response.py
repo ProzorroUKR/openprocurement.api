@@ -5,6 +5,7 @@ from openprocurement.tender.core.procedure.views.award_req_response import (
     AwardReqResponseResource as BaseAwardReqResponseResource,
 )
 from openprocurement.tender.limited.procedure.state.award_req_response import (
+    NegotiatedWithoutPriorNoticeAwardReqResponseState,
     NegotiationAwardReqResponseState,
     NegotiationQuickAwardReqResponseState,
     ReportingAwardReqResponseState,
@@ -42,3 +43,14 @@ class NegotiationAwardReqResponseResource(BaseAwardReqResponseResource):
 )
 class NegotiationQuickAwardReqResponseResource(BaseAwardReqResponseResource):
     state_class = NegotiationQuickAwardReqResponseState
+
+
+@resource(
+    name=f"{ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE}:Award Requirement Response",
+    collection_path="/tenders/{tender_id}/awards/{award_id}/requirement_responses",
+    path="/tenders/{tender_id}/awards/{award_id}/requirement_responses/{requirement_response_id}",
+    procurementMethodType=f"{ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE}",
+    description="Tender award requirement responses",
+)
+class NegotiatedWithoutPriorNoticeAwardReqResponseResource(BaseAwardReqResponseResource):
+    state_class = NegotiatedWithoutPriorNoticeAwardReqResponseState

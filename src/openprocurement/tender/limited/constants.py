@@ -7,6 +7,7 @@ LimitedProcurementMethodType = Literal[  # type: ignore[valid-type]
     ProcurementMethodType.REPORTING,
     ProcurementMethodType.NEGOTIATION,
     ProcurementMethodType.NEGOTIATION_QUICK,
+    ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
 ]
 
 

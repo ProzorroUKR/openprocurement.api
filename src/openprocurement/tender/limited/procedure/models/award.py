@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import Field
 
 from openprocurement.api.procedure.context import get_tender
@@ -47,3 +49,30 @@ class ReportingPatchAward(LimitedPatchAward):
 class ReportingAward(LimitedAward):
     suppliers: list[ContactLessSupplier] = Field(min_length=1, max_length=1)
     value: Value
+
+
+class NegotiatedWithoutPriorNoticeAwardValue(Value):
+    valueAddedTaxIncluded: bool = Field(default_factory=lambda: get_tender()["value"]["valueAddedTaxIncluded"])
+    currency: str = Field(default_factory=lambda: get_tender()["value"]["currency"], min_length=3, max_length=3)
+
+
+class NegotiatedWithoutPriorNoticePostAward(PostAward):
+    bid_id: MD5 | None = None
+    qualified: bool | None = None
+    eligible: bool | None = None
+    value: NegotiatedWithoutPriorNoticeAwardValue
+    weightedValue: NegotiatedWithoutPriorNoticeAwardValue | None = None
+
+
+class NegotiatedWithoutPriorNoticePatchAward(PatchAward):
+    status: Literal["pending", "active", "considered", "cancelled"] | None = None
+    suppliers: list[Supplier] | None = Field(None, min_length=1, max_length=1)
+    value: NegotiatedWithoutPriorNoticeAwardValue | None = None
+    lotID: MD5 | None = None
+
+
+class NegotiatedWithoutPriorNoticeAward(Award):
+    status: Literal["pending", "active", "considered", "cancelled"]
+    bid_id: MD5 | None = None
+    value: NegotiatedWithoutPriorNoticeAwardValue
+    weightedValue: NegotiatedWithoutPriorNoticeAwardValue | None = None

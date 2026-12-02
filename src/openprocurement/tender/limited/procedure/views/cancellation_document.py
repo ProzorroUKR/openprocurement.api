@@ -37,3 +37,14 @@ class NegotiationCancellationDocumentResource(CancellationDocumentResource):
 )
 class NegotiationQuickCancellationDocumentResource(CancellationDocumentResource):
     pass
+
+
+@resource(
+    name="negotiatedWithoutPriorNotice:Tender Cancellation Documents",
+    collection_path="/tenders/{tender_id}/cancellations/{cancellation_id}/documents",
+    path="/tenders/{tender_id}/cancellations/{cancellation_id}/documents/{document_id}",
+    procurementMethodType=ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
+    description="Tender cancellation documents",
+)
+class NegotiatedWithoutPriorNoticeCancellationDocumentResource(CancellationDocumentResource):
+    pass

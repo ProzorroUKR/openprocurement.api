@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openprocurement.api 0.10\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 13:32+0300\n"
+"POT-Creation-Date: 2026-11-11 12:13+0200\n"
 "PO-Revision-Date: 2021-10-26 13:16+0300\n"
 "Last-Translator: Zoriana Zaiats <sorenabell@quintagroup.com>\n"
 "Language: en\n"
@@ -161,6 +161,12 @@ msgstr ""
 msgid "ідентифікатор процедури швидких переговорів"
 msgstr "negotiation.quick procedure indentifier"
 
+msgid "`negotiatedWithoutPriorNotice`"
+msgstr ""
+
+msgid "ідентифікатор переговорної процедури без попередньої публікації за Законом № 4888-IX (стандартну чи скорочену процедуру визначає поле `procedure.accelerated`)"
+msgstr "negotiated procedure without prior publication under the Law No. 4888-IX identifier (the standard or accelerated procedure is set by the `procedure.accelerated` field)"
+
 msgid "`esco`"
 msgstr ""
 
@@ -229,6 +235,21 @@ msgstr ""
 
 msgid "відкриті торги вище європейських порогів (EU: оголошення додатково англійською мовою, з попередньою кваліфікацією)"
 msgstr "open tendering above the EU thresholds (EU: the announcement in English as well, with prequalification)"
+
+msgid "Поля об'єкта для `negotiatedWithoutPriorNotice` (об'єкт обов'язковий, інші поля не допускаються):"
+msgstr "The object fields for `negotiatedWithoutPriorNotice` (the object is required, other fields are not allowed):"
+
+msgid "accelerated"
+msgstr ""
+
+msgid "Вид переговорної процедури без попередньої публікації за Законом № 4888-IX. Визначає значення конфігурації `awardComplainDuration` та дозволені підстави `causeDetails`."
+msgstr "The kind of the negotiated procedure without prior publication under Law No. 4888-IX. Defines the `awardComplainDuration` config value and the allowed `causeDetails` grounds."
+
+msgid "стандартна переговорна процедура (`awardComplainDuration` = 10)"
+msgstr "standard negotiated procedure (`awardComplainDuration` = 10)"
+
+msgid "скорочена переговорна процедура (`awardComplainDuration` = 5)"
+msgstr "accelerated negotiated procedure (`awardComplainDuration` = 5)"
 
 msgid "awardCriteria"
 msgstr ""

@@ -320,6 +320,11 @@ LegislationItem
 :version:
     рядок
 
+:scheme:
+    рядок
+
+    Схема нормативно-правового акту (використовується в :ref:`CauseDetails`), наприклад `LAW4888`.
+
 :identifier:
     :ref:`Identifier`
 
@@ -424,6 +429,7 @@ CauseDetails
         * `reporting <https://github.com/ProzorroUKR/standards/blob/master/codelists/tender/tender_cause_details/reporting.json>`_
         * `negotiation <https://github.com/ProzorroUKR/standards/blob/master/codelists/tender/tender_cause_details/negotiation.json>`_
         * `negotiation.quick <https://github.com/ProzorroUKR/standards/blob/master/codelists/tender/tender_cause_details/negotiation.quick.json>`_
+        * `negotiatedWithoutPriorNotice <https://github.com/ProzorroUKR/standards/blob/master/codelists/tender/tender_cause_details/negotiatedWithoutPriorNotice.json>`_
 
 :scheme:
     рядок
@@ -432,17 +438,27 @@ CauseDetails
 
     * `LAW922`
     * `DECREE1178`
+    * `LAW4888`
 
 :title:
     рядок, багатомовний
 
     Юридичне обгрунтування використання звітів, \”звичайної\” переговорної процедури або переговорної процедури за нагальною потребою. Автоматично заповнюється на ЦБД значенням з довідника.
 
+    Для `negotiatedWithoutPriorNotice` - стислий опис підстави, обов'язковий, зберігається як передано.
+
 
 :description:
     рядок, багатомовний
 
     Обгрунтування використання звітів, \”звичайної\” переговорної процедури або переговорної процедури за нагальною потребою.
+
+    Не використовується для `negotiatedWithoutPriorNotice`.
+
+:legislation:
+    Список об'єктів :ref:`LegislationItem`.
+
+    Нормативно-правова частина підстави. Тільки для `negotiatedWithoutPriorNotice`, автоматично заповнюється на ЦБД значенням з довідника.
 
 .. index:: Guarantee, GuarantorGuarantee
 .. _GuarantorGuarantee:

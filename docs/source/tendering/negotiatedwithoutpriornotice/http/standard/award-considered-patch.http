@@ -1,0 +1,26 @@
+PATCH /api/2.5/tenders/c144cefcc0144a2894390cedad2f8d7f/awards/df679140e4c943efb89d5592f8d93180?acc_token=c96a213879cb4629ab9d93ad395fabf8 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "status": "cancelled"
+  }
+}
+
+
+HTTP/1.0 403 Forbidden
+Content-Type: application/json
+
+{
+  "status": "error",
+  "errors": [
+    {
+      "location": "body",
+      "name": "data",
+      "description": "Can't update award in current (considered) status"
+    }
+  ]
+}
+

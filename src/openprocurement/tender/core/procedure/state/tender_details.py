@@ -169,8 +169,12 @@ class TenderConfigMixin(ConfigMixin):
     # is validated on top of the procedure schema
     extra_config_schema_name: str | None = None
 
-    def validate_extra_config(self, data):
-        config_schema = TENDER_EXTRA_CONFIG_JSONSCHEMAS[self.extra_config_schema_name]
+    def get_extra_config_schema_name(self, data) -> str | None:
+        """the procedures with a variant set by the tender data (not by the state class) choose the schema here"""
+        return self.extra_config_schema_name
+
+    def validate_extra_config(self, data, extra_config_schema_name):
+        config_schema = TENDER_EXTRA_CONFIG_JSONSCHEMAS[extra_config_schema_name]
         config_schema = deepcopy(config_schema)
         config_schema.pop("required", None)
         self.validate_config_schema(data, config_schema)
@@ -197,8 +201,8 @@ class TenderConfigMixin(ConfigMixin):
 
         # validate config with schema
         super().validate_config(data)
-        if self.extra_config_schema_name:
-            self.validate_extra_config(data)
+        if extra_config_schema_name := self.get_extra_config_schema_name(data):
+            self.validate_extra_config(data, extra_config_schema_name)
 
     def on_post(self, data):
         self.validate_config(data)
@@ -1269,6 +1273,9 @@ class TenderItemsRulesMixin(BaseState):
     items_classification_prefix_change_check = True
     # competitiveDialogue stage 2: item profile/category are not checked on post
     item_profile_category_check_on_post = True
+    # negotiatedWithoutPriorNotice: an item product requires a category,
+    # and the item classification must be in the category CPV group
+    items_product_category_check = False
 
     def validate_items_zero_quantity(self, before, after):
         if not self.items_zero_quantity_check:
@@ -1358,11 +1365,10 @@ class TenderItemsRulesMixin(BaseState):
         return result
 
     def validate_related_lot_in_items(self, after):
-        if (
-            tender_created_after(RELATED_LOT_REQUIRED_FROM)
-            or after.get("procurementMethodType")
-            in [ProcurementMethodType.ABOVE_THRESHOLD, ProcurementMethodType.COMPETITIVE_ORDERING]
-        ) and after["status"] != "draft":
+        if tender_created_after(RELATED_LOT_REQUIRED_FROM) or after.get("procurementMethodType") in [
+            ProcurementMethodType.ABOVE_THRESHOLD,
+            ProcurementMethodType.COMPETITIVE_ORDERING,
+        ]:
             for item in after.get("items") or []:
                 if not item.get("relatedLot"):
                     raise_operation_error(
@@ -1376,19 +1382,20 @@ class TenderItemsRulesMixin(BaseState):
     def validate_change_item_profile_or_category(self, after: dict, before: dict, force_validate: bool = False) -> None:
         if not self.item_profile_category_check_on_post and self.request.method == "POST":
             return
-        after_cp = {}
-        for item in after.get("items", []):
-            after_cp[item["id"]] = {
-                "profile": item.get("profile"),
-                "category": item.get("category"),
+
+        def get_items_market_objects(data: dict) -> dict:
+            return {
+                item["id"]: {
+                    "profile": item.get("profile"),
+                    "category": item.get("category"),
+                    "product": item.get("product"),
+                    "classification": item.get("classification", {}),
+                }
+                for item in data.get("items", [])
             }
 
-        before_cp = {}
-        for item in before.get("items", []):
-            before_cp[item["id"]] = {
-                "profile": item.get("profile"),
-                "category": item.get("category"),
-            }
+        after_cp = get_items_market_objects(after)
+        before_cp = get_items_market_objects(before)
 
         request = get_request()
 
@@ -1396,10 +1403,32 @@ class TenderItemsRulesMixin(BaseState):
             before_values = before_cp.get(k, {})
             is_profile_changed = before_values.get("profile") != after_values.get("profile")
             is_category_changed = before_values.get("category") != after_values.get("category")
+            is_product_or_classification_changed = self.items_product_category_check and (
+                before_values.get("product") != after_values["product"]
+                or before_values.get("classification") != after_values["classification"]
+            )
 
-            if is_profile_changed or is_category_changed or force_validate:
-                if (category_id := after_values.get("category")) is not None:
-                    get_tender_category(request, category_id, ("active",))
+            if is_profile_changed or is_category_changed or is_product_or_classification_changed or force_validate:
+                category_id = after_values.get("category")
+
+                if self.items_product_category_check and after_values["product"] and not category_id:
+                    raise_operation_error(
+                        request,
+                        [{"category": ["This field is required."]}],
+                        status=422,
+                        name="items",
+                    )
+
+                if category_id is not None:
+                    category = get_tender_category(request, category_id, ("active",))
+
+                    if self.items_product_category_check:
+                        validate_items_classifications_prefixes(
+                            [after_values["classification"]],
+                            root_classification=category.get("classification", {}),
+                            root_name="category",
+                            default_prefix_length=CPV_GROUP_PREFIX_LENGTH,
+                        )
 
                 if (profile_id := after_values.get("profile")) is not None:
                     profile = get_tender_profile(request, profile_id, ("active",))
@@ -1434,7 +1463,7 @@ class TenderItemsRulesMixin(BaseState):
 
     def validate_items_required(self, tender):
         """a draft tender may be created without items, they are required to leave the draft status"""
-        if tender.get("status") != "draft" and not tender.get("items"):
+        if not tender.get("items"):
             raise_operation_error(self.request, ["This field is required."], status=422, name="items")
 
     def validate_items_related_lot(self, tender):
@@ -2747,7 +2776,7 @@ class BaseTenderDetailsMixin(
         validate_funders_match_plan_programs(request, tender, plans)
 
     def on_post(self, tender):
-        self.validate_items_required(tender)
+        self.after_activation(tender)
         if self.items_related_lot_check:
             self.validate_items_related_lot(tender)
         self.validate_contract_template_name_allowed(tender)
@@ -2805,7 +2834,7 @@ class BaseTenderDetailsMixin(
             doc["author"] = "tender_owner"
 
     def on_patch(self, before, after):
-        self.validate_items_required(after)
+        self.after_activation(after)
         if self.items_related_lot_check:
             self.validate_items_related_lot(after)
         if self.items_classification_prefix_change_check:
@@ -2868,25 +2897,13 @@ class BaseTenderDetailsMixin(
         if after["status"] in ("draft", "draft.stage2", "active.enquiries", "active.tendering"):
             self.initialize_enquiry_period(after)
 
-        if self.related_lot_in_items_check:
-            self.validate_related_lot_in_items(after)
-
-        if after["status"] not in ("draft", "draft.stage2"):
-            if before["status"] in ("draft", "draft.stage2"):  # validations on activation
-                if tender_created_after(MINIMAL_STEP_TENDERS_WITH_LOTS_VALIDATION_FROM):
-                    self.validate_minimal_step(after, before=before)
-                self.validate_pre_selection_agreement_on_activation(after)
-                self.validate_profiles_agreement_id(after)
-                self.validate_change_item_profile_or_category(after, before, force_validate=True)
-                self.validate_notice_doc_required(after)
-                self.validate_required_criteria(before, after)
-                self.validate_criteria_requirement_from_market(after.get("criteria", []))
-            else:
-                for field in ("minimalStep", "minimalStepPercentage", "yearlyPaymentsPercentageRange"):
-                    if after.get(field) != before.get(field):
-                        self.validate_minimal_step(after, before=before)
-        else:
+        self.on_activation(before, after)
+        if after["status"] in ("draft", "draft.stage2"):
             self.validate_change_item_profile_or_category(after, before)
+        elif before["status"] not in ("draft", "draft.stage2"):
+            for field in ("minimalStep", "minimalStepPercentage", "yearlyPaymentsPercentageRange"):
+                if after.get(field) != before.get(field):
+                    self.validate_minimal_step(after, before=before)
 
         # update qualification period if required
         tender_period_end_date_after = after.get("tenderPeriod", {}).get("endDate")
@@ -2905,6 +2922,33 @@ class BaseTenderDetailsMixin(
         if self.notice_publication_date_on_activation and after["status"] != "draft" and before["status"] == "draft":
             # even without document `notice` it is required to set `noticePublicationDate` for RFP (CS-19667)
             after["noticePublicationDate"] = get_request_now().isoformat()
+
+    def on_activation(self, before, after, check_status=True):
+        """
+        validations of the tender leaving the draft status
+        """
+        if check_status and (
+            before["status"] not in ("draft", "draft.stage2") or after["status"] in ("draft", "draft.stage2")
+        ):
+            return
+        if tender_created_after(MINIMAL_STEP_TENDERS_WITH_LOTS_VALIDATION_FROM):
+            self.validate_minimal_step(after, before=before)
+        self.validate_pre_selection_agreement_on_activation(after)
+        self.validate_profiles_agreement_id(after)
+        self.validate_change_item_profile_or_category(after, before, force_validate=True)
+        self.validate_notice_doc_required(after)
+        self.validate_required_criteria(before, after)
+        self.validate_criteria_requirement_from_market(after.get("criteria", []))
+
+    def after_activation(self, tender, check_status=True):
+        """
+        validations of the tender that has left the draft status
+        """
+        if check_status and tender["status"] == "draft":
+            return
+        self.validate_items_required(tender)
+        if self.related_lot_in_items_check:
+            self.validate_related_lot_in_items(tender)
 
     def always(self, data):
         self.validate_econtract_fields(data)

@@ -6,6 +6,7 @@ from openprocurement.tender.core.procedure.views.award_complaint import (
     AwardComplaintWriteResource,
 )
 from openprocurement.tender.limited.procedure.state.award_complaint import (
+    NegotiatedWithoutPriorNoticeAwardComplaintState,
     NegotiationAwardComplaintState,
 )
 
@@ -58,3 +59,28 @@ class NegotiationQuickAwardClaimAndComplaintGetResource(AwardComplaintGetResourc
 )
 class NegotiationQuickAwardComplaintWriteResource(AwardComplaintWriteResource):
     state_class = NegotiationAwardComplaintState
+
+
+@resource(
+    name="negotiatedWithoutPriorNotice:Tender Award Complaints Get",
+    collection_path="/tenders/{tender_id}/awards/{award_id}/complaints",
+    path="/tenders/{tender_id}/awards/{award_id}/complaints/{complaint_id}",
+    procurementMethodType=ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
+    request_method=["GET"],
+    description="Tender negotiatedWithoutPriorNotice award complaints get",
+)
+class NegotiatedWithoutPriorNoticeAwardClaimAndComplaintGetResource(AwardComplaintGetResource):
+    pass
+
+
+@resource(
+    name="negotiatedWithoutPriorNotice:Tender Award Complaints",
+    collection_path="/tenders/{tender_id}/awards/{award_id}/complaints",
+    path="/tenders/{tender_id}/awards/{award_id}/complaints/{complaint_id}",
+    procurementMethodType=ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
+    request_method=["POST", "PATCH"],
+    complaintType="complaint",
+    description="Tender negotiatedWithoutPriorNotice award complaints",
+)
+class NegotiatedWithoutPriorNoticeAwardComplaintWriteResource(AwardComplaintWriteResource):
+    state_class = NegotiatedWithoutPriorNoticeAwardComplaintState

@@ -224,6 +224,7 @@ def validate_list_uniq_factory(*item_attrs, **_kwargs) -> Callable:
                 res = [tuple(_get_attr(x, a) for a in item_attrs) for x in res]
             if len(res) > len(set(res)):
                 raise ValidationError(err_msg)
+        return values
 
     return _validate_uniq
 

@@ -20,6 +20,7 @@ Tendering API для операцій з закупівлею
    competitivedialogue/index
    esco/index
    limited/index
+   negotiatedwithoutpriornotice/index
    defense/index
    simpledefense/index
    cfaua/index

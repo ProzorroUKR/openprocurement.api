@@ -1,0 +1,36 @@
+POST /api/2.5/tenders/48770c6b7838452f99dec19b46295b6e/cancellations/ec226d3bddd64390ac0bb5717ba0fad0/documents?acc_token=8da40efc2f2b4ac7bd46a4ccaaf06285 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "title": "sign.p7s",
+    "documentType": "cancellationReport",
+    "url": "http://public-docs-sandbox.prozorro.gov.ua/get/30b8b8ff49b34a05a76d09937f81c4c6?Signature=OBU8SUyVHr8l3PuQgqHNcPBzBK8DKfRkjcuv6rgoNm918eyOGBt8qc7Fo3dw%2BB6zSLwEad%2BHcVmqQYdKntzyCw%3D%3D&KeyID=a8968c46",
+    "hash": "md5:00000000000000000000000000000000",
+    "format": "application/pkcs7-signature"
+  }
+}
+
+
+HTTP/1.0 201 Created
+Content-Type: application/json
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/48770c6b7838452f99dec19b46295b6e/cancellations/ec226d3bddd64390ac0bb5717ba0fad0/documents/247a9f7cae694d768d18b42d85a4f96e
+
+{
+  "data": {
+    "confidentiality": "public",
+    "documentType": "cancellationReport",
+    "title": "sign.p7s",
+    "format": "application/pkcs7-signature",
+    "language": "uk",
+    "hash": "md5:00000000000000000000000000000000",
+    "url": "http://public-docs-sandbox.prozorro.gov.ua/get/30b8b8ff49b34a05a76d09937f81c4c6?Signature=PaHvHxJfXaX2P0xoIcULPLHPtvK2NTgKuxmSaUWqzM6sIcri3ODkeNkB9aiiVCfk8a27H8cq5baJubKyCVDeDQ%3D%3D&KeyID=a8968c46",
+    "documentOf": "tender",
+    "id": "247a9f7cae694d768d18b42d85a4f96e",
+    "datePublished": "2027-01-01T00:00:00+02:00",
+    "dateModified": "2027-01-01T00:00:00+02:00"
+  }
+}
+

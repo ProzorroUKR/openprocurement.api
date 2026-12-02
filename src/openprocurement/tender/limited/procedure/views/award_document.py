@@ -4,7 +4,10 @@ from openprocurement.api.constants import ProcurementMethodType
 from openprocurement.tender.core.procedure.views.award_document import (
     BaseAwardDocumentResource,
 )
-from openprocurement.tender.limited.procedure.state.award_document import LimitedAwardDocumentState
+from openprocurement.tender.limited.procedure.state.award_document import (
+    LimitedAwardDocumentState,
+    NegotiatedWithoutPriorNoticeAwardDocumentState,
+)
 
 
 @resource(
@@ -38,3 +41,14 @@ class NegotiationAwardDocumentResource(ReportingAwardDocumentResource):
 )
 class NegotiationQuickAwardDocumentResource(ReportingAwardDocumentResource):
     pass
+
+
+@resource(
+    name="negotiatedWithoutPriorNotice:Tender Award Documents",
+    collection_path="/tenders/{tender_id}/awards/{award_id}/documents",
+    path="/tenders/{tender_id}/awards/{award_id}/documents/{document_id}",
+    procurementMethodType=ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
+    description="Tender award documents",
+)
+class NegotiatedWithoutPriorNoticeAwardDocumentResource(BaseAwardDocumentResource):
+    state_class = NegotiatedWithoutPriorNoticeAwardDocumentState

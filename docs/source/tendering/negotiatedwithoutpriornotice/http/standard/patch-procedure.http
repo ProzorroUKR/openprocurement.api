@@ -1,0 +1,28 @@
+PATCH /api/2.5/tenders/c144cefcc0144a2894390cedad2f8d7f?acc_token=c96a213879cb4629ab9d93ad395fabf8 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "procedure": {
+      "accelerated": true
+    }
+  }
+}
+
+
+HTTP/1.0 422 Unprocessable Entity
+Content-Type: application/json
+
+{
+  "status": "error",
+  "errors": [
+    {
+      "location": "body",
+      "name": "procedure",
+      "description": "Rogue field"
+    }
+  ]
+}
+

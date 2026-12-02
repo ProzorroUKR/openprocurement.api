@@ -1,0 +1,34 @@
+POST /api/2.5/tenders/48770c6b7838452f99dec19b46295b6e/cancellations/ec226d3bddd64390ac0bb5717ba0fad0/documents?acc_token=8da40efc2f2b4ac7bd46a4ccaaf06285 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "title": "Notice.pdf",
+    "url": "http://public-docs-sandbox.prozorro.gov.ua/get/6e2ebc1d50c543eeb845e30e66d0e70c?Signature=q%2Fnbmy0p%2Bt%2FtcV%2BEpNN8TCA2S2VTbflTkUpyMHwcQZW2lfHpXOcYbN6Q2oao6vzrByDvts%2FA29RRxHV5JeNGCg%3D%3D&KeyID=a8968c46",
+    "hash": "md5:00000000000000000000000000000000",
+    "format": "application/pdf"
+  }
+}
+
+
+HTTP/1.0 201 Created
+Content-Type: application/json
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/48770c6b7838452f99dec19b46295b6e/cancellations/ec226d3bddd64390ac0bb5717ba0fad0/documents/2c94e829177d4d4a8c2c278df5499dae
+
+{
+  "data": {
+    "confidentiality": "public",
+    "title": "Notice.pdf",
+    "format": "application/pdf",
+    "language": "uk",
+    "hash": "md5:00000000000000000000000000000000",
+    "url": "http://public-docs-sandbox.prozorro.gov.ua/get/6e2ebc1d50c543eeb845e30e66d0e70c?Signature=6s6s0CBlE8aYedHDTqjFBqEX2xo%2FrqmKruc9CVRpMgr4WPlPHRz%2BuwO0ZM6DJF1QfrHIa59Nn6ceTHqGS9cECQ%3D%3D&KeyID=a8968c46",
+    "documentOf": "tender",
+    "id": "2c94e829177d4d4a8c2c278df5499dae",
+    "datePublished": "2027-01-01T00:00:00+02:00",
+    "dateModified": "2027-01-01T00:00:00+02:00"
+  }
+}
+

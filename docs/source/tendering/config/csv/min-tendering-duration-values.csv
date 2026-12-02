@@ -18,6 +18,8 @@ competitiveDialogueUA.stage2,15,15,calendar
 esco,30,30,calendar
 negotiation,0,0,
 negotiation.quick,0,0,
+negotiatedWithoutPriorNotice.accelerated,0,0,
+negotiatedWithoutPriorNotice.standard,0,0,
 priceQuotation,2,2,working
 reporting,0,0,
 simple.defense,6,6,working

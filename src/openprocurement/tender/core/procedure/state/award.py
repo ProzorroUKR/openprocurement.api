@@ -85,6 +85,8 @@ class AwardStateMixin(AwardRequirementResponsesRulesMixin):
     award_complaint_period_on_unsuccessful: bool = True
     # openuadefense: tenders created in NEW_DEFENSE_COMPLAINTS_FROM..TO use the new complaints rules (complaintPeriod handling)
     award_new_defense_complaints_rules: bool = False
+    # negotiatedWithoutPriorNotice: pending -> considered, allowed after the tender is published
+    award_considered_status_allowed: bool = False
 
     def validate_award_post_request(self):
         if self.request.authenticated_role != "admins":
@@ -155,6 +157,9 @@ class AwardStateMixin(AwardRequirementResponsesRulesMixin):
                 validate_doc_type_required(award.get("documents", []), document_of="tender")
             self.award_status_up_from_pending_to_active(award, tender)
 
+        elif before == "pending" and after == "considered" and self.award_considered_status_allowed:
+            self.award_status_up_from_pending_to_considered(award, tender)
+
         elif before == "active" and after == "cancelled":
             self.award_status_up_from_active_to_cancelled(award, tender)
 
@@ -177,6 +182,13 @@ class AwardStateMixin(AwardRequirementResponsesRulesMixin):
         award["date"] = now
 
     # --- status transitions ---
+
+    def award_status_up_from_pending_to_considered(self, award, tender):
+        if tender["status"] != "active.awarded":
+            raise_operation_error(
+                self.request,
+                f"Can't update award status to {award['status']} in current ({tender['status']}) tender status",
+            )
 
     def award_status_up_from_pending_to_active(self, award, tender):
         if tender["config"]["hasAwardingOrder"] is False and not tender["config"].get("hasMultiSourcing"):
