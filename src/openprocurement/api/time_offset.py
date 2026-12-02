@@ -5,6 +5,7 @@ sandbox: the virtual clock of an object, "time_offset=<seconds>" in its details 
 The object lives (and stores its dates) in real time + time_offset; the derived objects
 (contracts of tenders; submissions, qualifications, agreements of frameworks) use the same clock.
 The root dateModified and next_check stay real: the API clients and the chronograph work in real time.
+A negative time_offset (set at the creation) starts the object in the past; the clock is moved only forward.
 """
 
 import re
@@ -13,11 +14,11 @@ from datetime import timedelta
 from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.context import get_db_session
 
-TIME_OFFSET_RE = re.compile(r"(?:^|[\s,])time_offset=(?P<time_offset>\d+)\b")
+TIME_OFFSET_RE = re.compile(r"(?:^|[\s,])time_offset=(?P<time_offset>-?\d+)\b")
 
 
 def get_details_time_offset(details) -> timedelta | None:
-    """None for no (or zero) time_offset"""
+    """None for no (or zero) time_offset, a negative one is in the past"""
     if details and isinstance(details, str):
         re_obj = TIME_OFFSET_RE.search(details)
         if re_obj:
