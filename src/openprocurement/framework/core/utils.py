@@ -1,3 +1,4 @@
+from datetime import timedelta
 from functools import wraps
 from logging import getLogger
 
@@ -5,16 +6,22 @@ from dateorro import calc_datetime
 
 from openprocurement.api.constants import WORKING_DAYS, AgreementType, FrameworkType
 from openprocurement.api.context import (
+    get_request,
     get_request_now,
     get_request_real_now,
     set_request_time_offset,
 )
 from openprocurement.api.procedure.context import get_framework
-from openprocurement.api.time_offset import get_details_time_offset
+from openprocurement.api.time_offset import (
+    TIME_OFFSET_MAX_ERROR,
+    get_details_time_offset,
+    is_time_offset_beyond_max,
+)
 from openprocurement.api.utils import (
     calculate_full_date,
     context_unpack,
     get_first_revision_date,
+    raise_operation_error,
 )
 from openprocurement.api.validation import validate_json_data
 from openprocurement.framework.cfaua.procedure.utils import convert_agreement_type
@@ -216,4 +223,14 @@ def set_framework_time_offset(framework):
     sandbox: the request works in the virtual clock of the framework (time_offset=<seconds> in frameworkDetails),
     the derived objects (submissions, qualifications, agreements) live in it as well
     """
-    set_request_time_offset(get_details_time_offset((framework or {}).get("frameworkDetails")))
+    set_request_time_offset(get_framework_time_offset(framework))
+
+
+def get_framework_time_offset(framework) -> timedelta | None:
+    return get_details_time_offset((framework or {}).get("frameworkDetails"))
+
+
+def validate_framework_time_offset(framework):
+    """the time_offset at the creation: at most 2 years ahead (TIME_OFFSET_MAX)"""
+    if is_time_offset_beyond_max(get_framework_time_offset(framework)):
+        raise_operation_error(get_request(), TIME_OFFSET_MAX_ERROR, status=422, name="frameworkDetails")

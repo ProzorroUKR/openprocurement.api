@@ -17,6 +17,18 @@ from openprocurement.api.context import get_db_session
 TIME_OFFSET_RE = re.compile(r"(?:^|[\s,])time_offset=(?P<time_offset>-?\d+)\b")
 
 
+# an object is created at most 2 years ahead
+TIME_OFFSET_MAX = timedelta(days=2 * 365)
+TIME_OFFSET_MAX_ERROR = (
+    f"time_offset can't be more than {int(TIME_OFFSET_MAX.total_seconds())} "
+    f"({TIME_OFFSET_MAX.days} days) at the creation"
+)
+
+
+def is_time_offset_beyond_max(time_offset: timedelta | None) -> bool:
+    return time_offset is not None and time_offset > TIME_OFFSET_MAX
+
+
 def get_details_time_offset(details) -> timedelta | None:
     """None for no (or zero) time_offset, a negative one is in the past"""
     if details and isinstance(details, str):

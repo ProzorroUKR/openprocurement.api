@@ -148,6 +148,7 @@ from openprocurement.tender.core.utils import (
     calculate_tender_full_date,
     get_criteria_rules,
     set_tender_time_offset,
+    validate_tender_time_offset,
 )
 from openprocurement.tender.limited.constants import LimitedProcurementMethodType
 
@@ -311,6 +312,7 @@ class TenderDetailsRequestMixin(TimeOffsetStateMixin):
     def validate_tender_post_request(self):
         json_data = validate_json_data(self.request)
         self.validate_tender_agreement_time_offset(json_data)
+        validate_tender_time_offset(json_data)
         # the tender is created in its virtual clock (sandbox time_offset), the input data is validated in it too
         set_tender_time_offset(json_data)
         self.validate_input_data(self.get_post_data_model())

@@ -2770,6 +2770,21 @@ def tender_time_offset(self):
     )
     self.assertEqual(response.status, "403 Forbidden")
 
+    # the tender is created at most 2 years ahead
+    data = deepcopy(self.initial_data)
+    data["procurementMethodDetails"] = "quick, accelerator=1440, time_offset=63072001"
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config}, status=422)
+    self.assertEqual(
+        response.json["errors"],
+        [
+            {
+                "location": "body",
+                "name": "procurementMethodDetails",
+                "description": "time_offset can't be more than 63072000 (730 days) at the creation",
+            }
+        ],
+    )
+
     # a negative time_offset starts the tender in the past: the input periods are validated in its clock
     time_offset = -timedelta(days=30)
     data = deepcopy(self.initial_data)
