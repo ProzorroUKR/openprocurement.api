@@ -218,7 +218,12 @@ class TestCalculateTenderBusinessDate(TestUtilsBase):
         self.assertIsNone(get_tender_time_offset({"procurementMethodDetails": "quick, accelerator=1440"}))
         self.assertIsNone(get_tender_time_offset({"procurementMethodDetails": "time_offset=0"}))
         self.assertIsNone(get_tender_time_offset({"procurementMethodDetails": "quick, my_time_offset=60"}))
-        self.assertIsNone(get_tender_time_offset({"procurementMethodDetails": "time_offset=-60"}))
+        # a negative offset: the tender lives in the past
+        self.assertEqual(
+            get_tender_time_offset({"procurementMethodDetails": "quick, time_offset=-60"}),
+            timedelta(seconds=-60),
+        )
+        self.assertIsNone(get_tender_time_offset({"procurementMethodDetails": "time_offset=--60"}))
         self.assertEqual(
             get_tender_time_offset({"procurementMethodDetails": "time_offset=86400"}),
             timedelta(days=1),

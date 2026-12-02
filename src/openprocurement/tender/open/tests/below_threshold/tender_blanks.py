@@ -2770,6 +2770,67 @@ def tender_time_offset(self):
     )
     self.assertEqual(response.status, "403 Forbidden")
 
+    # a negative time_offset starts the tender in the past: the input periods are validated in its clock
+    time_offset = -timedelta(days=30)
+    data = deepcopy(self.initial_data)
+    data["procurementMethodDetails"] = f"quick, accelerator=1440, time_offset={int(time_offset.total_seconds())}"
+    for period_name in ("enquiryPeriod", "tenderPeriod"):
+        for date_name in ("startDate", "endDate"):
+            if data[period_name].get(date_name):
+                data[period_name][date_name] = (parse_date(data[period_name][date_name]) + time_offset).isoformat()
+    real_now = get_now()
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
+    self.assertEqual(response.status, "201 Created")
+    tender = response.json["data"]
+    owner_token = response.json["access"]["token"]
+    self.assertGreaterEqual(parse_date(tender["date"]), real_now + time_offset)
+    self.assertLess(parse_date(tender["date"]), real_now)
+    self.assertLess(parse_date(tender["enquiryPeriod"]["endDate"]), real_now)
+    # the root dateModified stays real
+    self.assertGreaterEqual(parse_date(tender["dateModified"]), real_now)
+
+    self.tender_id = tender["id"]
+    self.add_contract_proforma_doc(tender["id"], owner_token)
+    self.add_sign_doc(tender["id"], owner_token)
+    response = self.app.patch_json(
+        f"/tenders/{tender['id']}?acc_token={owner_token}",
+        {"data": {"status": "active.enquiries"}},
+    )
+    self.assertEqual(response.json["data"]["status"], "active.enquiries")
+    tender = self.check_chronograph().json["data"]
+    # next_check is real: the events of the tender in the past come later
+    self.assertEqual(
+        parse_date(tender["next_check"]),
+        parse_date(tender["enquiryPeriod"]["endDate"]) - time_offset,
+    )
+
+    # the clock is moved forward from the past (to the real time too)
+    response = self.app.post_json(
+        f"/tenders/{tender['id']}/time_offset?acc_token={owner_token}",
+        {"data": {"time_offset": -86400}},
+    )
+    self.assertEqual(response.status, "200 OK")
+    self.assertEqual(response.json["data"]["time_offset"], -86400)
+    response = self.app.post_json(
+        f"/tenders/{tender['id']}/time_offset?acc_token={owner_token}",
+        {"data": {"time_offset": 0}},
+    )
+    self.assertEqual(response.status, "200 OK")
+    self.assertEqual(response.json["data"]["time_offset"], 0)
+    response = self.app.get(f"/tenders/{tender['id']}")
+    self.assertEqual(response.json["data"]["procurementMethodDetails"], "quick, accelerator=1440")
+
+    # but not back to the past
+    response = self.app.post_json(
+        f"/tenders/{tender['id']}/time_offset?acc_token={owner_token}",
+        {"data": {"time_offset": -60}},
+        status=422,
+    )
+    self.assertEqual(
+        response.json["errors"],
+        [{"location": "body", "name": "time_offset", "description": "time_offset can't be decreased"}],
+    )
+
 
 def tender_time_offset_endpoint(self):
     data = deepcopy(self.initial_data)
