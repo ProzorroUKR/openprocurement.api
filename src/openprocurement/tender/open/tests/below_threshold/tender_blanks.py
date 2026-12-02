@@ -26,7 +26,7 @@ from openprocurement.api.procedure.models.organization import (
 )
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.tests.base import test_signer_info
-from openprocurement.api.utils import calculate_date, get_now
+from openprocurement.api.utils import calculate_date, get_first_revision_date, get_now
 from openprocurement.tender.core.procedure.models.tender_base import MainProcurementCategory
 from openprocurement.tender.core.tests.base import (
     ocds_release_schema,
@@ -2788,6 +2788,16 @@ def tender_time_offset(self):
     self.assertLess(parse_date(tender["enquiryPeriod"]["endDate"]), real_now)
     # the root dateModified stays real
     self.assertGreaterEqual(parse_date(tender["dateModified"]), real_now)
+    # dateCreated, tenderID and the revisions are real too: the tender isn't taken for an old one
+    self.assertGreaterEqual(parse_date(tender["dateCreated"]), real_now)
+    self.assertEqual(tender["tenderID"][3:13], parse_date(tender["dateCreated"]).date().isoformat())
+    revision = self.mongodb.tenders.get(tender["id"])["revisions"][0]
+    self.assertGreaterEqual(parse_date(revision["date"]), real_now)
+    self.assertEqual(revision["time_offset"], int(time_offset.total_seconds()))
+    # the tender creation date for the business rules is in the tender clock
+    tender_created = get_first_revision_date(self.mongodb.tenders.get(tender["id"]))
+    self.assertGreaterEqual(tender_created, real_now + time_offset)
+    self.assertLess(tender_created, real_now)
 
     self.tender_id = tender["id"]
     self.add_contract_proforma_doc(tender["id"], owner_token)

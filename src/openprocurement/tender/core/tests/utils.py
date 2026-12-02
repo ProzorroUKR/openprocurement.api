@@ -21,7 +21,12 @@ from openprocurement.api.context import (
 )
 from openprocurement.api.procedure.models.organization import ProcuringEntityKind
 from openprocurement.api.procedure.utils import parse_date
-from openprocurement.api.utils import calculate_date, get_now
+from openprocurement.api.utils import (
+    calculate_date,
+    get_first_revision_date,
+    get_now,
+    get_revision_date,
+)
 from openprocurement.contracting.core.procedure.serializers.rationale_types import (
     get_change_rationale_types_reference,
 )
@@ -242,6 +247,20 @@ class TestCalculateTenderBusinessDate(TestUtilsBase):
         # a tender being created (no revisions)
         del tender["revisions"]
         self.assertIs(get_change_rationale_types_reference(tender, mapping), mapping["DECREE1178"])
+
+    def test_revision_date_time_offset(self):
+        # the revisions are dated by the real time, the date in the object clock adds the time_offset of the revision
+        revision = {"date": "2026-12-02T04:00:00+02:00"}
+        self.assertEqual(get_revision_date(revision).isoformat(), "2026-12-02T04:00:00+02:00")
+
+        revision["time_offset"] = -int(timedelta(days=94).total_seconds())
+        # the UTC offset of the shifted date (DST)
+        self.assertEqual(get_revision_date(revision).isoformat(), "2026-08-30T05:00:00+03:00")
+        self.assertEqual(
+            get_first_revision_date({"revisions": [revision, {"date": "2026-12-03T00:00:00+02:00"}]}),
+            get_revision_date(revision),
+        )
+        self.assertIsNone(get_first_revision_date({}))
 
     def test_tender_time_offset(self):
         # the shifted "now" gets the UTC offset of its date (DST): the dates are compared as iso strings

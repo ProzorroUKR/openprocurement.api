@@ -28,7 +28,7 @@ from openprocurement.api.constants_env import (
     LAW_4888_TENDERS_FROM,
     RELEASE_2020_04_19,
 )
-from openprocurement.api.context import get_json_data, get_request_now
+from openprocurement.api.context import get_json_data, get_request_now, get_request_real_now
 from openprocurement.api.context import get_request as get_api_request
 from openprocurement.api.mask import mask_object_data
 from openprocurement.api.mask_deprecated import mask_object_data_deprecated
@@ -38,7 +38,6 @@ from openprocurement.api.procedure.utils import (
     append_revision,
     get_revision_changes,
     is_obj_const_active,
-    parse_date,
     save_object,
 )
 from openprocurement.api.utils import (
@@ -47,6 +46,7 @@ from openprocurement.api.utils import (
     error_handler,
     get_child_items,
     get_first_revision_date,
+    get_revision_date,
     get_tender_by_id,
     raise_operation_error,
     request_init_tender,
@@ -413,7 +413,8 @@ def calc_auction_replan_time(bids, start):
 
 
 def generate_tender_id(request):
-    now = get_request_now()
+    # real time even with the sandbox time_offset: the ids are sequential by the creation date
+    now = get_request_real_now()
     uid = f"tender_{now.date().isoformat()}"
     index = request.registry.mongodb.get_next_sequence_value(uid)
     return "UA-{:04}-{:02}-{:02}-{:06}-a".format(now.year, now.month, now.day, index)
@@ -552,7 +553,7 @@ def was_changed_after_approve_review_request(tender: dict, review_request_date: 
     revisions.extend(tender.get("revisions", [])[::-1])
 
     for rev in revisions:
-        if review_request_date >= parse_date(rev["date"]):
+        if review_request_date >= get_revision_date(rev):
             break
 
         for change in rev.get("changes", ""):

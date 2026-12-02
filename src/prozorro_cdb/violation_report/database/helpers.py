@@ -4,7 +4,7 @@ from aiohttp import web
 
 from openprocurement.api.constants import SANDBOX_MODE, ProcurementMethodType
 from openprocurement.tender.core.utils import get_tender_time_offset
-from prozorro_cdb.api.context import get_now_async, set_time_offset_async
+from prozorro_cdb.api.context import get_real_now_async, set_time_offset_async
 from prozorro_cdb.api.database.store import get_mongodb
 from prozorro_cdb.violation_report.database.schema.agreement import Agreement
 from prozorro_cdb.violation_report.database.schema.contract import Contract
@@ -81,7 +81,8 @@ async def get_tender_violation_reports(tender_id: str, contract_id: str | None =
 
 async def get_violation_report_pretty_id() -> str:
     db = get_mongodb()
-    ctime = get_now_async().date()
+    # real time even with the sandbox time_offset: the ids are sequential by the creation date
+    ctime = get_real_now_async().date()
     index = await db.sequences.get_next_value(f"violation_report_{ctime.isoformat()}")
     return "UA-D-{:04}-{:02}-{:02}-{:06}".format(
         ctime.year,

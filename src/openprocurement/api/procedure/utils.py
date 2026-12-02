@@ -1,4 +1,3 @@
-from datetime import datetime
 from decimal import Decimal
 from hashlib import sha512
 from logging import getLogger
@@ -16,9 +15,14 @@ from openprocurement.api.constants import (
     FUNDER_PROGRAM_SCHEME,
     FUNDER_PROGRAMS,
 )
-from openprocurement.api.context import get_request_now, get_request_real_now
+from openprocurement.api.context import (
+    get_request_now,
+    get_request_real_now,
+    get_request_time_offset,
+)
 from openprocurement.api.utils import (
     context_unpack,
+    get_first_revision_date,
     handle_store_exceptions,
     raise_operation_error,
 )
@@ -107,12 +111,17 @@ def save_object(request, obj_name, modified: bool = True, insert: bool = False) 
 
 
 def generate_revision(obj, patch, author, date=None):
-    return {
+    revision = {
         "author": author,
         "changes": patch,
         "rev": obj.get("_rev"),
-        "date": (date or get_request_now()).isoformat(),
+        # real time, the sandbox time_offset is kept in the revision (get_revision_date)
+        "date": (date or get_request_real_now()).isoformat(),
     }
+    time_offset = get_request_time_offset()
+    if time_offset:
+        revision["time_offset"] = int(time_offset.total_seconds())
+    return revision
 
 
 def append_revision(request, obj, patch, date=None):
@@ -143,11 +152,6 @@ def set_ownership(item, request, with_transfer=True):
 
 def is_const_active(constant):
     return get_request_now() > constant
-
-
-def get_first_revision_date(document, default=None):
-    revisions = document.get("revisions") if document else None
-    return datetime.fromisoformat(revisions[0]["date"]) if revisions else default
 
 
 def is_obj_const_active(obj, constant):

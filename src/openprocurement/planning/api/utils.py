@@ -1,7 +1,8 @@
 from logging import getLogger
 
+from openprocurement.api.context import get_request_real_now
 from openprocurement.api.mask_deprecated import mask_object_data_deprecated
-from openprocurement.api.utils import get_now, get_obj_by_id
+from openprocurement.api.utils import get_obj_by_id
 
 LOGGER = getLogger("openprocurement.planning.api")
 
@@ -13,7 +14,7 @@ def generate_plan_id(request):
     :param request:
     :return: planID in "UA-2015-05-08-000005"
     """
-    now = get_now()
+    now = get_request_real_now()
     uid = f"plan_{now.date().isoformat()}"
     index = request.registry.mongodb.get_next_sequence_value(uid)
     return "UA-P-{:04}-{:02}-{:02}-{:06}-a".format(now.year, now.month, now.day, index)

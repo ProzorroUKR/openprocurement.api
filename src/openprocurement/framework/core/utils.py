@@ -4,14 +4,17 @@ from logging import getLogger
 from dateorro import calc_datetime
 
 from openprocurement.api.constants import WORKING_DAYS, AgreementType, FrameworkType
-from openprocurement.api.context import get_request_now, set_request_time_offset
+from openprocurement.api.context import (
+    get_request_now,
+    get_request_real_now,
+    set_request_time_offset,
+)
 from openprocurement.api.procedure.context import get_framework
 from openprocurement.api.time_offset import get_details_time_offset
 from openprocurement.api.utils import (
     calculate_full_date,
     context_unpack,
     get_first_revision_date,
-    get_now,
 )
 from openprocurement.api.validation import validate_json_data
 from openprocurement.framework.cfaua.procedure.utils import convert_agreement_type
@@ -121,7 +124,8 @@ class AgreementTypePredicate:
 
 
 def generate_framework_pretty_id(request):
-    ctime = get_now().date()
+    # real time even with the sandbox time_offset: the ids are sequential by the creation date
+    ctime = get_request_real_now().date()
     index = request.registry.mongodb.get_next_sequence_value(f"framework_{ctime.isoformat()}")
     return "UA-F-{:04}-{:02}-{:02}-{:06}".format(
         ctime.year,
@@ -132,7 +136,8 @@ def generate_framework_pretty_id(request):
 
 
 def generate_agreement_id(request):
-    ctime = get_now().date()
+    # real time even with the sandbox time_offset: the ids are sequential by the creation date
+    ctime = get_request_real_now().date()
     index = request.registry.mongodb.get_next_sequence_value(f"agreement_{ctime.isoformat()}")
     return "UA-{:04}-{:02}-{:02}-{:06}".format(
         ctime.year,
