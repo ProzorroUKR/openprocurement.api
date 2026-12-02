@@ -4,6 +4,7 @@ from pydantic import field_validator
 
 from openprocurement.api.procedure.models.address import Address
 from openprocurement.api.procedure.models.organization import (
+    KindDetails,
     Organization,
     ProcuringEntityKind,
 )
@@ -25,6 +26,7 @@ class ProcuringEntity(Organization):
     """An organization."""
 
     kind: ProcuringEntityKind | None = None
+    kindDetails: KindDetails | None = None  # inherited from the tender procuringEntity
     contactPoint: ContactPoint
     additionalContactPoints: list[ContactPoint] | None = None
     address: Address

@@ -16,6 +16,16 @@ class ProcuringEntityKind(StrEnum):
     SPECIAL = "special"
 
 
+class KindDetails(Model):
+    """
+    Titles of the organization `kind` from the organizations/kind.json dictionary (standards).
+    Rules (required / dictionary match) are in openprocurement.api.procedure.kind_details
+    """
+
+    title: str
+    title_en: str | None = None
+
+
 class OrganizationScale(StrEnum):
     MICRO = "micro"
     SME = "sme"

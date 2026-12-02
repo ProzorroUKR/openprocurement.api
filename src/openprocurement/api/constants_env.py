@@ -409,3 +409,6 @@ RFP_RATED_CRITERIA_FEATURES_VALIDATION_FROM = get_constant(
     CONSTANTS_CONFIG,
     "RFP_RATED_CRITERIA_FEATURES_VALIDATION_FROM",
 )
+
+# CS-22928 procuringEntity.kindDetails (and buyers.kindDetails) required for tenders, plans and frameworks
+KIND_DETAILS_REQUIRED_FROM = get_constant(CONSTANTS_CONFIG, "KIND_DETAILS_REQUIRED_FROM")

@@ -81,12 +81,21 @@ class Supplier(Organization):
     signerInfo: SignerInfo | None = None
 
 
+class KindDetails(BaseModel):
+    """Titles of the organization kind (organizations/kind.json), inherited from the tender / framework"""
+
+    title: str
+    title_en: str | None = None
+
+
 class Buyer(Organization):
     """Buyer (procuring entity) organization"""
 
     kind: ProcuringEntityKind | None = None
+    kindDetails: KindDetails | None = None
     signerInfo: SignerInfo | None = None
 
 
 class ProcuringEntity(Organization):
     kind: ProcuringEntityKind = ProcuringEntityKind.GENERAL
+    kindDetails: KindDetails | None = None

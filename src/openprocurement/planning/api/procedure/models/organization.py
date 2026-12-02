@@ -7,6 +7,7 @@ from openprocurement.api.procedure.models.base import Model
 from openprocurement.api.procedure.models.contact import ContactPoint
 from openprocurement.api.procedure.models.identifier import Identifier
 from openprocurement.api.procedure.models.organization import (
+    KindDetails,
     ProcuringEntityKind,
 )
 from openprocurement.api.procedure.models.signer_info import SignerInfo
@@ -21,6 +22,7 @@ class BaseOrganization(Model):
     identifier: Identifier
     address: Address | None = None
     kind: ProcuringEntityKind | None = None
+    kindDetails: KindDetails | None = None  # rules in state (openprocurement.api.procedure.kind_details)
 
 
 class ProcuringEntity(BaseOrganization):

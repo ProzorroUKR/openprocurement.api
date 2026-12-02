@@ -6,6 +6,7 @@ from openprocurement.api.procedure.models.address import validate_country_name, 
 from openprocurement.api.procedure.models.base import Model, model_field_validator
 from openprocurement.api.procedure.models.identifier import Identifier
 from openprocurement.api.procedure.models.organization import (
+    KindDetails,
     OrganizationScale,
     ProcuringEntityKind,
 )
@@ -49,4 +50,5 @@ class Supplier(Organization):
 
 class Buyer(Organization):
     kind: ProcuringEntityKind | None = None
+    kindDetails: KindDetails | None = None  # inherited from the tender procuringEntity / buyer
     signerInfo: SignerInfo | None = None

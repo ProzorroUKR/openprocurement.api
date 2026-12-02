@@ -55,6 +55,11 @@ from openprocurement.api.constants_env import (
 from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.context import get_agreement, get_object, get_tender
 from openprocurement.api.procedure.errors import ValidationError
+from openprocurement.api.procedure.kind_details import (
+    is_kind_details_required,
+    validate_buyers_kind_details,
+    validate_kind_details,
+)
 from openprocurement.api.procedure.models.organization import ProcuringEntityKind
 from openprocurement.api.procedure.state.base import (
     BaseState,
@@ -2648,17 +2653,46 @@ class TenderProcuringEntityRulesMixin(BaseState):
     required_multilingual_fields: dict = {}
     # procuringEntity.contactPoint.availableLanguage default (None = field is optional, no default)
     procuring_entity_available_language_default: str | None = None
+    # the tender is created with kindDetails of another one (competitiveDialogue stage2 from stage1):
+    # kindDetails isn't required and isn't matched with the dictionary on creation, only its changes are checked
+    kind_details_inherited: bool = False
 
     def validate_kind_change(self, after, before):
         if before["status"] not in ("draft", "draft.stage2"):
-            if before["procuringEntity"].get("kind") != after["procuringEntity"].get("kind"):
-                raise_operation_error(
-                    get_request(),
-                    "Can't change procuringEntity.kind in a public tender",
-                    status=422,
-                    location="body",
-                    name="procuringEntity",
-                )
+            for field in ("kind", "kindDetails"):
+                if before["procuringEntity"].get(field) != after["procuringEntity"].get(field):
+                    raise_operation_error(
+                        get_request(),
+                        f"Can't change procuringEntity.{field} in a public tender",
+                        status=422,
+                        location="body",
+                        name="procuringEntity",
+                    )
+
+    def validate_kind_details(self, tender, before=None):
+        """
+        procuringEntity.kindDetails and buyers[].kindDetails (see openprocurement.api.procedure.kind_details),
+        on patch only if procuringEntity or buyers are changed
+        """
+        if before is None:
+            if self.kind_details_inherited:
+                return
+        elif all(before.get(f) == tender.get(f) for f in ("procuringEntity", "buyers")):
+            return
+        before = before or {}
+        required = not self.kind_details_inherited and is_kind_details_required(tender)
+        validate_kind_details(
+            self.request,
+            tender.get("procuringEntity"),
+            before=before.get("procuringEntity"),
+            required=required,
+        )
+        validate_buyers_kind_details(
+            self.request,
+            tender.get("buyers"),
+            before_buyers=before.get("buyers"),
+            required=required,
+        )
 
     def validate_remove_inspector(self, before, after):
         if after["status"] == "draft":
@@ -2848,6 +2882,7 @@ class BaseTenderDetailsMixin(
         self.validate_procuring_entity_required_fields(tender)
         self.set_procuring_entity_available_language(tender)
         self.validate_multilingual_fields(tender)
+        self.validate_kind_details(tender)
         self.validate_features(tender)
         self.validate_enquiry_period_required(tender, on_post=True)
         self.validate_tender_period_start_date_required(tender, on_post=True)
@@ -2936,6 +2971,7 @@ class BaseTenderDetailsMixin(
         self.validate_lots_change(before, after)
         self.validate_submission_method(after, before=before)
         self.validate_kind_change(after, before)
+        self.validate_kind_details(after, before)
         self.validate_award_criteria_change(after, before)
         self.validate_items_classification_prefix(after)
         self.validate_pre_selection_agreement(after)

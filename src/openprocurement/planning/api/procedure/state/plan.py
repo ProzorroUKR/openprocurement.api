@@ -22,6 +22,10 @@ from openprocurement.api.constants_env import (
 from openprocurement.api.context import get_request, get_request_now
 from openprocurement.api.dictionaries import get_kpk
 from openprocurement.api.procedure.errors import REQUIRED_MESSAGE
+from openprocurement.api.procedure.kind_details import (
+    get_kind_details_errors,
+    is_kind_details_required,
+)
 from openprocurement.api.procedure.models.organization import ProcuringEntityKind
 from openprocurement.api.procedure.state.base import BaseState
 from openprocurement.api.procedure.utils import (
@@ -113,13 +117,13 @@ class PlanState(BaseState):
         if before.get("status") != after.get("status") or before.get("cancellation") != after.get("cancellation"):
             self.validate_plan_status(after)
         if before.get("procuringEntity") != after.get("procuringEntity"):
-            self.validate_plan_procuring_entity(after)
+            self.validate_plan_procuring_entity(after, before)
         if before.get("tender") != after.get("tender"):
             self.validate_plan_tender(after)
         if before.get("budget") != after.get("budget") or before.get("tender") != after.get("tender"):
             self.validate_plan_budget(after)
         if before.get("buyers") != after.get("buyers"):
-            self.validate_plan_buyers(after)
+            self.validate_plan_buyers(after, before)
         self.validate_on_patch(before, after)
         self._check_field_change_events(before, after)
         self._switch_status(before, after)
@@ -149,19 +153,40 @@ class PlanState(BaseState):
                     name="status",
                 )
 
-    def validate_plan_procuring_entity(self, plan):
-        if errors := self.organization_required_fields_errors(plan, plan.get("procuringEntity")):
+    def validate_plan_procuring_entity(self, plan, before=None):
+        procuring_entity = plan.get("procuringEntity")
+        errors = {
+            **self.organization_kind_details_errors(plan, procuring_entity, (before or {}).get("procuringEntity")),
+            **self.organization_required_fields_errors(plan, procuring_entity),
+        }
+        if errors:
             raise_operation_error(self.request, errors, status=422, name="procuringEntity")
 
-    def validate_plan_buyers(self, plan):
+    def validate_plan_buyers(self, plan, before=None):
         buyers = plan.get("buyers")
         if not buyers:
             if is_obj_const_active(plan, PLAN_BUYERS_REQUIRED_FROM):
                 raise_operation_error(self.request, ["This field is required."], status=422, name="buyers")
             return
-        errors = [self.organization_required_fields_errors(plan, buyer) for buyer in buyers]
+        before_buyers = {buyer.get("id"): buyer for buyer in (before or {}).get("buyers") or []}
+        errors = [
+            {
+                **self.organization_kind_details_errors(plan, buyer, before_buyers.get(buyer.get("id"))),
+                **self.organization_required_fields_errors(plan, buyer),
+            }
+            for buyer in buyers
+        ]
         if any(errors):
             raise_operation_error(self.request, errors, status=422, name="buyers")
+
+    @staticmethod
+    def organization_kind_details_errors(plan, organization, before_organization=None) -> dict:
+        """kindDetails of the procuring entity / buyers (see openprocurement.api.procedure.kind_details)"""
+        return get_kind_details_errors(
+            organization,
+            before=before_organization,
+            required=is_kind_details_required(plan),
+        )
 
     @staticmethod
     def organization_required_fields_errors(plan, organization) -> dict:
