@@ -8,14 +8,19 @@ from typing import Literal, get_args, get_origin
 from dateorro import calc_datetime
 
 from openprocurement.api.constants import TENDER_CRITERIA_RULES, WORKING_DAYS, ProcurementMethodType
-from openprocurement.api.context import get_request_now, set_request_time_offset
+from openprocurement.api.context import get_request, get_request_now, set_request_time_offset
 from openprocurement.api.mask import mask_object_data
-from openprocurement.api.time_offset import get_details_time_offset
+from openprocurement.api.time_offset import (
+    TIME_OFFSET_MAX_ERROR,
+    get_details_time_offset,
+    is_time_offset_beyond_max,
+)
 from openprocurement.api.utils import (
     calculate_date,
     calculate_full_date,
     get_first_revision_date,
     is_boolean,
+    raise_operation_error,
 )
 from openprocurement.api.validation import validate_json_data
 
@@ -143,6 +148,12 @@ def get_tender_time_offset(tender) -> timedelta | None:
 
 def set_tender_time_offset(tender):
     set_request_time_offset(get_tender_time_offset(tender))
+
+
+def validate_tender_time_offset(tender):
+    """the time_offset at the creation: at most 2 years ahead (TIME_OFFSET_MAX)"""
+    if is_time_offset_beyond_max(get_tender_time_offset(tender)):
+        raise_operation_error(get_request(), TIME_OFFSET_MAX_ERROR, status=422, name="procurementMethodDetails")
 
 
 def tender_signature_verification_disabled(tender):

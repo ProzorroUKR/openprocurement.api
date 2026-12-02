@@ -36,6 +36,7 @@ from openprocurement.framework.core.utils import (
     calculate_framework_full_date,
     framework_created_after,
     set_framework_time_offset,
+    validate_framework_time_offset,
 )
 from openprocurement.tender.core.procedure.utils import dt_from_iso
 
@@ -105,8 +106,10 @@ class FrameworkState(FrameworkConfigMixin, FrameworkChronographEventsMixing, Tim
     # --- request validation (called from the views) ---
 
     def validate_framework_post_request(self):
+        json_data = validate_json_data(self.request)
+        validate_framework_time_offset(json_data)
         # the framework is created in its virtual clock (sandbox time_offset), the input data is validated in it too
-        set_framework_time_offset(validate_json_data(self.request))
+        set_framework_time_offset(json_data)
         self.validate_input_data(self.get_post_data_model())
         self.validate_config_data()
         self.validate_accreditation_level(

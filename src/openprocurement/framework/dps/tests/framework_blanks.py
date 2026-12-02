@@ -10,8 +10,8 @@ from openprocurement.api.context import set_request_now
 from openprocurement.api.procedure.models.organization import (
     ProcuringEntityKind,
 )
-from openprocurement.api.tests.base import change_auth
 from openprocurement.api.procedure.utils import parse_date
+from openprocurement.api.tests.base import change_auth
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.framework.core.constants import (
     AGREEMENT_TERMINATION_DETAILS_NOT_ENOUGH_SUBMISSIONS,
@@ -2281,6 +2281,21 @@ def framework_time_offset(self):
         )
         self.assertEqual(response.json["errors"], error)
         return
+
+    # the framework is created at most 2 years ahead
+    data = deepcopy(self.initial_data)
+    data["frameworkDetails"] = "quick, time_offset=63072001"
+    response = self.app.post_json("/frameworks", {"data": data, "config": self.initial_config}, status=422)
+    self.assertEqual(
+        response.json["errors"],
+        [
+            {
+                "location": "body",
+                "name": "frameworkDetails",
+                "description": "time_offset can't be more than 63072000 (730 days) at the creation",
+            }
+        ],
+    )
 
     # the framework is created in its virtual clock: the input periods are validated against real now + time_offset
     time_offset = timedelta(days=10)

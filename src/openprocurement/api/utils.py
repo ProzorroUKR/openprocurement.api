@@ -2,7 +2,7 @@ import logging
 from base64 import b64encode
 from contextlib import contextmanager
 from copy import deepcopy
-from datetime import datetime
+from datetime import datetime, timedelta
 from functools import partial
 from json import dumps
 from time import time as ttime
@@ -514,9 +514,22 @@ def fix_url(item, app_url):
         [fix_url(item[i], app_url) for i in item if isinstance(item[i], dict) or isinstance(item[i], list)]
 
 
+def get_revision_date(revision: dict) -> datetime:
+    """
+    the revision date in the clock of the object:
+    the revisions are dated by the real time, with the sandbox time_offset of that moment
+    """
+    date = parse_datetime(revision["date"])
+    time_offset = revision.get("time_offset")
+    if time_offset:
+        # the UTC offset of the shifted date (DST)
+        return (date + timedelta(seconds=time_offset)).astimezone(TZ)
+    return date
+
+
 def get_first_revision_date(document, default=None):
     revisions = document.get("revisions") if document else None
-    return parse_datetime(revisions[0]["date"]) if revisions else default
+    return get_revision_date(revisions[0]) if revisions else default
 
 
 def is_ua_road_classification(classification_id):
