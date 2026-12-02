@@ -89,8 +89,8 @@ QUALIFICATION_ACTIVATION_BLOCKING_CRITERIA = {
 ARTICLE_21_EXCLUDING_SUBCONTRACTING = ARTICLE_21 - {CRITERION_SUBCONTRACTING_PROPORTION}
 
 SELECTION_CRITERIA_RULES = {
-    "required_article_16": "article 16",
-    "required_article_20": "article 20",
+    "required_article_16": {"label": "article 16", "categories": ("works", "services")},
+    "required_article_20": {"label": "article 20", "categories": ("works", "services", "goods")},
 }
 
 CRITERION_STANDARDS_FIELDS: dict[str, tuple[str, ...]] = {
@@ -114,6 +114,11 @@ EVIDENCE_DOCUMENT_CONTAINERS = (
     "financialDocuments",
     "eligibilityDocuments",
     "qualificationDocuments",
+)
+
+STATEMENT_EVIDENCE_DOCUMENT_TYPES = (
+    TenderDocumentType.REGISTER,
+    TenderDocumentType.REGISTER_USR,
 )
 
 BID_EVIDENCE_DOCUMENT_RULES: dict[str, dict] = {

@@ -14,6 +14,7 @@ from openprocurement.tender.core.tests.base import (
     test_criteria_all_law_4888,
     test_tech_feature_criteria,
 )
+from openprocurement.tender.core.tests.criteria_utils import build_selection_criteria
 from openprocurement.tender.core.tests.mock import patch_market
 from openprocurement.tender.core.tests.utils import set_tender_criteria
 
@@ -574,6 +575,7 @@ def criterion_from_market_category_value_range(self):
     test_criteria = deepcopy(getattr(self, "default_criteria", None) or test_criteria_all)
     test_criteria = get_criteria_by_ids(test_criteria, criteria_ids)
     set_tender_criteria(test_criteria, tender.get("lots", []), tender.get("items", []))
+    test_criteria.extend(build_selection_criteria(self, tender))
     self.set_criteria_evidences_doc(test_criteria)
     if test_criteria:
         self.app.post_json(

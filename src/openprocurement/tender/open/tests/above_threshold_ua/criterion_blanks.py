@@ -21,7 +21,10 @@ from openprocurement.tender.core.tests.base import (
     test_requirement_groups,
     test_tech_feature_criteria,
 )
-from openprocurement.tender.core.tests.criteria_utils import add_criteria
+from openprocurement.tender.core.tests.criteria_utils import (
+    add_criteria,
+    build_selection_criteria,
+)
 from openprocurement.tender.core.tests.mock import patch_market
 from openprocurement.tender.core.tests.utils import fill_criterion, set_tender_criteria
 from openprocurement.tender.pricequotation.tests.data import (
@@ -861,6 +864,8 @@ def activate_tender_with_tech_item(self):
     test_criteria = deepcopy(getattr(self, "default_criteria", None) or test_criteria_all)
     test_criteria = get_criteria_by_ids(test_criteria, criteria_ids)
     set_tender_criteria(test_criteria, tender.get("lots", []), tender.get("items", []))
+    selection_criteria = build_selection_criteria(self, tender)
+    test_criteria.extend(selection_criteria)
     self.set_criteria_evidences_doc(test_criteria)
 
     # Add missing required criteria
@@ -967,7 +972,7 @@ def activate_tender_with_tech_item(self):
     self.assertEqual(response.json["data"]["status"], self.primary_tender_status)
     self.assertEqual(
         len(response.json["data"].get("criteria", [])),
-        len(criteria_ids),
+        len(criteria_ids) + len(selection_criteria),
     )
 
 
@@ -2712,6 +2717,7 @@ def criterion_from_market_profile(self):
     test_criteria = deepcopy(getattr(self, "default_criteria", None) or test_criteria_all)
     test_criteria = get_criteria_by_ids(test_criteria, criteria_ids)
     set_tender_criteria(test_criteria, tender.get("lots", []), tender.get("items", []))
+    test_criteria.extend(build_selection_criteria(self, tender))
     self.set_criteria_evidences_doc(test_criteria)
     if test_criteria:
         self.app.post_json(
@@ -3069,6 +3075,7 @@ def criterion_from_market_category(self):
     test_criteria = deepcopy(getattr(self, "default_criteria", None) or test_criteria_all)
     test_criteria = get_criteria_by_ids(test_criteria, criteria_ids)
     set_tender_criteria(test_criteria, tender.get("lots", []), tender.get("items", []))
+    test_criteria.extend(build_selection_criteria(self, tender))
     self.set_criteria_evidences_doc(test_criteria)
     if test_criteria:
         self.app.post_json(
@@ -3332,6 +3339,7 @@ def criterion_from_market_category_expected_items_narrowing(self):
     test_criteria = deepcopy(getattr(self, "default_criteria", None) or test_criteria_all)
     test_criteria = get_criteria_by_ids(test_criteria, criteria_ids)
     set_tender_criteria(test_criteria, tender.get("lots", []), tender.get("items", []))
+    test_criteria.extend(build_selection_criteria(self, tender))
     self.set_criteria_evidences_doc(test_criteria)
     if test_criteria:
         self.app.post_json(
@@ -3525,6 +3533,7 @@ def delete_tender_criteria(self):
     test_criteria = deepcopy(getattr(self, "default_criteria", None) or test_criteria_all)
     test_criteria = get_criteria_by_ids(test_criteria, criteria_ids) or deepcopy(test_exclusion_criteria[:1])
     set_tender_criteria(test_criteria, tender.get("lots", []), tender.get("items", []))
+    test_criteria.extend(build_selection_criteria(self, tender))
     self.set_criteria_evidences_doc(test_criteria)
     self.app.post_json(
         "/tenders/{}/criteria?acc_token={}".format(self.tender_id, self.tender_token),

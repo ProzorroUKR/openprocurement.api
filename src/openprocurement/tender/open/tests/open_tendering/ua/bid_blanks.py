@@ -337,6 +337,7 @@ def winner_evidence_forbidden_after_contract_signed(self):
         if criterion["source"] == "winner" and criterion["relatesTo"] == "tender"
         for group in criterion["requirementGroups"]
         for requirement in group["requirements"]
+        if any(evidence["type"] == "document" for evidence in requirement.get("eligibleEvidences") or [])
     }
     response = self.app.get("/tenders/{}/bids/{}?acc_token={}".format(self.tender_id, bid_id, self.bid_token))
     requirement_response = next(

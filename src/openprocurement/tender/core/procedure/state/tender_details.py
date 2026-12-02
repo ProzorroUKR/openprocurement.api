@@ -1799,10 +1799,9 @@ class TenderCriteriaRulesMixin(BaseState):
                 required_criteria_ids.add(criterion_id)
             if "required_works" in criterion_rules["rules"] and mpc == MainProcurementCategory.WORKS:
                 required_criteria_ids.add(criterion_id)
-            if mpc in (MainProcurementCategory.WORKS, MainProcurementCategory.SERVICES):
-                for rule, label in SELECTION_CRITERIA_RULES.items():
-                    if rule in criterion_rules["rules"]:
-                        required_selection_criteria_ids[label].add(criterion_id)
+            for rule, rule_config in SELECTION_CRITERIA_RULES.items():
+                if rule in criterion_rules["rules"] and mpc in rule_config["categories"]:
+                    required_selection_criteria_ids[rule_config["label"]].add(criterion_id)
 
         # Gather tender criteria and item criteria
         tender_criteria_ids = set()
