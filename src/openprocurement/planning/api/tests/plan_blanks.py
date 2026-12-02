@@ -10,7 +10,14 @@ from openprocurement.api import dictionaries
 from openprocurement.api.constants import ROUTE_PREFIX, TZ
 from openprocurement.api.context import set_request_now
 from openprocurement.api.database import MongodbResourceConflict
+from openprocurement.api.procedure.kind_details import get_kind_details_reference
 from openprocurement.api.procedure.utils import parse_date
+from openprocurement.api.tests.base import (
+    kind_details_errors,
+    kind_details_mismatch,
+    kind_details_required,
+    with_kind_details,
+)
 from openprocurement.api.tests.mock import mock_dictionaries_api_get
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.planning.api.constants import PROCEDURES
@@ -3061,3 +3068,100 @@ def patch_plan_remove_field(self):
     plan_doc = self.mongodb.plans.get(plan["id"])
     self.assertNotIn("mode", plan_doc)
     self.assertNotIn("additionalClassifications", plan_doc)
+
+
+# CS-22928 procuringEntity.kindDetails / buyers[].kindDetails
+
+
+def create_plan_kind_details(self):
+    data = deepcopy(self.initial_data)
+    kind = data["procuringEntity"]["kind"]
+    reference = get_kind_details_reference(kind)
+
+    with kind_details_required():
+        response = self.app.post_json("/plans", {"data": data}, status=422)
+        self.assertEqual(response.json["errors"], kind_details_errors({"kindDetails": ["This field is required."]}))
+
+        data["procuringEntity"]["kindDetails"] = {"title": "Інша назва"}
+        response = self.app.post_json("/plans", {"data": data}, status=422)
+        self.assertEqual(
+            response.json["errors"],
+            kind_details_errors({"kindDetails": kind_details_mismatch(kind, "title")}),
+        )
+
+        data["procuringEntity"]["kindDetails"] = reference
+        response = self.app.post_json("/plans", {"data": data}, status=422)
+        self.assertEqual(
+            response.json["errors"],
+            kind_details_errors([{"kindDetails": ["This field is required."]}], name="buyers"),
+        )
+
+        buyer_kind = data["buyers"][0]["kind"]
+        data["buyers"][0]["kindDetails"] = get_kind_details_reference("special")
+        response = self.app.post_json("/plans", {"data": data}, status=422)
+        self.assertEqual(
+            response.json["errors"],
+            kind_details_errors(
+                [{"kindDetails": kind_details_mismatch(buyer_kind, "title", "title_en")}], name="buyers"
+            ),
+        )
+
+        # title_en is optional
+        data["buyers"][0]["kindDetails"] = {"title": get_kind_details_reference(buyer_kind)["title"]}
+        response = self.app.post_json("/plans", {"data": data})
+        self.assertEqual(response.status, "201 Created")
+        plan = response.json["data"]
+        self.assertEqual(plan["procuringEntity"]["kindDetails"], reference)
+        self.assertEqual(plan["buyers"][0]["kindDetails"], data["buyers"][0]["kindDetails"])
+
+
+def patch_plan_kind_details(self):
+    with kind_details_required():
+        response = self.app.post_json("/plans", {"data": with_kind_details(self.initial_data)})
+        plan_url = f"/plans/{response.json['data']['id']}?acc_token={response.json['access']['token']}"
+        procuring_entity = response.json["data"]["procuringEntity"]
+        buyers = response.json["data"]["buyers"]
+
+        # kind is changed without kindDetails
+        procuring_entity["kind"] = "special"
+        response = self.app.patch_json(plan_url, {"data": {"procuringEntity": procuring_entity}}, status=422)
+        self.assertEqual(
+            response.json["errors"],
+            kind_details_errors({"kindDetails": kind_details_mismatch("special", "title", "title_en")}),
+        )
+
+        procuring_entity["kindDetails"] = get_kind_details_reference("special")
+        response = self.app.patch_json(plan_url, {"data": {"procuringEntity": procuring_entity}})
+        self.assertEqual(response.json["data"]["procuringEntity"]["kind"], "special")
+        self.assertEqual(response.json["data"]["procuringEntity"]["kindDetails"], procuring_entity["kindDetails"])
+
+        buyers[0]["kind"] = "special"
+        response = self.app.patch_json(plan_url, {"data": {"buyers": buyers}}, status=422)
+        self.assertEqual(
+            response.json["errors"],
+            kind_details_errors(
+                [{"kindDetails": kind_details_mismatch("special", "title", "title_en")}], name="buyers"
+            ),
+        )
+
+        buyers[0]["kindDetails"] = get_kind_details_reference("special")
+        response = self.app.patch_json(plan_url, {"data": {"buyers": buyers}})
+        self.assertEqual(response.json["data"]["buyers"][0]["kindDetails"], buyers[0]["kindDetails"])
+
+
+def patch_plan_created_before_kind_details_required(self):
+    # the plan created before the release has only kind
+    response = self.app.post_json("/plans", {"data": deepcopy(self.initial_data)})
+    plan_url = f"/plans/{response.json['data']['id']}?acc_token={response.json['access']['token']}"
+    procuring_entity = response.json["data"]["procuringEntity"]
+    self.assertNotIn("kindDetails", procuring_entity)
+
+    with kind_details_required(since=get_now()):
+        procuring_entity["name"] = "Нова назва"
+        response = self.app.patch_json(plan_url, {"data": {"procuringEntity": procuring_entity}})
+        self.assertEqual(response.json["data"]["procuringEntity"]["name"], "Нова назва")
+        self.assertNotIn("kindDetails", response.json["data"]["procuringEntity"])
+
+        # but it is required for a new one
+        response = self.app.post_json("/plans", {"data": deepcopy(self.initial_data)}, status=422)
+        self.assertEqual(response.json["errors"], kind_details_errors({"kindDetails": ["This field is required."]}))

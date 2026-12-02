@@ -1,9 +1,10 @@
 import unittest
 
-from openprocurement.api.tests.base import snitch
+from openprocurement.api.tests.base import snitch, with_kind_details
 from openprocurement.framework.core.tests.base import ban_milestone_data_with_documents
 from openprocurement.framework.dps.tests.agreement_blanks import (
     agreement_chronograph_milestones,
+    agreement_kind_details,
     agreement_time_offset,
     change_agreement,
     create_agreement,
@@ -89,6 +90,16 @@ class TestAgreementResource(AgreementContentWebTest):
     test_patch_agreement_remove_field = snitch(patch_agreement_remove_field)
     test_patch_contract_active_status = snitch(patch_contract_active_status)
     test_patch_several_contracts_active_status = snitch(patch_several_contracts_active_status)
+    # the framework procuringEntity has only kind
+    test_agreement_kind_details = snitch(agreement_kind_details)
+
+
+class TestAgreementKindDetails(AgreementContentWebTest):
+    initial_data = with_kind_details(test_framework_dps_data)
+    initial_submission_data = test_submission_data
+    initial_auth = ("Basic", ("broker", ""))
+
+    test_agreement_kind_details = snitch(agreement_kind_details)
 
 
 class TestAgreementMilestoneResource(AgreementContentWebTest):

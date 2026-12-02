@@ -1,9 +1,10 @@
 import unittest
 from copy import deepcopy
 
-from openprocurement.api.tests.base import snitch
+from openprocurement.api.tests.base import snitch, with_kind_details
 from openprocurement.tender.cfaua.tests.agreement_blanks import (
     agreement_cancellation,
+    agreement_kind_details,
     agreement_termination,
     create_tender_agreement_document,
     four_contracts_one_unsuccessful,
@@ -23,6 +24,7 @@ from openprocurement.tender.cfaua.tests.agreement_blanks import (
 from openprocurement.tender.cfaua.tests.base import (
     BaseTenderContentWebTest,
     test_tender_cfaua_bids,
+    test_tender_cfaua_data,
     test_tender_cfaua_lots,
 )
 
@@ -78,6 +80,21 @@ class TenderAgreement4ContractsResourceTest(BaseTenderContentWebTest):
         self.agreement_id = self.tender["agreements"][0]["id"]
 
     test_four_contracts_one_unsuccessful = snitch(four_contracts_one_unsuccessful)
+
+
+class TenderAgreementKindDetailsResourceTest(BaseTenderContentWebTest):
+    initial_data = with_kind_details(test_tender_cfaua_data)
+    initial_status = "active.awarded"
+    initial_bids = test_tender_cfaua_bids
+    initial_lots = test_tender_cfaua_lots
+    initial_auth = ("Basic", ("broker", ""))
+
+    def setUp(self):
+        super().setUp()
+        self.tender = self.app.get("/tenders/{}".format(self.tender_id)).json["data"]
+        self.agreement_id = self.tender["agreements"][0]["id"]
+
+    test_agreement_kind_details = snitch(agreement_kind_details)
 
 
 class TenderAgreementDocumentResourceTest(BaseTenderContentWebTest, TenderAgreementDocumentResourceTestMixin):

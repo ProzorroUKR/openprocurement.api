@@ -30,4 +30,5 @@
    sign-data
    contract-template-name
    contract-owner
+   kind-details
 

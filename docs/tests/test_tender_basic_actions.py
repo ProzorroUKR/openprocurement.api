@@ -5,6 +5,7 @@ from unittest.mock import Mock, patch
 from uuid import uuid4
 
 from openprocurement.api.constants_env import RELEASE_2020_04_19
+from openprocurement.api.procedure.kind_details import get_kind_details_reference
 from openprocurement.api.tests.base import test_signer_info
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.procedure.views.claim import calculate_total_complaints
@@ -4321,6 +4322,65 @@ class TenderBelowThresholdResourceTest(BelowThresholdBaseTenderWebTest, MockWebT
 
         tech_criteria = deepcopy(test_tech_feature_criteria)
         tech_criteria[0]["relatesTo"] = "tenderer"
+
+    def test_tender_kind_details(self):
+        kind_details_required_from_patcher = patch(
+            "openprocurement.api.procedure.kind_details.KIND_DETAILS_REQUIRED_FROM",
+            get_now() - timedelta(days=1),
+        )
+        kind_details_required_from_patcher.start()
+        self.addCleanup(kind_details_required_from_patcher.stop)
+
+        self.app.authorization = ("Basic", ("broker", ""))
+
+        data = deepcopy(self.initial_data)
+        data["procuringEntity"].pop("kindDetails", None)
+        kind_details = get_kind_details_reference(data["procuringEntity"]["kind"])
+
+        with open(TARGET_DIR + "kind-details/tender-post-kind-details-required.http", "w") as self.app.file_obj:
+            response = self.app.post_json(
+                "/tenders?opt_pretty=1",
+                {"data": data, "config": self.initial_config},
+                status=422,
+            )
+            self.assertEqual(response.json["errors"][0]["description"], {"kindDetails": ["This field is required."]})
+
+        data["procuringEntity"]["kindDetails"] = {"title": "Замовник", "title_en": kind_details["title_en"]}
+        with open(TARGET_DIR + "kind-details/tender-post-kind-details-invalid.http", "w") as self.app.file_obj:
+            response = self.app.post_json(
+                "/tenders?opt_pretty=1",
+                {"data": data, "config": self.initial_config},
+                status=422,
+            )
+            self.assertIn("title", response.json["errors"][0]["description"]["kindDetails"])
+
+        data["procuringEntity"]["kindDetails"] = kind_details
+        with open(TARGET_DIR + "kind-details/tender-post-kind-details.http", "w") as self.app.file_obj:
+            response = self.app.post_json("/tenders?opt_pretty=1", {"data": data, "config": self.initial_config})
+            self.assertEqual(response.status, "201 Created")
+            self.assertEqual(response.json["data"]["procuringEntity"]["kindDetails"], kind_details)
+
+        tender_id = response.json["data"]["id"]
+        tender_token = response.json["access"]["token"]
+
+        procuring_entity = deepcopy(data["procuringEntity"])
+        procuring_entity["kind"] = "special"
+        with open(TARGET_DIR + "kind-details/tender-patch-kind-without-kind-details.http", "w") as self.app.file_obj:
+            response = self.app.patch_json(
+                f"/tenders/{tender_id}?acc_token={tender_token}",
+                {"data": {"procuringEntity": procuring_entity}},
+                status=422,
+            )
+            self.assertIn("kindDetails", response.json["errors"][0]["description"])
+
+        procuring_entity["kindDetails"] = get_kind_details_reference("special")
+        with open(TARGET_DIR + "kind-details/tender-patch-kind-details.http", "w") as self.app.file_obj:
+            response = self.app.patch_json(
+                f"/tenders/{tender_id}?acc_token={tender_token}",
+                {"data": {"procuringEntity": procuring_entity}},
+            )
+            self.assertEqual(response.status, "200 OK")
+            self.assertEqual(response.json["data"]["procuringEntity"]["kindDetails"], procuring_entity["kindDetails"])
 
     def test_tender_contract_template_name(self):
         contract_owner_required_from_patcher = patch(

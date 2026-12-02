@@ -1,0 +1,54 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the openprocurement.api package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: openprocurement.api 2.5\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-17 16:14+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+msgid "Назви типу замовника (kindDetails)"
+msgstr "Procuring entity type titles (kindDetails)"
+
+msgid "Поруч з полем ``kind`` в об'єктах ``procuringEntity`` та ``buyers`` вказується поле :ref:`KindDetails` з назвами типу замовника з довідника `organizations/kind.json <https://github.com/ProzorroUKR/standards/blob/master/organizations/kind.json>`_:"
+msgstr "Next to the ``kind`` field of the ``procuringEntity`` and ``buyers`` objects the :ref:`KindDetails` field is set with the procuring entity type titles from the `organizations/kind.json <https://github.com/ProzorroUKR/standards/blob/master/organizations/kind.json>`_ dictionary:"
+
+msgid "``title`` - назва українською мовою, обов'язкова"
+msgstr "``title`` - the title in Ukrainian, required"
+
+msgid "``title_en`` - назва англійською мовою, обов'язкова для тендерів, що публікуються англійською мовою (``procedure.euPublished: true``)"
+msgstr "``title_en`` - the title in English, required for the tenders published in English (``procedure.euPublished: true``)"
+
+msgid "Поле ``kindDetails`` обов'язкове для тендерів, планів та рамкових угод, створених після релізу. Для об'єктів, створених раніше, ``kindDetails`` не вимагається, в тому числі при їх редагуванні."
+msgstr "The ``kindDetails`` field is required for the tenders, plans and frameworks created after the release. It isn't required for the objects created before, including their updates."
+
+msgid "Якщо ``kindDetails`` не вказано, ми побачимо помилку:"
+msgstr "If ``kindDetails`` is not set, we will see an error:"
+
+msgid "Значення ``title`` та ``title_en`` мають збігатися зі значеннями довідника для вказаного ``kind``:"
+msgstr "The ``title`` and ``title_en`` values must match the dictionary values of the specified ``kind``:"
+
+msgid "Успішне створення тендера з ``kindDetails``:"
+msgstr "Successful tender creation with ``kindDetails``:"
+
+msgid "Поля ``kind`` та ``kindDetails`` можна змінювати лише поки тендер перебуває в статусі ``draft``. При зміні ``kind`` необхідно змінити і ``kindDetails``:"
+msgstr "The ``kind`` and ``kindDetails`` fields can be changed only while the tender is in the ``draft`` status. ``kindDetails`` should be changed together with ``kind``:"
+
+msgid "Після публікації тендера зміна ``procuringEntity.kind`` чи ``procuringEntity.kindDetails`` неможлива, система повертає помилку ``Can't change procuringEntity.kindDetails in a public tender``."
+msgstr "After the tender is published ``procuringEntity.kind`` and ``procuringEntity.kindDetails`` can't be changed, the system returns the ``Can't change procuringEntity.kindDetails in a public tender`` error."
+
+msgid "Договір успадковує ``kindDetails`` з тендера (``buyer``), угода - з рамкової угоди (``procuringEntity``). Якщо в тендері чи рамковій угоді є лише ``kind``, ``kindDetails`` не успадковується."
+msgstr "A contract inherits ``kindDetails`` from the tender (``buyer``), an agreement - from the framework (``procuringEntity``). If the tender or the framework has only ``kind``, ``kindDetails`` is not inherited."
+

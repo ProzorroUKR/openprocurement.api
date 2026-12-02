@@ -20,11 +20,18 @@ from openprocurement.api.constants import (
     ProcurementMethodType,
 )
 from openprocurement.api.constants_env import RELEASE_2020_04_19
+from openprocurement.api.procedure.kind_details import get_kind_details_reference
 from openprocurement.api.procedure.models.organization import (
     ProcuringEntityKind,
 )
 from openprocurement.api.procedure.utils import parse_date
-from openprocurement.api.tests.base import test_signer_info
+from openprocurement.api.tests.base import (
+    kind_details_errors,
+    kind_details_mismatch,
+    kind_details_required,
+    test_signer_info,
+    with_kind_details,
+)
 from openprocurement.api.utils import calculate_date, get_first_revision_date, get_now
 from openprocurement.tender.core.procedure.models.tender_base import MainProcurementCategory
 from openprocurement.tender.core.tests.base import (
@@ -6009,3 +6016,207 @@ def create_tender_accelerated(self):
     tender = response.json["data"]
     self.assertEqual(tender["enquiryPeriod"]["endDate"], data["enquiryPeriod"]["endDate"])
     self.assertEqual(tender["tenderPeriod"]["endDate"], data["tenderPeriod"]["endDate"])
+
+
+# CS-22928 procuringEntity.kindDetails / buyers[].kindDetails
+
+
+def _post_kind_details_tender(self, procuring_entity, status=201, **extra):
+    """creates a draft tender with the procuringEntity (and the extra fields)"""
+    data = deepcopy(self.initial_data)
+    data["status"] = "draft"
+    data["procuringEntity"] = procuring_entity
+    data.update(extra)
+    return self.app.post_json("/tenders", {"data": data, "config": self.initial_config}, status=status)
+
+
+def _patch_kind_details_procuring_entity(self, tender, procuring_entity, status=200):
+    return self.app.patch_json(
+        f"/tenders/{tender['data']['id']}?acc_token={tender['access']['token']}",
+        {"data": {"procuringEntity": procuring_entity}},
+        status=status,
+    )
+
+
+def _create_public_kind_details_tender(self, data):
+    """tender in active.enquiries"""
+    # periods are refreshed as setUp does: they may be outdated in a long test run
+    self.initial_data = deepcopy(data)
+    set_tender_periods(self.initial_data)
+    self.create_tender()
+    return {"data": {"id": self.tender_id}, "access": {"token": self.tender_token}}
+
+
+def create_tender_kind_details(self):
+    entity = deepcopy(self.initial_data["procuringEntity"])
+    kind = entity["kind"]
+    reference = get_kind_details_reference(kind)
+
+    with kind_details_required():
+        response = _post_kind_details_tender(self, entity, status=422)
+        self.assertEqual(response.json["errors"], kind_details_errors({"kindDetails": ["This field is required."]}))
+
+        entity["kindDetails"] = {"title_en": reference["title_en"]}
+        response = _post_kind_details_tender(self, entity, status=422)
+        self.assertEqual(
+            response.json["errors"],
+            kind_details_errors({"kindDetails": {"title": ["This field is required."]}}),
+        )
+
+        entity["kindDetails"] = {"title": "Інша назва", "title_en": reference["title_en"]}
+        response = _post_kind_details_tender(self, entity, status=422)
+        self.assertEqual(
+            response.json["errors"],
+            kind_details_errors({"kindDetails": kind_details_mismatch(kind, "title")}),
+        )
+
+        entity["kindDetails"] = {"title": reference["title"], "title_en": "Other title"}
+        response = _post_kind_details_tender(self, entity, status=422)
+        self.assertEqual(
+            response.json["errors"],
+            kind_details_errors({"kindDetails": kind_details_mismatch(kind, "title_en")}),
+        )
+
+        # title_en isn't required for the tender not published in English
+        entity["kindDetails"] = {"title": reference["title"]}
+        response = _post_kind_details_tender(self, entity)
+        self.assertEqual(response.json["data"]["procuringEntity"]["kind"], kind)
+        self.assertEqual(response.json["data"]["procuringEntity"]["kindDetails"], {"title": reference["title"]})
+
+        entity["kindDetails"] = reference
+        response = _post_kind_details_tender(self, entity)
+        self.assertEqual(response.json["data"]["procuringEntity"]["kindDetails"], reference)
+
+
+def create_tender_kind_details_not_required(self):
+    # before the release kindDetails is optional, but if passed it should match the dictionary
+    entity = deepcopy(self.initial_data["procuringEntity"])
+    response = _post_kind_details_tender(self, entity)
+    self.assertNotIn("kindDetails", response.json["data"]["procuringEntity"])
+
+    entity["kindDetails"] = {"title": "Інша назва"}
+    response = _post_kind_details_tender(self, entity, status=422)
+    self.assertEqual(
+        response.json["errors"],
+        kind_details_errors({"kindDetails": kind_details_mismatch(entity["kind"], "title")}),
+    )
+
+
+def create_tender_buyers_kind_details(self):
+    entity = deepcopy(self.initial_data["procuringEntity"])
+    entity["kind"] = "central"
+    entity["kindDetails"] = get_kind_details_reference("central")
+    buyer = deepcopy(test_tender_below_buyer)
+    buyer["id"] = uuid4().hex
+    buyer.pop("kindDetails", None)
+    items = deepcopy(self.initial_data["items"])
+    for item in items:
+        item["relatedBuyer"] = buyer["id"]
+
+    with kind_details_required():
+        response = _post_kind_details_tender(self, entity, status=422, buyers=[buyer], items=items)
+        self.assertEqual(
+            response.json["errors"],
+            kind_details_errors([{"kindDetails": ["This field is required."]}], name="buyers"),
+        )
+
+        buyer["kindDetails"] = get_kind_details_reference("special")
+        response = _post_kind_details_tender(self, entity, status=422, buyers=[buyer], items=items)
+        self.assertEqual(
+            response.json["errors"],
+            kind_details_errors(
+                [{"kindDetails": kind_details_mismatch(buyer["kind"], "title", "title_en")}],
+                name="buyers",
+            ),
+        )
+
+        buyer["kindDetails"] = get_kind_details_reference(buyer["kind"])
+        response = _post_kind_details_tender(self, entity, buyers=[buyer], items=items)
+        self.assertEqual(response.json["data"]["buyers"][0]["kindDetails"], buyer["kindDetails"])
+
+
+def patch_draft_tender_kind_details(self):
+    entity = deepcopy(self.initial_data["procuringEntity"])
+    entity["kindDetails"] = get_kind_details_reference(entity["kind"])
+    new_kind = "special" if entity["kind"] != "special" else "general"
+
+    with kind_details_required():
+        tender = _post_kind_details_tender(self, entity).json
+
+        # kind is changed without kindDetails
+        entity["kind"] = new_kind
+        response = _patch_kind_details_procuring_entity(self, tender, entity, status=422)
+        self.assertEqual(
+            response.json["errors"],
+            kind_details_errors({"kindDetails": kind_details_mismatch(new_kind, "title", "title_en")}),
+        )
+
+        # kind is changed together with kindDetails (draft only)
+        entity["kindDetails"] = get_kind_details_reference(new_kind)
+        response = _patch_kind_details_procuring_entity(self, tender, entity)
+        self.assertEqual(response.json["data"]["procuringEntity"]["kind"], new_kind)
+        self.assertEqual(response.json["data"]["procuringEntity"]["kindDetails"], entity["kindDetails"])
+
+        # patch of other fields doesn't touch kindDetails
+        entity["name"] = "Нова назва замовника"
+        response = _patch_kind_details_procuring_entity(self, tender, entity)
+        self.assertEqual(response.json["data"]["procuringEntity"]["kindDetails"], entity["kindDetails"])
+
+
+def patch_tender_created_before_kind_details_required(self):
+    # the tender created before the release has only kind
+    entity = deepcopy(self.initial_data["procuringEntity"])
+    tender = _post_kind_details_tender(self, entity).json
+    self.assertNotIn("kindDetails", tender["data"]["procuringEntity"])
+
+    with kind_details_required(since=get_now()):
+        # kindDetails isn't required on patch of such tender
+        entity["name"] = "Нова назва замовника"
+        entity["kind"] = "special" if entity["kind"] != "special" else "general"
+        response = _patch_kind_details_procuring_entity(self, tender, entity)
+        self.assertEqual(response.json["data"]["procuringEntity"]["kind"], entity["kind"])
+        self.assertNotIn("kindDetails", response.json["data"]["procuringEntity"])
+
+        # but it is required for a new one
+        response = _post_kind_details_tender(self, entity, status=422)
+        self.assertEqual(response.json["errors"], kind_details_errors({"kindDetails": ["This field is required."]}))
+
+
+def patch_public_tender_kind_details(self):
+    data = with_kind_details(self.initial_data)
+    entity = deepcopy(data["procuringEntity"])
+
+    with kind_details_required():
+        tender = _create_public_kind_details_tender(self, data)
+
+        new_entity = deepcopy(entity)
+        new_entity["kindDetails"] = {"title": entity["kindDetails"]["title"]}
+        response = _patch_kind_details_procuring_entity(self, tender, new_entity, status=422)
+        self.assertEqual(
+            response.json["errors"],
+            kind_details_errors("Can't change procuringEntity.kindDetails in a public tender"),
+        )
+
+        new_kind = "special" if entity["kind"] != "special" else "general"
+        new_entity = deepcopy(entity)
+        new_entity["kind"] = new_kind
+        new_entity["kindDetails"] = get_kind_details_reference(new_kind)
+        response = _patch_kind_details_procuring_entity(self, tender, new_entity, status=422)
+        self.assertEqual(
+            response.json["errors"],
+            kind_details_errors("Can't change procuringEntity.kind in a public tender"),
+        )
+
+
+def patch_public_tender_created_before_kind_details_required(self):
+    # kindDetails can't be added to a public tender that has only kind
+    data = deepcopy(self.initial_data)
+    entity = deepcopy(data["procuringEntity"])
+    tender = _create_public_kind_details_tender(self, data)
+
+    entity["kindDetails"] = get_kind_details_reference(entity["kind"])
+    response = _patch_kind_details_procuring_entity(self, tender, entity, status=422)
+    self.assertEqual(
+        response.json["errors"],
+        kind_details_errors("Can't change procuringEntity.kindDetails in a public tender"),
+    )

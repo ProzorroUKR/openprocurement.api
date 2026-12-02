@@ -19,6 +19,7 @@ from openprocurement.framework.dps.tests.framework_blanks import (
     create_framework_draft_url_validation,
     create_framework_items,
     create_framework_items_required,
+    create_framework_kind_details,
     create_framework_remove_field,
     date_framework,
     dateModified_framework,
@@ -30,7 +31,9 @@ from openprocurement.framework.dps.tests.framework_blanks import (
     listing_changes,
     listing_draft,
     modify_framework_period,
+    patch_draft_framework_kind_details,
     patch_framework_active,
+    patch_framework_created_before_kind_details_required,
     patch_framework_draft,
     patch_framework_draft_to_active,
     patch_framework_draft_to_active_invalid,
@@ -91,6 +94,11 @@ class FrameworkResourceTest(BaseFrameworkWebTest):
     test_modify_framework_period = snitch(modify_framework_period)
     test_validate_procurement_entity_kind = snitch(validate_procurement_entity_kind)
     test_validate_procurement_entity_kind_patch = snitch(validate_procurement_entity_kind_patch)
+    test_create_framework_kind_details = snitch(create_framework_kind_details)
+    test_patch_draft_framework_kind_details = snitch(patch_draft_framework_kind_details)
+    test_patch_framework_created_before_kind_details_required = snitch(
+        patch_framework_created_before_kind_details_required
+    )
 
 
 def suite():

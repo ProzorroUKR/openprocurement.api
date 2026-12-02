@@ -11,6 +11,8 @@ from openprocurement.api.constants_env import (
     EST_VALUE_VAT_NOT_INCLUDED_VALIDATION_FROM,
     RELEASE_2020_04_19,
 )
+from openprocurement.api.procedure.kind_details import get_kind_details_reference
+from openprocurement.api.tests.base import kind_details_required
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_base_organization,
@@ -1542,3 +1544,34 @@ def create_tender_vat_inherited_from_dialogue(self):
             }
         ],
     )
+
+
+def create_tender_kind_details_inherited(self):
+    """
+    CS-22928 stage2 is created by the bot with procuringEntity.kindDetails of stage1:
+    it isn't required and isn't matched with the dictionary on creation
+    """
+
+    def post_stage2(kind_details=None):
+        data = deepcopy(self.initial_data)
+        data["procuringEntity"].pop("kindDetails", None)
+        if kind_details:
+            data["procuringEntity"]["kindDetails"] = kind_details
+        with change_auth(self.app, ("Basic", ("token", ""))):
+            response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
+        self.assertEqual(response.status, "201 Created")
+        return response.json["data"]["procuringEntity"]
+
+    with kind_details_required():
+        # stage1 created before the release has only kind
+        procuring_entity = post_stage2()
+        self.assertNotIn("kindDetails", procuring_entity)
+
+        kind_details = get_kind_details_reference(self.initial_data["procuringEntity"]["kind"])
+        procuring_entity = post_stage2(kind_details)
+        self.assertEqual(procuring_entity["kindDetails"], kind_details)
+
+        # stage1 kindDetails isn't matched with the dictionary (it could be updated after stage1 creation)
+        kind_details = {"title": "Назва з попередньої версії довідника", "title_en": "Previous title"}
+        procuring_entity = post_stage2(kind_details)
+        self.assertEqual(procuring_entity["kindDetails"], kind_details)

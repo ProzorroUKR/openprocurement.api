@@ -2,6 +2,7 @@ from copy import deepcopy
 from datetime import timedelta
 from unittest import mock
 
+from openprocurement.api.procedure.kind_details import get_kind_details_reference
 from openprocurement.api.utils import get_now
 
 
@@ -219,3 +220,11 @@ def create_tender_multilingual_fields_not_required(self):
     response = self.app.post_json(f"/tenders/{tender_id}/lots?acc_token={token}", {"data": lot})
     self.assertEqual(response.status, "201 Created")
     self.assertNotIn("title_en", response.json["data"])
+
+    # CS-22928 procuringEntity.kindDetails.title_en is optional as well
+    data = deepcopy(self.initial_data)
+    kind_details = {"title": get_kind_details_reference(data["procuringEntity"]["kind"])["title"]}
+    data["procuringEntity"]["kindDetails"] = kind_details
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
+    self.assertEqual(response.status, "201 Created")
+    self.assertEqual(response.json["data"]["procuringEntity"]["kindDetails"], kind_details)
