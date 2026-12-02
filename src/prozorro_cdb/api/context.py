@@ -60,7 +60,8 @@ def get_real_now_async() -> datetime:
 def get_now_async() -> datetime:
     time_offset = time_offset_var.get()
     if time_offset:
-        return now_var.get() + time_offset
+        # the UTC offset of the shifted date (DST), see openprocurement.api.context.get_request_now
+        return (now_var.get() + time_offset).astimezone(TZ)
     return now_var.get()
 
 

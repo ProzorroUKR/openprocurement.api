@@ -8,7 +8,13 @@ from uuid import uuid4
 from pyramid.exceptions import URLDecodeError
 
 from openprocurement.api.constants import SANDBOX_MODE, TZ
-from openprocurement.api.context import set_request_now
+from openprocurement.api.context import (
+    get_request_now,
+    get_request_real_now,
+    set_request,
+    set_request_now,
+    set_request_time_offset,
+)
 from openprocurement.api.procedure.models.organization import ProcuringEntityKind
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
@@ -213,6 +219,20 @@ class TestCalculateTenderBusinessDate(TestUtilsBase):
         self.assertEqual(business_date, datetime(2021, 10, 7, 0, 7))
 
     def test_tender_time_offset(self):
+        # the shifted "now" gets the UTC offset of its date (DST): the dates are compared as iso strings
+        request = MagicMock()
+        set_request(request)
+        set_request_now(TZ.localize(datetime(2026, 12, 2, 4, 0)))
+        for time_offset, expected in (
+            (timedelta(days=-94), "2026-08-30T05:00:00+03:00"),
+            (timedelta(days=150), "2027-05-01T05:00:00+03:00"),
+            (timedelta(days=10), "2026-12-12T04:00:00+02:00"),
+        ):
+            set_request_time_offset(time_offset)
+            self.assertEqual(get_request_now().isoformat(), expected)
+            self.assertEqual(get_request_now() - get_request_real_now(), time_offset)
+        set_request_time_offset(None)
+
         self.assertIsNone(get_tender_time_offset(None))
         self.assertIsNone(get_tender_time_offset({}))
         self.assertIsNone(get_tender_time_offset({"procurementMethodDetails": "quick, accelerator=1440"}))

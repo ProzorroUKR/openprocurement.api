@@ -68,7 +68,8 @@ def get_request_now() -> datetime:
     now = get_request_real_now()
     time_offset = get_request_time_offset()
     if time_offset:
-        return now + time_offset
+        # the UTC offset of the shifted date (DST), the dates are compared as iso strings
+        return (now + time_offset).astimezone(TZ)
     return now
 
 
