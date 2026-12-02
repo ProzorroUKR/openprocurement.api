@@ -29,6 +29,7 @@ class BaseReqResponseEvidenceResource(TenderBaseResource):
             (Allow, Everyone, "view_tender"),
             (Allow, "g:brokers", "create_rr_evidence"),
             (Allow, "g:brokers", "edit_rr_evidence"),
+            (Allow, "g:bots", "create_rr_evidence"),
             (Allow, "g:Administrator", "edit_rr_evidence"),  # wtf ???
             (Allow, "g:admins", ALL_PERMISSIONS),  # some tests use this, idk why
         ]

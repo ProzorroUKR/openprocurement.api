@@ -52,7 +52,7 @@ class RequirementResponsesRulesMixin(BaseState):
     requirement_responses_checked_statuses: tuple = ("active", "pending")
     # the responses endpoints: the roles exempt from the ownership check per method, and the owned object
     req_response_owner_exempt_roles: dict = {
-        "POST": ("Administrator",),
+        "POST": ("Administrator", "bots"),
         "PATCH": ("Administrator",),
         "DELETE": ("Administrator",),
     }
