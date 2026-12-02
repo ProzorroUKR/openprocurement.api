@@ -1,0 +1,183 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the openprocurement.api package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: openprocurement.api 2.5\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-11 19:05+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+msgid "Огляд переговорної процедури за Законом № 4888 - ``negotiatedWithoutPriorNotice``"
+msgstr "Overview of the negotiated procedure under Law No. 4888 - ``negotiatedWithoutPriorNotice``"
+
+msgid "Закон України № 4888-IX запроваджує нову переговорну процедуру (без попередньої публікації). У ЦБД вона реалізована як **окремий** ``procurementMethodType`` - ``negotiatedWithoutPriorNotice``. Процедура обслуговується тим самим пакетом, що й інші процедури розділу :ref:`limited`, тому маршрути та моделі збігаються з описаними там."
+msgstr "Law of Ukraine No. 4888-IX introduces a new negotiated procedure (without prior publication). In the CDB it is implemented as a **separate** ``procurementMethodType`` - ``negotiatedWithoutPriorNotice``. The procedure is served by the same package as the other procedures of the :ref:`limited` section, so the routes and models are the same as described there."
+
+msgid "Legacy переговорні процедури (``negotiation``, ``negotiation.quick``) не змінюються."
+msgstr "Legacy negotiated procedures (``negotiation``, ``negotiation.quick``) are not changed."
+
+msgid "Стандартна та скорочена процедура"
+msgstr "Standard and accelerated procedure"
+
+msgid "Один ``procurementMethodType`` охоплює і стандартну, і скорочену переговорну процедуру (раніше - окремі ``negotiation`` та ``negotiation.quick``). Вид задається полем ``accelerated`` об'єкта тендера ``procedure``:"
+msgstr "One ``procurementMethodType`` covers both the standard and the accelerated negotiated procedure (previously the separate ``negotiation`` and ``negotiation.quick``). The kind is set by the ``accelerated`` field of the tender ``procedure`` object:"
+
+msgid "``procedure.accelerated``"
+msgstr ""
+
+msgid "Вид"
+msgstr "Kind"
+
+msgid "``false``"
+msgstr ""
+
+msgid "Стандартна переговорна процедура: період оскарження рішення про переможця - 10 календарних днів (``awardComplainDuration`` = 10)."
+msgstr "Standard negotiated procedure: the winner decision complaint period is 10 calendar days (``awardComplainDuration`` = 10)."
+
+msgid "``true``"
+msgstr ""
+
+msgid "Скорочена переговорна процедура: період оскарження рішення про переможця - 5 календарних днів (``awardComplainDuration`` = 5)."
+msgstr "Accelerated negotiated procedure: the winner decision complaint period is 5 calendar days (``awardComplainDuration`` = 5)."
+
+msgid "Правила заповнення поля:"
+msgstr "Field rules:"
+
+msgid "об'єкт ``procedure`` та його поле ``accelerated`` обов'язкові при створенні закупівлі з ``procurementMethodType`` = ``negotiatedWithoutPriorNotice``;"
+msgstr "the ``procedure`` object and its ``accelerated`` field are required when creating a tender with ``procurementMethodType`` = ``negotiatedWithoutPriorNotice``;"
+
+msgid "структура об'єкта ``procedure`` визначається схемою ``procedureExtensionScheme`` типу процедури в довіднику ``codelists/tender/tender_procurement_method_type.json`` у `standards <https://github.com/ProzorroUKR/standards>`_: ``accelerated`` - булеве значення, інші поля не допускаються;"
+msgstr "the structure of the ``procedure`` object is defined by the ``procedureExtensionScheme`` of the procedure type in the ``codelists/tender/tender_procurement_method_type.json`` codelist in `standards <https://github.com/ProzorroUKR/standards>`_: ``accelerated`` is a boolean, other fields are not allowed;"
+
+msgid "значення не можна змінити після створення закупівлі."
+msgstr "the value can't be changed after the tender is created."
+
+msgid "Вид визначає значення конфігурації закупівлі та дозволені підстави (див. туторіали :ref:`negotiatedwithoutpriornotice_tutorial_standard` та :ref:`negotiatedwithoutpriornotice_tutorial_accelerated`)."
+msgstr "The kind defines the tender config values and the allowed grounds (see the :ref:`negotiatedwithoutpriornotice_tutorial_standard` and :ref:`negotiatedwithoutpriornotice_tutorial_accelerated` tutorials)."
+
+msgid "Спільне для обох видів"
+msgstr "Common for both kinds"
+
+msgid "закупівля створюється в статусі ``draft`` і оприлюднюється автоматично при визначенні першого переможця (``active.awarded``); статусу ``active`` немає;"
+msgstr "the tender is created in the ``draft`` status and is published automatically when the first winner is chosen (``active.awarded``); there is no ``active`` status;"
+
+msgid "у системі фіксуються всі учасники, з якими проводились переговори, а не лише переможець: учасники, які не стали переможцями, отримують кінцевий статус ``considered``;"
+msgstr "all participants the negotiations were held with are recorded in the system, not only the winner: the participants that did not win get the final ``considered`` status;"
+
+msgid "підстава застосування - ``causeDetails`` за схемою ``LAW4888`` (поле ``cause`` не приймається);"
+msgstr "the ground is ``causeDetails`` with the ``LAW4888`` scheme (the ``cause`` field is not accepted);"
+
+msgid "оскарження рішення про переможця та скасування працюють за загальними правилами; рішення ``considered`` не оскаржується;"
+msgstr "complaints on the winner decision and cancellations work according to the general rules; the ``considered`` decision can't be appealed;"
+
+msgid "категорії замовників (``procuringEntity.kind``): ``authority``, ``general``, ``special``, ``defense``;"
+msgstr "procuring entity kinds (``procuringEntity.kind``): ``authority``, ``general``, ``special``, ``defense``;"
+
+msgid "критерії: обов'язкових критеріїв немає (правила критеріїв процедури в standards порожні)."
+msgstr "criteria: there are no required criteria (the procedure criteria rules in standards are empty)."
+
+#~ msgid "Основні відмінності від ``negotiation``"
+#~ msgstr "Main differences from ``negotiation``"
+
+#~ msgid "стандартна та скорочена переговорні процедури об'єднані в один тип, вид задається полем ``procedure.accelerated``;"
+#~ msgstr "the standard and accelerated negotiated procedures are combined into one type, the kind is set by the ``procedure.accelerated`` field;"
+
+#~ msgid "рішення про учасників вносяться, поки закупівля в чернетці (``draft``); оприлюднення відбувається автоматично при визначенні першого переможця - закупівля одразу переходить у ``active.awarded``;"
+#~ msgstr "the participant decisions are entered while the tender is a draft (``draft``); the tender is published automatically when the first winner is chosen - it goes straight to ``active.awarded``;"
+
+#~ msgid "статуси закупівлі: ``draft`` → ``active.awarded`` → ``complete`` (або ``cancelled``); статусу ``active`` немає, ``unsuccessful`` для учасників не застосовується."
+#~ msgstr "tender statuses: ``draft`` → ``active.awarded`` → ``complete`` (or ``cancelled``); there is no ``active`` status, ``unsuccessful`` is not used for participants."
+
+#~ msgid "Вид процедури задається полем ``accelerated`` об'єкта тендера ``procedure``:"
+#~ msgstr "The procedure kind is set by the ``accelerated`` field of the tender ``procedure`` object:"
+
+#~ msgid "``config.awardComplainDuration``"
+#~ msgstr ""
+
+#~ msgid "стандартна переговорна процедура"
+#~ msgstr "standard negotiated procedure"
+
+#~ msgid "``10``"
+#~ msgstr ""
+
+#~ msgid "скорочена переговорна процедура"
+#~ msgstr "accelerated negotiated procedure"
+
+#~ msgid "``5``"
+#~ msgstr ""
+
+#~ msgid "значення конфігурації ``awardComplainDuration`` має відповідати виду процедури (див. таблицю вище), інакше створення закупівлі відхиляється;"
+#~ msgstr "the ``awardComplainDuration`` config value must match the procedure kind (see the table above), otherwise the tender creation is rejected;"
+
+#~ msgid "Підстави застосування"
+#~ msgstr "Grounds"
+
+#~ msgid "Підстава задається об'єктом ``causeDetails`` з довідника ``codelists/tender/tender_cause_details/negotiatedWithoutPriorNotice.json`` (схема ``LAW4888``). Поле ``cause`` для цієї процедури не приймається."
+#~ msgstr "The ground is set by the ``causeDetails`` object from the ``codelists/tender/tender_cause_details/negotiatedWithoutPriorNotice.json`` codelist (scheme ``LAW4888``). The ``cause`` field is not accepted for this procedure."
+
+#~ msgid "Для кожної підстави довідник визначає, для якого виду процедури вона дозволена (поле ``procedure`` запису довідника). Зокрема, підстава ``urgentNecessity`` дозволена лише для скороченої процедури (``procedure.accelerated`` = ``true``); для інших підстав дозволені обидва види."
+#~ msgstr "For each ground the codelist defines the procedure kinds it is allowed for (the ``procedure`` field of the codelist entry). In particular, the ``urgentNecessity`` ground is allowed only for the accelerated procedure (``procedure.accelerated`` = ``true``); both kinds are allowed for the other grounds."
+
+#~ msgid "Визначення учасників та переможця"
+#~ msgstr "Participants and the winner"
+
+#~ msgid "учасники переговорів (``awards``) додаються лише в статусі закупівлі ``draft``, після оприлюднення нових учасників додати не можна;"
+#~ msgstr "negotiation participants (``awards``) are added only while the tender is in ``draft``, no new participants can be added after the publication;"
+
+#~ msgid "при прийнятті рішення (``active`` або ``considered``) обов'язково заповнюється ``description`` - результати переговорів з учасником;"
+#~ msgstr "when a decision is made (``active`` or ``considered``), ``description`` is required - the results of the negotiations with the participant;"
+
+#~ msgid "визначення переможця (``active``) в ``draft`` оприлюднює закупівлю, для цього до закупівлі має бути завантажене повідомлення, підписане КЕП (документ з ``documentType`` = ``notice`` у форматі ``pkcs7-signature``); ``noticePublicationDate`` - дата публікації цього повідомлення;"
+#~ msgstr "choosing the winner (``active``) in ``draft`` publishes the tender, for that a notice signed with a qualified electronic signature must be uploaded to the tender (a document with ``documentType`` = ``notice`` in the ``pkcs7-signature`` format); ``noticePublicationDate`` is the publication date of this notice;"
+
+#~ msgid "учасники, які не стали переможцями, переводяться в статус ``considered`` після оприлюднення (``active.awarded``); статус ``considered`` кінцевий, оскаржити таке рішення не можна;"
+#~ msgstr "participants that did not win are moved to the ``considered`` status after the publication (``active.awarded``); the ``considered`` status is final, such a decision can't be appealed;"
+
+#~ msgid "у закупівлі (лоті) може бути лише один переможець; рішення про переможця можна скасувати (``cancelled``), разом з ним скасовується договір, після чого переможцем можна визначити іншого учасника;"
+#~ msgstr "a tender (lot) can have only one winner; the winner decision can be cancelled (``cancelled``), the contract is cancelled together with it, after which another participant can be chosen as the winner;"
+
+#~ msgid "строк розгляду може бути продовжено майлстоуном ``extensionPeriod`` (без ``24h``)."
+#~ msgstr "the review period can be extended with the ``extensionPeriod`` milestone (``24h`` is not available)."
+
+#~ msgid "Оскарження та договір"
+#~ msgstr "Complaints and contract"
+
+#~ msgid "рішення про переможця можна оскаржити протягом ``awardComplainDuration`` календарних днів (10 для стандартної, 5 для скороченої процедури);"
+#~ msgstr "the winner decision can be appealed within ``awardComplainDuration`` calendar days (10 for the standard, 5 for the accelerated procedure);"
+
+#~ msgid "договір можна активувати лише після завершення періоду оскарження за відсутності нерозглянутих скарг;"
+#~ msgstr "the contract can be activated only after the complaint period ends and if there are no pending complaints;"
+
+#~ msgid "після активації договорів закупівля (лот) переходить у ``complete``;"
+#~ msgstr "after the contracts are activated, the tender (lot) becomes ``complete``;"
+
+#~ msgid "скасування закупівлі відбувається за правилами ``negotiation``."
+#~ msgstr "the tender is cancelled according to the ``negotiation`` rules."
+
+#~ msgid "значення не можна змінити після створення закупівлі (поля немає в моделі ``PATCH``, спроба зміни відхиляється з помилкою ``Rogue field``);"
+#~ msgstr "the value can't be changed after the tender is created (the field is not in the ``PATCH`` model, a change attempt is rejected with the ``Rogue field`` error);"
+
+#~ msgid "для інших процедур поле не приймається;"
+#~ msgstr "the field is not accepted for other procedures;"
+
+#~ msgid "у фіді ``GET /tenders`` поле доступне через ``opt_fields=procedure``."
+#~ msgstr "in the ``GET /tenders`` feed the field is available via ``opt_fields=procedure``."
+
+#~ msgid "Наступні кроки"
+#~ msgstr "Next steps"
+
+#~ msgid "Етапи процедури та їх обмеження описано в :ref:`negotiatedwithoutpriornotice_tendering`. Значення конфігурації та приклади запитів для кожного виду наведено в туторіалах :ref:`negotiatedwithoutpriornotice_tutorial_standard` та :ref:`negotiatedwithoutpriornotice_tutorial_accelerated`."
+#~ msgstr "The procedure stages and their restrictions are described in :ref:`negotiatedwithoutpriornotice_tendering`. The config values and request examples for each kind are given in the :ref:`negotiatedwithoutpriornotice_tutorial_standard` and :ref:`negotiatedwithoutpriornotice_tutorial_accelerated` tutorials."
+

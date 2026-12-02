@@ -15,6 +15,7 @@ from openprocurement.api.utils import get_tender_category, raise_operation_error
 from openprocurement.tender.core.procedure.context import get_request
 from openprocurement.tender.core.procedure.state.tender_details import (
     TenderDetailsMixin,
+    TenderDetailsState,
 )
 from openprocurement.tender.core.procedure.utils import (
     reporting_cause_is_required,
@@ -23,6 +24,9 @@ from openprocurement.tender.core.procedure.utils import (
 )
 from openprocurement.tender.limited.constants import LIMITED_WORKING_DAYS_CONFIG
 from openprocurement.tender.limited.procedure.models.tender import (
+    NegotiatedWithoutPriorNoticePatchTender,
+    NegotiatedWithoutPriorNoticePostTender,
+    NegotiatedWithoutPriorNoticeTender,
     NegotiationPatchTender,
     NegotiationPostTender,
     NegotiationQuickPatchTender,
@@ -261,3 +265,67 @@ class NegotiationQuickTenderDetailsState(NegotiationTenderDetailsState):
     post_data_model = NegotiationQuickPostTender
     patch_data_model = NegotiationQuickPatchTender
     data_model = NegotiationQuickTender
+
+
+class NegotiatedWithoutPriorNoticeTenderDetailsState(TenderDetailsState):
+    post_data_model = NegotiatedWithoutPriorNoticePostTender
+    patch_data_model = NegotiatedWithoutPriorNoticePatchTender
+    data_model = NegotiatedWithoutPriorNoticeTender
+
+    patch_status_choices = ("draft",)
+    items_zero_quantity_check = False
+    lot_operations_forbidden_with_awards = True
+    lot_updates_tender_values = False
+    vat_not_included_validation_from = NEGOTIATION_VAT_NOT_INCLUDED_VALIDATION_FROM
+    award_criteria_choices = None
+    award_criteria_default = None
+    items_classification_prefix_change_check = False
+    items_unit_value_allowed = True
+    criterion_source_choices = ("procuringEntity",)
+    items_product_category_check = True
+    notice_doc_required_check = False
+
+    def on_post(self, tender):
+        self.set_cause_details(tender)
+        super().on_post(tender)
+
+    def on_patch(self, before, after):
+        self.set_cause_details(after, before)
+        if before.get("awards"):
+            raise_operation_error(self.request, "Can't update tender when there is at least one award.")
+        super().on_patch(before, after)
+
+    def set_cause_details(self, after, before=None):
+        cause_details = after.get("causeDetails")
+        if not cause_details or before and before.get("causeDetails") == cause_details:
+            return
+        cause_details_reference = PROCUREMENT_METHOD_TYPE_TO_CAUSE_DETAILS_MAPPING[after["procurementMethodType"]]
+        cause = cause_details_reference.get(cause_details["code"])
+        if not cause:
+            raise_operation_error(
+                self.request,
+                {"code": [f"Value must be one of {list(cause_details_reference.keys())}."]},
+                status=422,
+                location="body",
+                name="causeDetails",
+            )
+        procedure = after.get("procedure")
+        accelerated = procedure.get("accelerated") if isinstance(procedure, dict) else None
+        if isinstance(accelerated, bool) and accelerated not in cause["accelerated"]:
+            raise_operation_error(
+                self.request,
+                {"code": [f"Value is not allowed for procedure.accelerated {accelerated}."]},
+                status=422,
+                location="body",
+                name="causeDetails",
+            )
+        after["causeDetails"] = {
+            **cause_details,
+            "title_en": cause["title_en"],
+            "scheme": cause["legislation"][0]["scheme"],
+            "legislation": cause["legislation"],
+        }
+
+    def get_extra_config_schema_name(self, data):
+        variant = "accelerated" if data["procedure"]["accelerated"] else "standard"
+        return f"negotiatedWithoutPriorNotice.{variant}"

@@ -1,0 +1,29 @@
+POST /api/2.5/tenders/48770c6b7838452f99dec19b46295b6e/cancellations?acc_token=8da40efc2f2b4ac7bd46a4ccaaf06285 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "reason": "cancellation reason",
+    "reasonType": "forceMajeure"
+  }
+}
+
+
+HTTP/1.0 422 Unprocessable Entity
+Content-Type: application/json
+
+{
+  "status": "error",
+  "errors": [
+    {
+      "location": "body",
+      "name": "reasonType",
+      "description": [
+        "Value must be one of ['noObjectiveness', 'unFixable', 'noDemand', 'expensesCut', 'dateViolation', 'noLocalization']"
+      ]
+    }
+  ]
+}
+

@@ -566,6 +566,10 @@ class LimitedContractStateMixing:
             if not lot_awards:
                 continue
             last_award = lot_awards[-1]
+            if tender["config"]["hasAwardingOrder"]:
+                winner_award_ids = {last_award["id"]} if last_award["status"] == "active" else set()
+            else:
+                winner_award_ids = {award["id"] for award in lot_awards if award["status"] == "active"}
             pending_awards_complaints = any(
                 [i["status"] in ["claim", "answered", "pending"] for a in lot_awards for i in a.get("complaints", [])]
             )
@@ -582,11 +586,9 @@ class LimitedContractStateMixing:
             elif last_award["status"] == "unsuccessful":
                 self.set_object_status(lot, "unsuccessful")
                 continue
-            elif last_award["status"] == "active" and any(
-                [
-                    contract["status"] == "active" and contract.get("awardID") == last_award["id"]
-                    for contract in tender.get("contracts", [])
-                ]
+            elif any(
+                contract["status"] == "active" and contract.get("awardID") in winner_award_ids
+                for contract in tender.get("contracts", [])
             ):
                 self.set_object_status(lot, "complete")
         statuses = {lot["status"] for lot in tender.get("lots", [])}
@@ -650,6 +652,7 @@ class ContractRequestRulesMixin:
             ProcurementMethodType.REPORTING,
             ProcurementMethodType.NEGOTIATION,
             ProcurementMethodType.NEGOTIATION_QUICK,
+            ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
         )
         if not (
             is_bid_owner(self.request, contract)
@@ -1014,6 +1017,7 @@ class ContractState(
             ProcurementMethodType.REPORTING: self.check_reporting_tender_status_method,
             ProcurementMethodType.NEGOTIATION: self.check_negotiation_tender_status_method,
             ProcurementMethodType.NEGOTIATION_QUICK: self.check_negotiation_tender_status_method,
+            ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE: self.check_negotiation_tender_status_method,
             ProcurementMethodType.REQUEST_FOR_PROPOSAL: self.check_belowtreshold_status_method,
         }
         tender_type = self.request.validated["tender"]["procurementMethodType"]
@@ -1029,7 +1033,11 @@ class ContractState(
         tender_type = tender.get("procurementMethodType", "")
         self.validate_contract_signing(before, after)
         self.add_esco_contract_duration_to_period(before, after)
-        if tender_type in (ProcurementMethodType.NEGOTIATION, ProcurementMethodType.NEGOTIATION_QUICK):
+        if tender_type in (
+            ProcurementMethodType.NEGOTIATION,
+            ProcurementMethodType.NEGOTIATION_QUICK,
+            ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
+        ):
             self.validate_limited_contract_with_cancellations(before, after)
 
         award = get_tender_award_by_contract(tender, after)

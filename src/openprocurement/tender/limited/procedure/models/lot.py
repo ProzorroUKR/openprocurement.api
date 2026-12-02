@@ -27,3 +27,15 @@ class LimitedPatchTenderLot(PatchTenderLot, TenderLotMixin):
 
 class LimitedLot(BaseLot, TenderLotMixin):
     value: EstimatedValue
+
+
+class NegotiatedWithoutPriorNoticePostLot(PostBaseLot):
+    value: PostEstimatedValue
+
+
+class NegotiatedWithoutPriorNoticePostTenderLot(NegotiatedWithoutPriorNoticePostLot, TenderLotMixin):
+    pass
+
+
+class NegotiatedWithoutPriorNoticeLot(BaseLot, TenderLotMixin):
+    value: EstimatedValue

@@ -6,6 +6,7 @@ from openprocurement.tender.core.procedure.views.cancellation_complaint import (
     CancellationComplaintWriteResource,
 )
 from openprocurement.tender.limited.procedure.state.cancellation_complaints import (
+    NegotiatedWithoutPriorNoticeCancellationComplaintState,
     NegotiationCancellationComplaintState,
 )
 
@@ -58,3 +59,27 @@ class NegotiationQuickCancellationClaimAndComplaintGetResource(CancellationCompl
 )
 class NegotiationQuickCancellationComplaintWriteResource(CancellationComplaintWriteResource):
     state_class = NegotiationCancellationComplaintState
+
+
+@resource(
+    name="negotiatedWithoutPriorNotice:Tender Cancellation Complaints Get",
+    collection_path="/tenders/{tender_id}/cancellations/{cancellation_id}/complaints",
+    path="/tenders/{tender_id}/cancellations/{cancellation_id}/complaints/{complaint_id}",
+    procurementMethodType=ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
+    description="Tender cancellation complaints",
+    request_method=["GET"],
+)
+class NegotiatedWithoutPriorNoticeCancellationClaimAndComplaintGetResource(CancellationComplaintGetResource):
+    pass
+
+
+@resource(
+    name="negotiatedWithoutPriorNotice:Tender Cancellation Complaints",
+    collection_path="/tenders/{tender_id}/cancellations/{cancellation_id}/complaints",
+    path="/tenders/{tender_id}/cancellations/{cancellation_id}/complaints/{complaint_id}",
+    procurementMethodType=ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
+    description="Tender cancellation complaints",
+    request_method=["POST", "PATCH"],
+)
+class NegotiatedWithoutPriorNoticeCancellationComplaintWriteResource(CancellationComplaintWriteResource):
+    state_class = NegotiatedWithoutPriorNoticeCancellationComplaintState

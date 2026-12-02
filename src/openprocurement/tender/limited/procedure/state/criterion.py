@@ -1,5 +1,6 @@
 from openprocurement.tender.core.procedure.state.criterion import CriterionStateMixin
 from openprocurement.tender.limited.procedure.state.tender_details import (
+    NegotiatedWithoutPriorNoticeTenderDetailsState,
     NegotiationQuickTenderDetailsState,
     NegotiationTenderDetailsState,
     ReportingTenderDetailsState,
@@ -15,4 +16,8 @@ class NegotiationCriterionState(CriterionStateMixin, NegotiationTenderDetailsSta
 
 
 class NegotiationQuickCriterionState(CriterionStateMixin, NegotiationQuickTenderDetailsState):
+    pass
+
+
+class NegotiatedWithoutPriorNoticeCriterionState(CriterionStateMixin, NegotiatedWithoutPriorNoticeTenderDetailsState):
     pass

@@ -1,0 +1,213 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the openprocurement.api package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: openprocurement.api 2.5\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 18:15+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+msgid "Туторіал: скорочена переговорна процедура (``procedure.accelerated`` = ``true``)"
+msgstr "Tutorial: accelerated negotiated procedure (``procedure.accelerated`` = ``true``)"
+
+msgid "Конфігурація"
+msgstr "Configuration"
+
+msgid "Набір можливих значень конфігурації для ``negotiatedWithoutPriorNotice``:"
+msgstr "The set of possible configuration values for ``negotiatedWithoutPriorNotice``:"
+
+msgid "name"
+msgstr ""
+
+msgid "values"
+msgstr ""
+
+msgid "default"
+msgstr ""
+
+msgid "hasAuction"
+msgstr ""
+
+msgid "false"
+msgstr ""
+
+msgid "hasAwardingOrder"
+msgstr ""
+
+msgid "hasValueRestriction"
+msgstr ""
+
+msgid "true"
+msgstr ""
+
+msgid "valueCurrencyEquality"
+msgstr ""
+
+msgid "hasPrequalification"
+msgstr ""
+
+msgid "minBidsNumber"
+msgstr ""
+
+msgid "1"
+msgstr ""
+
+msgid "hasPreSelectionAgreement"
+msgstr ""
+
+msgid "hasTenderComplaints"
+msgstr ""
+
+msgid "hasAwardComplaints"
+msgstr ""
+
+msgid "hasCancellationComplaints"
+msgstr ""
+
+msgid "hasValueEstimation"
+msgstr ""
+
+msgid "hasQualificationComplaints"
+msgstr ""
+
+msgid "tenderComplainRegulation"
+msgstr ""
+
+msgid "0"
+msgstr ""
+
+msgid "qualificationComplainDuration"
+msgstr ""
+
+msgid "awardComplainDuration"
+msgstr ""
+
+msgid "5"
+msgstr ""
+
+msgid "cancellationComplainDuration"
+msgstr ""
+
+msgid "10"
+msgstr ""
+
+msgid "clarificationUntilDuration"
+msgstr ""
+
+msgid "qualificationDuration"
+msgstr ""
+
+msgid "minTenderingDuration"
+msgstr ""
+
+msgid "hasEnquiries"
+msgstr ""
+
+msgid "minEnquiriesDuration"
+msgstr ""
+
+msgid "enquiryPeriodRegulation"
+msgstr ""
+
+msgid "restricted"
+msgstr ""
+
+msgid "hasMultiSourcing"
+msgstr ""
+
+msgid "Для скороченої процедури ``awardComplainDuration`` = ``5``."
+msgstr "For the accelerated procedure ``awardComplainDuration`` = ``5``."
+
+msgid "Дозволені значення `procuringEntity.kind`"
+msgstr "Allowed `procuringEntity.kind` values"
+
+msgid "procuringEntity.kind"
+msgstr ""
+
+msgid "authority"
+msgstr ""
+
+msgid "general"
+msgstr ""
+
+msgid "special"
+msgstr ""
+
+msgid "defense"
+msgstr ""
+
+msgid "Створення закупівлі"
+msgstr "Creating tender"
+
+msgid "Разом з ``procurementMethodType`` = ``negotiatedWithoutPriorNotice`` обов'язково передається вид ``procedure.accelerated`` = ``true``. Значення конфігурації мають відповідати виду: для скороченої процедури період оскарження рішення про переможця - 5 днів, тому ``awardComplainDuration`` = ``10`` відхиляється:"
+msgstr "Together with ``procurementMethodType`` = ``negotiatedWithoutPriorNotice`` the kind ``procedure.accelerated`` = ``true`` is required. The config values must match the kind: the winner decision complaint period of the accelerated procedure is 5 days, so ``awardComplainDuration`` = ``10`` is rejected:"
+
+msgid "Підстава ``urgentNecessity`` (нагальна потреба) дозволена лише для скороченої процедури. Для стандартної процедури вона відхиляється:"
+msgstr "The ``urgentNecessity`` ground (urgent need) is allowed only for the accelerated procedure. It is rejected for the standard procedure:"
+
+msgid "Введемо коректні data та config атрибути у поданому тілі:"
+msgstr "Let's provide correct data and config attributes in the request body:"
+
+msgid "Закупівля створена в статусі `draft`."
+msgstr "The tender is created in the `draft` status."
+
+msgid "Подальші кроки збігаються зі стандартною процедурою (:ref:`negotiatedwithoutpriornotice_tutorial_standard`), відрізняється лише тривалість періоду оскарження рішення про переможця."
+msgstr "The next steps are the same as for the standard procedure (:ref:`negotiatedwithoutpriornotice_tutorial_standard`), only the winner decision complaint period duration differs."
+
+msgid "Додавання учасників переговорів"
+msgstr "Adding negotiation participants"
+
+msgid "Поки закупівля в статусі ``draft``, замовник додає всіх учасників, з якими проводились переговори:"
+msgstr "While the tender is in the ``draft`` status, the procuring entity adds all participants the negotiations were held with:"
+
+msgid "Визначення переможця та оприлюднення"
+msgstr "Choosing the winner and publication"
+
+msgid "Додамо файл підпису до аварду переможця:"
+msgstr "Let's add a signature file to the winner award:"
+
+msgid "Та файл підпису повідомлення до закупівлі:"
+msgstr "And the notice signature file to the tender:"
+
+msgid "Замовник визначає переможця. Період оскарження ``complaintPeriod`` для скороченої процедури - 5 календарних днів:"
+msgstr "The procuring entity chooses the winner. The ``complaintPeriod`` of the accelerated procedure is 5 calendar days:"
+
+msgid "Закупівля оприлюднена:"
+msgstr "The tender is published:"
+
+msgid "Розгляд інших учасників"
+msgstr "Other participants"
+
+msgid "Учасник, який не став переможцем, переводиться в статус ``considered``:"
+msgstr "A participant that did not win is moved to the ``considered`` status:"
+
+msgid "Налаштування угоди"
+msgstr "Setting Contract"
+
+msgid "В режимі Е-Контрактінгу угода створюється безпосередньо в системі угод. Угоду можна активувати лише після завершення періоду оскарження рішення про переможця."
+msgstr "In the E-Contracting mode the contract is created directly in the contracting system. The contract can be activated only after the winner decision complaint period ends."
+
+msgid "Більше дізнатись про роботу з Е-Контрактінгом в системі угод можна в розділі :ref:`contracting_tutorial`."
+msgstr "Read more about working with EContracting in contracting system in :ref:`contracting_tutorial` section."
+
+msgid "Після активації угоди закупівля переходить у ``complete``:"
+msgstr "After the contract is activated, the tender becomes ``complete``:"
+
+#~ msgid "Ви можете ознайомитись з деталями в секції :ref:`config`."
+#~ msgstr "You can look for more details in :ref:`config` section."
+
+#~ msgid "social"
+#~ msgstr ""
+

@@ -18,6 +18,8 @@ competitiveDialogueUA.stage2,10,10
 esco,10,10
 negotiation,10,10
 negotiation.quick,10,10
+negotiatedWithoutPriorNotice.accelerated,10,10
+negotiatedWithoutPriorNotice.standard,10,10
 priceQuotation,0,0
 reporting,0,0
 simple.defense,10,10

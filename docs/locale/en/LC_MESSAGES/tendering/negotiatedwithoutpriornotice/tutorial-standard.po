@@ -1,0 +1,360 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the openprocurement.api package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: openprocurement.api 2.5\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 09:51+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+msgid "Туторіал: стандартна переговорна процедура (``procedure.accelerated`` = ``false``)"
+msgstr "Tutorial: standard negotiated procedure (``procedure.accelerated`` = ``false``)"
+
+msgid "Конфігурація"
+msgstr "Configuration"
+
+msgid "Набір можливих значень конфігурації для ``negotiatedWithoutPriorNotice``:"
+msgstr "The set of possible configuration values for ``negotiatedWithoutPriorNotice``:"
+
+msgid "name"
+msgstr ""
+
+msgid "values"
+msgstr ""
+
+msgid "default"
+msgstr ""
+
+msgid "hasAuction"
+msgstr ""
+
+msgid "false"
+msgstr ""
+
+msgid "hasAwardingOrder"
+msgstr ""
+
+msgid "hasValueRestriction"
+msgstr ""
+
+msgid "true"
+msgstr ""
+
+msgid "valueCurrencyEquality"
+msgstr ""
+
+msgid "hasPrequalification"
+msgstr ""
+
+msgid "minBidsNumber"
+msgstr ""
+
+msgid "1"
+msgstr ""
+
+msgid "hasPreSelectionAgreement"
+msgstr ""
+
+msgid "hasTenderComplaints"
+msgstr ""
+
+msgid "hasAwardComplaints"
+msgstr ""
+
+msgid "hasCancellationComplaints"
+msgstr ""
+
+msgid "hasValueEstimation"
+msgstr ""
+
+msgid "hasQualificationComplaints"
+msgstr ""
+
+msgid "tenderComplainRegulation"
+msgstr ""
+
+msgid "0"
+msgstr ""
+
+msgid "qualificationComplainDuration"
+msgstr ""
+
+msgid "awardComplainDuration"
+msgstr ""
+
+msgid "10"
+msgstr ""
+
+msgid "cancellationComplainDuration"
+msgstr ""
+
+msgid "clarificationUntilDuration"
+msgstr ""
+
+msgid "qualificationDuration"
+msgstr ""
+
+msgid "minTenderingDuration"
+msgstr ""
+
+msgid "hasEnquiries"
+msgstr ""
+
+msgid "minEnquiriesDuration"
+msgstr ""
+
+msgid "enquiryPeriodRegulation"
+msgstr ""
+
+msgid "restricted"
+msgstr ""
+
+msgid "hasMultiSourcing"
+msgstr ""
+
+msgid "Для стандартної процедури ``awardComplainDuration`` = ``10``."
+msgstr "For the standard procedure ``awardComplainDuration`` = ``10``."
+
+msgid "Ви можете ознайомитись з деталями в секції :ref:`config`."
+msgstr "You can look for more details in :ref:`config` section."
+
+msgid "Дозволені значення `procuringEntity.kind`"
+msgstr "Allowed `procuringEntity.kind` values"
+
+msgid "procuringEntity.kind"
+msgstr ""
+
+msgid "authority"
+msgstr ""
+
+msgid "general"
+msgstr ""
+
+msgid "special"
+msgstr ""
+
+msgid "defense"
+msgstr ""
+
+msgid "Створення закупівлі"
+msgstr "Creating tender"
+
+msgid "Особливість переговорної процедури за Законом № 4888 в тому, що разом з ``procurementMethodType`` = ``negotiatedWithoutPriorNotice`` обов'язково передається об'єкт ``procedure`` з полем ``accelerated``, що визначає вид процедури (``false`` - стандартна, ``true`` - скорочена). Без нього закупівлю створити не вдасться:"
+msgstr "The specific of the negotiated procedure under Law No. 4888 is that together with ``procurementMethodType`` = ``negotiatedWithoutPriorNotice`` the ``procedure`` object with the ``accelerated`` field is required, it defines the procedure kind (``false`` - standard, ``true`` - accelerated). The tender can't be created without it:"
+
+msgid "Структура об'єкта ``procedure`` перевіряється схемою ``procedureExtensionScheme`` типу процедури зі standards: ``accelerated`` має бути булевим значенням, інші поля не допускаються:"
+msgstr "The ``procedure`` object structure is validated by the ``procedureExtensionScheme`` of the procedure type from standards: ``accelerated`` must be a boolean, other fields are not allowed:"
+
+msgid "Значення конфігурації мають відповідати обраному виду. Спробуємо передати для стандартної процедури період оскарження рішення про переможця скороченої:"
+msgstr "The config values must match the chosen kind. Let's try to pass the accelerated winner decision complaint period for the standard procedure:"
+
+msgid "Введемо коректні data та config атрибути у поданому тілі:"
+msgstr "Let's provide correct data and config attributes in the request body:"
+
+msgid "Новий об’єкт було створено. Код відповіді `201` та заголовок відповіді `Location` вказує місце розташування створеного об’єкта. Тіло відповіді показує інформацію про створену закупівлю, її внутрішнє `id` (яке співпадає з сегментом `Location`), її офіційне `tenderID` та `dateModified` дату, що показує час, коли закупівля востаннє модифікувалась. Зверніть увагу, що закупівля створюється зі статусом `draft`. Підстава ``causeDetails`` доповнюється даними з довідника."
+msgstr "The new object was created. Response code is `201` and `Location` response header reports the location of the created object. The body of response reveals the information about the created tender: its internal `id` (that matches the `Location` segment), its official `tenderID` and `dateModified` datestamp stating the moment in time when tender was last modified. Note that tender is created with `draft` status. The ``causeDetails`` ground is completed with the codelist data."
+
+msgid "Використаємо URL створеного об’єкта (заголовок відповіді `Location`):"
+msgstr "Let's access the URL of the created object (the `Location` header of the response):"
+
+msgid "Ми бачимо ту ж відповідь, що і після створення закупівлі."
+msgstr "We can see the same response we got after creating tender."
+
+msgid "Вид процедури не можна змінити після створення закупівлі:"
+msgstr "The procedure kind can't be changed after the tender is created:"
+
+msgid "Подивимось, що показує список закупівель:"
+msgstr "Let's see what listing of tenders reveals us:"
+
+msgid "Ми поки не бачимо внутрішнього `id` закупівлі, тому що у списку відображаються закупівлі лише після оприлюднення."
+msgstr "We don't see internal `id` of tender, because tenders appear in the list only after the publication."
+
+msgid "Закупівля може складатись із декількох лотів. Додаткові лоти можна створити таким чином:"
+msgstr "A tender can contain several lots. You can create additional lots this way:"
+
+msgid "Закупівлю не можна оприлюднити вручну, вона оприлюднюється автоматично при визначенні переможця:"
+msgstr "The tender can't be published manually, it is published automatically when the winner is chosen:"
+
+msgid "Додавання учасників переговорів"
+msgstr "Adding negotiation participants"
+
+msgid "Поки закупівля в статусі ``draft``, замовник додає всіх учасників, з якими проводились переговори. Учасник додається до лоту (``lotID``):"
+msgstr "While the tender is in the ``draft`` status, the procuring entity adds all participants the negotiations were held with. A participant is added to a lot (``lotID``):"
+
+msgid "При створенні першого учасника закупівля перевіряється так, як вона буде оприлюднена: вона має містити лоти (``lots``) та предмети закупівлі, пов'язані з лотами (``relatedLot``). Наприклад, для закупівлі без лотів учасника створити не вдасться:"
+msgstr "When the first participant is created, the tender is validated as it will be published: it must contain lots (``lots``) and items linked to the lots (``relatedLot``). For example, a participant can't be created for a tender without lots:"
+
+msgid "Після створення першого учасника закупівлю, її лоти та критерії змінити не можна."
+msgstr "After the first participant is created, the tender, its lots and criteria can't be changed."
+
+msgid "Можна переглянути всіх учасників:"
+msgstr "All participants can be viewed:"
+
+msgid "Рішення ``considered`` можна прийняти лише після оприлюднення закупівлі:"
+msgstr "The ``considered`` decision can be made only after the tender is published:"
+
+msgid "Визначення переможця та оприлюднення"
+msgstr "Choosing the winner and publication"
+
+msgid "Перед прийняттям рішення по переможцю необхідно обов'язково додати файл підпису до аварду. Якщо такого документу нема, під час активації буде помилка:"
+msgstr "Before making decision it is required to add sign document to award. If there is no sign document during activation, we will see an error:"
+
+msgid "Файл підпису повинен мати `documentType: notice` та `title: *.p7s`. Додамо такий документ:"
+msgstr "Sign document should have `documentType: notice` and `title: *.p7s`. Let's add such document:"
+
+msgid "Визначення першого переможця оприлюднює закупівлю, тому до закупівлі також необхідно додати файл підпису повідомлення. Якщо такого документу нема, буде помилка:"
+msgstr "Choosing the first winner publishes the tender, so the notice signature file must also be added to the tender. If there is no such document, there will be an error:"
+
+msgid "Замовник визначає переможця лоту №1:"
+msgstr "The procuring entity chooses the winner of lot #1:"
+
+msgid "Для переможця розпочався період оскарження ``complaintPeriod`` (10 календарних днів). Закупівля оприлюднена: статус ``active.awarded``, ``noticePublicationDate`` - дата публікації повідомлення, створено договір:"
+msgstr "The winner's ``complaintPeriod`` (10 calendar days) has started. The tender is published: the status is ``active.awarded``, ``noticePublicationDate`` is the notice publication date, the contract is created:"
+
+msgid "Подивимось, що показує список закупівель. Вид процедури доступний у списку через ``opt_fields=procedure``:"
+msgstr "Let's see what the listing of tenders reveals us. The procedure kind is available in the listing via ``opt_fields=procedure``:"
+
+msgid "Після оприлюднення нових учасників додати не можна:"
+msgstr "No new participants can be added after the publication:"
+
+msgid "Переможець лоту №2 визначається вже після оприлюднення:"
+msgstr "The winner of lot #2 is chosen after the publication:"
+
+msgid "У лоті може бути лише один переможець:"
+msgstr "A lot can have only one winner:"
+
+msgid "Розгляд інших учасників"
+msgstr "Other participants"
+
+msgid "Учасник, який не став переможцем, переводиться в статус ``considered`` з описом результатів переговорів:"
+msgstr "A participant that did not win is moved to the ``considered`` status with a description of the negotiation results:"
+
+msgid "Статус ``considered`` кінцевий:"
+msgstr "The ``considered`` status is final:"
+
+msgid "Скасування рішення про переможця"
+msgstr "Cancelling the winner decision"
+
+msgid "Рішення про переможця можна скасувати:"
+msgstr "The winner decision can be cancelled:"
+
+msgid "Разом з ним скасовується договір:"
+msgstr "The contract is cancelled together with it:"
+
+msgid "Після цього переможцем лоту можна визначити іншого учасника:"
+msgstr "After that another participant can be chosen as the lot winner:"
+
+msgid "Налаштування угоди"
+msgstr "Setting Contract"
+
+msgid "В режимі Е-Контрактінгу угода створюється безпосередньо в системі угод. Угоду можна активувати лише після завершення періоду оскарження рішення про переможця."
+msgstr "In the E-Contracting mode the contract is created directly in the contracting system. The contract can be activated only after the winner decision complaint period ends."
+
+msgid "Більше дізнатись про роботу з Е-Контрактінгом в системі угод можна в розділі :ref:`contracting_tutorial`."
+msgstr "Read more about working with EContracting in contracting system in :ref:`contracting_tutorial` section."
+
+msgid "Після активації угод по всіх лотах закупівля переходить у ``complete``:"
+msgstr "After the contracts of all lots are activated, the tender becomes ``complete``:"
+
+msgid "Скасування закупівлі"
+msgstr "Cancelling tender"
+
+msgid "Замовник може скасувати оприлюднену закупівлю (у статусі `active.awarded`)."
+msgstr "The procuring entity can cancel a published tender (in the `active.awarded` status)."
+
+msgid "Для цього потрібно виконати наступні кроки:"
+msgstr "The following steps should be applied:"
+
+msgid "Підготувати запит на скасування."
+msgstr "Prepare the cancellation request."
+
+msgid "Наповнити його протоколом про причини скасування."
+msgstr "Fill it with the protocol describing the cancellation reasons."
+
+msgid "Пройти період оскарження (триває 10 днів)."
+msgstr "Pass the complaint period (lasts 10 days)."
+
+msgid "Скасувати закупівлю через подані причини."
+msgstr "Cancel the tender with the reasons prepared."
+
+msgid "Запит на скасування, який не пройшов активації (4-й крок), не матиме сили, тобто, для скасування закупівлі буде обов’язковим не тільки створити заявку, але і активувати її."
+msgstr "Only the request that has been activated (th step above) has power to cancel tender.  I.e.  you have to not only prepare cancellation request but to activate it as well."
+
+msgid "Для відміни скасування закупівлі, вам потрібно оновити статус скасування до `unsuccessful` з `draft` чи `pending`."
+msgstr "For cancelled cancellation you need to update cancellation status to `unsuccessful` from `draft` or `pending`."
+
+msgid "Дивіться структуру запиту :ref:`cancellation` для більш детальної інформації."
+msgstr "See :ref:`cancellation` data structure for details."
+
+msgid "Формування запиту на скасування"
+msgstr "Preparing the cancellation request"
+
+msgid "Необхідно передати змінні `reason` та `reasonType`, `status` у стані `draft`."
+msgstr "You have to pass `reason` and `reasonType`, `status` defaults to `draft`."
+
+msgid "При скасуванні, замовник має визначити один з типів reasonType: `noObjectiveness`, `unFixable`, `noDemand`, `expensesCut`, `dateViolation` або `noLocalization`. Інші типи не приймаються:"
+msgstr "When cancelling, the procuring entity has to choose one of the reasonType types: `noObjectiveness`, `unFixable`, `noDemand`, `expensesCut`, `dateViolation` or `noLocalization`. Other types are not accepted:"
+
+msgid "`id` генерується автоматично і повертається у додатковому заголовку відповіді `Location`."
+msgstr "`id` is autogenerated and passed in the `Location` header of response."
+
+msgid "Можна виправити тип на будь-який що вказаний вище."
+msgstr "The type can be changed to any of the above."
+
+msgid "Наповнення протоколом та іншою супровідною документацією"
+msgstr "Filling cancellation with protocol and supplementary documentation"
+
+msgid "Цей крок обов'язковий. Без документів не можна оновити статус скасування."
+msgstr "This step is required. Without documents the cancellation status can't be updated."
+
+msgid "Завантажити вміст файлу"
+msgstr "Upload the file contents"
+
+msgid "Проходження періоду оскарження"
+msgstr "Passing Complaint Period"
+
+msgid "Для того щоб перейти до періоду оскарження потрібно змінити статус скасування з `draft` на `pending`."
+msgstr "For activate complaint period, you need to update cancellation from `draft` to `pending`."
+
+msgid "Перед активацією запиту на скасування закупівлі необхідно додати файл підпису до `cancellation`. Якщо нема файлу підпису під час активації скасування, ми побачимо помилку:"
+msgstr "Before activating cancellation request, you must add a signature file to `cancellation`. If there is no signature file when activating the cancellation, we will see an error:"
+
+msgid "Файл підпису повинен мати `documentType: cancellationReport` та `title: *.p7s`. Додамо такий документ:"
+msgstr "Sign document should have `documentType: cancellationReport` and `title: *.p7s`. Let's add such document:"
+
+msgid "Змінимо статус скасування з `draft` на `pending`:"
+msgstr "Let's update cancellation from `draft` to `pending`."
+
+msgid "Коли скасування закупівлі в статусі `pending` замовнику забороняються всі дії по закупівлі."
+msgstr "When cancellation in `pending` status the tender owner is prohibited from all actions on the tender."
+
+msgid "Активація запиту та скасування закупівлі"
+msgstr "Activating the request and cancelling tender"
+
+msgid "Якщо період оскарження (триває 10 днів) скінчився та не було ніяких скарг на скасування закупівлі або скарги були скасовані, то скасування автоматично змінює статус на `active`:"
+msgstr "If the complaint period (lasts 10 days) is over and there were no complaints on the tender cancellation or the complaints were cancelled, the cancellation automatically becomes `active`:"
+
+msgid "Закупівля переходить у статус `cancelled`:"
+msgstr "The tender becomes `cancelled`:"
+
+#~ msgid "При прийнятті рішення по учаснику обов'язково заповнюється ``description`` - результати переговорів з учасником:"
+#~ msgstr "When a participant decision is made, ``description`` is required - the results of the negotiations with the participant:"
+
+#~ msgid "Деякі дані для забезпечення сумісності будуть дублюватись в закупівлі до тих пір, поки угода не буде активована."
+#~ msgstr "Some of data will be mirrored to tender until contract will be activated for backward compatibility."
+
+#~ msgid "social"
+#~ msgstr ""
+

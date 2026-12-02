@@ -5,6 +5,7 @@ from openprocurement.tender.core.procedure.views.criterion_rg import (
     BaseRequirementGroupResource,
 )
 from openprocurement.tender.limited.procedure.state.criterion_rg import (
+    NegotiatedWithoutPriorNoticeRequirementGroupState,
     NegotiationQuickRequirementGroupState,
     NegotiationRequirementGroupState,
     ReportingRequirementGroupState,
@@ -42,3 +43,14 @@ class NegotiationRequirementGroupResource(ReportingRequirementGroupResource):
 )
 class NegotiationQuickRequirementGroupResource(ReportingRequirementGroupResource):
     state_class = NegotiationQuickRequirementGroupState
+
+
+@resource(
+    name=f"{ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE}:Criteria Requirement Group",
+    collection_path="/tenders/{tender_id}/criteria/{criterion_id}/requirement_groups",
+    path="/tenders/{tender_id}/criteria/{criterion_id}/requirement_groups/{requirement_group_id}",
+    procurementMethodType=f"{ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE}",
+    description="Tender criteria requirement group",
+)
+class NegotiatedWithoutPriorNoticeRequirementGroupResource(BaseRequirementGroupResource):
+    state_class = NegotiatedWithoutPriorNoticeRequirementGroupState

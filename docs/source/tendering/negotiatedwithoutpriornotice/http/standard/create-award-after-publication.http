@@ -1,0 +1,63 @@
+POST /api/2.5/tenders/c144cefcc0144a2894390cedad2f8d7f/awards?acc_token=c96a213879cb4629ab9d93ad395fabf8 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "suppliers": [
+      {
+        "address": {
+          "countryName": "Україна",
+          "locality": "м. Вінниця",
+          "postalCode": "21100",
+          "region": "Вінницька область",
+          "streetAddress": "вул. Островського, 33"
+        },
+        "contactPoint": {
+          "email": "soleksuk@gmail.com",
+          "name": "Сергій Олексюк",
+          "telephone": "+380432216930"
+        },
+        "identifier": {
+          "scheme": "UA-EDR",
+          "legalName": "Фізична особа - підприємець Петренко Петро Петрович",
+          "id": "00137258",
+          "uri": "http://www.sc.gov.ua/"
+        },
+        "name": "ФОП Петренко",
+        "scale": "micro",
+        "signerInfo": {
+          "name": "Test Testovich",
+          "telephone": "+380950000000",
+          "email": "example@email.com",
+          "iban": "111111111111111",
+          "authorizedBy": "Статут компанії",
+          "position": "Генеральний директор"
+        }
+      }
+    ],
+    "value": {
+      "amount": 244000,
+      "currency": "UAH",
+      "valueAddedTaxIncluded": false
+    },
+    "lotID": "11111111111111111111111111111111"
+  }
+}
+
+
+HTTP/1.0 403 Forbidden
+Content-Type: application/json
+
+{
+  "status": "error",
+  "errors": [
+    {
+      "location": "body",
+      "name": "data",
+      "description": "Can't create award in current (active.awarded) tender status"
+    }
+  ]
+}
+

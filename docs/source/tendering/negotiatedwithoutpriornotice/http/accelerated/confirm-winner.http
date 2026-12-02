@@ -1,0 +1,89 @@
+PATCH /api/2.5/tenders/c144cefcc0144a2894390cedad2f8d7f/awards/bade137147f04639af02996f377f4a1b?acc_token=c96a213879cb4629ab9d93ad395fabf8 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "status": "active",
+    "qualified": true,
+    "description": "Найвигідніша пропозиція"
+  }
+}
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "id": "bade137147f04639af02996f377f4a1b",
+    "status": "active",
+    "date": "2027-01-01T00:00:00+02:00",
+    "value": {
+      "amount": 240000.0,
+      "currency": "UAH",
+      "valueAddedTaxIncluded": false
+    },
+    "suppliers": [
+      {
+        "name": "ДКП «Школяр»",
+        "identifier": {
+          "scheme": "UA-EDR",
+          "id": "00137256",
+          "legalName": "Державне комунальне підприємство громадського харчування «Школяр»",
+          "uri": "http://www.sc.gov.ua/"
+        },
+        "address": {
+          "streetAddress": "вул. Островського, 33",
+          "locality": "м. Вінниця",
+          "region": "Вінницька область",
+          "postalCode": "21100",
+          "countryName": "Україна"
+        },
+        "contactPoint": {
+          "name": "Сергій Олексюк",
+          "email": "soleksuk@gmail.com",
+          "telephone": "+380432216930"
+        },
+        "scale": "micro",
+        "signerInfo": {
+          "name": "Test Testovich",
+          "email": "example@email.com",
+          "telephone": "+380950000000",
+          "iban": "111111111111111",
+          "position": "Генеральний директор",
+          "authorizedBy": "Статут компанії"
+        }
+      }
+    ],
+    "lotID": "11111111111111111111111111111111",
+    "documents": [
+      {
+        "confidentiality": "public",
+        "documentType": "notice",
+        "title": "sign.p7s",
+        "format": "application/pkcs7-signature",
+        "language": "uk",
+        "id": "21b0225a83fc49bebcc1f66ed9f12a07",
+        "datePublished": "2027-01-01T00:00:00+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/b3a1f46619da4ca7b6a9e1a163eaab05?Signature=RC9dvyVEfC6cCNKMUlk6cZo%2B7DMEn0I91mvPGg%2FetLlhdRQ5X3qeZbSFe9%2BkkbtggO%2BCkBnj%2FdbxTFGFC6F3Ag%3D%3D&KeyID=a8968c46",
+        "documentOf": "tender",
+        "dateModified": "2027-01-01T00:00:00+02:00",
+        "author": "tender_owner"
+      }
+    ],
+    "period": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-01-08T00:00:00+02:00"
+    },
+    "qualified": true,
+    "description": "Найвигідніша пропозиція",
+    "complaintPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-01-06T00:00:00+02:00"
+    }
+  }
+}
+

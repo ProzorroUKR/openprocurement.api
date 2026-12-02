@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openprocurement.api 0.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 14:21+0200\n"
+"POT-Creation-Date: 2026-11-30 10:35+0200\n"
 "PO-Revision-Date: 2018-09-12 16:36+0300\n"
 "Last-Translator: Zoriana Zaiats <sorenabell@quintagroup.com>\n"
 "Language-Team: Ukrainian <info@quintagroup.com>\n"
@@ -266,6 +266,9 @@ msgstr ""
 msgid "рядок"
 msgstr "string"
 
+msgid "Схема нормативно-правового акту (використовується в :ref:`CauseDetails`), наприклад `LAW4888`."
+msgstr "Legislation scheme (used in :ref:`CauseDetails`), e.g. `LAW4888`."
+
 msgid "identifier"
 msgstr ""
 
@@ -386,6 +389,9 @@ msgstr ""
 msgid "`negotiation.quick <https://github.com/ProzorroUKR/standards/blob/master/codelists/tender/tender_cause_details/negotiation.quick.json>`_"
 msgstr ""
 
+msgid "`negotiatedWithoutPriorNotice <https://github.com/ProzorroUKR/standards/blob/master/codelists/tender/tender_cause_details/negotiatedWithoutPriorNotice.json>`_"
+msgstr "`negotiatedWithoutPriorNotice <https://github.com/ProzorroUKR/standards/blob/master/codelists/tender/tender_cause_details/negotiatedWithoutPriorNotice.json>`_"
+
 msgid "Схема обгрунтування (закон/постанова), з якого буде вказана підстава. Автоматично заповнюється на ЦБД значенням з довідника. Можливі значення:"
 msgstr "Scheme of tender cause justification. Automatically set in CDB based on dictionary value. Possible values are:"
 
@@ -395,11 +401,17 @@ msgstr ""
 msgid "`DECREE1178`"
 msgstr ""
 
+msgid "`LAW4888`"
+msgstr "`LAW4888`"
+
 msgid "рядок, багатомовний"
 msgstr "string, multilingual"
 
 msgid "Юридичне обгрунтування використання звітів, \\”звичайної\\” переговорної процедури або переговорної процедури за нагальною потребою. Автоматично заповнюється на ЦБД значенням з довідника."
 msgstr "Legal justification for usage of reporting, negotiation or negotiation.quick procedures. Automatically set in CDB based on dictionary value."
+
+msgid "Для `negotiatedWithoutPriorNotice` - стислий опис підстави, обов'язковий, зберігається як передано."
+msgstr "For `negotiatedWithoutPriorNotice` - a short description of the ground, required, saved as sent."
 
 msgid "description"
 msgstr ""
@@ -472,4 +484,16 @@ msgstr ""
 
 msgid "integer, обов’язково"
 msgstr "integer, required"
+
+msgid "Не використовується для `negotiatedWithoutPriorNotice`."
+msgstr "Not used for `negotiatedWithoutPriorNotice`."
+
+msgid "legislation"
+msgstr "legislation"
+
+msgid "Список об'єктів :ref:`LegislationItem`."
+msgstr "List of :ref:`LegislationItem` objects."
+
+msgid "Нормативно-правова частина підстави. Тільки для `negotiatedWithoutPriorNotice`, автоматично заповнюється на ЦБД значенням з довідника."
+msgstr "Legislation part of the ground. Only for `negotiatedWithoutPriorNotice`, filled in automatically by the CDB from the codelist."
 

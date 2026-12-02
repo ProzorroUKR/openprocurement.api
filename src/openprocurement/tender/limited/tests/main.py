@@ -5,6 +5,7 @@ from openprocurement.tender.limited.tests import (
     cancellation,
     contract,
     document,
+    negotiated_without_prior_notice,
     tender,
 )
 
@@ -16,6 +17,7 @@ def suite():
     suite.addTest(document.suite())
     suite.addTest(contract.suite())
     suite.addTest(cancellation.suite())
+    suite.addTest(negotiated_without_prior_notice.suite())
     return suite
 
 

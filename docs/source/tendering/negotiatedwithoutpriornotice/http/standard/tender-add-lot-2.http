@@ -1,0 +1,37 @@
+POST /api/2.5/tenders/c144cefcc0144a2894390cedad2f8d7f/lots?acc_token=c96a213879cb4629ab9d93ad395fabf8 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "title": "Лот №2",
+    "description": "Опис Лот №2",
+    "value": {
+      "amount": 250000,
+      "currency": "UAH",
+      "valueAddedTaxIncluded": false
+    }
+  }
+}
+
+
+HTTP/1.0 201 Created
+Content-Type: application/json
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/c144cefcc0144a2894390cedad2f8d7f/lots/ba78b38c574049c08b98324f173f21d3
+
+{
+  "data": {
+    "title": "Лот №2",
+    "description": "Опис Лот №2",
+    "status": "active",
+    "id": "ba78b38c574049c08b98324f173f21d3",
+    "value": {
+      "amount": 250000.0,
+      "currency": "UAH",
+      "valueAddedTaxIncluded": false
+    },
+    "date": "2027-01-01T00:00:00+02:00"
+  }
+}
+

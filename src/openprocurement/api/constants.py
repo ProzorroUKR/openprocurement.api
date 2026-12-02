@@ -41,6 +41,7 @@ class ProcurementMethodType(StrEnum):
     REPORTING = "reporting"
     NEGOTIATION = "negotiation"
     NEGOTIATION_QUICK = "negotiation.quick"
+    NEGOTIATED_WITHOUT_PRIOR_NOTICE = "negotiatedWithoutPriorNotice"
     PRICE_QUOTATION = "priceQuotation"
     COMPLEX_ASSET_ARMA = "complexAsset.arma"
     SIMPLE_ASSET_ARMA = "simpleAsset.arma"
@@ -316,6 +317,9 @@ TENDER_CONFIG_JSONSCHEMAS = {
     ProcurementMethodType.ESCO: standards.load("data_model/schema/TenderConfig/esco.json"),
     ProcurementMethodType.NEGOTIATION: standards.load("data_model/schema/TenderConfig/negotiation.json"),
     ProcurementMethodType.NEGOTIATION_QUICK: standards.load("data_model/schema/TenderConfig/negotiation.quick.json"),
+    ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE: standards.load(
+        "data_model/schema/TenderConfig/negotiatedWithoutPriorNotice.json"
+    ),
     ProcurementMethodType.PRICE_QUOTATION: standards.load("data_model/schema/TenderConfig/priceQuotation.json"),
     ProcurementMethodType.REPORTING: standards.load("data_model/schema/TenderConfig/reporting.json"),
     ProcurementMethodType.SIMPLE_DEFENSE: standards.load("data_model/schema/TenderConfig/simple.defense.json"),
@@ -338,9 +342,24 @@ TENDER_OPEN_TENDERING_CONFIG_JSONSCHEMAS = {
     "openTendering.EU": standards.load("data_model/schema/TenderConfig/openTendering.EU.json"),
 }
 
-# the additional config schemas validated on top of the procedure schema (competitiveOrdering, openTendering)
+# negotiatedWithoutPriorNotice: the accelerated/standard variant config schemas (selected by procedure.accelerated)
+TENDER_NEGOTIATED_WITHOUT_PRIOR_NOTICE_CONFIG_JSONSCHEMAS = {
+    "negotiatedWithoutPriorNotice.accelerated": standards.load(
+        "data_model/schema/TenderConfig/negotiatedWithoutPriorNotice.accelerated.json"
+    ),
+    "negotiatedWithoutPriorNotice.standard": standards.load(
+        "data_model/schema/TenderConfig/negotiatedWithoutPriorNotice.standard.json"
+    ),
+}
+
+# the additional config schemas validated on top of the procedure schema
+# (competitiveOrdering, openTendering, negotiatedWithoutPriorNotice)
 # (a ChainMap: the tests replace the schemas of the dicts above in place)
-TENDER_EXTRA_CONFIG_JSONSCHEMAS = ChainMap(TENDER_CO_CONFIG_JSONSCHEMAS, TENDER_OPEN_TENDERING_CONFIG_JSONSCHEMAS)
+TENDER_EXTRA_CONFIG_JSONSCHEMAS = ChainMap(
+    TENDER_CO_CONFIG_JSONSCHEMAS,
+    TENDER_OPEN_TENDERING_CONFIG_JSONSCHEMAS,
+    TENDER_NEGOTIATED_WITHOUT_PRIOR_NOTICE_CONFIG_JSONSCHEMAS,
+)
 
 # the schemas of the tender field procedure: the procedure specific fields (procedureExtensionScheme)
 TENDER_PROCEDURE_JSONSCHEMAS = {
@@ -428,17 +447,24 @@ TENDER_CAUSE_NEGOTIATION = filter_archeved_items(TENDER_CAUSE_NEGOTIATION_ALL)
 TENDER_CAUSE_NEGOTIATION_QUICK_ALL = standards.load("codelists/tender/tender_cause_details/negotiation.quick.json")
 TENDER_CAUSE_NEGOTIATION_QUICK = filter_archeved_items(TENDER_CAUSE_NEGOTIATION_QUICK_ALL)
 
+TENDER_CAUSE_NEGOTIATED_WITHOUT_PRIOR_NOTICE_ALL = standards.load(
+    "codelists/tender/tender_cause_details/negotiatedWithoutPriorNotice.json"
+)
+TENDER_CAUSE_NEGOTIATED_WITHOUT_PRIOR_NOTICE = filter_archeved_items(TENDER_CAUSE_NEGOTIATED_WITHOUT_PRIOR_NOTICE_ALL)
+
 # only active causes
 PROCUREMENT_METHOD_TYPE_TO_CAUSE_DETAILS_MAPPING = {
     ProcurementMethodType.REPORTING: TENDER_CAUSE_REPORTING,
     ProcurementMethodType.NEGOTIATION: TENDER_CAUSE_NEGOTIATION,
     ProcurementMethodType.NEGOTIATION_QUICK: TENDER_CAUSE_NEGOTIATION_QUICK,
+    ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE: TENDER_CAUSE_NEGOTIATED_WITHOUT_PRIOR_NOTICE,
 }
 
 PROCUREMENT_METHOD_TYPE_TO_CAUSE_DETAILS_MAPPING_ALL = {
     ProcurementMethodType.REPORTING: TENDER_CAUSE_REPORTING_ALL,
     ProcurementMethodType.NEGOTIATION: TENDER_CAUSE_NEGOTIATION_ALL,
     ProcurementMethodType.NEGOTIATION_QUICK: TENDER_CAUSE_NEGOTIATION_QUICK_ALL,
+    ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE: TENDER_CAUSE_NEGOTIATED_WITHOUT_PRIOR_NOTICE_ALL,
 }
 
 # Should be at the end of the file for now
@@ -480,6 +506,9 @@ TENDER_CRITERIA_RULES = {
     ProcurementMethodType.NEGOTIATION: load_criteria_rules(ProcurementMethodType.NEGOTIATION, constants_env),
     ProcurementMethodType.NEGOTIATION_QUICK: load_criteria_rules(
         ProcurementMethodType.NEGOTIATION_QUICK, constants_env
+    ),
+    ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE: load_criteria_rules(
+        ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE, constants_env
     ),
     ProcurementMethodType.PRICE_QUOTATION: load_criteria_rules(ProcurementMethodType.PRICE_QUOTATION, constants_env),
     ProcurementMethodType.REPORTING: load_criteria_rules(ProcurementMethodType.REPORTING, constants_env),
@@ -538,12 +567,14 @@ CAUSE_TO_RATIONALE_TYPES_MAPPING = {
     "LAW922": RATIONALE_TYPES_LAW_922,
     "DECREE1178": RATIONALE_TYPES_DECREE_1178,
     "DECREE1275": RATIONALE_TYPES_DECREE_1178,
+    "LAW4888": RATIONALE_TYPES_DECREE_1178,
 }
 
 CAUSE_TO_RATIONALE_TYPES_MAPPING_ALL = {
     "LAW922": RATIONALE_TYPES_LAW_922_ALL,
     "DECREE1178": RATIONALE_TYPES_DECREE_1178_ALL,
     "DECREE1275": RATIONALE_TYPES_DECREE_1178_ALL,
+    "LAW4888": RATIONALE_TYPES_DECREE_1178_ALL,
 }
 
 TENDERS_CONTRACT_CHANGE_BASED_ON_DECREE_1178 = (

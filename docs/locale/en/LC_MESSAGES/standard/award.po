@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openprocurement.api 0.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-03 23:24+0300\n"
+"POT-Creation-Date: 2026-11-11 12:13+0200\n"
 "PO-Revision-Date: 2021-03-03 21:36+0200\n"
 "Last-Translator: Zoriana Zaiats <sorenabell@quintagroup.com>\n"
 "Language: en\n"
@@ -76,6 +76,9 @@ msgstr "`active` - the tender is awarded to the bidder from the `bid_id`"
 
 msgid "`cancelled` - орган, що розглядає скарги, відмінив результати закупівлі"
 msgstr "`cancelled` - the award has been cancelled by complaint review body"
+
+msgid "`considered` - учасника переговорів розглянуто, переможцем він не став (тільки для `negotiatedWithoutPriorNotice`)"
+msgstr "`considered` - the negotiation participant was considered and did not win (only for `negotiatedWithoutPriorNotice`)"
 
 msgid "date"
 msgstr ""

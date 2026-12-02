@@ -990,7 +990,7 @@ def create_plan_invalid_procuring_entity(self):
                 "aboveThreshold, aboveThresholdUA, aboveThresholdEU, "
                 "competitiveDialogueUA, competitiveDialogueEU, esco, "
                 "closeFrameworkAgreementUA, requestForProposal, "
-                "openTendering, priceQuotation, competitiveOrdering, reporting, negotiation, negotiation.quick.",
+                "openTendering, priceQuotation, competitiveOrdering, reporting, negotiation, negotiation.quick, negotiatedWithoutPriorNotice.",
                 "location": "body",
                 "name": "kind",
             }
@@ -1028,7 +1028,7 @@ def create_plan_invalid_procuring_entity(self):
                 "aboveThreshold, aboveThresholdUA, aboveThresholdEU, "
                 "competitiveDialogueUA, competitiveDialogueEU, esco, "
                 "closeFrameworkAgreementUA, requestForProposal, "
-                "openTendering, priceQuotation, competitiveOrdering, reporting, negotiation, negotiation.quick.",
+                "openTendering, priceQuotation, competitiveOrdering, reporting, negotiation, negotiation.quick, negotiatedWithoutPriorNotice.",
                 "location": "body",
                 "name": "kind",
             }

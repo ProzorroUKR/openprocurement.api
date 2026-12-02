@@ -26,6 +26,7 @@ from openprocurement.tender.esco.procedure.state.tender_details import (
     ESCOTenderDetailsState,
 )
 from openprocurement.tender.limited.procedure.state.tender_details import (
+    NegotiatedWithoutPriorNoticeTenderDetailsState,
     NegotiationTenderDetailsState,
     ReportingTenderDetailsState,
 )
@@ -111,6 +112,7 @@ class TenderOwnershipState(OwnershipState):
         ProcurementMethodType.ABOVE_THRESHOLD_EU: AboveThresholdEUTenderDetailsState,
         ProcurementMethodType.NEGOTIATION: NegotiationTenderDetailsState,
         ProcurementMethodType.NEGOTIATION_QUICK: NegotiationTenderDetailsState,
+        ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE: NegotiatedWithoutPriorNoticeTenderDetailsState,
         ProcurementMethodType.ABOVE_THRESHOLD_UA_DEFENSE: DefenseTenderDetailsState,
         ProcurementMethodType.COMPETITIVE_DIALOGUE_UA: CDStage1UATenderDetailsState,
         ProcurementMethodType.COMPETITIVE_DIALOGUE_EU: CDStage1EUTenderDetailsState,

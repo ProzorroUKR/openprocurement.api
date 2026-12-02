@@ -3,6 +3,7 @@ from cornice.resource import resource
 from openprocurement.api.constants import ProcurementMethodType
 from openprocurement.tender.core.procedure.views.criterion import BaseCriterionResource
 from openprocurement.tender.limited.procedure.state.criterion import (
+    NegotiatedWithoutPriorNoticeCriterionState,
     NegotiationCriterionState,
     NegotiationQuickCriterionState,
     ReportingCriterionState,
@@ -40,3 +41,14 @@ class NegotiationCriterionResource(ReportingCriterionResource):
 )
 class NegotiationQuickCriterionResource(ReportingCriterionResource):
     state_class = NegotiationQuickCriterionState
+
+
+@resource(
+    name=f"{ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE}:Tender Criteria",
+    collection_path="/tenders/{tender_id}/criteria",
+    path="/tenders/{tender_id}/criteria/{criterion_id}",
+    procurementMethodType=f"{ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE}",
+    description="Tender criteria",
+)
+class NegotiatedWithoutPriorNoticeCriterionResource(BaseCriterionResource):
+    state_class = NegotiatedWithoutPriorNoticeCriterionState

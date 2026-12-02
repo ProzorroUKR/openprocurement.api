@@ -37,3 +37,14 @@ class NegotiationQualificationMilestoneResource(BaseQualificationMilestoneResour
 )
 class NegotiationQuickQualificationMilestoneResource(BaseQualificationMilestoneResource):
     pass
+
+
+@resource(
+    name=f"{ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE}:Tender Qualification Milestones",
+    collection_path="/tenders/{tender_id}/qualifications/{qualification_id}/milestones",
+    path="/tenders/{tender_id}/qualifications/{qualification_id}/milestones/{milestone_id}",
+    procurementMethodType=ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
+    description="Tender qualification milestones",
+)
+class NegotiatedWithoutPriorNoticeQualificationMilestoneResource(BaseQualificationMilestoneResource):
+    pass

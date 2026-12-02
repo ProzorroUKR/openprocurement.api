@@ -1,0 +1,43 @@
+GET /api/2.5/tenders/c144cefcc0144a2894390cedad2f8d7f/contracts HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": [
+    {
+      "id": "c5676ef8332249359a12ad35f82b76b6",
+      "status": "pending",
+      "awardID": "bade137147f04639af02996f377f4a1b",
+      "date": "2027-01-01T00:00:00+02:00",
+      "contractID": "UA-2027-01-01-000003-a-a1",
+      "title": "Лот №1",
+      "description": "Опис Лот №1",
+      "value": {
+        "amount": 240000.0,
+        "currency": "UAH",
+        "valueAddedTaxIncluded": false,
+        "amountNet": 240000.0
+      }
+    },
+    {
+      "id": "fda53780f1ec42a18dc69cba27216de4",
+      "status": "cancelled",
+      "awardID": "3d5b2144f1f44ad1a5f78702ebbc4c4c",
+      "date": "2027-01-01T00:00:00+02:00",
+      "contractID": "UA-2027-01-01-000003-a-a2",
+      "title": "Лот №2",
+      "description": "Опис Лот №2",
+      "value": {
+        "amount": 230000.0,
+        "currency": "UAH",
+        "valueAddedTaxIncluded": false,
+        "amountNet": 230000.0
+      }
+    }
+  ]
+}
+

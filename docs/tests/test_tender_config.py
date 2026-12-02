@@ -145,6 +145,8 @@ class TenderConfigCSVMixin:
         "esco": ESCO_WORKING_DAYS_CONFIG,
         "negotiation": LIMITED_WORKING_DAYS_CONFIG,
         "negotiation.quick": LIMITED_WORKING_DAYS_CONFIG,
+        "negotiatedWithoutPriorNotice.accelerated": LIMITED_WORKING_DAYS_CONFIG,
+        "negotiatedWithoutPriorNotice.standard": LIMITED_WORKING_DAYS_CONFIG,
         "priceQuotation": PRICEQUOTATION_WORKING_DAYS_CONFIG,
         "reporting": LIMITED_WORKING_DAYS_CONFIG,
         "simple.defense": SIMPLE_DEFENSE_WORKING_DAYS_CONFIG,

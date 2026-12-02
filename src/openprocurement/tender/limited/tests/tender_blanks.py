@@ -2032,15 +2032,14 @@ def tender_items_related_product(self):
             {"data": {"items": tender_items + [second_item]}},
             status=422,
         )
+        expected_error = getattr(
+            self,
+            "items_related_product_mixed_cpv_error",
+            "CPV group of items (091) should be identical to category CPV group (331)",
+        )
         self.assertEqual(
             response.json["errors"],
-            [
-                {
-                    "location": "body",
-                    "name": "items",
-                    "description": ["CPV group of items (091) should be identical to category CPV group (331)"],
-                }
-            ],
+            [{"location": "body", "name": "items", "description": [expected_error]}],
         )
 
         second_item["classification"]["id"] = "33192230-3"

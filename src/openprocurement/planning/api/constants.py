@@ -29,6 +29,7 @@ PROCEDURES = {
         ProcurementMethodType.REPORTING,
         ProcurementMethodType.NEGOTIATION,
         ProcurementMethodType.NEGOTIATION_QUICK,
+        ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
     ),
 }
 

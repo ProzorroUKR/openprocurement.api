@@ -5,6 +5,7 @@ from openprocurement.tender.core.procedure.views.cancellation import (
     BaseCancellationResource,
 )
 from openprocurement.tender.limited.procedure.state.cancellation import (
+    NegotiatedWithoutPriorNoticeCancellationState,
     NegotiationCancellationState,
     ReportingCancellationState,
 )
@@ -41,3 +42,14 @@ class NegotiationCancellationResource(BaseCancellationResource):
 )
 class NegotiationQuickCancellationResource(NegotiationCancellationResource):
     pass
+
+
+@resource(
+    name="negotiatedWithoutPriorNotice:Tender Cancellations",
+    collection_path="/tenders/{tender_id}/cancellations",
+    path="/tenders/{tender_id}/cancellations/{cancellation_id}",
+    procurementMethodType=ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
+    description="Tender cancellations",
+)
+class NegotiatedWithoutPriorNoticeCancellationResource(BaseCancellationResource):
+    state_class = NegotiatedWithoutPriorNoticeCancellationState

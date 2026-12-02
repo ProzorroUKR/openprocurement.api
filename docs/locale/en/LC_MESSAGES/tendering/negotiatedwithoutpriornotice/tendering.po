@@ -1,0 +1,99 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the openprocurement.api package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: openprocurement.api 2.5\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 09:51+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+msgid "Етапи переговорної процедури ``negotiatedWithoutPriorNotice``"
+msgstr "Stages of the ``negotiatedWithoutPriorNotice`` negotiated procedure"
+
+msgid "Створення закупівлі"
+msgstr "Creating tender"
+
+msgid "Закупівля створюється в статусі ``draft``. Разом з ``procurementMethodType`` = ``negotiatedWithoutPriorNotice`` обов'язково передаються вид процедури ``procedure.accelerated`` та підстава ``causeDetails``."
+msgstr "The tender is created in the ``draft`` status. Together with ``procurementMethodType`` = ``negotiatedWithoutPriorNotice``, the procedure kind ``procedure.accelerated`` and the ground ``causeDetails`` are required."
+
+msgid "лоти (``lots``) та предмети закупівлі можна додавати в статусі ``draft`` у будь-якому порядку; при створенні першого учасника закупівля перевіряється так, як вона буде оприлюднена: вона має містити щонайменше один лот та предмети закупівлі, кожен з яких пов'язаний з лотом (``items.relatedLot``); після створення першого учасника змінити закупівлю, її лоти та критерії не можна;"
+msgstr "lots (``lots``) and items can be added in the ``draft`` status in any order; when the first participant is created, the tender is validated as it will be published: it must contain at least one lot and items, each of them linked to a lot (``items.relatedLot``); after the first participant is created, the tender, its lots and criteria can't be changed;"
+
+msgid "значення конфігурації ``awardComplainDuration`` має відповідати виду: ``10`` для стандартної, ``5`` для скороченої процедури;"
+msgstr "the ``awardComplainDuration`` config value must match the kind: ``10`` for the standard, ``5`` for the accelerated procedure;"
+
+msgid "підстава обирається з довідника ``codelists/tender/tender_cause_details/negotiatedWithoutPriorNotice.json`` (схема ``LAW4888``); для кожної підстави довідник визначає дозволені види процедури (поле ``accelerated`` запису довідника): підстава ``urgentNecessity`` дозволена лише для скороченої процедури; ``artPurchase``, ``researchAndDevelopment``, ``gasExchangeTrading``, ``contestWinner``, ``managedAccessMedicines``, ``timberExchangeTrading`` - лише для стандартної; інші - для обох;"
+msgstr "the ground is chosen from the ``codelists/tender/tender_cause_details/negotiatedWithoutPriorNotice.json`` codelist (scheme ``LAW4888``); for each ground the codelist defines the allowed procedure kinds (the ``accelerated`` field of the codelist entry): the ``urgentNecessity`` ground is allowed only for the accelerated procedure; ``artPurchase``, ``researchAndDevelopment``, ``gasExchangeTrading``, ``contestWinner``, ``managedAccessMedicines``, ``timberExchangeTrading`` - only for the standard one; the others - for both;"
+
+msgid "замовник передає ``causeDetails.code``, ``causeDetails.title`` (стислий опис підстави) та ``causeDetails.scheme``; поле ``description`` не використовується; ``title`` зберігається як передано, а ``title_en``, ``scheme`` та ``legislation`` (нормативно-правова частина) заповнюються на ЦБД значеннями з довідника."
+msgstr "the buyer sends ``causeDetails.code``, ``causeDetails.title`` (a short description of the ground) and ``causeDetails.scheme``; the ``description`` field is not used; ``title`` is saved as sent, while ``title_en``, ``scheme`` and ``legislation`` (the legislation part) are filled in by the CDB from the codelist."
+
+msgid "Перевести закупівлю в інший статус вручну не можна: оприлюднення відбувається лише при визначенні переможця."
+msgstr "The tender can't be moved to another status manually: it is published only when the winner is chosen."
+
+msgid "Учасники переговорів"
+msgstr "Negotiation participants"
+
+msgid "Поки закупівля в статусі ``draft``, замовник додає всіх учасників, з якими проводились переговори (``awards`` у статусі ``pending`` з ``lotID``). Після оприлюднення нових учасників додати не можна."
+msgstr "While the tender is in the ``draft`` status, the procuring entity adds all participants the negotiations were held with (``awards`` in the ``pending`` status with ``lotID``). No new participants can be added after the publication."
+
+msgid "Визначення переможця та оприлюднення"
+msgstr "Choosing the winner and publication"
+
+msgid "Визначення першого переможця оприлюднює закупівлю:"
+msgstr "Choosing the first winner publishes the tender:"
+
+msgid "до аварду має бути завантажений файл підпису (``documentType`` = ``notice``, ``title: *.p7s``);"
+msgstr "a signature file must be uploaded to the award (``documentType`` = ``notice``, ``title: *.p7s``);"
+
+msgid "до закупівлі має бути завантажене повідомлення, підписане КЕП (``documentType`` = ``notice``, ``title: *.p7s``);"
+msgstr "a notice signed with a qualified electronic signature must be uploaded to the tender (``documentType`` = ``notice``, ``title: *.p7s``);"
+
+msgid "закупівля переходить у ``active.awarded``, ``noticePublicationDate`` - дата публікації повідомлення;"
+msgstr "the tender becomes ``active.awarded``, ``noticePublicationDate`` is the notice publication date;"
+
+msgid "для переможця розпочинається період оскарження ``complaintPeriod`` тривалістю ``awardComplainDuration`` календарних днів, створюється договір."
+msgstr "the winner's ``complaintPeriod`` of ``awardComplainDuration`` calendar days starts, the contract is created."
+
+msgid "Переможці інших лотів визначаються після оприлюднення. У закупівлі (лоті) може бути лише один переможець. Строк розгляду може бути продовжено майлстоуном ``extensionPeriod`` (milestone ``24h`` не застосовується)."
+msgstr "Winners of the other lots are chosen after the publication. A tender (lot) can have only one winner. The review period can be extended with the ``extensionPeriod`` milestone (the ``24h`` milestone is not used)."
+
+msgid "Розгляд інших учасників"
+msgstr "Other participants"
+
+msgid "Після оприлюднення учасники, які не стали переможцями, переводяться в статус ``considered``. Статус ``considered`` кінцевий: змінити чи оскаржити таке рішення не можна. Статус ``unsuccessful`` для учасників не застосовується."
+msgstr "After the publication, the participants that did not win are moved to the ``considered`` status. The ``considered`` status is final: such a decision can't be changed or appealed. The ``unsuccessful`` status is not used for participants."
+
+msgid "Рішення про переможця можна скасувати (``cancelled``) - разом з ним скасовується договір, після чого переможцем закупівлі (лоту) можна визначити іншого учасника."
+msgstr "The winner decision can be cancelled (``cancelled``) - the contract is cancelled together with it, after which another participant can be chosen as the tender (lot) winner."
+
+msgid "Скасування та договір"
+msgstr "Cancellation and contract"
+
+msgid "Скасування закупівлі/лоту - за правилами ``negotiation``: із зазначенням причини (``noObjectiveness``, ``unFixable``, ``noDemand``, ``expensesCut``, ``dateViolation``, ``noLocalization``), підписаного протоколу ``cancellationReport``; період оскарження скасування - 10 календарних днів."
+msgstr "Tender/lot cancellation follows the ``negotiation`` rules: with a reason (``noObjectiveness``, ``unFixable``, ``noDemand``, ``expensesCut``, ``dateViolation``, ``noLocalization``) and a signed ``cancellationReport``; the cancellation complaint period is 10 calendar days."
+
+msgid "Договір можна активувати лише після завершення періоду оскарження рішення про переможця за відсутності нерозглянутих скарг; після активації договорів закупівля (лот) переходить у ``complete``."
+msgstr "The contract can be activated only after the winner decision complaint period ends and if there are no pending complaints; after the contracts are activated, the tender (lot) becomes ``complete``."
+
+#~ msgid "Рішення по учаснику приймається з обов'язковим ``description`` - результатами переговорів з учасником."
+#~ msgstr "A participant decision is made with the required ``description`` - the results of the negotiations with the participant."
+
+#~ msgid "``value.valueAddedTaxIncluded`` - ``false`` (як в ``negotiation``);"
+#~ msgstr "``value.valueAddedTaxIncluded`` - ``false`` (as in ``negotiation``);"
+
+#~ msgid "закупівля може складатись з декількох лотів; лоти додаються та редагуються в статусі ``draft``."
+#~ msgstr "a tender can consist of several lots; lots are added and edited in the ``draft`` status."
+

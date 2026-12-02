@@ -39,3 +39,14 @@ class NegotiationContractResource(ReportingContractResource):
 )
 class NegotiationQuickContractResource(NegotiationContractResource):
     pass
+
+
+@resource(
+    name="negotiatedWithoutPriorNotice:Tender Contracts",
+    collection_path="/tenders/{tender_id}/contracts",
+    procurementMethodType=ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
+    path="/tenders/{tender_id}/contracts/{contract_id}",
+    description="Tender contracts",
+)
+class NegotiatedWithoutPriorNoticeContractResource(TenderContractResource):
+    pass

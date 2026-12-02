@@ -29,3 +29,14 @@ class NegotiationAwardComplaintDocumentResource(AwardComplaintDocumentResource):
 )
 class NegotiationQuickAwardComplaintDocumentResource(AwardComplaintDocumentResource):
     state_class = NegotiationAwardComplaintDocumentState
+
+
+@resource(
+    name="negotiatedWithoutPriorNotice:Tender Award Complaint Documents",
+    collection_path="/tenders/{tender_id}/awards/{award_id}/complaints/{complaint_id}/documents",
+    path="/tenders/{tender_id}/awards/{award_id}/complaints/{complaint_id}/documents/{document_id}",
+    procurementMethodType=ProcurementMethodType.NEGOTIATED_WITHOUT_PRIOR_NOTICE,
+    description="Tender negotiatedWithoutPriorNotice award complaint documents",
+)
+class NegotiatedWithoutPriorNoticeAwardComplaintDocumentResource(AwardComplaintDocumentResource):
+    pass
