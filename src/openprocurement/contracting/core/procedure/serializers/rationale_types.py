@@ -7,6 +7,7 @@ from openprocurement.api.constants import (
     TZ,
 )
 from openprocurement.api.procedure.serializers.base import BaseSerializer
+from openprocurement.api.procedure.utils import get_first_revision_date
 
 DATE_BEFORE_TYPES_SPLITTING = TZ.localize(datetime(year=2022, month=10, day=12))
 
@@ -16,8 +17,7 @@ def get_change_rationale_types_reference(tender, cause_to_types_mapping: dict[st
         return {}
 
     # Old tenders use LAW922
-    date_created = tender.get("dateCreated")
-    date_created = datetime.fromisoformat(date_created) if date_created else None
+    date_created = get_first_revision_date(tender)
     if date_created and date_created < DATE_BEFORE_TYPES_SPLITTING:
         return cause_to_types_mapping["LAW922"]
 

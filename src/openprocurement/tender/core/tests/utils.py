@@ -7,7 +7,11 @@ from uuid import uuid4
 
 from pyramid.exceptions import URLDecodeError
 
-from openprocurement.api.constants import SANDBOX_MODE, TZ
+from openprocurement.api.constants import (
+    CAUSE_TO_RATIONALE_TYPES_MAPPING_ALL,
+    SANDBOX_MODE,
+    TZ,
+)
 from openprocurement.api.context import (
     get_request_now,
     get_request_real_now,
@@ -18,6 +22,9 @@ from openprocurement.api.context import (
 from openprocurement.api.procedure.models.organization import ProcuringEntityKind
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
+from openprocurement.contracting.core.procedure.serializers.rationale_types import (
+    get_change_rationale_types_reference,
+)
 from openprocurement.tender.core.procedure.utils import (
     extract_tender_doc,
     extract_tender_id,
@@ -217,6 +224,24 @@ class TestCalculateTenderBusinessDate(TestUtilsBase):
         context = {"procurementMethodDetails": "quick, accelerator=1440", "procurementMethodType": "negotiation"}
         business_date = calculate_tender_full_date(date_obj, delta_obj, tender=context, working_days=True)
         self.assertEqual(business_date, datetime(2021, 10, 7, 0, 7))
+
+    def test_change_rationale_types_reference_tender_created(self):
+        mapping = CAUSE_TO_RATIONALE_TYPES_MAPPING_ALL
+        tender = {
+            "procurementMethodType": "aboveThreshold",
+            "causeDetails": {"scheme": "DECREE1178"},
+            "dateCreated": "2026-12-02T04:00:00+02:00",
+            "revisions": [{"date": "2022-10-11T12:00:00+03:00"}],
+        }
+        # the tender creation date is the first revision date (the tender clock in sandbox), not dateCreated
+        self.assertIs(get_change_rationale_types_reference(tender, mapping), mapping["LAW922"])
+
+        tender["revisions"] = [{"date": "2022-10-12T12:00:00+03:00"}]
+        self.assertIs(get_change_rationale_types_reference(tender, mapping), mapping["DECREE1178"])
+
+        # a tender being created (no revisions)
+        del tender["revisions"]
+        self.assertIs(get_change_rationale_types_reference(tender, mapping), mapping["DECREE1178"])
 
     def test_tender_time_offset(self):
         # the shifted "now" gets the UTC offset of its date (DST): the dates are compared as iso strings
