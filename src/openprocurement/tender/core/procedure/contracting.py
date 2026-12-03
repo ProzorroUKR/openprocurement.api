@@ -4,6 +4,8 @@ from datetime import timedelta
 from logging import getLogger
 from uuid import uuid4
 
+from pydantic import ValidationError
+
 from openprocurement.api.constants_env import REQ_RESPONSE_VALUES_VALIDATION_FROM
 from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.context import get_tender
@@ -11,6 +13,7 @@ from openprocurement.api.procedure.models.value import AmountPercentageValue
 from openprocurement.api.utils import (
     calculate_full_date,
     get_contract_by_id,
+    raise_operation_error,
     request_init_contract,
     upload_contract_change_pdf,
     upload_contract_pdf,
@@ -446,7 +449,14 @@ def prepare_contracts_added(contracts, award=None):
             break
         contract.update(additional_contract_data)
         drop_none_values(contract)
-        contract = PostContract.model_validate(contract).serialize()
+        try:
+            contract = PostContract.model_validate(contract).serialize()
+        except ValidationError as e:
+            fields = ", ".join(".".join(str(loc) for loc in err["loc"]) for err in e.errors())
+            raise_operation_error(
+                request,
+                f"Can't create contract: invalid contract data ({fields}).",
+            )
         drop_none_values(contract)
         contract["config"] = {
             "restricted": tender["config"]["restricted"],
