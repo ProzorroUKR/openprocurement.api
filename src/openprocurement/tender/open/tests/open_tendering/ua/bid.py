@@ -32,6 +32,7 @@ from openprocurement.tender.open.tests.open_tendering.ua.award import (
 from openprocurement.tender.open.tests.open_tendering.ua.bid_blanks import (
     bid_activate_with_invalid_evidence_document_type,
     bid_evidence_document_type,
+    bid_statement_evidence_document_type,
     bid_evidence_document_version,
     winner_evidence_document_type,
     winner_evidence_forbidden_after_contract_signed,
@@ -136,6 +137,7 @@ class TenderBidRequirementResponseEvidenceTestMixin:
     test_bid_evidence_document_version = snitch(bid_evidence_document_version)
     test_bid_activate_with_invalid_evidence_document_type = snitch(bid_activate_with_invalid_evidence_document_type)
     test_bid_evidence_document_type = snitch(bid_evidence_document_type)
+    test_bid_statement_evidence_document_type = snitch(bid_statement_evidence_document_type)
 
     initial_criteria = test_tender_open_tendering_ua_criteria
 

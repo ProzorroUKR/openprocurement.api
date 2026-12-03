@@ -18,6 +18,7 @@ from openprocurement.tender.core.constants import (
     EVIDENCE_DOCUMENT_CONTAINERS,
     PROCURING_ENTITY_EVIDENCE_DOCUMENT_RULES,
     QUALIFICATION_ACTIVATION_BLOCKING_CRITERIA,
+    STATEMENT_EVIDENCE_DOCUMENT_TYPES,
     ReqStatuses,
 )
 from openprocurement.tender.core.procedure.context import get_bid
@@ -324,7 +325,8 @@ class RequirementResponsesRulesMixin(BaseState):
         if related_doc:
             *_, criterion = get_requirement_obj(req_response["requirement"]["id"])
             classification_id = ((criterion or {}).get("classification") or {}).get("id") or ""
-            rule = (self.evidence_document_rules.get(classification_id) or {}) if is_law_4888_tender() else {}
+            law_4888 = is_law_4888_tender()
+            rule = (self.evidence_document_rules.get(classification_id) or {}) if law_4888 else {}
             doc_id = related_doc["id"]
             document = None
             for container in rule.get("containers") or EVIDENCE_DOCUMENT_CONTAINERS:
@@ -338,10 +340,14 @@ class RequirementResponsesRulesMixin(BaseState):
                 if not raise_error:
                     return error_msg
                 raise ValidationError(error_msg)
-            document_type = rule.get("documentType")
-            if document_type and document.get("documentType") != document_type:
+            if law_4888 and evidence.get("type") == "statement":
+                allowed_document_types = STATEMENT_EVIDENCE_DOCUMENT_TYPES
+            else:
+                document_type = rule.get("documentType")
+                allowed_document_types = (document_type,) if document_type else ()
+            if allowed_document_types and document.get("documentType") not in allowed_document_types:
                 error_msg = self.related_document_error(
-                    f"relatedDocument should have documentType {document_type}", req_response
+                    f"relatedDocument should have documentType {' or '.join(allowed_document_types)}", req_response
                 )
                 if not raise_error:
                     return error_msg

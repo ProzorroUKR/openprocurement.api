@@ -127,7 +127,7 @@ def bid_activate_with_invalid_evidence_document_type(self):
     self.assertEqual(response.json["errors"], evidence_document_type_error(requirement_id))
 
 
-def bid_responses_with_evidence(self, classification_id, doc_id):
+def bid_responses_with_evidence(self, classification_id, doc_id, evidence_type="document"):
     response = self.app.get("/tenders/{}/criteria".format(self.tender_id))
     criteria = [criterion for criterion in response.json["data"] if criterion["source"] in ("tenderer", "winner")]
     requirement_ids = {
@@ -142,7 +142,7 @@ def bid_responses_with_evidence(self, classification_id, doc_id):
     requirement_response["evidences"] = [
         {
             "title": "Requirement response",
-            "type": "document",
+            "type": evidence_type,
             "relatedDocument": {"id": doc_id, "title": "name.doc"},
         }
     ]
@@ -253,6 +253,62 @@ def bid_evidence_document_type(self):
             bid_path,
             {"data": {"requirementResponses": rrs, "status": "pending"}},
         )
+        self.assertEqual(response.status, "200 OK")
+        self.assertEqual(response.json["data"]["status"], "pending")
+
+
+def bid_statement_evidence_document_type(self):
+    classification_id = "CRITERION.EXCLUSION.NATIONAL.OTHER"
+
+    def create_draft_bid():
+        bid_data = deepcopy(getattr(self, "test_bids_data", test_tender_open_tendering_ua_bids)[0])
+        if self.initial_lots:
+            set_bid_lotvalues(bid_data, self.initial_lots)
+        set_bid_items(self, bid_data)
+        bid_data["status"] = "draft"
+        response = self.app.post_json("/tenders/{}/bids".format(self.tender_id), {"data": bid_data})
+        bid_id = response.json["data"]["id"]
+        bid_token = response.json["access"]["token"]
+        self.add_sign_doc(self.tender_id, bid_token, docs_url=f"/bids/{bid_id}/documents", document_type="proposal")
+        return bid_id, bid_token
+
+    def activate_with_evidence(bid_id, bid_token, document_type, status=None):
+        doc_id = create_bid_document(self, bid_id, bid_token, "eligibility_documents", document_type)
+        rrs, requirement_id = bid_responses_with_evidence(self, classification_id, doc_id, evidence_type="statement")
+        response = self.app.patch_json(
+            "/tenders/{}/bids/{}?acc_token={}".format(self.tender_id, bid_id, bid_token),
+            {"data": {"requirementResponses": rrs, "status": "pending"}},
+            status=status,
+        )
+        return response, requirement_id
+
+    bid_id, bid_token = create_draft_bid()
+    response, requirement_id = activate_with_evidence(bid_id, bid_token, "eligibilityDocuments", status=422)
+    self.assertEqual(
+        response.json["errors"],
+        [
+            {
+                "location": "body",
+                "name": "requirementResponses",
+                "description": [
+                    {
+                        "evidences": [
+                            {
+                                "relatedDocument": [
+                                    "relatedDocument should have documentType register or registerUSR "
+                                    f"(requirement {requirement_id})"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+            }
+        ],
+    )
+
+    for document_type in ("register", "registerUSR"):
+        bid_id, bid_token = create_draft_bid()
+        response, _ = activate_with_evidence(bid_id, bid_token, document_type)
         self.assertEqual(response.status, "200 OK")
         self.assertEqual(response.json["data"]["status"], "pending")
 
