@@ -14,6 +14,9 @@ from openprocurement.tender.open.tests.open_tendering.eu.base import (
     test_tender_open_tendering_eu_lots,
 )
 from openprocurement.tender.open.tests.open_tendering.eu.qualification_blanks import (
+    patch_tender_qualification_rejection_reasons,
+    patch_tender_qualification_rejection_reasons_invalid_code,
+    patch_tender_qualification_rejection_reasons_required,
     qualification_activation_blocked_by_exclusion_criteria,
 )
 from openprocurement.tender.open.tests.above_threshold_eu.qualification_blanks import (
@@ -179,6 +182,16 @@ class TenderQualificationResourceTest(TenderQualificationBaseTestCase):
     test_check_reporting_date_publication = snitch(check_reporting_date_publication)
 
 
+class TenderQualificationRejectionReasonsResourceTest(TenderQualificationBaseTestCase):
+    test_patch_tender_qualification_rejection_reasons_required = snitch(
+        patch_tender_qualification_rejection_reasons_required
+    )
+    test_patch_tender_qualification_rejection_reasons_invalid_code = snitch(
+        patch_tender_qualification_rejection_reasons_invalid_code
+    )
+    test_patch_tender_qualification_rejection_reasons = snitch(patch_tender_qualification_rejection_reasons)
+
+
 class Tender2LotQualificationResourceTest(TenderQualificationBaseTestCase):
     initial_status = "active.tendering"  # 'active.pre-qualification.stand-still' status sets in setUp
     initial_lots = 2 * test_tender_open_tendering_eu_lots
@@ -308,7 +321,7 @@ class Tender2LotQualificationClaimResourceTest(Tender2LotQualificationComplaintR
                     "/tenders/{}/qualifications/{}?acc_token={}".format(
                         self.tender_id, qualification["id"], self.tender_token
                     ),
-                    {"data": {"status": "unsuccessful"}},
+                    {"data": self.get_rejection_data({"status": "unsuccessful"})},
                 )
                 self.assertEqual(response.status, "200 OK")
                 self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -405,6 +418,7 @@ class TenderQualificationExclusionCriteriaTest(TenderQualificationBaseTestCase):
 def suite():
     suite = unittest.TestSuite()
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderQualificationResourceTest))
+    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderQualificationRejectionReasonsResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderQualificationRequirementResponseResourceTest))
     suite.addTest(
         unittest.defaultTestLoader.loadTestsFromTestCase(TenderQualificationRequirementResponseEvidenceResourceTest)

@@ -13,6 +13,9 @@ from openprocurement.api.utils import error_handler, raise_operation_error
 from openprocurement.tender.core.procedure.context import get_request
 from openprocurement.tender.core.procedure.contracting import add_contracts, append_contracts_cancelled
 from openprocurement.tender.core.procedure.models.award import Award, PatchAward, PostAward
+from openprocurement.tender.core.procedure.state.rejection_reason import (
+    RejectionReasonsMixin,
+)
 from openprocurement.tender.core.procedure.state.req_response import (
     AwardRequirementResponsesRulesMixin,
 )
@@ -32,10 +35,15 @@ from openprocurement.tender.core.procedure.validation import (
 from openprocurement.tender.core.utils import calculate_tender_full_date
 
 
-class AwardStateMixin(AwardRequirementResponsesRulesMixin):
+class AwardStateMixin(RejectionReasonsMixin, AwardRequirementResponsesRulesMixin):
     post_data_model = PostAward
     patch_data_model = PatchAward
     data_model = Award
+
+    # the award is rejected with the rejection reasons (rejectionReasons) if the procedure enables them
+    # (rejection_reasons_enabled): for the reasons on the bidder (tenderer) and on the winner
+    rejection_reasons_obj_name = "award"
+    rejection_reason_types = ("tenderer", "winner")
 
     # tender statuses in which awards can be created / updated
     award_post_allowed_tender_statuses: tuple = ("active.qualification",)
@@ -97,7 +105,9 @@ class AwardStateMixin(AwardRequirementResponsesRulesMixin):
         if self.request.authenticated_role != "admins":
             self.validate_item_owner("tender")
         self.validate_patch_input_data(self.get_patch_data_model())
+        self.validate_rejection_reasons_allowed()
         self.validate_patch_data_simple(self.get_data_model(), "award")
+        self.set_rejection_reasons_details()
 
     def validate_award_lot_id(self, award):
         """an award of a multilot tender is related to one of its lots"""
@@ -349,6 +359,7 @@ class AwardStateMixin(AwardRequirementResponsesRulesMixin):
             unit=self.items_unit_required,
             quantity=self.items_quantity_required,
         )
+        self.validate_rejection_reasons(before, after)
 
     def validate_award_lot_is_active(self, award):
         tender = get_tender()

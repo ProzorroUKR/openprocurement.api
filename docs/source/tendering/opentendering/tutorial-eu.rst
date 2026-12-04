@@ -366,7 +366,19 @@
 .. http:example:: http/opentendering-eu/approve-qualification2.http
    :code:
 
-Можна відхилити пропозицію:
+Можна відхилити пропозицію. Відповідно до Закону №4888 рішення про відхилення обґрунтовується підставами відхилення - масивом `rejectionReasons` (див. :ref:`RejectionReason`). Замовник обирає підстави за кодом `code` з довідника підстав відхилення процедури та за потреби додає пояснення `rationale`. Інші поля підстав заповнюються системою з довідника.
+
+Без підстав відхилення змінити статус кваліфікації на `unsuccessful` неможливо:
+
+.. http:example:: http/opentendering-eu/reject-qualification-rejection-reasons-required.http
+   :code:
+
+Під час попередньої кваліфікації доступні лише підстави відхилення щодо учасника (`tenderer`), підстави щодо переможця (`winner`) використати неможливо:
+
+.. http:example:: http/opentendering-eu/reject-qualification-winner-reason.http
+   :code:
+
+Відхилимо пропозицію з підставами відхилення:
 
 .. http:example:: http/opentendering-eu/reject-qualification3.http
    :code:
@@ -444,6 +456,13 @@
 Спробуємо винести рішення по переможцю по аварду для `non-qualified` або `non-eligible` учасника:
 
 .. http:example:: http/opentendering-eu/activate-non-qualified-award.http
+   :code:
+
+Відповідно до Закону №4888 рішення про відхилення аварду обґрунтовується підставами відхилення - масивом `rejectionReasons` (див. :ref:`RejectionReason`). Замовник обирає підстави за кодом `code` з довідника підстав відхилення процедури (підстави щодо учасника `tenderer` та щодо переможця `winner`) та за потреби додає пояснення `rationale`. Інші поля підстав заповнюються системою з довідника.
+
+Без підстав відхилення змінити статус аварду на `unsuccessful` неможливо:
+
+.. http:example:: http/opentendering-eu/award-unsuccessful-rejection-reasons-required.http
    :code:
 
 Перед прийняттям рішення по переможцю необхідно обов'язково додати файл підпису до аварду. Якщо такого документу нема, під час активації буде помилка:

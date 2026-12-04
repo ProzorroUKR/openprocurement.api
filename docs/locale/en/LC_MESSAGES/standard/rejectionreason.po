@@ -1,0 +1,136 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: openprocurement.api 2.5\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-16 12:00+0200\n"
+"PO-Revision-Date: 2026-11-16 12:00+0200\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "RejectionReason"
+msgstr "RejectionReason"
+
+msgid "Підстава відхилення відповідно до Закону №4888. Використовується в полі `rejectionReasons` об'єктів :ref:`award` процедур `openTendering`, `competitiveOrdering`, `priceQuotation` та :ref:`qualification` процедури `openTendering`."
+msgstr "The rejection reason according to the Law No. 4888. Is used in the `rejectionReasons` field of the :ref:`award` objects of the `openTendering`, `competitiveOrdering`, `priceQuotation` procedures and of the :ref:`qualification` objects of the `openTendering` procedure."
+
+msgid "Підстави відхилення застосовуються до закупівель за Законом №4888: `openTendering` - завжди, `competitiveOrdering` та `priceQuotation` - якщо закупівлю створено після набрання чинності Законом №4888. Закупівлі цих процедур, створені раніше, відхиляються за попередніми правилами (поле `rejectionReasons` не використовується)."
+msgstr "The rejection reasons apply to the tenders under the Law No. 4888: `openTendering` - always, `competitiveOrdering` and `priceQuotation` - if the tender was created after the Law No. 4888 came into force. The tenders of these procedures created earlier are rejected by the previous rules (the `rejectionReasons` field is not used)."
+
+msgid "Замовник обирає підставу за кодом `code` та за потреби додає пояснення `rationale`. Інші поля підстави заповнюються системою з довідника підстав відхилення."
+msgstr "The procuring entity chooses the reason by its `code` and adds the explanation `rationale` if needed. The other fields of the reason are set by the system from the dictionary of the rejection reasons."
+
+msgid "Довідники `standards <https://github.com/ProzorroUKR/standards>`_:"
+msgstr "The dictionaries of `standards <https://github.com/ProzorroUKR/standards>`_:"
+
+msgid "`codelists/tender/rejection_reasons_4888.json` - підстави відхилення;"
+msgstr "`codelists/tender/rejection_reasons_4888.json` - the rejection reasons;"
+
+msgid "`codelists/tender/rejection_reasons_rules.json` - коди підстав відхилення, доступні для процедури."
+msgstr "`codelists/tender/rejection_reasons_rules.json` - the codes of the rejection reasons available for the procedure."
+
+msgid "Схема"
+msgstr "Schema"
+
+msgid "code"
+msgstr ""
+
+msgid "рядок, обов'язковий"
+msgstr "string, required"
+
+msgid "Код підстави відхилення з довідника. Підстава має бути доступна для процедури та мати тип, допустимий для об'єкта:"
+msgstr "The code of the rejection reason from the dictionary. The reason should be available for the procedure and have a type allowed for the object:"
+
+msgid ":ref:`qualification` - `tenderer`;"
+msgstr ":ref:`qualification` - `tenderer`;"
+
+msgid ":ref:`award` - `tenderer` або `winner`."
+msgstr ":ref:`award` - `tenderer` or `winner`."
+
+msgid "Коди підстав відхилення об'єкта не повторюються."
+msgstr "The codes of the rejection reasons of the object are unique."
+
+msgid "rationale"
+msgstr ""
+
+msgid "рядок"
+msgstr "string"
+
+msgid "Пояснення замовника щодо підстави відхилення."
+msgstr "The explanation of the rejection reason by the procuring entity."
+
+msgid "title"
+msgstr ""
+
+msgid "рядок, генерується автоматично, лише для читання"
+msgstr "string, auto-generated, read-only"
+
+msgid "Назва підстави відхилення."
+msgstr "The title of the rejection reason."
+
+msgid "title_en"
+msgstr ""
+
+msgid "Назва підстави відхилення англійською мовою."
+msgstr "The title of the rejection reason in English."
+
+msgid "description"
+msgstr ""
+
+msgid "Опис підстави відхилення."
+msgstr "The description of the rejection reason."
+
+msgid "description_en"
+msgstr ""
+
+msgid "Опис підстави відхилення англійською мовою."
+msgstr "The description of the rejection reason in English."
+
+msgid "type"
+msgstr ""
+
+msgid "Можливі значення:"
+msgstr "Possible values:"
+
+msgid "`tenderer` - підстава щодо учасника процедури закупівлі;"
+msgstr "`tenderer` - a reason concerning the bidder;"
+
+msgid "`winner` - підстава щодо переможця;"
+msgstr "`winner` - a reason concerning the winner;"
+
+msgid "`candidate` - підстава щодо кандидата."
+msgstr "`candidate` - a reason concerning the candidate."
+
+msgid "scheme"
+msgstr ""
+
+msgid "Довідник підстав відхилення (`LAW4888`)."
+msgstr "The dictionary of the rejection reasons (`LAW4888`)."
+
+msgid "legislation"
+msgstr ""
+
+msgid "Список об’єктів :ref:`LegislationItem`. Генерується автоматично, лише для читання."
+msgstr "List of :ref:`LegislationItem` objects. Auto-generated, read-only."
+
+msgid "Норма Закону №4888, що визначає підставу відхилення."
+msgstr "The norm of the Law No. 4888 that defines the rejection reason."
+
+msgid "Правила"
+msgstr "Rules"
+
+msgid "Підстави відхилення можна передати, поки об'єкт у статусі `pending`, разом зі зміною статусу на `unsuccessful` або перед нею."
+msgstr "The rejection reasons can be passed while the object is in the `pending` status, together with the status change to `unsuccessful` or before it."
+
+msgid "Зміна статусу на `unsuccessful` без підстав відхилення неможлива."
+msgstr "The status can't be changed to `unsuccessful` without the rejection reasons."
+
+msgid "Зміна статусу на `active` з підставами відхилення неможлива. Підстави можна видалити, передавши `\"rejectionReasons\": null`."
+msgstr "The status can't be changed to `active` with the rejection reasons. The reasons can be removed by passing `\"rejectionReasons\": null`."
+
+msgid "Передані підстави відхилення повністю замінюють попередні."
+msgstr "The passed rejection reasons replace the previous ones completely."
+
+msgid "Після зміни статусу підстави відхилення змінити неможливо."
+msgstr "The rejection reasons can't be changed after the status change."

@@ -1,0 +1,29 @@
+PATCH /api/2.5/tenders/34ea060f737748cb8ae1b341b56e4020/awards/cf40665a16fc49fba0fd48faa8fcdddc?acc_token=bcf435ceb4af483c9d4ad3c1289e1a98 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "status": "unsuccessful",
+    "qualified": false
+  }
+}
+
+
+HTTP/1.0 422 Unprocessable Entity
+Content-Type: application/json
+
+{
+  "status": "error",
+  "errors": [
+    {
+      "location": "body",
+      "name": "rejectionReasons",
+      "description": [
+        "This field is required."
+      ]
+    }
+  ]
+}
+

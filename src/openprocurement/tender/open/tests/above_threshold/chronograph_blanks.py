@@ -85,7 +85,7 @@ def switch_to_unsuccessful_lot(self):
             unsuccessful_data.update({"eligible": False})
         self.app.patch_json(
             "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
-            {"data": unsuccessful_data},
+            {"data": self.get_rejection_data(unsuccessful_data)},
         )
         response = self.app.get("/tenders/{}/awards".format(self.tender_id))
 

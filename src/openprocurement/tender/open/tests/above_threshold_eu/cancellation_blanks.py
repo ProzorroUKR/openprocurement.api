@@ -403,7 +403,7 @@ def cancellation_active_qualification_j1427(self):
     qualification_id = [i["id"] for i in response.json["data"] if i["bidID"] == bid_ids[0]][0]
     response = self.app.patch_json(
         "/tenders/{}/qualifications/{}?acc_token={}".format(self.tender_id, qualification_id, self.tender_token),
-        {"data": {"status": "unsuccessful"}},
+        {"data": self.get_rejection_data({"status": "unsuccessful"})},
     )
 
     response = self.app.get("/tenders/{}/qualifications".format(self.tender_id))
@@ -527,7 +527,7 @@ def cancellation_unsuccessful_qualification(self):
                 "/tenders/{}/qualifications/{}?acc_token={}".format(
                     self.tender_id, qualification_id, self.tender_token
                 ),
-                {"data": {"status": "unsuccessful", "qualified": True, "eligible": True}},
+                {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": True, "eligible": True})},
             )
             self.assertEqual(response.status, "200 OK")
 
@@ -764,7 +764,7 @@ def cancellation_unsuccessful_award(self):
             self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award_id}/documents")
             response = self.app.patch_json(
                 "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
-                {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+                {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
             )
             self.assertEqual(response.status, "200 OK")
 

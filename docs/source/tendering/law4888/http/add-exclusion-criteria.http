@@ -100,7 +100,14 @@ Host: lb-api-sandbox.prozorro.gov.ua
               "title": "Відомості про суб’єкта господарювання не внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов’язані з корупцією правопорушення",
               "title_en": "Information concerning the economic operator has not been entered into the Unified State Register of Persons Who Have Committed Corruption or Corruption-Related Offences",
               "dataType": "boolean",
-              "expectedValue": true
+              "expectedValue": true,
+              "eligibleEvidences": [
+                {
+                  "title": "Довідка з НАЗК",
+                  "title_en": "Certificate from the NAPC",
+                  "type": "statement"
+                }
+              ]
             },
             {
               "title": "Керівника суб’єкта господарювання або суб’єкта господарювання не було притягнуто до відповідальності згідно із законом за вчинення корупційного правопорушення або правопорушення, пов’язаного з корупцією",
@@ -399,7 +406,14 @@ Host: lb-api-sandbox.prozorro.gov.ua
               "title": "В Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань присутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\"",
               "title_en": "The Unified State Register of Legal Entities, Individual Entrepreneurs and Public Associations contains the information referred to in Clause 9 of Part 2 of Article 9 of the Law of Ukraine \"On State Registration of Legal Entities, Individual Entrepreneurs and Public Associations\"",
               "dataType": "boolean",
-              "expectedValue": true
+              "expectedValue": true,
+              "eligibleEvidences": [
+                {
+                  "title": "Витяг з ЄДР",
+                  "title_en": "Extract from the USR",
+                  "type": "statement"
+                }
+              ]
             }
           ]
         },
@@ -1089,6 +1103,14 @@ Content-Type: application/json
               "title": "Відомості про суб’єкта господарювання не внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов’язані з корупцією правопорушення",
               "title_en": "Information concerning the economic operator has not been entered into the Unified State Register of Persons Who Have Committed Corruption or Corruption-Related Offences",
               "dataType": "boolean",
+              "eligibleEvidences": [
+                {
+                  "title": "Довідка з НАЗК",
+                  "title_en": "Certificate from the NAPC",
+                  "type": "statement",
+                  "id": "a4acaf0484e142e493c258037326961c"
+                }
+              ],
               "status": "active",
               "expectedValue": true,
               "id": "86d4451f29244bd493f104b2232febac",
@@ -1106,7 +1128,7 @@ Content-Type: application/json
                   "relatedDocument": {
                     "id": "426c17fd327c44869865efce186d53f4"
                   },
-                  "id": "a4acaf0484e142e493c258037326961c"
+                  "id": "6e3a3ddca9d44302a78009e5ca2573dc"
                 }
               ],
               "status": "active",
@@ -1243,7 +1265,7 @@ Content-Type: application/json
                   "relatedDocument": {
                     "id": "426c17fd327c44869865efce186d53f4"
                   },
-                  "id": "6e3a3ddca9d44302a78009e5ca2573dc"
+                  "id": "8f2fe79f92444afeb863ca32901bee29"
                 }
               ],
               "status": "active",
@@ -1263,7 +1285,7 @@ Content-Type: application/json
                   "relatedDocument": {
                     "id": "426c17fd327c44869865efce186d53f4"
                   },
-                  "id": "8f2fe79f92444afeb863ca32901bee29"
+                  "id": "c5d44c7dce54433595ca905ac7a8e8b1"
                 }
               ],
               "status": "active",
@@ -1319,7 +1341,7 @@ Content-Type: application/json
                   "relatedDocument": {
                     "id": "426c17fd327c44869865efce186d53f4"
                   },
-                  "id": "c5d44c7dce54433595ca905ac7a8e8b1"
+                  "id": "54f0b34a8ef741159e1c220eea8d0d24"
                 }
               ],
               "status": "active",
@@ -1423,6 +1445,14 @@ Content-Type: application/json
               "title": "В Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань присутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\"",
               "title_en": "The Unified State Register of Legal Entities, Individual Entrepreneurs and Public Associations contains the information referred to in Clause 9 of Part 2 of Article 9 of the Law of Ukraine \"On State Registration of Legal Entities, Individual Entrepreneurs and Public Associations\"",
               "dataType": "boolean",
+              "eligibleEvidences": [
+                {
+                  "title": "Витяг з ЄДР",
+                  "title_en": "Extract from the USR",
+                  "type": "statement",
+                  "id": "c46df803c7b54aa5bfcccaa2dae4fa1a"
+                }
+              ],
               "status": "active",
               "expectedValue": true,
               "id": "739d8bc0ce7540049d1d23185dd66711",
@@ -1608,7 +1638,7 @@ Content-Type: application/json
                   "relatedDocument": {
                     "id": "426c17fd327c44869865efce186d53f4"
                   },
-                  "id": "54f0b34a8ef741159e1c220eea8d0d24"
+                  "id": "e2207d11b3fd4903a87df44391e75ff8"
                 }
               ],
               "status": "active",
@@ -1635,7 +1665,7 @@ Content-Type: application/json
                   "relatedDocument": {
                     "id": "426c17fd327c44869865efce186d53f4"
                   },
-                  "id": "c46df803c7b54aa5bfcccaa2dae4fa1a"
+                  "id": "8b16c739f51f40279efc4b32e1c76df3"
                 }
               ],
               "status": "active",
@@ -1691,7 +1721,7 @@ Content-Type: application/json
                   "relatedDocument": {
                     "id": "426c17fd327c44869865efce186d53f4"
                   },
-                  "id": "e2207d11b3fd4903a87df44391e75ff8"
+                  "id": "8a7e00c6014e444ea1a3d031479d0458"
                 }
               ],
               "status": "active",
@@ -1718,7 +1748,7 @@ Content-Type: application/json
                   "relatedDocument": {
                     "id": "426c17fd327c44869865efce186d53f4"
                   },
-                  "id": "8b16c739f51f40279efc4b32e1c76df3"
+                  "id": "f5460192a8624cc6adf5b000ed3c0086"
                 }
               ],
               "status": "active",
@@ -1909,7 +1939,7 @@ Content-Type: application/json
                   "relatedDocument": {
                     "id": "426c17fd327c44869865efce186d53f4"
                   },
-                  "id": "8a7e00c6014e444ea1a3d031479d0458"
+                  "id": "7a3d1a74c0664308989ccd97a0117636"
                 }
               ],
               "status": "active",
@@ -1994,7 +2024,7 @@ Content-Type: application/json
                   "relatedDocument": {
                     "id": "bff5ae22a1b2492da90dbbd2fc4667c4"
                   },
-                  "id": "f5460192a8624cc6adf5b000ed3c0086"
+                  "id": "029f7aa99a2a462aa404445d99c796de"
                 }
               ],
               "status": "active",
@@ -2079,7 +2109,7 @@ Content-Type: application/json
                   "relatedDocument": {
                     "id": "bff5ae22a1b2492da90dbbd2fc4667c4"
                   },
-                  "id": "7a3d1a74c0664308989ccd97a0117636"
+                  "id": "c5d9ce1dc0d44c02bf9878fb07dc7d94"
                 }
               ],
               "status": "active",

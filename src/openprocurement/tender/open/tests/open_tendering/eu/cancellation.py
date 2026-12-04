@@ -150,7 +150,7 @@ class TenderCancellationBidsAvailabilityUtils:
                 "/tenders/{}/qualifications/{}?acc_token={}".format(
                     self.tender_id, qualification["id"], self.tender_token
                 ),
-                {"data": {"status": "unsuccessful"}},
+                {"data": self.get_rejection_data({"status": "unsuccessful"})},
             )
             self.assertEqual(response.status, "200 OK")
             self.valid_bids.remove(qualification["bidID"])

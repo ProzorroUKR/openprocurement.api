@@ -145,6 +145,19 @@ class BaseWebTest(BaseApiWebTest):
     initial_auth = ("Basic", ("token", ""))
     docservice_url = "http://localhost"
     relative_to = os.path.dirname(__file__)
+    # the code of the rejection reason (rejectionReasons) for the procedures
+    # that require it to reject an award/qualification (title/description are not used)
+    rejection_reason_code = None
+
+    def get_rejection_data(self, data):
+        """
+        Returns a copy of the award/qualification patch data in the format of the procedure
+        (the procedures with rejection_reason_code require rejectionReasons for the unsuccessful status)
+        """
+        data = deepcopy(data)
+        if self.rejection_reason_code and data.get("status") == "unsuccessful" and "rejectionReasons" not in data:
+            data["rejectionReasons"] = [{"code": self.rejection_reason_code}]
+        return data
 
     def setUp(self):
         super().setUp()

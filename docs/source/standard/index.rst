@@ -55,6 +55,7 @@
    signer_info
    qualification
    question
+   rejectionreason
    tender
    terminationdetails
    unit

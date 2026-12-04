@@ -42,6 +42,7 @@ from openprocurement.tender.open.tests.above_threshold_ua.award_blanks import (
     patch_award_requirement_response,
     patch_award_requirement_response_evidence,
     patch_tender_award_active,
+    patch_tender_award_rejection_reasons_not_allowed,
     patch_tender_award_complaint,
     patch_tender_award_complaint_document,
     patch_tender_lot_award,
@@ -138,6 +139,10 @@ class TenderAwardPendingResourceTestCase(BaseTenderUAContentWebTest):
             )
         award = response.json["data"]
         self.award_id = award["id"]
+
+
+class TenderAwardRejectionReasonsNotAllowedResourceTest(TenderAwardPendingResourceTestCase):
+    test_patch_tender_award_rejection_reasons_not_allowed = snitch(patch_tender_award_rejection_reasons_not_allowed)
 
 
 class TenderAwardActiveResourceTestCase(TenderAwardPendingResourceTestCase):
@@ -285,6 +290,7 @@ def suite():
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardComplaintResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardDocumentResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotAwardResourceTest))
+    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardRejectionReasonsNotAllowedResourceTest))
     return suite
 
 

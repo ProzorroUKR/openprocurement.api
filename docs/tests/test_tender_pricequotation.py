@@ -1,6 +1,6 @@
 import os
 from copy import deepcopy
-from datetime import timedelta
+from datetime import datetime, timedelta
 from unittest.mock import Mock, patch
 from uuid import uuid4
 
@@ -81,6 +81,11 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
             )
             self.assertEqual(response.status, "422 Unprocessable Entity")
 
+    # the tender of the tutorial is a tender of Law 4888 (its awards are rejected with rejectionReasons)
+    @patch(
+        "openprocurement.tender.core.procedure.utils.LAW_4888_TENDERS_FROM",
+        datetime.fromisoformat(freezing_datetime) - timedelta(days=1),
+    )
     def test_docs_tutorial(self):
         request_path = "/tenders?opt_pretty=1"
 
@@ -435,10 +440,28 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
         with open(TARGET_DIR + "award-add-notice-document-for-unsuccessful.http", "w") as self.app.file_obj:
             self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award_id}/documents")
 
+        with open(TARGET_DIR + "award-unsuccessful-rejection-reasons-required.http", "w") as self.app.file_obj:
+            self.app.patch_json(
+                "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
+                {"data": {"status": "unsuccessful", "qualified": False}},
+                status=422,
+            )
+
         with open(TARGET_DIR + "award-unsuccesful.http", "w") as self.app.file_obj:
             response = self.app.patch_json(
                 "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
-                {"data": {"status": "unsuccessful", "qualified": False}},
+                {
+                    "data": {
+                        "status": "unsuccessful",
+                        "qualified": False,
+                        "rejectionReasons": [
+                            {
+                                "code": "REJECTION.OTHER.MULTIPLE_PROPOSALS_PQ",
+                                "rationale": "Учасник подав дві пропозиції в межах одного запиту пропозицій",
+                            }
+                        ],
+                    }
+                },
             )
             self.assertEqual(response.status, "200 OK")
 

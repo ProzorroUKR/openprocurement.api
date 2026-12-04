@@ -5,7 +5,16 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 {
   "data": {
-    "status": "unsuccessful"
+    "status": "unsuccessful",
+    "rejectionReasons": [
+      {
+        "code": "REJECTION.OTHER.TECHNICAL_SPECIFICATION_MISMATCH",
+        "rationale": "Запропонований товар не відповідає вимогам технічної специфікації щодо потужності"
+      },
+      {
+        "code": "REJECTION.OTHER.BID_EXPIRED"
+      }
+    ]
   }
 }
 
@@ -15,6 +24,55 @@ Content-Type: application/json
 
 {
   "data": {
+    "rejectionReasons": [
+      {
+        "code": "REJECTION.OTHER.TECHNICAL_SPECIFICATION_MISMATCH",
+        "title": "Невідповідність технічній специфікації або вимогам до предмета закупівлі",
+        "title_en": "Technical specification or subject matter non-compliance",
+        "description": "Тендерна пропозиція / варіант не відповідає умовам технічної специфікації та/або іншим вимогам щодо предмета закупівлі тендерної документації, крім невідповідностей в інформації та/або в документах, що можуть бути усунені учасником процедури закупівлі відповідно до частини шістнадцятої статті 32 цього Закону",
+        "description_en": "The bid/variant does not comply with the requirements of the technical specification and/or other requirements relating to the subject matter of procurement set out in the bidding documents, except for non-conformities in the information and/or documents that may be remedied by the bidder in accordance with Part 16 of Article 32 of this Law",
+        "type": "tenderer",
+        "scheme": "LAW4888",
+        "legislation": [
+          {
+            "version": "2026-05-27",
+            "identifier": {
+              "id": "4888-IX",
+              "legalName": "Закон України \"Про публічні закупівлі\"",
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/en/4888-20?lang=uk#n1080"
+            },
+            "type": "NATIONAL_LEGISLATION",
+            "article": "Абзац 2 пункту 2 частини 1 статті 34",
+            "article_en": "Paragraph 2 of clause 2 of part 1 of article 34"
+          }
+        ],
+        "rationale": "Запропонований товар не відповідає вимогам технічної специфікації щодо потужності"
+      },
+      {
+        "code": "REJECTION.OTHER.BID_EXPIRED",
+        "title": "Закінчення строку дії тендерної пропозиції/варіанта",
+        "title_en": "Expiration of the bid/variant validity period",
+        "description": "Тендерна пропозиція / варіант є такою/таким, строк дії якої/якого закінчився",
+        "description_en": "The bid/variant has expired",
+        "type": "tenderer",
+        "scheme": "LAW4888",
+        "legislation": [
+          {
+            "version": "2026-05-27",
+            "identifier": {
+              "id": "4888-IX",
+              "legalName": "Закон України \"Про публічні закупівлі\"",
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/en/4888-20?lang=uk#n1080"
+            },
+            "type": "NATIONAL_LEGISLATION",
+            "article": "Абзац 4 пункту 2 частини 1 статті 34",
+            "article_en": "Paragraph 4 of clause 2 of part 1 of article 34"
+          }
+        ]
+      }
+    ],
     "status": "unsuccessful",
     "qualified": false,
     "eligible": false,

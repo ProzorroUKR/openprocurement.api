@@ -58,6 +58,10 @@ BASE_DIR = "docs/source/tendering/opentendering/"
 UA_TARGET_DIR = BASE_DIR + "http/opentendering-ua/"
 UA_TARGET_CSV_DIR = BASE_DIR + "csv/opentendering-ua/"
 EU_TARGET_DIR = BASE_DIR + "http/opentendering-eu/"
+REJECTION_REASON = {
+    "code": "REJECTION.OTHER.TECHNICAL_SPECIFICATION_MISMATCH",
+    "rationale": "Запропонований товар не відповідає вимогам технічної специфікації щодо потужності",
+}
 EU_TARGET_CSV_DIR = BASE_DIR + "csv/opentendering-eu/"
 
 
@@ -585,6 +589,7 @@ class TenderOpenTenderingUAResourceTest(BaseTenderOpenTenderingUAWebTest, MockWe
                         "status": "unsuccessful",
                         "qualified": False,
                         "eligible": False,
+                        "rejectionReasons": [REJECTION_REASON],
                     }
                 },
                 status=403,
@@ -614,7 +619,21 @@ class TenderOpenTenderingUAResourceTest(BaseTenderOpenTenderingUAWebTest, MockWe
         with open(UA_TARGET_DIR + "unsuccessful-qualified-award.http", "w") as self.app.file_obj:
             self.app.patch_json(
                 "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, owner_token),
-                {"data": {"status": "unsuccessful", "qualified": True, "eligible": True}},
+                {
+                    "data": {
+                        "status": "unsuccessful",
+                        "qualified": True,
+                        "eligible": True,
+                        "rejectionReasons": [REJECTION_REASON],
+                    }
+                },
+                status=422,
+            )
+
+        with open(UA_TARGET_DIR + "award-unsuccessful-rejection-reasons-required.http", "w") as self.app.file_obj:
+            self.app.patch_json(
+                "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, owner_token),
+                {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
                 status=422,
             )
 
@@ -634,7 +653,14 @@ class TenderOpenTenderingUAResourceTest(BaseTenderOpenTenderingUAWebTest, MockWe
         with open(UA_TARGET_DIR + "award-unsuccessful-notice-document-required.http", "w") as self.app.file_obj:
             self.app.patch_json(
                 "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, owner_token),
-                {"data": {"status": "unsuccessful"}},
+                {
+                    "data": {
+                        "status": "unsuccessful",
+                        "qualified": False,
+                        "eligible": False,
+                        "rejectionReasons": [REJECTION_REASON],
+                    }
+                },
                 status=422,
             )
         with open(UA_TARGET_DIR + "award-add-notice-document.http", "w") as self.app.file_obj:
@@ -1397,14 +1423,46 @@ class TenderOpenTenderingEUResourceTest(BaseTenderOpenTenderingEUWebTest, MockWe
             )
             self.assertEqual(response.status, "200 OK")
 
+        with open(EU_TARGET_DIR + "reject-qualification-rejection-reasons-required.http", "w") as self.app.file_obj:
+            self.app.patch_json(
+                "/tenders/{}/qualifications/{}?acc_token={}".format(
+                    self.tender_id, qualifications[2]["id"], owner_token
+                ),
+                {"data": {"status": "unsuccessful"}},
+                status=422,
+            )
+
+        with open(EU_TARGET_DIR + "reject-qualification-winner-reason.http", "w") as self.app.file_obj:
+            self.app.patch_json(
+                "/tenders/{}/qualifications/{}?acc_token={}".format(
+                    self.tender_id, qualifications[2]["id"], owner_token
+                ),
+                {
+                    "data": {
+                        "status": "unsuccessful",
+                        "rejectionReasons": [{"code": "REJECTION.OTHER.REFUSAL_TO_SIGN_CONTRACT"}],
+                    }
+                },
+                status=422,
+            )
+
         with open(EU_TARGET_DIR + "reject-qualification3.http", "w") as self.app.file_obj:
             response = self.app.patch_json(
                 "/tenders/{}/qualifications/{}?acc_token={}".format(
                     self.tender_id, qualifications[2]["id"], owner_token
                 ),
-                {"data": {"status": "unsuccessful"}},
+                {
+                    "data": {
+                        "status": "unsuccessful",
+                        "rejectionReasons": [
+                            REJECTION_REASON,
+                            {"code": "REJECTION.OTHER.BID_EXPIRED"},
+                        ],
+                    }
+                },
             )
             self.assertEqual(response.status, "200 OK")
+            self.assertEqual(len(response.json["data"]["rejectionReasons"]), 2)
 
         with open(EU_TARGET_DIR + "qualificated-bids-view.http", "w") as self.app.file_obj:
             response = self.app.get("/tenders/{}/bids?acc_token={}".format(self.tender_id, owner_token))
@@ -1510,7 +1568,21 @@ class TenderOpenTenderingEUResourceTest(BaseTenderOpenTenderingEUWebTest, MockWe
         with open(EU_TARGET_DIR + "unsuccessful-qualified-award.http", "w") as self.app.file_obj:
             self.app.patch_json(
                 "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, owner_token),
-                {"data": {"status": "unsuccessful", "qualified": True, "eligible": True}},
+                {
+                    "data": {
+                        "status": "unsuccessful",
+                        "qualified": True,
+                        "eligible": True,
+                        "rejectionReasons": [REJECTION_REASON],
+                    }
+                },
+                status=422,
+            )
+
+        with open(EU_TARGET_DIR + "award-unsuccessful-rejection-reasons-required.http", "w") as self.app.file_obj:
+            self.app.patch_json(
+                "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, owner_token),
+                {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
                 status=422,
             )
 
@@ -1530,7 +1602,14 @@ class TenderOpenTenderingEUResourceTest(BaseTenderOpenTenderingEUWebTest, MockWe
         with open(EU_TARGET_DIR + "award-unsuccessful-notice-document-required.http", "w") as self.app.file_obj:
             self.app.patch_json(
                 "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, owner_token),
-                {"data": {"status": "unsuccessful"}},
+                {
+                    "data": {
+                        "status": "unsuccessful",
+                        "qualified": False,
+                        "eligible": False,
+                        "rejectionReasons": [REJECTION_REASON],
+                    }
+                },
                 status=422,
             )
         with open(EU_TARGET_DIR + "award-add-notice-document.http", "w") as self.app.file_obj:

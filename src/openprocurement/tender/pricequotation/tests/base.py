@@ -26,6 +26,8 @@ class BaseApiWebTest(BaseWebTest):
 
 
 class BaseTenderWebTest(BaseCoreWebTest):
+    # a tenderer rejection reason of the procedure (the awards are rejected with rejectionReasons)
+    rejection_reason_code = "REJECTION.OTHER.MULTIPLE_PROPOSALS_PQ"
     relative_to = os.path.dirname(__file__)
     initial_data = test_tender_pq_data
     initial_config = test_tender_pq_config

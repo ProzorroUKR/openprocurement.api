@@ -258,6 +258,12 @@ msgstr "`qualified: False` - for setting award from `pending` to `unsuccessful`"
 msgid "Так як тендер `competitiveOrdering` не має критеріїв статті 17, заборонено передавали поле `eligible` для авардів."
 msgstr "As `competitiveOrdering` doesn't have ARTICLE 17 criteria, it is forbidden to set field `eligible` for award."
 
+msgid "Відповідно до Закону №4888 рішення про відхилення аварду обґрунтовується підставами відхилення - масивом `rejectionReasons` (див. :ref:`RejectionReason`). Замовник обирає підстави за кодом `code` з довідника підстав відхилення процедури (підстави щодо учасника `tenderer` та щодо переможця `winner`) та за потреби додає пояснення `rationale`. Інші поля підстав заповнюються системою з довідника."
+msgstr "According to the Law No. 4888 the decision to reject an award is justified with the rejection reasons - the `rejectionReasons` array (see :ref:`RejectionReason`). The procuring entity chooses the reasons by `code` from the dictionary of the rejection reasons of the procedure (the reasons on the bidder `tenderer` and on the winner `winner`) and adds the explanation `rationale` if needed. The other fields of the reasons are set by the system from the dictionary."
+
+msgid "Без підстав відхилення змінити статус аварду на `unsuccessful` неможливо."
+msgstr "An award can't be switched to the `unsuccessful` status without the rejection reasons."
+
 msgid "Подальші дії для тендеру `competitiveOrdering` такі ж самі як для :ref:`open`, ви можете дотримуватися відповідного туторіалу :ref:`open_tutorial`."
 msgstr "Further steps for `competitiveOrdering` tender are the same as in :ref:`open`, you can follow corresponding tutorial :ref:`open_tutorial`."
 

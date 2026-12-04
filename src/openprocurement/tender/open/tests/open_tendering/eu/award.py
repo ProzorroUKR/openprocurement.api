@@ -48,6 +48,7 @@ from openprocurement.tender.open.tests.open_tendering.eu.base import (
     test_tender_open_tendering_eu_three_bids,
 )
 from openprocurement.tender.open.tests.open_tendering.ua.award import (
+    TenderAwardRejectionReasonsResourceTestMixin,
     TenderOpenTenderingUAAwardComplaintResourceTestMixin,
 )
 from openprocurement.tender.open.tests.above_threshold_ua.award_blanks import (
@@ -79,6 +80,21 @@ class TenderAwardQualificationResourceTest(BaseTenderContentWebTest):
         self.prepare_award()
 
         # Get award
+        response = self.app.get("/tenders/{}/awards".format(self.tender_id))
+        self.award_id = response.json["data"][0]["id"]
+
+
+class TenderAwardRejectionReasonsResourceTest(BaseTenderContentWebTest, TenderAwardRejectionReasonsResourceTestMixin):
+    """the rejection reasons of the awards (after the prequalification)"""
+
+    initial_status = "active.tendering"
+    initial_bids = test_tender_open_tendering_eu_bids
+    initial_lots = test_tender_open_tendering_eu_lots
+    initial_auth = ("Basic", ("broker", ""))
+
+    def setUp(self):
+        super().setUp()
+        self.prepare_award()
         response = self.app.get("/tenders/{}/awards".format(self.tender_id))
         self.award_id = response.json["data"][0]["id"]
 
@@ -365,6 +381,7 @@ def suite():
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardComplaintDocumentResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardComplaintResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardDocumentResourceTest))
+    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardRejectionReasonsResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotAwardResourceTest))
     return suite
 

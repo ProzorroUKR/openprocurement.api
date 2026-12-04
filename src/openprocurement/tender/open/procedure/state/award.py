@@ -44,6 +44,7 @@ class SimpleDefenseAwardState(AwardStateMixin, TenderState):
 class COAwardState(AwardStateMixin, COTenderState):
     items_delivery_required: bool = True
     award_eligible_rules_by_creation_date = True
+    rejection_reasons_enabled: bool = True
 
 
 class BelowThresholdAwardState(AwardStateMixin, BelowThresholdTenderState):
@@ -66,3 +67,4 @@ class OpenTenderingAwardState(AwardStateMixin, OpenTenderingTenderState):
     items_delivery_required: bool = True
     evidence_document_rules = PROCURING_ENTITY_EVIDENCE_DOCUMENT_RULES
     activation_blocking_criteria = QUALIFICATION_ACTIVATION_BLOCKING_CRITERIA
+    rejection_reasons_enabled: bool = True
