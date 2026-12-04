@@ -1,5 +1,6 @@
 from logging import getLogger
 
+from openprocurement.api.constants import ProcurementMethodType
 from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.context import get_tender
 from openprocurement.api.utils import raise_operation_error
@@ -8,6 +9,9 @@ from openprocurement.tender.core.constants import (
     QUALIFICATION_ACTIVATION_BLOCKING_CRITERIA,
 )
 from openprocurement.tender.core.procedure.models.qualification import PatchQualification, Qualification
+from openprocurement.tender.core.procedure.state.rejection_reason import (
+    RejectionReasonsMixin,
+)
 from openprocurement.tender.core.procedure.state.req_response import (
     QualificationRequirementResponsesRulesMixin,
 )
@@ -16,15 +20,29 @@ from openprocurement.tender.core.procedure.state.tender import TenderState
 LOGGER = getLogger(__name__)
 
 
-class QualificationState(QualificationRequirementResponsesRulesMixin, TenderState):
+class QualificationState(RejectionReasonsMixin, QualificationRequirementResponsesRulesMixin, TenderState):
     patch_data_model = PatchQualification
     data_model = Qualification
+
+    # the qualification is rejected with the rejection reasons (rejectionReasons) if the procedure has them:
+    # for the reasons on the bidder (tenderer) only
+    rejection_reasons_obj_name = "qualification"
+    rejection_reason_types = ("tenderer",)
+    # the state is shared by all the procedures with qualifications,
+    # so the procedures with the rejection reasons are listed here
+    rejection_reasons_procurement_method_types: tuple = (ProcurementMethodType.OPEN_TENDERING,)
+
+    @property
+    def rejection_reasons_enabled(self):
+        return get_tender()["procurementMethodType"] in self.rejection_reasons_procurement_method_types
 
     def validate_qualification_patch_request(self):
         if self.request.authenticated_role != "admins":
             self.validate_item_owner("tender")
         self.validate_patch_input_data(self.get_patch_data_model())
+        self.validate_rejection_reasons_allowed()
         self.validate_patch_data(self.get_data_model(), "qualification")
+        self.set_rejection_reasons_details()
 
     def validate_qualification_lot_id(self, qualification):
         """a qualification of a multilot tender is related to one of its lots (checked when lotID is passed, as the model did)"""
@@ -82,6 +100,7 @@ class QualificationState(QualificationRequirementResponsesRulesMixin, TenderStat
             raise_operation_error(self.request, "Can't update qualification in current cancelled qualification status")
 
     def qualification_on_patch(self, before, qualification):
+        self.validate_rejection_reasons(before, qualification)
         self.validate_qualification_lot_id(qualification)
         self.validate_requirement_responses_change(before, qualification)
         self.validate_status_change_before_milestone_due_date(before, qualification)

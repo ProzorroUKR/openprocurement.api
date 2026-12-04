@@ -10,6 +10,10 @@ from openprocurement.tender.open.tests.below_threshold.award import (
     TenderAwardComplaintResourceTestMixin,
     TenderAwardDocumentResourceTestMixin,
 )
+from openprocurement.tender.core.tests.rejection_reasons import (
+    patch_tender_award_procedure_rejection_reasons,
+    patch_tender_award_rejection_reasons_before_law_4888,
+)
 from openprocurement.tender.open.tests.below_threshold.award_blanks import (
     create_tender_lots_award_complaint_document,
     get_tender_lot_award_complaint,
@@ -211,6 +215,13 @@ class TenderAwardQualificationResourceTest(TenderAwardPendingResourceTestCase):
         create_tender_lots_unsuccessful_award_complaint_check_bidders
     )
     test_patch_tender_award_unsuccessful_forbidden = snitch(patch_tender_award_unsuccessful_forbidden)
+
+
+class TenderAwardRejectionReasonsResourceTest(TenderAwardPendingResourceTestCase):
+    test_patch_tender_award_procedure_rejection_reasons = snitch(patch_tender_award_procedure_rejection_reasons)
+    test_patch_tender_award_rejection_reasons_before_law_4888 = snitch(
+        patch_tender_award_rejection_reasons_before_law_4888
+    )
 
 
 class TenderAwardActiveResourceTestCase(TenderAwardPendingResourceTestCase):

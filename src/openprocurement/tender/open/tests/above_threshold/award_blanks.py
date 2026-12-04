@@ -308,14 +308,18 @@ def patch_tender_award(self):
 
     self.app.authorization = auth
     response = self.app.patch_json(
-        "/tenders/{}/awards/some_id".format(self.tender_id), {"data": {"status": "unsuccessful"}}, status=404
+        "/tenders/{}/awards/some_id".format(self.tender_id),
+        {"data": self.get_rejection_data({"status": "unsuccessful"})},
+        status=404,
     )
     self.assertEqual(response.status, "404 Not Found")
     self.assertEqual(response.content_type, "application/json")
     self.assertEqual(response.json["status"], "error")
     self.assertEqual(response.json["errors"], [{"description": "Not Found", "location": "url", "name": "award_id"}])
 
-    response = self.app.patch_json("/tenders/some_id/awards/some_id", {"data": {"status": "unsuccessful"}}, status=404)
+    response = self.app.patch_json(
+        "/tenders/some_id/awards/some_id", {"data": self.get_rejection_data({"status": "unsuccessful"})}, status=404
+    )
     self.assertEqual(response.status, "404 Not Found")
     self.assertEqual(response.content_type, "application/json")
     self.assertEqual(response.json["status"], "error")
@@ -335,7 +339,7 @@ def patch_tender_award(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award['id']}/documents")
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -398,7 +402,7 @@ def patch_tender_award(self):
 
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
         status=403,
     )
     self.assertEqual(response.status, "403 Forbidden")
@@ -431,7 +435,7 @@ def patch_tender_award_active(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award['id']}/documents")
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -512,7 +516,7 @@ def patch_tender_award_active(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{new_award_id}/documents")
     response = self.app.patch_json(
         new_award_location[-81:] + "?acc_token={}".format(self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -547,7 +551,7 @@ def patch_tender_award_unsuccessful(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award['id']}/documents")
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -584,7 +588,7 @@ def patch_tender_award_unsuccessful(self):
 
     response = self.app.patch_json(
         f"{new_award_location[-81:]}?acc_token={self.tender_token}",
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -595,7 +599,7 @@ def patch_tender_award_unsuccessful(self):
 
     response = self.app.patch_json(
         f"{new_award_location[-81:]}?acc_token={self.tender_token}",
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -611,7 +615,7 @@ def patch_tender_award_unsuccessful_forbidden(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -623,7 +627,7 @@ def patch_tender_award_unsuccessful_forbidden(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{new_award_id}/documents")
     response = self.app.patch_json(
         new_award_location[-81:] + "?acc_token={}".format(self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -676,7 +680,7 @@ def patch_tender_award_unsuccessful_first(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -688,7 +692,7 @@ def patch_tender_award_unsuccessful_first(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{new_award_id}/documents")
     response = self.app.patch_json(
         new_award_location[-81:] + "?acc_token={}".format(self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -749,7 +753,7 @@ def patch_tender_award_unsuccessful_second(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -761,7 +765,7 @@ def patch_tender_award_unsuccessful_second(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{new_award_id}/documents")
     response = self.app.patch_json(
         new_award_location[-81:] + "?acc_token={}".format(self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -812,7 +816,7 @@ def patch_tender_award_unsuccessful_third(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -824,7 +828,7 @@ def patch_tender_award_unsuccessful_third(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{new_award_id}/documents")
     response = self.app.patch_json(
         new_award_location[-81:] + "?acc_token={}".format(self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -903,7 +907,7 @@ def patch_tender_award_unsuccessful_complaint_second_complainnt_third(self):
     self.app.authorization = auth
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -913,7 +917,7 @@ def patch_tender_award_unsuccessful_complaint_second_complainnt_third(self):
 
     response = self.app.patch_json(
         new_award_location[-81:] + "?acc_token={}".format(self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -1004,7 +1008,7 @@ def create_tender_lots_unsuccessful_award_complaint_check_bidders(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
     response = self.app.patch_json(
         f"/tenders/{self.tender_id}/awards/{self.award_id}?acc_token={self.tender_token}",
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -1062,7 +1066,7 @@ def last_award_unsuccessful_next_check(self):
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award_id}/documents")
         response = self.app.patch_json(
             f"{award_location}?acc_token={self.tender_token}",
-            {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+            {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
         )
         award = response.json["data"]
         if "Location" not in response.headers:
@@ -1149,7 +1153,7 @@ def check_tender_award_complaint_period_dates(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award['id']}/documents")
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -1250,7 +1254,7 @@ def patch_tender_lot_award(self):
     self.app.authorization = auth
     response = self.app.patch_json(
         "/tenders/{}/awards/some_id?acc_token={}".format(self.tender_id, self.tender_token),
-        {"data": {"status": "unsuccessful"}},
+        {"data": self.get_rejection_data({"status": "unsuccessful"})},
         status=404,
     )
     self.assertEqual(response.status, "404 Not Found")
@@ -1258,7 +1262,9 @@ def patch_tender_lot_award(self):
     self.assertEqual(response.json["status"], "error")
     self.assertEqual(response.json["errors"], [{"description": "Not Found", "location": "url", "name": "award_id"}])
 
-    response = self.app.patch_json("/tenders/some_id/awards/some_id", {"data": {"status": "unsuccessful"}}, status=404)
+    response = self.app.patch_json(
+        "/tenders/some_id/awards/some_id", {"data": self.get_rejection_data({"status": "unsuccessful"})}, status=404
+    )
     self.assertEqual(response.status, "404 Not Found")
     self.assertEqual(response.content_type, "application/json")
     self.assertEqual(response.json["status"], "error")
@@ -1279,13 +1285,15 @@ def patch_tender_lot_award(self):
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token),
         {
-            "data": {
-                "title": "title",
-                "description": "description",
-                "status": "unsuccessful",
-                "qualified": False,
-                "eligible": False,
-            }
+            "data": self.get_rejection_data(
+                {
+                    "title": "title",
+                    "description": "description",
+                    "status": "unsuccessful",
+                    "qualified": False,
+                    "eligible": False,
+                }
+            )
         },
     )
 
@@ -1375,7 +1383,7 @@ def patch_tender_lot_award(self):
 
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
         status=403,
     )
     self.assertEqual(response.status, "403 Forbidden")
@@ -1409,7 +1417,7 @@ def patch_tender_lot_award_unsuccessful(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award['id']}/documents")
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -1447,7 +1455,7 @@ def patch_tender_lot_award_unsuccessful(self):
 
     response = self.app.patch_json(
         new_award_location[-81:] + f"?acc_token={self.tender_token}",
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -1459,7 +1467,7 @@ def patch_tender_lot_award_unsuccessful(self):
 
     response = self.app.patch_json(
         new_award_location[-81:] + f"?acc_token={self.tender_token}",
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -1615,7 +1623,7 @@ def patch_tender_lots_award(self):
 
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, new_award["id"], self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
         status=403,
     )
     self.assertEqual(response.status, "403 Forbidden")
@@ -1657,7 +1665,7 @@ def create_tender_award_claim(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award_id}/documents")
     self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.app.authorization = auth
 
@@ -3519,7 +3527,7 @@ def award_sign(self):
     # try to make unsuccessful award without sign
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
         status=422,
     )
     self.assertEqual(response.status, "422 Unprocessable Entity")
@@ -3571,7 +3579,7 @@ def award_sign(self):
     # try to make unsuccessful award after signing
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -3824,7 +3832,7 @@ def qualified_eligible_awards(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{new_award_id}/documents")
     response = self.app.patch_json(
         f"/tenders/{self.tender_id}/awards/{new_award_id}?acc_token={self.tender_token}",
-        {"data": {"status": "unsuccessful", "qualified": True, "eligible": True}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": True, "eligible": True})},
         status=422,
     )
     self.assertEqual(response.status, "422 Unprocessable Entity")
@@ -3835,30 +3843,30 @@ def qualified_eligible_awards(self):
 
     self.app.patch_json(
         f"/tenders/{self.tender_id}/awards/{new_award_id}?acc_token={self.tender_token}",
-        {"data": {"status": "unsuccessful", "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "eligible": False})},
         status=422,
     )
 
     self.app.patch_json(
         f"/tenders/{self.tender_id}/awards/{new_award_id}?acc_token={self.tender_token}",
-        {"data": {"status": "unsuccessful", "qualified": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False})},
         status=422,
     )
 
     self.app.patch_json(
         f"/tenders/{self.tender_id}/awards/{new_award_id}?acc_token={self.tender_token}",
-        {"data": {"status": "unsuccessful", "eligible": True}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "eligible": True})},
         status=422,
     )
 
     self.app.patch_json(
         f"/tenders/{self.tender_id}/awards/{new_award_id}?acc_token={self.tender_token}",
-        {"data": {"status": "unsuccessful", "qualified": True}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": True})},
         status=422,
     )
 
     # successful setting unsuccessful
     self.app.patch_json(
         f"/tenders/{self.tender_id}/awards/{new_award_id}?acc_token={self.tender_token}",
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": True}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": True})},
     )

@@ -51,6 +51,7 @@ from openprocurement.tender.open.tests.above_threshold_eu.qualification_blanks i
     patch_tender_qualification_complaint,
     patch_tender_qualification_complaint_document,
     patch_tender_qualifications,
+    patch_tender_qualification_rejection_reasons_not_allowed,
     patch_tender_qualifications_after_status_change,
     post_tender_qualifications,
     put_qualification_document,
@@ -169,6 +170,9 @@ class TenderQualificationResourceTest(TenderQualificationBaseTestCase):
     test_post_tender_qualifications = snitch(post_tender_qualifications)
     test_get_tender_qualifications_collection = snitch(get_tender_qualifications_collection)
     test_patch_tender_qualifications = snitch(patch_tender_qualifications)
+    test_patch_tender_qualification_rejection_reasons_not_allowed = snitch(
+        patch_tender_qualification_rejection_reasons_not_allowed
+    )
     test_get_tender_qualifications = snitch(get_tender_qualifications)
     test_patch_tender_qualifications_after_status_change = snitch(patch_tender_qualifications_after_status_change)
     test_check_reporting_date_publication = snitch(check_reporting_date_publication)

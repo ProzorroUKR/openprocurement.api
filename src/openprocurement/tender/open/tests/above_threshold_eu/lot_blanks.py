@@ -760,7 +760,7 @@ def one_lot_2bid_1unqualified(self):
 
     response = self.app.patch_json(
         "/tenders/{}/qualifications/{}?acc_token={}".format(self.tender_id, qualifications[-1]["id"], owner_token),
-        {"data": {"status": "unsuccessful"}},
+        {"data": self.get_rejection_data({"status": "unsuccessful"})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -1240,7 +1240,7 @@ def one_lot_3bid_1un(self):
         if qualification["bidID"] == list(bids[2].keys())[0]:
             response = self.app.patch_json(
                 "/tenders/{}/qualifications/{}?acc_token={}".format(self.tender_id, qualification["id"], owner_token),
-                {"data": {"status": "unsuccessful"}},
+                {"data": self.get_rejection_data({"status": "unsuccessful"})},
             )
             self.assertEqual(response.status, "200 OK")
             self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -1715,7 +1715,7 @@ def two_lot_2bid_2com_2win(self):
     self.add_sign_doc(tender_id, owner_token, docs_url=f"/awards/{award_id}/documents")
     self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(tender_id, award_id, owner_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     # get awards
     self.app.authorization = ("Basic", ("broker", ""))
@@ -1816,7 +1816,7 @@ def two_lot_3bid_1win_bug(self):
         if lots[1] == qualification["lotID"] and bid_id == qualification["bidID"]:
             response = self.app.patch_json(
                 "/tenders/{}/qualifications/{}?acc_token={}".format(self.tender_id, qualification["id"], owner_token),
-                {"data": {"status": "unsuccessful"}},
+                {"data": self.get_rejection_data({"status": "unsuccessful"})},
             )
         else:
             response = self.app.patch_json(
@@ -1917,7 +1917,7 @@ def two_lot_3bid_1win_bug(self):
     self.add_sign_doc(tender_id, owner_token, docs_url=f"/awards/{award_id}/documents")
     self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(tender_id, award_id, owner_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     # get awards
     self.app.authorization = ("Basic", ("broker", ""))
@@ -1928,7 +1928,7 @@ def two_lot_3bid_1win_bug(self):
     self.add_sign_doc(tender_id, owner_token, docs_url=f"/awards/{award_id}/documents")
     self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(tender_id, award_id, owner_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     # get awards
     self.app.authorization = ("Basic", ("broker", ""))

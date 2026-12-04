@@ -270,6 +270,14 @@ Content-Type: application/json
                 "title": "Відомості про суб’єкта господарювання не внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов’язані з корупцією правопорушення",
                 "title_en": "Information concerning the economic operator has not been entered into the Unified State Register of Persons Who Have Committed Corruption or Corruption-Related Offences",
                 "dataType": "boolean",
+                "eligibleEvidences": [
+                  {
+                    "title": "Довідка з НАЗК",
+                    "title_en": "Certificate from the NAPC",
+                    "type": "statement",
+                    "id": "898eb3d883374920a67a7ea5a9ac0fa2"
+                  }
+                ],
                 "status": "active",
                 "expectedValue": true,
                 "id": "718d6459c0f7446c944a43d7ea710485",
@@ -287,7 +295,7 @@ Content-Type: application/json
                     "relatedDocument": {
                       "id": "77b5b8eb4c9f48ceb8dca571156340a1"
                     },
-                    "id": "898eb3d883374920a67a7ea5a9ac0fa2"
+                    "id": "3a1dfdbabfaf4d0398c0c94e825928be"
                   }
                 ],
                 "status": "active",
@@ -424,7 +432,7 @@ Content-Type: application/json
                     "relatedDocument": {
                       "id": "77b5b8eb4c9f48ceb8dca571156340a1"
                     },
-                    "id": "3a1dfdbabfaf4d0398c0c94e825928be"
+                    "id": "8bd40ec6d8de48c489d7373d3be90725"
                   }
                 ],
                 "status": "active",
@@ -444,7 +452,7 @@ Content-Type: application/json
                     "relatedDocument": {
                       "id": "77b5b8eb4c9f48ceb8dca571156340a1"
                     },
-                    "id": "8bd40ec6d8de48c489d7373d3be90725"
+                    "id": "e87610055b1644339e7c3c2169eedeef"
                   }
                 ],
                 "status": "active",
@@ -500,7 +508,7 @@ Content-Type: application/json
                     "relatedDocument": {
                       "id": "77b5b8eb4c9f48ceb8dca571156340a1"
                     },
-                    "id": "e87610055b1644339e7c3c2169eedeef"
+                    "id": "5e0d383a4a314c4f987da006ae7049ef"
                   }
                 ],
                 "status": "active",
@@ -604,6 +612,14 @@ Content-Type: application/json
                 "title": "В Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань присутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\"",
                 "title_en": "The Unified State Register of Legal Entities, Individual Entrepreneurs and Public Associations contains the information referred to in Clause 9 of Part 2 of Article 9 of the Law of Ukraine \"On State Registration of Legal Entities, Individual Entrepreneurs and Public Associations\"",
                 "dataType": "boolean",
+                "eligibleEvidences": [
+                  {
+                    "title": "Витяг з ЄДР",
+                    "title_en": "Extract from the USR",
+                    "type": "statement",
+                    "id": "dde857a2ff20438d85c50fa6cb909b53"
+                  }
+                ],
                 "status": "active",
                 "expectedValue": true,
                 "id": "9db1ccca94bb49d083d831cc94394d3a",
@@ -728,7 +744,7 @@ Content-Type: application/json
                     "relatedDocument": {
                       "id": "77b5b8eb4c9f48ceb8dca571156340a1"
                     },
-                    "id": "5e0d383a4a314c4f987da006ae7049ef"
+                    "id": "be5f3d233efe425cae387790e2d97f93"
                   }
                 ],
                 "status": "active",
@@ -755,7 +771,7 @@ Content-Type: application/json
                     "relatedDocument": {
                       "id": "77b5b8eb4c9f48ceb8dca571156340a1"
                     },
-                    "id": "dde857a2ff20438d85c50fa6cb909b53"
+                    "id": "7a94dd9c85644204acc3c232362c613c"
                   }
                 ],
                 "status": "active",
@@ -811,7 +827,7 @@ Content-Type: application/json
                     "relatedDocument": {
                       "id": "77b5b8eb4c9f48ceb8dca571156340a1"
                     },
-                    "id": "be5f3d233efe425cae387790e2d97f93"
+                    "id": "79200f0f94674186a12b04eb038dab3b"
                   }
                 ],
                 "status": "active",
@@ -838,7 +854,7 @@ Content-Type: application/json
                     "relatedDocument": {
                       "id": "77b5b8eb4c9f48ceb8dca571156340a1"
                     },
-                    "id": "7a94dd9c85644204acc3c232362c613c"
+                    "id": "c48674ebad304998ab69a3cf54b0ff73"
                   }
                 ],
                 "status": "active",
@@ -1029,7 +1045,7 @@ Content-Type: application/json
                     "relatedDocument": {
                       "id": "77b5b8eb4c9f48ceb8dca571156340a1"
                     },
-                    "id": "79200f0f94674186a12b04eb038dab3b"
+                    "id": "8c50898fdafb466d92fbfdfaa3fa0281"
                   }
                 ],
                 "status": "active",
@@ -1114,7 +1130,7 @@ Content-Type: application/json
                     "relatedDocument": {
                       "id": "c7c318ed71f9473da5a631611c3f7fd3"
                     },
-                    "id": "c48674ebad304998ab69a3cf54b0ff73"
+                    "id": "5a70114c48a443879e0444f903b5ccd4"
                   }
                 ],
                 "status": "active",
@@ -1183,7 +1199,7 @@ Content-Type: application/json
                     "relatedDocument": {
                       "id": "c7c318ed71f9473da5a631611c3f7fd3"
                     },
-                    "id": "8c50898fdafb466d92fbfdfaa3fa0281"
+                    "id": "9cf4f01fbec948868468dbd7bcf567c2"
                   }
                 ],
                 "status": "active",

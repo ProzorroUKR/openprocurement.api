@@ -159,6 +159,8 @@ class BaseTenderOpenTenderingUAWebTest(BaseTenderWebTest):
     should_add_criteria_doc = True
     min_bids_number = 2  # the bids needed for an auction (config.minBidsNumber is 1)
     tender_period_extra_days = 4  # the tender period is extended so that 4 days remain
+    # a tenderer rejection reason is allowed for both the awards and the qualifications
+    rejection_reason_code = "REJECTION.OTHER.TECHNICAL_SPECIFICATION_MISMATCH"
     primary_tender_status = "active.tendering"  # status, to which tender should be switched from 'draft'
     question_claim_block_status = (
         "active.auction"  # status, tender cannot be switched to while it has questions/complaints related to its lot

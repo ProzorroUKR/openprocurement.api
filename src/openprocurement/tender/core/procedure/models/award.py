@@ -19,6 +19,10 @@ from openprocurement.tender.core.procedure.models.item import Item
 from openprocurement.tender.core.procedure.models.organization import (
     Supplier,
 )
+from openprocurement.tender.core.procedure.models.rejection_reason import (
+    RejectionReason,
+    RejectionReasonsInputMixin,
+)
 from openprocurement.tender.core.procedure.models.req_response import (
     ObjResponseMixin,
 )
@@ -47,7 +51,7 @@ class PostAward(BaseAward):
     subcontractingDetails: str | None = None
 
 
-class PatchAward(ObjResponseMixin, BaseAward):
+class PatchAward(RejectionReasonsInputMixin, ObjResponseMixin, BaseAward):
     status: Literal["pending", "active", "unsuccessful", "cancelled"] | None = None
     qualified: bool | None = None
     eligible: bool | None = None
@@ -84,3 +88,5 @@ class Award(AwardMilestoneListMixin, ObjResponseMixin, BaseAward):
     description: str | None = None
     description_en: str | None = None
     description_ru: str | None = None
+    # the procedures rejected with the rejection reasons enable them in the award state (rejection_reasons_enabled)
+    rejectionReasons: list[RejectionReason] | None = None

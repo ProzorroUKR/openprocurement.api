@@ -7,7 +7,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
   "data": {
     "status": "unsuccessful",
     "qualified": false,
-    "eligible": false
+    "eligible": false,
+    "rejectionReasons": [
+      {
+        "code": "REJECTION.OTHER.TECHNICAL_SPECIFICATION_MISMATCH",
+        "rationale": "Запропонований товар не відповідає вимогам технічної специфікації щодо потужності"
+      }
+    ]
   }
 }
 

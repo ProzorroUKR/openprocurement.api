@@ -5,7 +5,15 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 {
   "data": {
-    "status": "unsuccessful"
+    "status": "unsuccessful",
+    "qualified": false,
+    "eligible": false,
+    "rejectionReasons": [
+      {
+        "code": "REJECTION.OTHER.TECHNICAL_SPECIFICATION_MISMATCH",
+        "rationale": "Запропонований товар не відповідає вимогам технічної специфікації щодо потужності"
+      }
+    ]
   }
 }
 
@@ -18,10 +26,8 @@ Content-Type: application/json
   "errors": [
     {
       "location": "body",
-      "name": "qualified",
-      "description": [
-        "Can't update award to unsuccessful status when qualified/eligible isn't set to False"
-      ]
+      "name": "documents",
+      "description": "Document with type 'notice' and format pkcs7-signature is required"
     }
   ]
 }

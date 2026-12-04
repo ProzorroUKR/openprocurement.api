@@ -100,7 +100,14 @@ Host: lb-api-sandbox.prozorro.gov.ua
               "title": "Відомості про суб’єкта господарювання не внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов’язані з корупцією правопорушення",
               "title_en": "Information concerning the economic operator has not been entered into the Unified State Register of Persons Who Have Committed Corruption or Corruption-Related Offences",
               "dataType": "boolean",
-              "expectedValue": true
+              "expectedValue": true,
+              "eligibleEvidences": [
+                {
+                  "title": "Довідка з НАЗК",
+                  "title_en": "Certificate from the NAPC",
+                  "type": "statement"
+                }
+              ]
             },
             {
               "title": "Керівника суб’єкта господарювання або суб’єкта господарювання не було притягнуто до відповідальності згідно із законом за вчинення корупційного правопорушення або правопорушення, пов’язаного з корупцією",
@@ -399,7 +406,14 @@ Host: lb-api-sandbox.prozorro.gov.ua
               "title": "В Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань присутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\"",
               "title_en": "The Unified State Register of Legal Entities, Individual Entrepreneurs and Public Associations contains the information referred to in Clause 9 of Part 2 of Article 9 of the Law of Ukraine \"On State Registration of Legal Entities, Individual Entrepreneurs and Public Associations\"",
               "dataType": "boolean",
-              "expectedValue": true
+              "expectedValue": true,
+              "eligibleEvidences": [
+                {
+                  "title": "Витяг з ЄДР",
+                  "title_en": "Extract from the USR",
+                  "type": "statement"
+                }
+              ]
             }
           ]
         },

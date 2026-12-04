@@ -8,6 +8,10 @@ from openprocurement.tender.open.tests.below_threshold.award import (
     Tender2LotAwardDocumentResourceTestMixin,
     TenderAwardDocumentResourceTestMixin,
 )
+from openprocurement.tender.core.tests.rejection_reasons import (
+    patch_tender_award_procedure_rejection_reasons,
+    patch_tender_award_rejection_reasons_before_law_4888,
+)
 from openprocurement.tender.open.tests.below_threshold.award_blanks import (
     patch_tender_lot_award_lots_none,
 )
@@ -140,6 +144,13 @@ class TenderAwardPendingResourceTestCase(BaseTenderCOShortContentWebTest):
             )
         award = response.json["data"]
         self.award_id = award["id"]
+
+
+class TenderAwardRejectionReasonsResourceTest(TenderAwardPendingResourceTestCase):
+    test_patch_tender_award_procedure_rejection_reasons = snitch(patch_tender_award_procedure_rejection_reasons)
+    test_patch_tender_award_rejection_reasons_before_law_4888 = snitch(
+        patch_tender_award_rejection_reasons_before_law_4888
+    )
 
 
 class TenderAwardActiveResourceTestCase(TenderAwardPendingResourceTestCase):

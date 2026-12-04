@@ -4,6 +4,10 @@ from unittest.mock import patch
 
 from openprocurement.api.tests.base import snitch
 from openprocurement.api.utils import calculate_date, get_now
+from openprocurement.tender.core.tests.rejection_reasons import (
+    patch_tender_award_procedure_rejection_reasons,
+    patch_tender_award_rejection_reasons_before_law_4888,
+)
 from openprocurement.tender.open.tests.below_threshold.award import (
     TenderAwardDocumentResourceTestMixin,
 )
@@ -43,6 +47,16 @@ class TenderAwardResourceTest(TenderContentWebTest, TenderAwardResourceTestMixin
     test_check_tender_award = snitch(check_tender_award)
     test_check_tender_award_cancellation = snitch(check_tender_award_cancellation)
     test_move_award_contract_to_contracting = snitch(move_award_contract_to_contracting)
+
+
+class TenderAwardRejectionReasonsResourceTest(TenderContentWebTest):
+    initial_status = "active.qualification"
+    initial_bids = test_tender_pq_bids
+
+    test_patch_tender_award_procedure_rejection_reasons = snitch(patch_tender_award_procedure_rejection_reasons)
+    test_patch_tender_award_rejection_reasons_before_law_4888 = snitch(
+        patch_tender_award_rejection_reasons_before_law_4888
+    )
 
 
 class TenderAwardResourceScaleTest(TenderContentWebTest):

@@ -347,7 +347,7 @@ class TenderAwardMilestone24HMixin(BaseTenderMilestone24HMixin):
                 "/tenders/{}/{}s/{}?acc_token={}".format(
                     self.tender_id, self.context_name, self.context_id, self.tender_token
                 ),
-                {"data": unsuccessful_data},
+                {"data": self.get_rejection_data(unsuccessful_data)},
                 status=200,
             )
             self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -643,7 +643,7 @@ class TenderAwardMilestoneALPMixin(BaseTenderAwardMilestoneALPMixin):
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award['id']}/documents")
         response = self.app.patch_json(
             "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token),
-            {"data": unsuccessful_data},
+            {"data": self.get_rejection_data(unsuccessful_data)},
             status=200,
         )
         self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -662,7 +662,7 @@ class TenderAwardMilestoneALPMixin(BaseTenderAwardMilestoneALPMixin):
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{second_award['id']}/documents")
         response = self.app.patch_json(
             "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, second_award["id"], self.tender_token),
-            {"data": unsuccessful_data},
+            {"data": self.get_rejection_data(unsuccessful_data)},
             status=200,
         )
         self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -677,7 +677,7 @@ class TenderAwardMilestoneALPMixin(BaseTenderAwardMilestoneALPMixin):
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{third_award['id']}/documents")
         response = self.app.patch_json(
             "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, third_award["id"], self.tender_token),
-            {"data": unsuccessful_data},
+            {"data": self.get_rejection_data(unsuccessful_data)},
             status=200,
         )
         self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -742,7 +742,7 @@ class TenderAwardMilestoneALPMixin(BaseTenderAwardMilestoneALPMixin):
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{new_award['id']}/documents")
         response = self.app.patch_json(
             "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, new_award["id"], self.tender_token),
-            {"data": unsuccessful_data},
+            {"data": self.get_rejection_data(unsuccessful_data)},
             status=200,
         )
         self.assertEqual(response.json["data"]["status"], "unsuccessful")

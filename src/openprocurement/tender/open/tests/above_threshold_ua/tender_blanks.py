@@ -1266,7 +1266,7 @@ def first_bid_tender(self):
     else:
         self.app.patch_json(
             "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, owner_token),
-            {"data": patch_data},
+            {"data": self.get_rejection_data(patch_data)},
         )
 
     # get awards

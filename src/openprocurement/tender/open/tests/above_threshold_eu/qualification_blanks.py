@@ -71,13 +71,15 @@ def patch_tender_qualifications(self):
     q1_id = qualifications[0]["id"]
     q2_id = qualifications[1]["id"]
 
+    # rejectionReasons are used instead of title/description
+    title_data = {} if self.rejection_reason_code else {"title": "title", "description": "description"}
     response = self.app.patch_json(
         "/tenders/{}/qualifications/{}?acc_token={}".format(self.tender_id, q1_id, self.tender_token),
-        {"data": {"title": "title", "description": "description", "qualified": True, "eligible": True}},
+        {"data": {**title_data, "qualified": True, "eligible": True}},
     )
     self.assertEqual(response.status, "200 OK")
-    self.assertEqual(response.json["data"]["title"], "title")
-    self.assertEqual(response.json["data"]["description"], "description")
+    for field_name, value in title_data.items():
+        self.assertEqual(response.json["data"][field_name], value)
     self.assertEqual(response.json["data"]["qualified"], True)
     self.assertEqual(response.json["data"]["eligible"], True)
     self.assertEqual(response.json["data"]["date"], qualifications[0]["date"])
@@ -87,8 +89,7 @@ def patch_tender_qualifications(self):
         "/tenders/{}/qualifications/{}?acc_token={}".format(self.tender_id, q1_id, self.tender_token),
         {
             "data": {
-                "title": "title",
-                "description": "description",
+                **title_data,
                 "status": "active",
                 "qualified": True,
                 "eligible": True,
@@ -98,8 +99,8 @@ def patch_tender_qualifications(self):
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "active")
     self.assertGreater(response.json["data"]["date"], qualifications[0]["date"])
-    self.assertEqual(response.json["data"]["title"], "title")
-    self.assertEqual(response.json["data"]["description"], "description")
+    for field_name, value in title_data.items():
+        self.assertEqual(response.json["data"][field_name], value)
 
     for status in ["pending", "unsuccessful"]:
         response = self.app.patch_json(
@@ -134,7 +135,7 @@ def patch_tender_qualifications(self):
     # second qualification manipulations
     response = self.app.patch_json(
         "/tenders/{}/qualifications/{}?acc_token={}".format(self.tender_id, q2_id, self.tender_token),
-        {"data": {"status": "unsuccessful"}},
+        {"data": self.get_rejection_data({"status": "unsuccessful"})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -282,6 +283,26 @@ def check_reporting_date_publication(self):
 # Tender2LotQualificationResourceTest
 
 
+def patch_tender_qualification_rejection_reasons_not_allowed(self):
+    """the procedures without the rejection reasons (Law 922) don't have rejectionReasons of a qualification"""
+    for rejection_reasons in ([{"code": "REJECTION.OTHER.BID_EXPIRED"}], None):
+        response = self.app.patch_json(
+            "/tenders/{}/qualifications/{}?acc_token={}".format(
+                self.tender_id, self.qualification_id, self.tender_token
+            ),
+            {"data": {"rejectionReasons": rejection_reasons}},
+            status=422,
+        )
+        self.assertEqual(
+            response.json["errors"],
+            [{"location": "body", "name": "rejectionReasons", "description": "Rogue field"}],
+        )
+
+    response = self.app.get("/tenders/{}/qualifications/{}".format(self.tender_id, self.qualification_id))
+    self.assertEqual(response.json["data"]["status"], "pending")
+    self.assertNotIn("rejectionReasons", response.json["data"])
+
+
 def lot_patch_tender_qualifications(self):
     response = self.app.get("/tenders/{}/qualifications".format(self.tender_id))
     self.assertEqual(response.content_type, "application/json")
@@ -296,7 +317,7 @@ def lot_patch_tender_qualifications(self):
 
     response = self.app.patch_json(
         "/tenders/{}/qualifications/{}?acc_token={}".format(self.tender_id, qualifications[1]["id"], self.tender_token),
-        {"data": {"status": "unsuccessful"}},
+        {"data": self.get_rejection_data({"status": "unsuccessful"})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -1106,7 +1127,7 @@ def create_qualification_document_after_status_change(self):
         "/tenders/{}/qualifications/{}?acc_token={}".format(
             self.tender_id, self.qualifications[-1]["id"], self.tender_token
         ),
-        {"data": {"status": "unsuccessful"}},
+        {"data": self.get_rejection_data({"status": "unsuccessful"})},
     )
     self.assertEqual(response.status, "200 OK")
 
@@ -3390,7 +3411,7 @@ def switch_bid_status_unsuccessul_to_active(self):
             qualification_id = qualification["id"]
         response = self.app.patch_json(
             "/tenders/{}/qualifications/{}?acc_token={}".format(self.tender_id, qualification["id"], self.tender_token),
-            {"data": {"status": status, "qualified": True, "eligible": True}},
+            {"data": self.get_rejection_data({"status": status, "qualified": True, "eligible": True})},
         )
         self.assertEqual(response.status, "200 OK")
         self.assertEqual(response.json["data"]["status"], status)

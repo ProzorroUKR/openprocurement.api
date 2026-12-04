@@ -310,7 +310,7 @@ class MultiSourcingTestMixin:
             rejection["eligible"] = False
         self.app.patch_json(
             f"/tenders/{self.tender_id}/awards/{award_id_2}?acc_token={self.tender_token}",
-            {"data": rejection},
+            {"data": self.get_rejection_data(rejection)},
         )
 
         tender_after = self.mongodb.tenders.get(self.tender_id)

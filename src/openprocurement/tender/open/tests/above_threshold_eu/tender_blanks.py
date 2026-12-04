@@ -819,7 +819,7 @@ def unsuccessful_after_prequalification_tender(self):
     for qualification in qualifications:
         response = self.app.patch_json(
             "/tenders/{}/qualifications/{}?acc_token={}".format(tender_id, qualification["id"], owner_token),
-            {"data": {"status": "unsuccessful"}},
+            {"data": self.get_rejection_data({"status": "unsuccessful"})},
         )
         self.assertEqual(response.status, "200 OK")
     # switch to next status
@@ -930,7 +930,7 @@ def one_qualificated_bid_tender(self):
     # invalidate second qualification/bid
     response = self.app.patch_json(
         "/tenders/{}/qualifications/{}?acc_token={}".format(tender_id, qualifications[1]["id"], tender_owner_token),
-        {"data": {"status": "unsuccessful"}},
+        {"data": self.get_rejection_data({"status": "unsuccessful"})},
     )
     # bid should be cancelled
     response = self.app.get("/tenders/{}/bids/{}".format(tender_id, qualifications[1]["bidID"]))
@@ -1029,7 +1029,7 @@ def multiple_bidders_tender(self):
     self.app.authorization = ("Basic", ("broker", ""))
     response = self.app.patch_json(
         "/tenders/{}/qualifications/{}?acc_token={}".format(tender_id, qualifications[2]["id"], tender_owner_token),
-        {"data": {"status": "unsuccessful"}},
+        {"data": self.get_rejection_data({"status": "unsuccessful"})},
     )
     self.assertEqual(response.status, "200 OK")
     # switch to next status
@@ -1110,7 +1110,7 @@ def multiple_bidders_tender(self):
     self.add_sign_doc(tender_id, tender_owner_token, docs_url=f"/awards/{award_id}/documents")
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(tender_id, award_id, tender_owner_token),
-        {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})},
     )
     # get awards
     self.app.authorization = ("Basic", ("broker", ""))

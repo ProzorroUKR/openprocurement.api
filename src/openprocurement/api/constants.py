@@ -259,6 +259,9 @@ AMCU = set(standards.load("AMCU/amcu.json"))
 AMCU_24 = set(standards.load("AMCU/amcu_24.json"))
 REQUESTED_REMEDIES_TYPES = set(standards.load("AMCU/requested_remedies_type.json"))
 
+REJECTION_REASONS = standards.load("codelists/tender/rejection_reasons_4888.json")
+REJECTION_REASONS_RULES = standards.load("codelists/tender/rejection_reasons_rules.json")
+
 # Schemes
 INN_SCHEME = "INN"
 ATC_SCHEME = "ATC"

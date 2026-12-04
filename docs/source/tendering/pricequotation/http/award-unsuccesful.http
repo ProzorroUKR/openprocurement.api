@@ -6,7 +6,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
 {
   "data": {
     "status": "unsuccessful",
-    "qualified": false
+    "qualified": false,
+    "rejectionReasons": [
+      {
+        "code": "REJECTION.OTHER.MULTIPLE_PROPOSALS_PQ",
+        "rationale": "Учасник подав дві пропозиції в межах одного запиту пропозицій"
+      }
+    ]
   }
 }
 
@@ -68,7 +74,33 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/34ea060f737748cb
       "startDate": "2024-01-01T00:00:01+02:00",
       "endDate": "2024-01-04T00:00:00+02:00"
     },
-    "qualified": false
+    "qualified": false,
+    "rejectionReasons": [
+      {
+        "code": "REJECTION.OTHER.MULTIPLE_PROPOSALS_PQ",
+        "title": "Подання двох або більше пропозицій",
+        "title_en": "Submission of two or more bids",
+        "description": "Учасник подав дві або більше пропозицій в межах одного запиту пропозицій учасників",
+        "description_en": "The bidder has submitted two (2) or more bids within the same DPS price quotation",
+        "type": "tenderer",
+        "scheme": "LAW4888",
+        "legislation": [
+          {
+            "version": "2026-05-27",
+            "identifier": {
+              "id": "4888-IX",
+              "legalName": "Закон України \"Про публічні закупівлі\"",
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/en/4888-20?lang=uk#n1742"
+            },
+            "type": "NATIONAL_LEGISLATION",
+            "article": "Абзац 6 частини 9 статті 55",
+            "article_en": "Paragraph 6 of part 9 of article 55"
+          }
+        ],
+        "rationale": "Учасник подав дві пропозиції в межах одного запиту пропозицій"
+      }
+    ]
   }
 }
 

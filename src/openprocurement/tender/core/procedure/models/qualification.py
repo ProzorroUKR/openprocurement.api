@@ -16,12 +16,16 @@ from openprocurement.tender.core.procedure.models.document import Document
 from openprocurement.tender.core.procedure.models.milestone import (
     QualificationMilestoneListMixin,
 )
+from openprocurement.tender.core.procedure.models.rejection_reason import (
+    RejectionReason,
+    RejectionReasonsInputMixin,
+)
 from openprocurement.tender.core.procedure.models.req_response import (
     ObjResponseMixin,
 )
 
 
-class PatchQualification(ObjResponseMixin):
+class PatchQualification(RejectionReasonsInputMixin, ObjResponseMixin):
     title: str | None = None
     title_en: str | None = None
     title_ru: str | None = None
@@ -44,6 +48,8 @@ class Qualification(PatchQualification, QualificationMilestoneListMixin):
     eligible: bool | None = None
     complaints: Any = None
     complaintPeriod: Period | None = None
+    # the procedures rejected with the rejection reasons enable them in the qualification state
+    rejectionReasons: list[RejectionReason] | None = None
 
     @staticmethod
     def should_be_qualified():

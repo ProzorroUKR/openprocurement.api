@@ -58,6 +58,13 @@ from openprocurement.tender.open.tests.above_threshold_ua.award_blanks import (
 )
 from openprocurement.tender.open.tests.open_tendering.ua.award_blanks import (
     award_activation_blocked_by_exclusion_criteria,
+    rejection_reasons_dictionaries,
+    patch_tender_award_rejection_reasons,
+    patch_tender_award_rejection_reasons_cancelled,
+    patch_tender_award_rejection_reasons_invalid_code,
+    patch_tender_award_rejection_reasons_law_4888_procedure,
+    patch_tender_award_rejection_reasons_required,
+    patch_tender_award_rejection_reasons_rogue_fields,
 )
 from openprocurement.tender.open.tests.open_tendering.ua.base import (
     BaseTenderOpenTenderingUAContentWebTest,
@@ -160,6 +167,24 @@ class TenderAwardActiveResourceTestCase(TenderAwardPendingResourceTestCase):
                 {"data": {"status": "active", "qualified": True, "eligible": True}},
             )
         self.bid_token = self.initial_bids_tokens[self.initial_bids[0]["id"]]
+
+
+class TenderAwardRejectionReasonsResourceTestMixin:
+    test_patch_tender_award_rejection_reasons_required = snitch(patch_tender_award_rejection_reasons_required)
+    test_patch_tender_award_rejection_reasons_law_4888_procedure = snitch(
+        patch_tender_award_rejection_reasons_law_4888_procedure
+    )
+    test_patch_tender_award_rejection_reasons_rogue_fields = snitch(patch_tender_award_rejection_reasons_rogue_fields)
+    test_patch_tender_award_rejection_reasons_invalid_code = snitch(patch_tender_award_rejection_reasons_invalid_code)
+    test_patch_tender_award_rejection_reasons = snitch(patch_tender_award_rejection_reasons)
+    test_patch_tender_award_rejection_reasons_cancelled = snitch(patch_tender_award_rejection_reasons_cancelled)
+
+
+class TenderAwardRejectionReasonsResourceTest(
+    TenderAwardPendingResourceTestCase,
+    TenderAwardRejectionReasonsResourceTestMixin,
+):
+    test_rejection_reasons_dictionaries = snitch(rejection_reasons_dictionaries)
 
 
 class TenderAwardComplaintResourceTest(
@@ -296,6 +321,7 @@ def suite():
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardComplaintDocumentResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardComplaintResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardDocumentResourceTest))
+    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardRejectionReasonsResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotAwardResourceTest))
     return suite
 

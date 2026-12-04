@@ -48,7 +48,7 @@ def switch_to_unsuccessful(self):
         patch_data["eligible"] = False
     self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
-        {"data": patch_data},
+        {"data": self.get_rejection_data(patch_data)},
     )
 
     response = self.app.get("/tenders/{}/awards".format(self.tender_id))
@@ -59,7 +59,7 @@ def switch_to_unsuccessful(self):
         patch_data["eligible"] = False
     self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
-        {"data": patch_data},
+        {"data": self.get_rejection_data(patch_data)},
     )
 
     tender = self.mongodb.tenders.get(self.tender_id)
@@ -144,7 +144,7 @@ def switch_to_unsuccessful_lot(self):
             patch_data["eligible"] = False
         self.app.patch_json(
             "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
-            {"data": patch_data},
+            {"data": self.get_rejection_data(patch_data)},
         )
         response = self.app.get("/tenders/{}/awards".format(self.tender_id))
 

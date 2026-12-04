@@ -284,11 +284,14 @@ msgstr ""
 msgid "article"
 msgstr ""
 
+msgid "Назва норми законодавства."
+msgstr "The article (norm) of the legislation."
+
 msgid "article_en"
 msgstr ""
 
-msgid "Англомовний відповідник поля `article`. Передається в критеріях за Законом № 4888 (див. :ref:`law4888_criteria`)."
-msgstr "The English counterpart of the `article` field. It is used in the criteria under Law No. 4888 (see :ref:`law4888_criteria`)."
+msgid "Назва норми законодавства англійською мовою (англомовний відповідник поля `article`). Передається в критеріях (див. :ref:`law4888_criteria`) та підставах відхилення (див. :ref:`RejectionReason`) за Законом № 4888."
+msgstr "The article (norm) of the legislation in English (the English counterpart of the `article` field). It is used in the criteria (see :ref:`law4888_criteria`) and the rejection reasons (see :ref:`RejectionReason`) under Law No. 4888."
 
 msgid "Change"
 msgstr ""

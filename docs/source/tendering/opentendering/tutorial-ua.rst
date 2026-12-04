@@ -365,6 +365,13 @@
 .. http:example:: http/opentendering-ua/activate-non-qualified-award.http
    :code:
 
+Відповідно до Закону №4888 рішення про відхилення аварду обґрунтовується підставами відхилення - масивом `rejectionReasons` (див. :ref:`RejectionReason`). Замовник обирає підстави за кодом `code` з довідника підстав відхилення процедури (підстави щодо учасника `tenderer` та щодо переможця `winner`) та за потреби додає пояснення `rationale`. Інші поля підстав заповнюються системою з довідника.
+
+Без підстав відхилення змінити статус аварду на `unsuccessful` неможливо:
+
+.. http:example:: http/opentendering-ua/award-unsuccessful-rejection-reasons-required.http
+   :code:
+
 Перед прийняттям рішення по переможцю необхідно обов'язково додати файл підпису до аварду. Якщо такого документу нема, під час активації буде помилка:
 
 .. http:example:: http/opentendering-ua/award-notice-document-required.http
