@@ -264,6 +264,10 @@ class TestCalculateTenderBusinessDate(TestUtilsBase):
         self.assertIsNone(get_tender_accelerator({"procurementMethodDetails": "quick"}))
         self.assertIsNone(get_tender_accelerator({"procurementMethodDetails": "quick, time_offset=3600"}))
         self.assertEqual(get_tender_accelerator({"procurementMethodDetails": "quick, accelerator=1440"}), 1440)
+        # the only token
+        self.assertEqual(get_tender_accelerator({"procurementMethodDetails": "accelerator=1440"}), 1440)
+        # not a part of another token
+        self.assertIsNone(get_tender_accelerator({"procurementMethodDetails": "quick, no_accelerator=1440"}))
         # among the other tokens (in any order)
         self.assertEqual(
             get_tender_accelerator({"procurementMethodDetails": "quick, accelerator=720, time_offset=3600"}),
