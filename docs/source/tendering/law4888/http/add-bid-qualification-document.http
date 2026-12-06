@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/c100137633c1419b8f9072fa2aa1c262/bids/385026a76fa4491a9f01c52b01507434/documents?acc_token=5cb1b92166d549959f52dc9e99308c9d HTTP/1.0
+POST /api/2.5/tenders/c100137633c1419b8f9072fa2aa1c262/bids/385026a76fa4491a9f01c52b01507434/qualification_documents?acc_token=5cb1b92166d549959f52dc9e99308c9d HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -16,7 +16,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/c100137633c1419b8f9072fa2aa1c262/bids/385026a76fa4491a9f01c52b01507434/documents/3fc2340574c342b9964bb893032bae8d
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/c100137633c1419b8f9072fa2aa1c262/bids/385026a76fa4491a9f01c52b01507434/qualification_documents/3fc2340574c342b9964bb893032bae8d
 
 {
   "data": {

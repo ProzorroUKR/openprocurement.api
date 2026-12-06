@@ -458,19 +458,6 @@ Content-Type: application/json
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/75f51222cc7f4ed3b0fb2ab11489a341?Signature=BQQi4l8w6UBmZJTy%2BaKYHPoKccXCwQcALDoEi5fsQePVSqdgLKUVQyOVZ1oj7eOElId79sLKGvSU8HZ8scUWBg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
         "dateModified": "2027-01-01T00:00:00+02:00"
-      },
-      {
-        "confidentiality": "public",
-        "documentType": "qualificationDocuments",
-        "title": "qualification_documents.doc",
-        "format": "application/msword",
-        "language": "uk",
-        "id": "3fc2340574c342b9964bb893032bae8d",
-        "datePublished": "2027-01-01T00:00:00+02:00",
-        "hash": "md5:00000000000000000000000000000000",
-        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/5c77b5099c654bc6a52a265a373c4916?Signature=UXqczdmbXK1hp4y%2B2ia5mYHVw6E47ASz7i7cTNyWTtIKtqoVWO8UoR8cncQZ2DLVDrwR6iTbLmcwhkzBqnsZCQ%3D%3D&KeyID=a8968c46",
-        "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:00+02:00"
       }
     ],
     "eligibilityDocuments": [
@@ -484,6 +471,21 @@ Content-Type: application/json
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/d1ce2af869604554bf0b70f0e8072908?Signature=hQWIrYskhWHN60mRpxr5PsyCT4R3rgekd4tVfjPg2gSua0mmntXwqueU0aDgPb%2BrIjGL5RyONmTlLH9cdFaKDg%3D%3D&KeyID=a8968c46",
+        "documentOf": "tender",
+        "dateModified": "2027-01-01T00:00:00+02:00"
+      }
+    ],
+    "qualificationDocuments": [
+      {
+        "confidentiality": "public",
+        "documentType": "qualificationDocuments",
+        "title": "qualification_documents.doc",
+        "format": "application/msword",
+        "language": "uk",
+        "id": "3fc2340574c342b9964bb893032bae8d",
+        "datePublished": "2027-01-01T00:00:00+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/5c77b5099c654bc6a52a265a373c4916?Signature=UXqczdmbXK1hp4y%2B2ia5mYHVw6E47ASz7i7cTNyWTtIKtqoVWO8UoR8cncQZ2DLVDrwR6iTbLmcwhkzBqnsZCQ%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
         "dateModified": "2027-01-01T00:00:00+02:00"
       }

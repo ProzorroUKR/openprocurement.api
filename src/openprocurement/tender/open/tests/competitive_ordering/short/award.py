@@ -9,6 +9,7 @@ from openprocurement.tender.open.tests.below_threshold.award import (
     TenderAwardDocumentResourceTestMixin,
 )
 from openprocurement.tender.core.tests.rejection_reasons import (
+    LAW_4888_TENDERS_FROM_PATH,
     patch_tender_award_procedure_rejection_reasons,
     patch_tender_award_rejection_reasons_before_law_4888,
 )
@@ -146,7 +147,10 @@ class TenderAwardPendingResourceTestCase(BaseTenderCOShortContentWebTest):
         self.award_id = award["id"]
 
 
+@patch(LAW_4888_TENDERS_FROM_PATH, calculate_date(get_now(), -timedelta(days=1)))
 class TenderAwardRejectionReasonsResourceTest(TenderAwardPendingResourceTestCase):
+    rejection_reason_code = "REJECTION.OTHER.MULTIPLE_PROPOSALS_CO"
+
     test_patch_tender_award_procedure_rejection_reasons = snitch(patch_tender_award_procedure_rejection_reasons)
     test_patch_tender_award_rejection_reasons_before_law_4888 = snitch(
         patch_tender_award_rejection_reasons_before_law_4888

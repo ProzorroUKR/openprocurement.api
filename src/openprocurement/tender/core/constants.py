@@ -86,8 +86,6 @@ QUALIFICATION_ACTIVATION_BLOCKING_CRITERIA = {
     CRITERION_MISCONDUCT_MARKET_DISTORTION,
 }
 
-ARTICLE_21_EXCLUDING_SUBCONTRACTING = ARTICLE_21 - {CRITERION_SUBCONTRACTING_PROPORTION}
-
 SELECTION_CRITERIA_RULES = {
     "required_article_16": {"label": "article 16", "categories": ("works", "services")},
     "required_article_20": {"label": "article 20", "categories": ("works", "services", "goods")},
@@ -99,8 +97,7 @@ CRITERION_STANDARDS_FIELDS: dict[str, tuple[str, ...]] = {
 
 CRITERION_EVIDENCE_DOCUMENT_TYPES: dict[str, TenderDocumentType] = {
     **dict.fromkeys(ARTICLE_20, TenderDocumentType.EVALUATION_CRITERIA),
-    **dict.fromkeys(ARTICLE_21_EXCLUDING_SUBCONTRACTING, TenderDocumentType.ELIGIBILITY_CRITERIA),
-    CRITERION_SUBCONTRACTING_PROPORTION: TenderDocumentType.EVALUATION_CRITERIA,
+    **dict.fromkeys(ARTICLE_21, TenderDocumentType.ELIGIBILITY_CRITERIA),
     CRITERION_LOCALIZATION: TenderDocumentType.ELIGIBILITY_CRITERIA,
     CRITERION_TECHNICAL_FEATURES: TenderDocumentType.TECHNICAL_SPECIFICATIONS,
     CRITERION_BID_VALIDITY_PERIOD: TenderDocumentType.BIDDING_DOCUMENTS,
@@ -126,20 +123,16 @@ BID_EVIDENCE_DOCUMENT_RULES: dict[str, dict] = {
         ARTICLE_20,
         {
             "documentType": TenderDocumentType.QUALIFICATION_DOCUMENTS,
-            "containers": ("documents",),
+            "containers": ("qualificationDocuments",),
         },
     ),
     **dict.fromkeys(
-        ARTICLE_21_EXCLUDING_SUBCONTRACTING,
+        ARTICLE_21,
         {
             "documentType": TenderDocumentType.ELIGIBILITY_DOCUMENTS,
             "containers": ("eligibilityDocuments",),
         },
     ),
-    CRITERION_SUBCONTRACTING_PROPORTION: {
-        "documentType": TenderDocumentType.QUALIFICATION_DOCUMENTS,
-        "containers": ("qualificationDocuments",),
-    },
     CRITERION_LOCALIZATION: {
         "documentType": TenderDocumentType.ELIGIBILITY_DOCUMENTS,
         "containers": ("eligibilityDocuments",),
@@ -163,7 +156,7 @@ BID_EVIDENCE_DOCUMENT_RULES: dict[str, dict] = {
 }
 
 PROCURING_ENTITY_EVIDENCE_DOCUMENT_RULES: dict[str, dict] = dict.fromkeys(
-    (*ARTICLE_21_EXCLUDING_SUBCONTRACTING, CRITERION_LOCALIZATION),
+    (*ARTICLE_21, CRITERION_LOCALIZATION),
     {
         "documentType": TenderDocumentType.ELIGIBILITY_DOCUMENTS,
         "containers": ("documents",),

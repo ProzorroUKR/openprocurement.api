@@ -5,6 +5,7 @@ from unittest.mock import patch
 from openprocurement.api.tests.base import snitch
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.tests.rejection_reasons import (
+    LAW_4888_TENDERS_FROM_PATH,
     patch_tender_award_procedure_rejection_reasons,
     patch_tender_award_rejection_reasons_before_law_4888,
 )
@@ -49,9 +50,11 @@ class TenderAwardResourceTest(TenderContentWebTest, TenderAwardResourceTestMixin
     test_move_award_contract_to_contracting = snitch(move_award_contract_to_contracting)
 
 
+@patch(LAW_4888_TENDERS_FROM_PATH, calculate_date(get_now(), -timedelta(days=1)))
 class TenderAwardRejectionReasonsResourceTest(TenderContentWebTest):
     initial_status = "active.qualification"
     initial_bids = test_tender_pq_bids
+    rejection_reason_code = "REJECTION.OTHER.MULTIPLE_PROPOSALS_PQ"
 
     test_patch_tender_award_procedure_rejection_reasons = snitch(patch_tender_award_procedure_rejection_reasons)
     test_patch_tender_award_rejection_reasons_before_law_4888 = snitch(

@@ -97,6 +97,7 @@ class TenderLaw4888CriteriaResourceTest(BaseTenderOpenTenderingUAWebTest, MockWe
         criteria = deepcopy(test_article_20_criteria[:1])
         set_tender_criteria(criteria, lots, tender["items"])
         evidence = criteria[0]["requirementGroups"][0]["requirements"][0]["eligibleEvidences"][0]
+        evidence.pop("relatedDocument", None)
 
         criteria_path = "/tenders/{}/criteria?acc_token={}".format(self.tender_id, owner_token)
 
@@ -133,11 +134,7 @@ class TenderLaw4888CriteriaResourceTest(BaseTenderOpenTenderingUAWebTest, MockWe
             response = self.app.post_json(criteria_path, {"data": criteria})
             self.assertEqual(response.status, "201 Created")
 
-        exclusion_criteria = [
-            criterion
-            for criterion in deepcopy(test_article_21_criteria)
-            if criterion["classification"]["id"] != CRITERION_SUBCONTRACTING_PROPORTION
-        ]
+        exclusion_criteria = deepcopy(test_article_21_criteria)
         set_tender_criteria(exclusion_criteria, lots, tender["items"])
         set_criteria_evidences_document(exclusion_criteria, evaluation_criteria_doc_id)
 
@@ -166,7 +163,7 @@ class TenderLaw4888CriteriaResourceTest(BaseTenderOpenTenderingUAWebTest, MockWe
         for lot in lots:
             lot_criteria = [
                 criterion
-                for criterion in deepcopy(test_article_21_criteria)
+                for criterion in deepcopy(test_article_20_criteria)
                 if criterion["classification"]["id"] == CRITERION_SUBCONTRACTING_PROPORTION
             ]
             subcontracting_criteria.extend(set_tender_criteria(lot_criteria, [lot], tender["items"]))
@@ -309,7 +306,7 @@ class TenderLaw4888CriteriaResourceTest(BaseTenderOpenTenderingUAWebTest, MockWe
 
         with open(TARGET_DIR + "add-bid-qualification-document.http", "w") as self.app.file_obj:
             response = self.app.post_json(
-                "/tenders/{}/bids/{}/documents?acc_token={}".format(self.tender_id, bid_id, bid_token),
+                "/tenders/{}/bids/{}/qualification_documents?acc_token={}".format(self.tender_id, bid_id, bid_token),
                 {
                     "data": {
                         "title": "qualification_documents.doc",

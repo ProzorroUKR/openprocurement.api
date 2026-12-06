@@ -13,6 +13,7 @@ from openprocurement.tender.core.tests.utils import (
     generate_product_responses,
     set_bid_items,
     set_bid_responses,
+    set_criteria_evidences_document,
     set_tender_criteria,
 )
 from openprocurement.tender.pricequotation.tests.base import BaseTenderWebTest
@@ -107,10 +108,23 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
             if criterion["classification"]["id"] == CRITERION_TECHNICAL_FEATURES:
                 criterion["requirementGroups"][0]["requirements"] = test_tech_features_requirements
 
+        eligibility_criteria_doc_id = uuid4().hex
+        set_criteria_evidences_document(test_criteria, eligibility_criteria_doc_id)
+
         test_tender_data.update(
             {
                 "tenderPeriod": {"endDate": calculate_date(get_now(), timedelta(days=14)).isoformat()},
                 "criteria": test_criteria,
+                "documents": [
+                    {
+                        "id": eligibility_criteria_doc_id,
+                        "title": "eligibility_criteria.doc",
+                        "url": self.generate_docservice_url(),
+                        "hash": "md5:" + "0" * 32,
+                        "format": "application/msword",
+                        "documentType": "eligibilityCriteria",
+                    }
+                ],
             }
         )
 

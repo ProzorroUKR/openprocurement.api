@@ -1087,8 +1087,8 @@ Content-Type: application/json
       {
         "title": "Інформування про субпідрядників/співвиконавців",
         "title_en": "Information on subcontractors and co-performers",
-        "description": "У разі якщо учасник, кандидат має намір залучити спроможності іншого суб’єкта господарювання як субпідрядника/співвиконавця в обсязі не менше ніж 20 відсотків від ціни публічного договору про виконання робіт або надання послуги (послуг), для підтвердження його відповідності кваліфікаційному критерію відповідно до пунктів 1, 2 частини другої статті 20 цього Закону (у разі застосування таких критеріїв до такого суб’єкта господарювання) учасник, кандидат надає підтвердження відсутності підстав для відмови в участі у закупівлі, визначених частинами першою та другою цієї статті, а також документи, що надаються переможцем відповідно до частини п’ятої цієї статті, щодо кожного залученого субпідрядника / співвиконавця.",
-        "description_en": "Where a bidder or candidate intends to rely on the capacities of another economic operator as a subcontractor / co-performer to an extent of not less than twenty (20) per cent of the price of the works contract or service contract for the purpose of demonstrating compliance with the qualification criterion in accordance with Clauses 1 and 2 of Part 2 of Article 20 of this Law (if such criteria apply to that economic operator), the bidder or candidate shall provide confirmation of the absence of the grounds for refusing its participation in procurement specified in Parts 1 and 2 of this Article, as well as the documents to be submitted by the winner in accordance with Part 5 of this Article, in respect of each subcontractor / co-performer engaged.",
+        "description": "У разі якщо учасник, кандидат має намір залучити спроможності іншого суб’єкта господарювання як субпідрядника/співвиконавця в обсязі не менше ніж 20 відсотків від ціни публічного договору про виконання робіт або надання послуги (послуг), для підтвердження його відповідності кваліфікаційному критерію відповідно до пунктів 1, 2 частини другої статті 20 цього Закону (у разі застосування таких критеріїв до такого суб’єкта господарювання) учасник, кандидат надає підтвердження відсутності підстав для відмови в участі у закупівлі, визначених частинами першою та другою статті 21, а також документи, що надаються переможцем відповідно до частини п’ятої статті 21, щодо кожного залученого субпідрядника / співвиконавця.",
+        "description_en": "Where a bidder or candidate intends to rely on the capacities of another economic operator as a subcontractor / co-performer to an extent of not less than twenty (20) per cent of the price of the works contract or service contract for the purpose of demonstrating compliance with the qualification criterion in accordance with Clauses 1 and 2 of Part 2 of Article 20 of this Law (if such criteria apply to that economic operator), the bidder or candidate shall provide confirmation of the absence of the grounds for refusing its participation in procurement specified in Parts 1 and 2 of Article 21, as well as the documents to be submitted by the winner in accordance with Part 5 of Article 21, in respect of each subcontractor / co-performer engaged.",
         "source": "winner",
         "relatesTo": "lot",
         "relatedItem": "063b6eeb2fa2412e8ec9eeec32b8c659",
@@ -1098,6 +1098,18 @@ Content-Type: application/json
         },
         "id": "5f299522f4404e3da790535320cd06e1",
         "legislation": [
+          {
+            "version": "2026-05-27",
+            "identifier": {
+              "id": "4888-IX",
+              "legalName": "Закон України \"Про публічні закупівлі\"",
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n680"
+            },
+            "type": "NATIONAL_LEGISLATION",
+            "article": "Абзац 4 частини 3 статті 20",
+            "article_en": "Paragraph 4 of part 3 of article 20"
+          },
           {
             "version": "2026-05-27",
             "identifier": {

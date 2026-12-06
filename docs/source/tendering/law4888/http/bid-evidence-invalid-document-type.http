@@ -143,7 +143,7 @@ Content-Type: application/json
           "evidences": [
             {
               "relatedDocument": [
-                "relatedDocument should have documentType qualificationDocuments (requirement 600131e5d2444e5c8a4d595a96b6b45d)"
+                "relatedDocument.id should be one of bid documents (requirement 600131e5d2444e5c8a4d595a96b6b45d)"
               ]
             }
           ]

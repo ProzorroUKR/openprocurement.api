@@ -1,7 +1,7 @@
 from copy import deepcopy
 
 from openprocurement.tender.core.constants import CRITERION_SUBCONTRACTING_PROPORTION
-from openprocurement.tender.core.tests.base import test_article_20_criteria
+from openprocurement.tender.core.tests.base import ARTICLE_20_EXCLUDING_SUBCONTRACTING
 from openprocurement.tender.core.tests.utils import (
     activate_contract,
     set_bid_items,
@@ -12,7 +12,7 @@ from openprocurement.tender.open.tests.open_tendering.ua.base import (
     test_tender_open_tendering_ua_bids,
 )
 
-SELECTION_CRITERIA_IDS = {criterion["classification"]["id"] for criterion in test_article_20_criteria}
+SELECTION_CRITERIA_IDS = ARTICLE_20_EXCLUDING_SUBCONTRACTING
 
 
 def evidence_document_type_error(requirement_id):
@@ -62,9 +62,11 @@ def selection_bid_responses(self, doc_id):
 
 
 def bid_evidence_document_version(self):
+    doc_id = create_bid_document(self, self.bid_id, self.bid_token, "qualification_documents", "qualificationDocuments")
+
     response = self.app.put_json(
-        "/tenders/{}/bids/{}/documents/{}?acc_token={}".format(
-            self.tender_id, self.bid_id, self.doc_id, self.bid_token
+        "/tenders/{}/bids/{}/qualification_documents/{}?acc_token={}".format(
+            self.tender_id, self.bid_id, doc_id, self.bid_token
         ),
         {
             "data": {
@@ -78,8 +80,8 @@ def bid_evidence_document_version(self):
     self.assertEqual(response.status, "200 OK")
 
     response = self.app.patch_json(
-        "/tenders/{}/bids/{}/documents/{}?acc_token={}".format(
-            self.tender_id, self.bid_id, self.doc_id, self.bid_token
+        "/tenders/{}/bids/{}/qualification_documents/{}?acc_token={}".format(
+            self.tender_id, self.bid_id, doc_id, self.bid_token
         ),
         {"data": {"documentType": "eligibilityDocuments"}},
     )
@@ -87,13 +89,13 @@ def bid_evidence_document_version(self):
     self.assertEqual(response.json["data"].get("documentType"), "eligibilityDocuments")
 
     bid = self.mongodb.tenders.get(self.tender_id)["bids"][0]
-    versions = [document for document in bid["documents"] if document["id"] == self.doc_id]
+    versions = [document for document in bid["qualificationDocuments"] if document["id"] == doc_id]
     self.assertEqual(
         [document.get("documentType") for document in versions],
         ["qualificationDocuments", "eligibilityDocuments"],
     )
 
-    rrs, requirement_id = selection_bid_responses(self, self.doc_id)
+    rrs, requirement_id = selection_bid_responses(self, doc_id)
     response = self.app.patch_json(
         "/tenders/{}/bids/{}?acc_token={}".format(self.tender_id, self.bid_id, self.bid_token),
         {"data": {"requirementResponses": rrs, "status": "pending"}},
@@ -103,20 +105,7 @@ def bid_evidence_document_version(self):
 
 
 def bid_activate_with_invalid_evidence_document_type(self):
-    response = self.app.post_json(
-        "/tenders/{}/bids/{}/documents?acc_token={}".format(self.tender_id, self.bid_id, self.bid_token),
-        {
-            "data": {
-                "title": "name.doc",
-                "url": self.generate_docservice_url(),
-                "hash": "md5:" + "0" * 32,
-                "format": "application/msword",
-                "documentType": "proposal",
-            }
-        },
-    )
-    self.assertEqual(response.status, "201 Created")
-    doc_id = response.json["data"]["id"]
+    doc_id = create_bid_document(self, self.bid_id, self.bid_token, "qualification_documents", "biddingDocuments")
 
     rrs, requirement_id = selection_bid_responses(self, doc_id)
     response = self.app.patch_json(
@@ -175,7 +164,7 @@ def bid_evidence_document_type(self):
     )
     cases = (
         ("CRITERION.EXCLUSION.CONVICTIONS.FRAUD", "eligibility_documents", "eligibilityDocuments", "documents"),
-        (selection_classification_id, "documents", "qualificationDocuments", "eligibility_documents"),
+        (selection_classification_id, "qualification_documents", "qualificationDocuments", "documents"),
     )
     for classification_id, container, document_type, other_container in cases:
         bid_data = deepcopy(getattr(self, "test_bids_data", test_tender_open_tendering_ua_bids)[0])

@@ -302,7 +302,7 @@
      - Об'єкт і контейнер документа
      - ``documentType``
    * - критерії відбору статті 20
-     - ``documents`` пропозиції
+     - ``qualificationDocuments`` пропозиції
      - ``qualificationDocuments``
    * - критерії статті 21 з ``source`` ``tenderer`` / ``winner``
      - ``eligibilityDocuments`` пропозиції
@@ -330,17 +330,18 @@
 ``documentType`` останньої версії. У тексті помилки вказується ``id`` вимоги, доказ якої не пройшов
 перевірку.
 
-Спроба подати доказ критерію відбору з документом пропозиції (``documentType`` = ``proposal``):
+Спроба подати доказ критерію відбору з документом із контейнера ``documents`` пропозиції:
 
 .. http:example:: http/bid-evidence-invalid-document-type.http
    :code:
 
-Завантажимо документ з ``documentType`` = ``qualificationDocuments``:
+Завантажимо документ з ``documentType`` = ``qualificationDocuments`` у ``qualificationDocuments``
+пропозиції:
 
 .. http:example:: http/add-bid-qualification-document.http
    :code:
 
-Для критерію статті 21 цей документ не підходить - він лежить у ``documents``, а не в
+Для критерію статті 21 цей документ не підходить - він лежить у ``qualificationDocuments``, а не в
 ``eligibilityDocuments``:
 
 .. http:example:: http/bid-exclusion-evidence-invalid-document-type.http

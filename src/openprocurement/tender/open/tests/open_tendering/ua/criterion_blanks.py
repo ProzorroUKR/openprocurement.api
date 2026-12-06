@@ -8,6 +8,7 @@ from openprocurement.tender.core.constants import (
     CRITERION_SUBCONTRACTING_PROPORTION,
 )
 from openprocurement.tender.core.tests.base import (
+    ARTICLE_20_EXCLUDING_SUBCONTRACTING,
     get_criteria_by_ids,
     test_article_20_criteria,
     test_criteria_all,
@@ -18,7 +19,7 @@ from openprocurement.tender.core.tests.criteria_utils import build_selection_cri
 from openprocurement.tender.core.tests.mock import patch_market
 from openprocurement.tender.core.tests.utils import set_tender_criteria
 
-SELECTION_CRITERIA_IDS = {criterion["classification"]["id"] for criterion in test_article_20_criteria}
+SELECTION_CRITERIA_IDS = ARTICLE_20_EXCLUDING_SUBCONTRACTING
 
 
 def criterion_evidence_document_type(self):

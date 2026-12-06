@@ -8,6 +8,7 @@ from openprocurement.tender.core.constants import (
 )
 from openprocurement.tender.core.procedure.utils import is_law_4888_tender
 from openprocurement.tender.core.tests.base import (
+    ARTICLE_20_EXCLUDING_SUBCONTRACTING,
     test_article_20_criteria,
     test_default_criteria,
 )
@@ -23,8 +24,6 @@ TENDERS_WITHOUT_CRITERIA = [
     "negotiation.quick",
 ]
 
-ARTICLE_20_CRITERIA_IDS = {criterion["classification"]["id"] for criterion in test_article_20_criteria}
-
 
 def build_selection_criteria(self, tender):
     if not getattr(self, "selection_criteria_required", False) or not is_law_4888_tender(tender):
@@ -39,7 +38,8 @@ def build_missing_lot_selection_criteria(criteria, lots):
     selection_criteria = [
         criterion
         for criterion in criteria
-        if criterion["classification"]["id"] in ARTICLE_20_CRITERIA_IDS and criterion.get("relatesTo") == "lot"
+        if criterion["classification"]["id"] in ARTICLE_20_EXCLUDING_SUBCONTRACTING
+        and criterion.get("relatesTo") == "lot"
     ]
     if not selection_criteria:
         return []
