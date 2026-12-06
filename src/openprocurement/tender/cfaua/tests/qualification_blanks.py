@@ -1,5 +1,4 @@
 from copy import deepcopy
-from math import ceil
 
 from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.procedure.utils import parse_date

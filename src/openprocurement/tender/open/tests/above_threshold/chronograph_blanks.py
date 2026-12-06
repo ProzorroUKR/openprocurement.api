@@ -1,5 +1,4 @@
 from openprocurement.api.constants import ProcurementMethodType
-import unittest
 from copy import deepcopy
 from datetime import timedelta
 

@@ -1,5 +1,4 @@
 # TenderStage2EUSwitchUnsuccessfulResourceTest
-import unittest
 
 
 def switch_to_unsuccessful_eu(self):

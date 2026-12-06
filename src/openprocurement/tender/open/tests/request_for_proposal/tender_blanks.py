@@ -1,4 +1,3 @@
-import unittest
 from copy import deepcopy
 from datetime import timedelta
 from unittest import mock

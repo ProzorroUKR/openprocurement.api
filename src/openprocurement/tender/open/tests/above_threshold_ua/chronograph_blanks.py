@@ -1,5 +1,3 @@
-import unittest
-
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.tender.core.tests.utils import change_auth
 
