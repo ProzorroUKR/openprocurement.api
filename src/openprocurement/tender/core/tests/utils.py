@@ -9,7 +9,6 @@ from pyramid.exceptions import URLDecodeError
 
 from openprocurement.api.constants import (
     CAUSE_TO_RATIONALE_TYPES_MAPPING_ALL,
-    SANDBOX_MODE,
     TZ,
 )
 from openprocurement.api.context import (
@@ -310,7 +309,7 @@ class TestCalculateTenderBusinessDate(TestUtilsBase):
         framework_agreement = {"frameworkID": "f" * 32, "frameworkDetails": "quick, time_offset=60"}
         self.assertEqual(
             get_agreement_time_offset(None, framework_agreement),
-            timedelta(seconds=60) if SANDBOX_MODE else None,
+            timedelta(seconds=60),
         )
         self.assertIsNone(get_agreement_time_offset(None, {"frameworkID": "f" * 32}))
 

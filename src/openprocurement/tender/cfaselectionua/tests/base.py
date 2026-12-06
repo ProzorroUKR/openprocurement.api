@@ -4,7 +4,7 @@ from copy import deepcopy
 from datetime import datetime, timedelta
 from uuid import uuid4
 
-from openprocurement.api.constants import SANDBOX_MODE, TZ
+from openprocurement.api.constants import TZ
 from openprocurement.api.tests.base import BaseWebTest
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.cfaselectionua.constants import CFA_SELECTION_MINIMAL_STEP_PERCENTAGE
@@ -72,8 +72,6 @@ test_tender_cfaselectionua_data["items"] = test_tender_cfaselectionua_items
 test_tender_cfaselectionua_data_with_milestones = deepcopy(test_tender_cfaselectionua_data)
 test_tender_cfaselectionua_data_with_milestones["milestones"] = test_tender_cfaselectionua_milestones
 
-if SANDBOX_MODE:
-    test_tender_cfaselectionua_data["procurementMethodDetails"] = "quick, accelerator=1440"
 
 with open(os.path.join(here, "data/lots.json")) as _in:
     test_tender_cfaselectionua_lots = json.load(_in)
@@ -167,12 +165,6 @@ class BaseTenderWebTest(BaseCoreWebTest):
         self.agreement_id = uuid4().hex
         agreement = deepcopy(self.initial_agreement)
         self.create_agreement(agreement)
-
-    def get_timedelta(self, **kw):
-        delta = timedelta(**kw)
-        if SANDBOX_MODE:
-            delta = delta / 1440
-        return delta
 
     def calculate_agreement_contracts_value_amount(self, agreement, items):
         for contract in agreement["contracts"]:

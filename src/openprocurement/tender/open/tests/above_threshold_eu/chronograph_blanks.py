@@ -2,7 +2,6 @@
 import unittest
 from datetime import timedelta
 
-from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.utils import get_now
 from openprocurement.tender.core.utils import calculate_tender_full_date
 
@@ -16,7 +15,6 @@ def active_tendering_to_pre_qual(self):
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
 
-@unittest.skipIf(SANDBOX_MODE, "Skip test with accelerator")
 def active_tendering_to_pre_qual_unsuccessful(self):
     response = self.set_status("active.pre-qualification", {"status": "active.tendering"})
     self.assertEqual(response.status, "200 OK")

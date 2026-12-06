@@ -5,7 +5,7 @@ from uuid import uuid4
 
 from freezegun import freeze_time
 
-from openprocurement.api.constants import PERIOD_CHANGE_CAUSES, ROUTE_PREFIX, SANDBOX_MODE
+from openprocurement.api.constants import PERIOD_CHANGE_CAUSES, ROUTE_PREFIX
 from openprocurement.api.context import set_request_now
 from openprocurement.api.procedure.models.organization import (
     ProcuringEntityKind,
@@ -2263,8 +2263,19 @@ def patch_framework_remove_field(self):
 
 
 def framework_time_offset(self):
-    if not SANDBOX_MODE:  # the virtual clock is the sandbox only feature
-        self.create_framework()
+    # frameworkDetails is the sandbox only field
+    data = deepcopy(self.initial_data)
+    data["frameworkDetails"] = "quick"
+    with mock.patch("openprocurement.framework.core.procedure.models.framework.SANDBOX_MODE", False):
+        response = self.app.post_json("/frameworks", {"data": data, "config": self.initial_config}, status=422)
+    self.assertEqual(
+        response.json["errors"],
+        [{"location": "body", "name": "frameworkDetails", "description": ["Rogue field"]}],
+    )
+
+    # the virtual clock is the sandbox only feature
+    self.create_framework()
+    with mock.patch("openprocurement.api.procedure.state.time_offset.SANDBOX_MODE", False):
         error = [
             {
                 "location": "body",
@@ -2280,7 +2291,6 @@ def framework_time_offset(self):
             status=403,
         )
         self.assertEqual(response.json["errors"], error)
-        return
 
     # the framework is created at most 2 years ahead
     data = deepcopy(self.initial_data)

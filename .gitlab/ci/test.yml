@@ -1,4 +1,4 @@
-# test suites, stage `test`: every suite runs in both regular and sandbox mode
+# test suites, stage `test`: the tests run in the sandbox mode (see src/openprocurement/conftest.py)
 
 # For now Gitlab CI shows Cobertura coverage report
 # only after all `allow_failure: false` jobs are passed
@@ -26,9 +26,7 @@
       --cov=src/openprocurement
       --cov-config=.coveragerc
       --cov-report xml:/tmp/coverage.xml
-      --dist=each
-      --tx=$TX_SANDBOX
-      --tx=$TX_PROD
+      --numprocesses=2
       -p no:cacheprovider
     - sed -i -e "s|$PROJECT_DIR|$CI_PROJECT_DIR|g" /tmp/coverage.xml
     - cp /tmp/coverage.xml $CI_PROJECT_DIR
@@ -50,9 +48,8 @@
     # and Python keeps its bytecode cache (incl. pytest's rewritten asserts) there too
     PYTHONPYCACHEPREFIX: /tmp/pycache
     PROJECT_DIR: /app
-    # every test runs on both xdist workers: regular mode and sandbox mode, each with its own database
-    TX_SANDBOX: popen//id=sand//env:DB_NAME=test_sandbox//env:SANDBOX_MODE=1//env:SINGLE_APP=1
-    TX_PROD: popen//id=prod//env:DB_NAME=test//env:SANDBOX_MODE=//env:SINGLE_APP=1
+    SANDBOX_MODE: "1"
+    SINGLE_APP: "1"
 
 .test_relocation_api:
   variables:

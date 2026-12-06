@@ -15,7 +15,6 @@ from openprocurement.api.constants import (
     RATIONALE_TYPES_DECREE_1178,
     RATIONALE_TYPES_LAW_922,
     ROUTE_PREFIX,
-    SANDBOX_MODE,
     TENDERS_CONTRACT_CHANGE_BASED_ON_DECREE_1178,
     TZ,
     ProcurementMethodType,
@@ -2695,9 +2694,6 @@ def guarantee(self):
 
 
 def tender_time_offset(self):
-    if not SANDBOX_MODE:  # procurementMethodDetails is the sandbox only field
-        return
-
     # the tender is created in its virtual clock: the input periods are validated against real now + time_offset
     time_offset = timedelta(days=10)
     data = deepcopy(self.initial_data)
@@ -2859,14 +2855,23 @@ def tender_time_offset(self):
 
 def tender_time_offset_endpoint(self):
     data = deepcopy(self.initial_data)
-    if SANDBOX_MODE:  # procurementMethodDetails is the sandbox only field
-        data["procurementMethodDetails"] = "quick, accelerator=1440"
+    data["procurementMethodDetails"] = "quick, accelerator=1440"
+
+    # procurementMethodDetails is the sandbox only field
+    with mock.patch("openprocurement.tender.core.procedure.models.tender_base.SANDBOX_MODE", False):
+        response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config}, status=422)
+    self.assertEqual(
+        response.json["errors"],
+        [{"location": "body", "name": "procurementMethodDetails", "description": ["Rogue field"]}],
+    )
+
     response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
     self.assertEqual(response.status, "201 Created")
     tender = response.json["data"]
     owner_token = response.json["access"]["token"]
 
-    if not SANDBOX_MODE:  # the virtual clock is the sandbox only feature
+    # the virtual clock is the sandbox only feature
+    with mock.patch("openprocurement.api.procedure.state.time_offset.SANDBOX_MODE", False):
         error = [
             {"location": "body", "name": "data", "description": "Tender time offset is available only in the sandbox"}
         ]
@@ -2878,7 +2883,6 @@ def tender_time_offset_endpoint(self):
             status=403,
         )
         self.assertEqual(response.json["errors"], error)
-        return
 
     self.tender_id = tender["id"]
     self.set_status("active.tendering")

@@ -110,12 +110,11 @@ class TenderAwardResourceComplaintPeriodTest(BaseTenderUAWebTest):
     initial_bids = test_tender_openuadefense_bids
 
     @parameterized.expand(tender_award_complaint_period_params)
-    def test_tender_award_complaint_period(self, name, date_str, expected_date_str, expected_sb_date_str):
+    def test_tender_award_complaint_period(self, name, date_str, expected_date_str):
         tender_award_complaint_period(
             self,
             parse_date(date_str),
             parse_date(expected_date_str),
-            parse_date(expected_sb_date_str),
         )
 
 

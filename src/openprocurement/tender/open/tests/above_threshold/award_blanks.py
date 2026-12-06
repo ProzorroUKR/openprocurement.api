@@ -2,7 +2,6 @@ from copy import deepcopy
 from datetime import timedelta
 from unittest.mock import patch
 
-from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.constants_env import (
     COMPLAINT_IDENTIFIER_REQUIRED_FROM,
     RELEASE_2020_04_19,
@@ -3079,7 +3078,7 @@ def tender_award_complaint_period(self):
     start = parse_date(award["complaintPeriod"]["startDate"])
     end = parse_date(award["complaintPeriod"]["endDate"])
     delta = end - start
-    self.assertEqual(delta.days, 0 if SANDBOX_MODE else STAND_STILL_TIME.days)
+    self.assertEqual(delta.days, STAND_STILL_TIME.days)
 
 
 def create_award_requirement_response(self):

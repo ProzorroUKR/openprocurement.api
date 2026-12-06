@@ -2,7 +2,6 @@ import os
 from copy import deepcopy
 from datetime import timedelta
 
-from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.tests.base import BaseWebTest
 from openprocurement.api.utils import calculate_date, get_now
@@ -196,9 +195,6 @@ test_tender_rfp_data = {
     "milestones": test_tender_rfp_milestones,
     "funders": [funder],
 }
-
-if SANDBOX_MODE:
-    test_tender_rfp_data["procurementMethodDetails"] = "quick, accelerator=1440"
 
 
 set_tender_periods(test_tender_rfp_data, start=now)

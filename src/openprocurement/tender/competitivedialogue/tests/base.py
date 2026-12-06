@@ -5,7 +5,6 @@ from hashlib import sha512
 from unittest import mock
 from uuid import uuid4
 
-from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.tests.base import BaseWebTest
 from openprocurement.api.utils import get_now
 from openprocurement.tender.competitivedialogue.tests.periods import (
@@ -130,10 +129,6 @@ test_tender_cd_author = deepcopy(test_tender_cd_tenderer)
 del test_tender_cd_author["scale"]
 del test_tender_cd_author["signerInfo"]
 
-
-if SANDBOX_MODE:
-    test_tender_cdeu_data["procurementMethodDetails"] = "quick, accelerator=1440"
-    test_tender_cdua_data["procurementMethodDetails"] = "quick, accelerator=1440"
 
 test_tender_cdeu_config = {
     "hasAuction": False,

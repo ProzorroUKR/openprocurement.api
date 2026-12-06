@@ -2,7 +2,6 @@ from datetime import timedelta
 
 from freezegun import freeze_time
 
-from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import get_now
 from openprocurement.tender.open.tests.below_threshold.base import (
@@ -33,9 +32,6 @@ def switch_to_tendering_by_tender_period_start_date(self):
 
 
 def switch_to_tendering_by_time_offset(self):
-    if not SANDBOX_MODE:  # procurementMethodDetails is the sandbox only field
-        return
-
     self.set_status("active.enquiries")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.enquiries")  # not changed
@@ -44,11 +40,9 @@ def switch_to_tendering_by_time_offset(self):
     # the owner moves the tender clock beyond the tender period start, no tender dates are changed,
     # next_check (real time, the chronograph service doesn't know the tender clock) comes earlier by the offset
     time_offset = int((parse_date(tender["tenderPeriod"]["startDate"]) - get_now()).total_seconds()) + 60
-    details = self.app.get(f"/tenders/{self.tender_id}").json["data"]["procurementMethodDetails"]
-    details = f"{details}, time_offset={time_offset}"
     response = self.app.patch_json(
         f"/tenders/{self.tender_id}?acc_token={self.tender_token}",
-        {"data": {"procurementMethodDetails": details}},
+        {"data": {"procurementMethodDetails": f"time_offset={time_offset}"}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "active.enquiries")

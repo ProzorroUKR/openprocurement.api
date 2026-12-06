@@ -2,7 +2,6 @@ import os
 from copy import deepcopy
 from datetime import timedelta
 
-from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.tests.base import BaseWebTest
 from openprocurement.api.utils import calculate_date
 from openprocurement.tender.core.tests.utils import set_tender_periods
@@ -54,8 +53,6 @@ test_tender_openuadefense_data["items"] = [
         },
     }
 ]
-if SANDBOX_MODE:
-    test_tender_openuadefense_data["procurementMethodDetails"] = "quick, accelerator=1440"
 test_tender_openuadefense_features_data = test_tender_below_features_data.copy()
 test_tender_openuadefense_features_data["procurementMethodType"] = "aboveThresholdUA.defense"
 test_tender_openuadefense_features_data["procuringEntity"] = test_tender_openuadefense_procuring_entity

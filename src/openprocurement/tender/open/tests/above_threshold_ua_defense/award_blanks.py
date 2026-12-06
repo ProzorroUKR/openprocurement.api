@@ -5,7 +5,6 @@ from unittest.mock import patch
 from freezegun import freeze_time
 from iso8601 import parse_date
 
-from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.constants_env import (
     NEW_DEFENSE_COMPLAINTS_FROM,
     NEW_DEFENSE_COMPLAINTS_TO,
@@ -36,30 +35,26 @@ tender_award_complaint_period_params = [
         "working_day",
         "2024-09-12T12:00:00+03:00",  # Tender created on working date
         "2024-09-19T00:00:00+03:00",  # Award period end date
-        "2024-09-12T12:04:00+03:00",  # Award period end date sandbox mode
     ],
     [
         "working_day",
         "2024-09-16T12:00:00+03:00",  # Tender created on working date
         "2024-09-21T00:00:00+03:00",  # Award period end date on last working (but actually saturday 00:00)
-        "2024-09-16T12:04:00+03:00",  # Award period end date sandbox mode
     ],
     [
         "non_working_day",
         "2024-09-14T12:00:00+03:00",  # Tender created on weekend
         "2024-09-20T00:00:00+03:00",  # Award period end date
-        "2024-09-14T12:04:00+03:00",  # Award period end date sandbox mode
     ],
     [
         "non_working_day",
         "2024-09-15T12:00:00+03:00",  # Tender created on weekend
         "2024-09-20T00:00:00+03:00",  # Award period end date
-        "2024-09-15T12:04:00+03:00",  # Award period end date sandbox mode
     ],
 ]
 
 
-def tender_award_complaint_period(self, date, expected_date, expected_sb_date):
+def tender_award_complaint_period(self, date, expected_date):
     with freeze_time(date):
         self.create_tender()
 
@@ -103,10 +98,7 @@ def tender_award_complaint_period(self, date, expected_date, expected_sb_date):
 
         end_date = response.json["data"]["awards"][0]["complaintPeriod"]["endDate"]
 
-        if SANDBOX_MODE:
-            self.assertEqual(end_date, expected_sb_date.isoformat())
-        else:
-            self.assertEqual(end_date, expected_date.isoformat())
+        self.assertEqual(end_date, expected_date.isoformat())
 
 
 # TenderAwardResourceTest

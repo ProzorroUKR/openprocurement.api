@@ -4,7 +4,6 @@ from unittest.mock import patch
 
 from freezegun import freeze_time
 
-from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
@@ -272,11 +271,8 @@ def check_reporting_date_publication(self):
     qualifications = response.json["data"]["qualifications"]
     for qualification in qualifications:
         end_date = parse_date(qualification["complaintPeriod"]["endDate"])
-        if SANDBOX_MODE:
-            delta = (end_date - reporting_date) * 1440  # accelerator = 1440
-        else:
-            # Use calendar days to avoid DST issues (timedelta.days counts 24h periods)
-            delta = end_date.date() - reporting_date.date()
+        # Use calendar days to avoid DST issues (timedelta.days counts 24h periods)
+        delta = end_date.date() - reporting_date.date()
         self.assertEqual(delta.days, self.initial_config["qualificationComplainDuration"])
 
 
