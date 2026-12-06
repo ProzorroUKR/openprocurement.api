@@ -1140,6 +1140,23 @@ def patch_framework_draft_to_active_invalid(self):
         ],
     )
 
+    # the accelerated framework (the sandbox frameworkDetails): the durations are divided by the accelerator,
+    # 12 hours are within the accelerated minimal and maximal qualificationPeriod (the days become minutes)
+    data = deepcopy(self.initial_data)
+    data["frameworkDetails"] = "quick, accelerator=1440"
+    data["qualificationPeriod"]["endDate"] = (get_now() + timedelta(hours=12)).isoformat()
+    response = self.app.post_json("/frameworks", {"data": data, "config": self.initial_config})
+    self.assertEqual(response.status, "201 Created")
+    framework = response.json["data"]
+    token = response.json["access"]["token"]
+
+    response = self.app.patch_json(
+        "/frameworks/{}?acc_token={}".format(framework["id"], token),
+        {"data": {"status": "active"}},
+    )
+    self.assertEqual(response.status, "200 OK")
+    self.assertEqual(response.json["data"]["status"], "active")
+
 
 def patch_framework_active(self):
     data = deepcopy(self.initial_data)

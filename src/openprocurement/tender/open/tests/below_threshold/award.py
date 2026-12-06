@@ -37,6 +37,7 @@ from openprocurement.tender.open.tests.below_threshold.award_blanks import (
     patch_tender_award_unsuccessful_to_cancelled_cancels_active_lot_award,
     patch_tender_award_unsuccessful_to_cancelled_cancels_all_lot_awards,
     patch_tender_award_unsuccessful_to_cancelled_forbidden_with_active_contract,
+    tender_award_complaint_period_accelerated,
     patch_tender_award_unsuccessful_to_cancelled_keeps_unsuccessful_lot_awards,
     patch_tender_lot_award,
     patch_tender_lot_award_complaint,
@@ -56,6 +57,7 @@ from openprocurement.tender.open.tests.below_threshold.award_blanks import (
 from openprocurement.tender.open.tests.below_threshold.base import (
     TenderContentWebTest,
     test_tender_below_bids,
+    test_tender_below_data,
     test_tender_below_draft_claim,
     test_tender_below_lots,
     test_tender_below_supplier,
@@ -114,6 +116,15 @@ class TenderAwardResourceTest(TenderContentWebTest, TenderAwardResourceTestMixin
     test_patch_tender_award_unsuccessful_to_cancelled_cancels_active_lot_award = snitch(
         patch_tender_award_unsuccessful_to_cancelled_cancels_active_lot_award
     )
+
+
+class TenderAwardAcceleratedResourceTest(TenderContentWebTest):
+    initial_data = {**test_tender_below_data, "procurementMethodDetails": "quick, accelerator=1440"}
+    initial_status = "active.qualification"
+    initial_bids = test_tender_below_bids
+    initial_lots = test_tender_below_lots
+
+    test_tender_award_complaint_period_accelerated = snitch(tender_award_complaint_period_accelerated)
 
 
 class TenderLotAwardCheckResourceTest(TenderContentWebTest, TenderLotAwardCheckResourceTestMixin):
@@ -296,6 +307,7 @@ def suite():
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardComplaintResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardDocumentResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardResourceTest))
+    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardAcceleratedResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotAwardResourceTest))
     return suite
 
