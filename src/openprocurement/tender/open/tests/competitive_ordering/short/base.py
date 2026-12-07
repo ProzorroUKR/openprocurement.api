@@ -3,7 +3,6 @@ import os
 from copy import deepcopy
 from datetime import timedelta
 
-from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.constants_env import RELEASE_ECRITERIA_ARTICLE_17
 from openprocurement.api.tests.base import BaseWebTest
 from openprocurement.api.utils import calculate_date, get_now
@@ -52,8 +51,6 @@ test_tender_co_short_data["items"] = [
         },
     }
 ]
-if SANDBOX_MODE:
-    test_tender_co_short_data["procurementMethodDetails"] = "quick, accelerator=1440"
 
 test_tender_co_short_bids = deepcopy(test_tender_below_bids)
 for bid in test_tender_co_short_bids:

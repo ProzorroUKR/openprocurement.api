@@ -2,7 +2,6 @@ import os
 from copy import deepcopy
 from datetime import datetime, timedelta
 
-from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.utils import get_now
 from openprocurement.tender.open.tests.below_threshold.base import (
     BaseTenderWebTest as BaseBaseTenderWebTest,
@@ -21,8 +20,6 @@ del test_tender_reporting_data["tenderPeriod"]
 test_tender_reporting_data["procurementMethodType"] = "reporting"
 test_tender_reporting_data["procurementMethodRationale"] = "simple"
 test_tender_reporting_data["procuringEntity"]["kind"] = "general"
-if SANDBOX_MODE:
-    test_tender_reporting_data["procurementMethodDetails"] = "quick, accelerator=1440"
 
 test_tender_negotiation_data = deepcopy(test_tender_reporting_data)
 test_tender_negotiation_data["procurementMethodType"] = "negotiation"
@@ -30,8 +27,6 @@ test_tender_negotiation_data["causeDetails"] = {
     "code": "additionalConstruction",
     "description": "chupacabra",
 }
-if SANDBOX_MODE:
-    test_tender_negotiation_data["procurementMethodDetails"] = "quick, accelerator=1440"
 
 test_tender_negotiation_data_2items = deepcopy(test_tender_negotiation_data)
 test_tender_negotiation_data_2items["items"] = [
@@ -45,8 +40,6 @@ test_tender_negotiation_quick_data["causeDetails"] = {
     "code": "tenderDecisionAppeal",
     "description": "chupacabra",
 }
-if SANDBOX_MODE:
-    test_tender_negotiation_quick_data["procurementMethodDetails"] = "quick, accelerator=1440"
 
 test_tender_negotiation_quick_data_2items = deepcopy(test_tender_negotiation_quick_data)
 test_tender_negotiation_quick_data_2items["items"] = [

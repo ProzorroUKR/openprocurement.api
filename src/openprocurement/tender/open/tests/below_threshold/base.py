@@ -3,7 +3,6 @@ from copy import deepcopy
 from datetime import timedelta
 from uuid import uuid4
 
-from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.tests.base import BaseWebTest
 from openprocurement.api.utils import calculate_date, get_now
@@ -117,9 +116,6 @@ test_tender_below_data = {
     "procurementMethodType": "belowThreshold",
     "milestones": test_tender_below_milestones,
 }
-
-if SANDBOX_MODE:
-    test_tender_below_data["procurementMethodDetails"] = "quick, accelerator=1440"
 
 
 set_tender_periods(test_tender_below_data, start=now)

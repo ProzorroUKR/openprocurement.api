@@ -26,7 +26,8 @@ from openprocurement.api.validation import validate_json_data
 
 LOGGER = getLogger("openprocurement.tender.core")
 
-ACCELERATOR_RE = re.compile(r".accelerator=(?P<accelerator>\d+)")
+# "accelerator=<n>" token of the details (the first one, or after a space/comma)
+ACCELERATOR_RE = re.compile(r"(?:^|[\s,])accelerator=(?P<accelerator>\d+)\b")
 SIGNATURE_VERIFICATION_DISABLED_FLAG = "signature-verification-disabled"
 
 

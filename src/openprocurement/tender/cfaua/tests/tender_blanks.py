@@ -5,7 +5,7 @@ from uuid import uuid4
 
 from isodate import duration_isoformat
 
-from openprocurement.api.constants import SANDBOX_MODE, TZ
+from openprocurement.api.constants import TZ
 from openprocurement.api.constants_env import RELEASE_ECRITERIA_ARTICLE_17
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
@@ -776,8 +776,6 @@ def patch_tender(self):
 def patch_tender_period(self):
     data = deepcopy(self.initial_data)
     data["lots"] = self.initial_lots
-    if SANDBOX_MODE:
-        data["procurementMethodDetails"] = "quick, accelerator=1440"
     response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
     self.assertEqual(response.status, "201 Created")
     tender = response.json["data"]

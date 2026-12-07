@@ -6,7 +6,6 @@ from datetime import timedelta
 from ciso8601 import parse_datetime
 from freezegun import freeze_time
 
-from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.mask import MASK_STRING, MASK_STRING_EN
 from openprocurement.api.tests.base import change_auth
 from openprocurement.api.utils import calculate_date, get_now
@@ -1452,9 +1451,6 @@ def patch_agreement_remove_field(self):
 
 
 def agreement_time_offset(self):
-    if not SANDBOX_MODE:  # the virtual clock is the sandbox only feature
-        return
-
     agreement = self.get_agreement().json["data"]
     next_check = parse_datetime(agreement["next_check"])
 

@@ -5,7 +5,7 @@ from uuid import uuid4
 
 from freezegun import freeze_time
 
-from openprocurement.api.constants import PERIOD_CHANGE_CAUSES, ROUTE_PREFIX, SANDBOX_MODE
+from openprocurement.api.constants import PERIOD_CHANGE_CAUSES, ROUTE_PREFIX
 from openprocurement.api.context import set_request_now
 from openprocurement.api.procedure.models.organization import (
     ProcuringEntityKind,
@@ -1140,6 +1140,23 @@ def patch_framework_draft_to_active_invalid(self):
         ],
     )
 
+    # the accelerated framework (the sandbox frameworkDetails): the durations are divided by the accelerator,
+    # 12 hours are within the accelerated minimal and maximal qualificationPeriod (the days become minutes)
+    data = deepcopy(self.initial_data)
+    data["frameworkDetails"] = "quick, accelerator=1440"
+    data["qualificationPeriod"]["endDate"] = (get_now() + timedelta(hours=12)).isoformat()
+    response = self.app.post_json("/frameworks", {"data": data, "config": self.initial_config})
+    self.assertEqual(response.status, "201 Created")
+    framework = response.json["data"]
+    token = response.json["access"]["token"]
+
+    response = self.app.patch_json(
+        "/frameworks/{}?acc_token={}".format(framework["id"], token),
+        {"data": {"status": "active"}},
+    )
+    self.assertEqual(response.status, "200 OK")
+    self.assertEqual(response.json["data"]["status"], "active")
+
 
 def patch_framework_active(self):
     data = deepcopy(self.initial_data)
@@ -2263,8 +2280,19 @@ def patch_framework_remove_field(self):
 
 
 def framework_time_offset(self):
-    if not SANDBOX_MODE:  # the virtual clock is the sandbox only feature
-        self.create_framework()
+    # frameworkDetails is the sandbox only field
+    data = deepcopy(self.initial_data)
+    data["frameworkDetails"] = "quick"
+    with mock.patch("openprocurement.framework.core.procedure.models.framework.SANDBOX_MODE", False):
+        response = self.app.post_json("/frameworks", {"data": data, "config": self.initial_config}, status=422)
+    self.assertEqual(
+        response.json["errors"],
+        [{"location": "body", "name": "frameworkDetails", "description": ["Rogue field"]}],
+    )
+
+    # the virtual clock is the sandbox only feature
+    self.create_framework()
+    with mock.patch("openprocurement.api.procedure.state.time_offset.SANDBOX_MODE", False):
         error = [
             {
                 "location": "body",
@@ -2280,7 +2308,6 @@ def framework_time_offset(self):
             status=403,
         )
         self.assertEqual(response.json["errors"], error)
-        return
 
     # the framework is created at most 2 years ahead
     data = deepcopy(self.initial_data)

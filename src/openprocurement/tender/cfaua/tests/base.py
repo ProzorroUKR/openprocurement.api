@@ -4,7 +4,6 @@ from copy import deepcopy
 from datetime import timedelta
 from uuid import uuid4
 
-from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.constants_env import (
     RELEASE_2020_04_19,
     RELEASE_ECRITERIA_ARTICLE_17,
@@ -85,8 +84,6 @@ test_tender_cfaua_agreement_period = {
     "endDate": (start_date + timedelta(days=4 * 365)).isoformat(),
 }
 
-if SANDBOX_MODE:
-    test_tender_cfaua_data["procurementMethodDetails"] = "quick, accelerator=1440"
 
 test_tender_cfaua_config = {
     "hasAuction": True,

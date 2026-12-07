@@ -9,7 +9,6 @@ from openprocurement.api.constants import (
     MILESTONE_CODES,
     MILESTONE_TITLES,
     ROUTE_PREFIX,
-    SANDBOX_MODE,
 )
 from openprocurement.api.procedure.models.organization import ProcuringEntityKind
 from openprocurement.api.utils import calculate_date, get_now
@@ -650,16 +649,10 @@ def create_tender_draft(self):
     self.assertNotIn("noticePublicationDate", tender)
     self.assertNotIn("unsuccessfulReason", tender)
 
-    if SANDBOX_MODE:
-        period = {
-            "endDate": (get_now() + timedelta(minutes=1)).isoformat(),
-            "startDate": tender["tenderPeriod"]["startDate"],
-        }
-    else:
-        period = {
-            "endDate": calculate_date(get_now(), timedelta(days=1)).isoformat(),
-            "startDate": tender["tenderPeriod"]["startDate"],
-        }
+    period = {
+        "endDate": calculate_date(get_now(), timedelta(days=1)).isoformat(),
+        "startDate": tender["tenderPeriod"]["startDate"],
+    }
 
     self.add_contract_proforma_doc(tender["id"], token)
 

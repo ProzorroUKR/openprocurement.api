@@ -6,7 +6,7 @@ from uuid import uuid4
 
 from jsonschema import Draft4Validator
 
-from openprocurement.api.constants import ROUTE_PREFIX, SANDBOX_MODE
+from openprocurement.api.constants import ROUTE_PREFIX
 from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
@@ -1373,8 +1373,8 @@ def patch_tender(self):
 
     response = self.app.get("/tenders/{}".format(self.tender_id))
     tender = response.json["data"]
-    startDate = (get_now() + self.get_timedelta(days=1)).isoformat()
-    endDate = (get_now() + self.get_timedelta(days=1)).isoformat()
+    startDate = (get_now() + timedelta(days=1)).isoformat()
+    endDate = (get_now() + timedelta(days=1)).isoformat()
     response = self.app.patch_json(
         "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
         {"data": {"tenderPeriod": {"startDate": startDate, "endDate": endDate}}},
@@ -1392,7 +1392,7 @@ def patch_tender(self):
 
     end_date = calculate_tender_full_date(
         parse_date(tender["tenderPeriod"]["startDate"]), timedelta(days=3), tender=tender
-    ) - self.get_timedelta(minutes=1)
+    ) - timedelta(minutes=1)
     response = self.app.patch_json(
         "/tenders/{}?acc_token={}".format(self.tender_id, owner_token),
         {
@@ -1420,7 +1420,7 @@ def patch_tender(self):
     )
     end_date = calculate_tender_full_date(
         parse_date(tender["tenderPeriod"]["startDate"]), timedelta(days=3), tender=tender
-    ) + self.get_timedelta(minutes=1)
+    ) + timedelta(minutes=1)
     response = self.app.patch_json(
         "/tenders/{}?acc_token={}".format(self.tender_id, owner_token),
         {
@@ -1514,8 +1514,8 @@ def patch_tender(self):
         [{"location": "body", "name": "data", "description": "Can't update procuringEntity in active.enquiries"}],
     )
 
-    startDate = (parse_date(tender["tenderPeriod"]["startDate"]) + self.get_timedelta(days=1)).isoformat()
-    endDate = (parse_date(tender["tenderPeriod"]["endDate"]) + self.get_timedelta(days=1)).isoformat()
+    startDate = (parse_date(tender["tenderPeriod"]["startDate"]) + timedelta(days=1)).isoformat()
+    endDate = (parse_date(tender["tenderPeriod"]["endDate"]) + timedelta(days=1)).isoformat()
     response = self.app.patch_json(
         "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
         {"data": {"tenderPeriod": {"startDate": startDate, "endDate": endDate}}},
@@ -1532,7 +1532,7 @@ def patch_tender(self):
         ],
     )
 
-    endDate = (parse_date(tender["tenderPeriod"]["endDate"]) + self.get_timedelta(days=1)).isoformat()
+    endDate = (parse_date(tender["tenderPeriod"]["endDate"]) + timedelta(days=1)).isoformat()
     response = self.app.patch_json(
         "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
         {
@@ -1555,8 +1555,8 @@ def patch_tender(self):
     tender = response.json["data"]
 
     # can't startDate either
-    startDate = (parse_date(tender["tenderPeriod"]["startDate"]) + self.get_timedelta(days=1)).isoformat()
-    endDate = (parse_date(tender["tenderPeriod"]["endDate"]) + self.get_timedelta(days=1)).isoformat()
+    startDate = (parse_date(tender["tenderPeriod"]["startDate"]) + timedelta(days=1)).isoformat()
+    endDate = (parse_date(tender["tenderPeriod"]["endDate"]) + timedelta(days=1)).isoformat()
     response = self.app.patch_json(
         "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
         {"data": {"tenderPeriod": {"startDate": startDate, "endDate": endDate}}},
@@ -1706,8 +1706,6 @@ def patch_tender_bot(self):
     # patch tender with less than 7 days to end
     agreement = deepcopy(self.initial_agreement)
     six_days = timedelta(days=6)
-    if SANDBOX_MODE:
-        six_days = six_days / 1440
     agreement["period"]["endDate"] = (get_now() + six_days).isoformat()
 
     self.create_agreement(agreement)
@@ -1724,8 +1722,6 @@ def patch_tender_bot(self):
     # patch tender argeement.period.startDate > tender.date
     agreement = deepcopy(self.initial_agreement)
     day = timedelta(days=1)
-    if SANDBOX_MODE:
-        day = day / 1440
     agreement["period"]["startDate"] = (get_now() + day).isoformat()
 
     self.create_agreement(agreement)
@@ -2493,16 +2489,13 @@ def milestones_mismatch(self):
 
 
 def create_tender_agreement_time_offset(self):
-    if not SANDBOX_MODE:  # the virtual clock is the sandbox only feature
-        return
-
     # the agreement lives in the clock of the closeFrameworkAgreementUA tender that created it
     agreement = self.mongodb.agreements.get(self.agreement_id)
     time_offset = 864000
     tenders = self.mongodb.tenders.collection
     tenders.replace_one(
         {"_id": agreement["tender_id"]},
-        {"procurementMethodDetails": f"quick, accelerator=1440, time_offset={time_offset}"},
+        {"procurementMethodDetails": f"quick, time_offset={time_offset}"},
         upsert=True,
     )
     self.addCleanup(tenders.delete_one, {"_id": agreement["tender_id"]})
@@ -2516,11 +2509,11 @@ def create_tender_agreement_time_offset(self):
     response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
     self.assertEqual(response.status, "201 Created")
     tender = response.json["data"]
-    self.assertEqual(tender["procurementMethodDetails"], f"quick, accelerator=1440, time_offset={time_offset}")
+    self.assertEqual(tender["procurementMethodDetails"], f"time_offset={time_offset}")
     self.assertGreaterEqual(parse_date(tender["date"]), real_now + timedelta(seconds=time_offset))
 
     # a lesser time_offset is forbidden: the dates of the agreement are in its clock
-    data["procurementMethodDetails"] = "quick, accelerator=1440, time_offset=60"
+    data["procurementMethodDetails"] = "time_offset=60"
     response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config}, status=422)
     self.assertEqual(
         response.json["errors"],
@@ -2534,10 +2527,10 @@ def create_tender_agreement_time_offset(self):
     )
 
     # a later clock is allowed
-    data["procurementMethodDetails"] = f"quick, accelerator=1440, time_offset={time_offset + 3600}"
+    data["procurementMethodDetails"] = f"time_offset={time_offset + 3600}"
     response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(
         response.json["data"]["procurementMethodDetails"],
-        f"quick, accelerator=1440, time_offset={time_offset + 3600}",
+        f"time_offset={time_offset + 3600}",
     )

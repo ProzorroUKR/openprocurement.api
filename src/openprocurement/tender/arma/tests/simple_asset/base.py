@@ -3,7 +3,6 @@ from openprocurement.api.constants import ProcurementMethodType
 import copy
 import os
 
-from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.constants_env import RELEASE_ECRITERIA_ARTICLE_17
 from openprocurement.api.tests.base import BaseWebTest
 from openprocurement.api.utils import get_now
@@ -56,8 +55,6 @@ test_tender_arma_simple_data = copy.deepcopy(test_tender_arma_data)
 test_tender_arma_simple_data["procurementMethodType"] = ProcurementMethodType.SIMPLE_ASSET_ARMA
 test_tender_arma_simple_data.pop("enquiryPeriod", None)
 set_tender_periods(test_tender_arma_simple_data, start=now)
-if SANDBOX_MODE:
-    test_tender_arma_simple_data["procurementMethodDetails"] = "quick, accelerator=1440"
 
 test_tender_arma_simple_lots = [
     {

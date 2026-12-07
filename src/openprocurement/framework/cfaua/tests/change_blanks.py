@@ -2,7 +2,6 @@ from copy import deepcopy
 from datetime import timedelta
 from unittest.mock import patch
 
-from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.tests.utils import change_auth
@@ -1233,9 +1232,6 @@ def activate_change_after_1_cancelled(self, mocked_state_get_now, mocked_core_ge
 
 
 def agreement_cfaua_time_offset(self):
-    if not SANDBOX_MODE:  # the virtual clock is the sandbox only feature
-        return
-
     # the agreement lives in the clock of the closeFrameworkAgreementUA tender that created it
     time_offset = timedelta(days=10)
     tenders = self.mongodb.tenders.collection

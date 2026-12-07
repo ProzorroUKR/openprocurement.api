@@ -9,7 +9,6 @@ from pyramid.exceptions import URLDecodeError
 
 from openprocurement.api.constants import (
     CAUSE_TO_RATIONALE_TYPES_MAPPING_ALL,
-    SANDBOX_MODE,
     TZ,
 )
 from openprocurement.api.context import (
@@ -42,7 +41,9 @@ from openprocurement.api.time_offset import (
     set_details_time_offset,
 )
 from openprocurement.tender.core.utils import (
+    calculate_tender_date,
     calculate_tender_full_date,
+    get_tender_accelerator,
     get_tender_time_offset,
 )
 from openprocurement.tender.open.procedure.utils import get_open_tendering_variant
@@ -230,6 +231,53 @@ class TestCalculateTenderBusinessDate(TestUtilsBase):
         business_date = calculate_tender_full_date(date_obj, delta_obj, tender=context, working_days=True)
         self.assertEqual(business_date, datetime(2021, 10, 7, 0, 7))
 
+    def test_calculate_tender_date_with_accelerator(self):
+        date_obj = parse_date("2021-10-07T12:00:00+03:00")
+
+        # the accelerator divides the duration, the working days and the calendar are ignored
+        tender = {"procurementMethodDetails": "quick, accelerator=1440"}
+        self.assertEqual(
+            calculate_tender_date(date_obj, timedelta(days=7), tender=tender, working_days=True),
+            parse_date("2021-10-07T12:07:00+03:00"),
+        )
+        self.assertEqual(
+            calculate_tender_date(date_obj, -timedelta(days=2), tender=tender),
+            parse_date("2021-10-07T11:58:00+03:00"),
+        )
+        tender = {"procurementMethodDetails": "quick, accelerator=720"}
+        self.assertEqual(
+            calculate_tender_date(date_obj, timedelta(days=1), tender=tender),
+            parse_date("2021-10-07T12:02:00+03:00"),
+        )
+
+        # without the accelerator the duration is real
+        for tender in ({}, {"procurementMethodDetails": "quick"}, None):
+            self.assertEqual(
+                calculate_tender_date(date_obj, timedelta(days=7), tender=tender),
+                parse_date("2021-10-14T12:00:00+03:00"),
+            )
+
+    def test_get_tender_accelerator(self):
+        self.assertIsNone(get_tender_accelerator(None))
+        self.assertIsNone(get_tender_accelerator({}))
+        self.assertIsNone(get_tender_accelerator({"procurementMethodDetails": None}))
+        self.assertIsNone(get_tender_accelerator({"procurementMethodDetails": "quick"}))
+        self.assertIsNone(get_tender_accelerator({"procurementMethodDetails": "quick, time_offset=3600"}))
+        self.assertEqual(get_tender_accelerator({"procurementMethodDetails": "quick, accelerator=1440"}), 1440)
+        # the only token
+        self.assertEqual(get_tender_accelerator({"procurementMethodDetails": "accelerator=1440"}), 1440)
+        # not a part of another token
+        self.assertIsNone(get_tender_accelerator({"procurementMethodDetails": "quick, no_accelerator=1440"}))
+        # among the other tokens (in any order)
+        self.assertEqual(
+            get_tender_accelerator({"procurementMethodDetails": "quick, accelerator=720, time_offset=3600"}),
+            720,
+        )
+        self.assertEqual(
+            get_tender_accelerator({"procurementMethodDetails": "time_offset=3600, accelerator=60, quick"}),
+            60,
+        )
+
     def test_change_rationale_types_reference_tender_created(self):
         mapping = CAUSE_TO_RATIONALE_TYPES_MAPPING_ALL
         tender = {
@@ -310,7 +358,7 @@ class TestCalculateTenderBusinessDate(TestUtilsBase):
         framework_agreement = {"frameworkID": "f" * 32, "frameworkDetails": "quick, time_offset=60"}
         self.assertEqual(
             get_agreement_time_offset(None, framework_agreement),
-            timedelta(seconds=60) if SANDBOX_MODE else None,
+            timedelta(seconds=60),
         )
         self.assertIsNone(get_agreement_time_offset(None, {"frameworkID": "f" * 32}))
 

@@ -15,7 +15,6 @@ from openprocurement.api.constants import (
     RATIONALE_TYPES_DECREE_1178,
     RATIONALE_TYPES_LAW_922,
     ROUTE_PREFIX,
-    SANDBOX_MODE,
     TENDERS_CONTRACT_CHANGE_BASED_ON_DECREE_1178,
     TZ,
     ProcurementMethodType,
@@ -2695,9 +2694,6 @@ def guarantee(self):
 
 
 def tender_time_offset(self):
-    if not SANDBOX_MODE:  # procurementMethodDetails is the sandbox only field
-        return
-
     # the tender is created in its virtual clock: the input periods are validated against real now + time_offset
     time_offset = timedelta(days=10)
     data = deepcopy(self.initial_data)
@@ -2859,14 +2855,23 @@ def tender_time_offset(self):
 
 def tender_time_offset_endpoint(self):
     data = deepcopy(self.initial_data)
-    if SANDBOX_MODE:  # procurementMethodDetails is the sandbox only field
-        data["procurementMethodDetails"] = "quick, accelerator=1440"
+    data["procurementMethodDetails"] = "quick, accelerator=1440"
+
+    # procurementMethodDetails is the sandbox only field
+    with mock.patch("openprocurement.tender.core.procedure.models.tender_base.SANDBOX_MODE", False):
+        response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config}, status=422)
+    self.assertEqual(
+        response.json["errors"],
+        [{"location": "body", "name": "procurementMethodDetails", "description": ["Rogue field"]}],
+    )
+
     response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
     self.assertEqual(response.status, "201 Created")
     tender = response.json["data"]
     owner_token = response.json["access"]["token"]
 
-    if not SANDBOX_MODE:  # the virtual clock is the sandbox only feature
+    # the virtual clock is the sandbox only feature
+    with mock.patch("openprocurement.api.procedure.state.time_offset.SANDBOX_MODE", False):
         error = [
             {"location": "body", "name": "data", "description": "Tender time offset is available only in the sandbox"}
         ]
@@ -2878,7 +2883,6 @@ def tender_time_offset_endpoint(self):
             status=403,
         )
         self.assertEqual(response.json["errors"], error)
-        return
 
     self.tender_id = tender["id"]
     self.set_status("active.tendering")
@@ -5895,3 +5899,58 @@ def patch_tender_remove_field(self):
     tender_doc = self.mongodb.tenders.get(tender["id"])
     self.assertNotIn("procurementMethodRationale", tender_doc)
     self.assertNotIn("funders", tender_doc)
+
+
+def create_tender_accelerated(self):
+    # the accelerated tender (the sandbox procurementMethodDetails): the durations are divided by the accelerator,
+    # the minimal periods of minutes are valid (the days become minutes, the working days are ignored)
+    now = get_now()
+    data = deepcopy(self.initial_data)
+    data["enquiryPeriod"] = {"startDate": now.isoformat(), "endDate": (now + timedelta(minutes=10)).isoformat()}
+    data["tenderPeriod"] = {
+        "startDate": (now + timedelta(minutes=10)).isoformat(),
+        "endDate": (now + timedelta(minutes=20)).isoformat(),
+    }
+
+    # without the accelerator the periods are too short
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config}, status=422)
+    self.assertEqual(
+        response.json["errors"],
+        [
+            {
+                "location": "body",
+                "name": "enquiryPeriod",
+                "description": ["the enquiryPeriod cannot end earlier than 3 full business days after the start"],
+            }
+        ],
+    )
+    data["enquiryPeriod"]["endDate"] = calculate_tender_full_date(
+        now, timedelta(days=3), tender={}, working_days=True
+    ).isoformat()
+    data["tenderPeriod"] = {
+        "startDate": data["enquiryPeriod"]["endDate"],
+        "endDate": (parse_date(data["enquiryPeriod"]["endDate"]) + timedelta(minutes=10)).isoformat(),
+    }
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config}, status=422)
+    self.assertEqual(
+        response.json["errors"],
+        [
+            {
+                "location": "body",
+                "name": "tenderPeriod",
+                "description": ["tenderPeriod must be at least 2 full business days long"],
+            }
+        ],
+    )
+
+    data["enquiryPeriod"]["endDate"] = (now + timedelta(minutes=10)).isoformat()
+    data["tenderPeriod"] = {
+        "startDate": (now + timedelta(minutes=10)).isoformat(),
+        "endDate": (now + timedelta(minutes=20)).isoformat(),
+    }
+    data["procurementMethodDetails"] = "quick, accelerator=1440"
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
+    self.assertEqual(response.status, "201 Created")
+    tender = response.json["data"]
+    self.assertEqual(tender["enquiryPeriod"]["endDate"], data["enquiryPeriod"]["endDate"])
+    self.assertEqual(tender["tenderPeriod"]["endDate"], data["tenderPeriod"]["endDate"])

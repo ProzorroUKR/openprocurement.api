@@ -2,7 +2,6 @@ import copy
 import os
 from datetime import timedelta
 
-from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.constants_env import RELEASE_ECRITERIA_ARTICLE_17
 from openprocurement.api.tests.base import test_signer_info
 from openprocurement.api.utils import calculate_date, get_now
@@ -138,8 +137,6 @@ test_tender_open_tendering_eu_data = {
     "milestones": test_tender_open_tendering_eu_milestones,
 }
 set_tender_periods(test_tender_open_tendering_eu_data, start=now)
-if SANDBOX_MODE:
-    test_tender_open_tendering_eu_data["procurementMethodDetails"] = "quick, accelerator=1440"
 
 test_tender_open_tendering_eu_features_data = test_tender_open_tendering_eu_data.copy()
 test_tender_open_tendering_eu_features_item = test_tender_open_tendering_eu_features_data["items"][0].copy()

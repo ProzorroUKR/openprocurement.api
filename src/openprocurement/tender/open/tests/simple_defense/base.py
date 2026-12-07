@@ -1,7 +1,6 @@
 import os
 from copy import deepcopy
 
-from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.tests.base import BaseWebTest
 from openprocurement.tender.core.tests.base import (
     get_criteria_by_ids,
@@ -33,8 +32,6 @@ test_tender_simpledefense_data["procurementMethodType"] = "simple.defense"
 test_tender_simpledefense_procuring_entity = test_tender_openuadefense_procuring_entity.copy()
 test_tender_simpledefense_data["procuringEntity"] = test_tender_simpledefense_procuring_entity
 
-if SANDBOX_MODE:
-    test_tender_simpledefense_data["procurementMethodDetails"] = "quick, accelerator=1440"
 test_tender_simpledefense_features_data = test_tender_below_features_data.copy()
 test_tender_simpledefense_features_data["procurementMethodType"] = "simple.defense"
 test_tender_simpledefense_features_data["procuringEntity"] = test_tender_simpledefense_procuring_entity

@@ -5,6 +5,7 @@ from unittest import mock
 from webtest import AppError
 
 from openprocurement.api.constants_env import RELEASE_2020_04_19
+from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_cancellation,
@@ -4155,4 +4156,36 @@ def award_confidential_documents(self):
             "status": "error",
             "errors": [{"location": "body", "name": "data", "description": "Document download forbidden."}],
         },
+    )
+
+
+def tender_award_complaint_period_accelerated(self):
+    # the accelerated tender (the sandbox procurementMethodDetails): the award complaint period of
+    # awardComplainDuration days lasts as many minutes (the working days are ignored)
+    with change_auth(self.app, ("Basic", ("token", ""))):
+        response = self.app.post_json(
+            f"/tenders/{self.tender_id}/awards",
+            {
+                "data": {
+                    "suppliers": [test_tender_below_supplier],
+                    "status": "pending",
+                    "bid_id": self.initial_bids[0]["id"],
+                    "value": {"amount": 500},
+                    "lotID": self.initial_lots[0]["id"],
+                }
+            },
+        )
+    self.assertEqual(response.status, "201 Created")
+    award = response.json["data"]
+
+    self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award['id']}/documents")
+    response = self.app.patch_json(
+        f"/tenders/{self.tender_id}/awards/{award['id']}?acc_token={self.tender_token}",
+        {"data": {"status": "active", "qualified": True}},
+    )
+    self.assertEqual(response.status, "200 OK")
+    complaint_period = response.json["data"]["complaintPeriod"]
+    self.assertEqual(
+        parse_date(complaint_period["endDate"]) - parse_date(complaint_period["startDate"]),
+        timedelta(minutes=self.initial_config["awardComplainDuration"]),
     )

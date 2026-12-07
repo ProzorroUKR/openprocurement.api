@@ -2,7 +2,6 @@ from openprocurement.api.constants import ProcurementMethodType
 from copy import deepcopy
 from datetime import timedelta
 
-from openprocurement.api.constants import SANDBOX_MODE
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.constants import CRITERION_TECHNICAL_FEATURES
 from openprocurement.tender.core.tests.base import (
@@ -144,8 +143,6 @@ test_tender_pq_data = {
 }
 set_tender_periods(test_tender_pq_data, start=now)
 
-if SANDBOX_MODE:
-    test_tender_pq_data["procurementMethodDetails"] = "quick, accelerator=1440"
 
 test_tender_pq_multi_buyers_data = set_tender_multi_buyers(
     test_tender_pq_data,
