@@ -21,12 +21,14 @@
     - build
   script:
     - cd $PROJECT_DIR
+    # one xdist worker: the job has 1 CPU, 2 workers are slower (they share it with each other and mongo),
+    # and without xdist the live logs (log_cli) of every test go to the job output
     - pytest $TESTS_PATH -v
       --color=yes
       --cov=src/openprocurement
       --cov-config=.coveragerc
       --cov-report xml:/tmp/coverage.xml
-      --numprocesses=2
+      --numprocesses=1
       -p no:cacheprovider
     - sed -i -e "s|$PROJECT_DIR|$CI_PROJECT_DIR|g" /tmp/coverage.xml
     - cp /tmp/coverage.xml $CI_PROJECT_DIR
