@@ -437,7 +437,7 @@ def contract_change_document(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
             }
         },
     )
@@ -1204,7 +1204,7 @@ def limited_contract_confidential_document(self, _, init_tender_data, init_tende
                 "id": "f" * 32,
                 "status": "pending",
                 "rationale": "причина зміни",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
             }
         ]
         self.mongodb.contracts.save(contract_document)

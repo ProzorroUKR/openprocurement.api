@@ -40,7 +40,7 @@ def get_change(self):
                 "rationale_ru": "ff",
                 "rationale_en": "asdf",
                 "contractNumber": 12,
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
             }
         },
     )
@@ -173,7 +173,7 @@ def create_change(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["qualityImprovement"],
+                "rationaleTypes": ["volumeCuts"],
             }
         },
     )
@@ -189,7 +189,7 @@ def create_change(self):
 
     response = self.app.post_json(
         f"/contracts/{self.contract['id']}/changes?acc_token={self.contract_token}",
-        {"data": {"rationale": "трататата", "rationaleTypes": ["priceReductionWithoutQuantity"]}},
+        {"data": {"rationale": "трататата", "rationaleTypes": ["volumeCuts"]}},
         status=403,
     )
     self.assertEqual(response.status, "403 Forbidden")
@@ -256,7 +256,7 @@ def create_change(self):
 
     response = self.app.post_json(
         f"/contracts/{self.contract['id']}/changes?acc_token={self.contract_token}",
-        {"data": {"rationale": "трататата", "rationaleTypes": ["priceReductionWithoutQuantity"]}},
+        {"data": {"rationale": "трататата", "rationaleTypes": ["volumeCuts"]}},
     )
     self.assertEqual(response.status, "201 Created")
     change2 = response.json["data"]
@@ -274,7 +274,7 @@ def patch_change(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "contractNumber": "№ 146",
             }
         },
@@ -314,17 +314,19 @@ def patch_change(self):
 
     response = self.app.patch_json(
         f"/contracts/{self.contract['id']}/changes/{change['id']}?acc_token={self.contract_token}",
-        {"data": {"rationaleTypes": ["fiscalYearExtension", "priceReductionWithoutQuantity"]}},
+        {"data": {"rationaleTypes": ["fiscalYearExtension", "volumeCuts"]}},
     )
     self.assertEqual(response.status, "200 OK")
-    self.assertEqual(response.json["data"]["rationaleTypes"], ["fiscalYearExtension", "priceReductionWithoutQuantity"])
+    self.assertEqual(response.json["data"]["rationaleTypes"], ["fiscalYearExtension", "volumeCuts"])
 
     response = self.app.patch_json(
         f"/contracts/{self.contract['id']}/changes/{change['id']}?acc_token={self.contract_token}",
-        {"data": {"rationaleTypes": ["fiscalYearExtension", "volumeCuts", "taxationSystem"]}},
+        {"data": {"rationaleTypes": ["fiscalYearExtension", "volumeCuts", "durationExtension"]}},
     )
     self.assertEqual(response.status, "200 OK")
-    self.assertEqual(response.json["data"]["rationaleTypes"], ["fiscalYearExtension", "volumeCuts", "taxationSystem"])
+    self.assertEqual(
+        response.json["data"]["rationaleTypes"], ["fiscalYearExtension", "volumeCuts", "durationExtension"]
+    )
 
     response = self.app.patch_json(
         f"/contracts/{self.contract['id']}/changes/{change['id']}?acc_token={self.contract_token}",
@@ -444,7 +446,7 @@ def no_items_contract_change(self):
 
     response = self.app.post_json(
         f"/contracts/{self.contract_id}/changes?acc_token={self.tender_token}",
-        {"data": {"rationale": "причина зміни укр", "rationaleTypes": ["qualityImprovement"]}},
+        {"data": {"rationale": "причина зміни укр", "rationaleTypes": ["volumeCuts"]}},
     )
     self.assertEqual(response.status, "201 Created")
     change = response.json["data"]
@@ -487,7 +489,7 @@ def change_date_signed(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "contractNumber": "№ 146",
             }
         },
@@ -575,7 +577,7 @@ def change_date_signed(self):
             "data": {
                 "rationale": "iнша причина зміни укр",
                 "rationale_en": "another change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "contractNumber": "№ 147",
             }
         },
@@ -645,7 +647,7 @@ def change_date_signed(self):
             "data": {
                 "rationale": "третя причина зміни укр",
                 "rationale_en": "third change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "contractNumber": "№ 148",
             }
         },
@@ -706,7 +708,7 @@ def date_signed_on_change_creation(self):
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
                 "dateSigned": one_day_in_past,
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "contractNumber": "№ 146",
             }
         },
@@ -722,7 +724,7 @@ def date_signed_on_change_creation(self):
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
                 "dateSigned": one_day_in_future,
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "contractNumber": "№ 146",
             }
         },
@@ -747,7 +749,7 @@ def date_signed_on_change_creation(self):
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
                 "dateSigned": date,
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "contractNumber": "№ 146",
             }
         },
@@ -782,7 +784,7 @@ def change_date_signed_very_old_contracts_data(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "contractNumber": "№ 146",
             }
         },
@@ -823,7 +825,7 @@ def change_date_signed_very_old_contracts_data(self):
             "data": {
                 "rationale": "iнша причина зміни укр",
                 "rationale_en": "another change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "contractNumber": "№ 147",
             }
         },
@@ -871,7 +873,7 @@ def change_date_signed_very_old_contracts_data(self):
             "data": {
                 "rationale": "третя причина зміни укр",
                 "rationale_en": "third change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "contractNumber": "№ 148",
             }
         },
@@ -918,7 +920,7 @@ def date_signed_on_change_creation_for_very_old_contracts_data(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "contractNumber": "№ 146",
                 "dateSigned": one_day_in_past,
             }
@@ -950,7 +952,7 @@ def date_signed_on_change_creation_for_very_old_contracts_data(self):
             "data": {
                 "rationale": "третя причина зміни укр",
                 "rationale_en": "third change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "contractNumber": "№ 148",
                 "dateSigned": one_day_in_past,
             }
@@ -970,7 +972,7 @@ def date_signed_on_change_creation_for_very_old_contracts_data(self):
             "data": {
                 "rationale": "третя причина зміни укр",
                 "rationale_en": "third change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "contractNumber": "№ 148",
                 "dateSigned": valid_date,
             }
@@ -986,7 +988,7 @@ def patch_change_after_contract_is_already_terminated(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "contractNumber": "№ 146",
             }
         },

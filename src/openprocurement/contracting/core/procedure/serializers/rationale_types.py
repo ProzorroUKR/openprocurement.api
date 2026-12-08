@@ -8,6 +8,7 @@ from openprocurement.api.constants import (
 )
 from openprocurement.api.procedure.serializers.base import BaseSerializer
 from openprocurement.api.procedure.utils import get_first_revision_date
+from openprocurement.tender.core.procedure.utils import is_law_4888_tender
 
 DATE_BEFORE_TYPES_SPLITTING = TZ.localize(datetime(year=2022, month=10, day=12))
 
@@ -26,6 +27,10 @@ def get_change_rationale_types_reference(tender, cause_to_types_mapping: dict[st
     cause_scheme = cause_details.get("scheme")
     if cause_scheme in cause_to_types_mapping.keys():
         return cause_to_types_mapping[cause_scheme]
+
+    # Tenders of Law 4888 use LAW4888 (the frozen types of the old tenders have no such scheme)
+    if "LAW4888" in cause_to_types_mapping and is_law_4888_tender(tender):
+        return cause_to_types_mapping["LAW4888"]
 
     # Some procurementMethodType use DECREE1178
     if tender["procurementMethodType"] in TENDERS_CONTRACT_CHANGE_BASED_ON_DECREE_1178:
