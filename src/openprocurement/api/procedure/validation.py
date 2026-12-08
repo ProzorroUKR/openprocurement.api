@@ -47,12 +47,13 @@ def restore_none_fields(input_data, valid_data) -> None:
                 restore_none_fields(value, valid_data[key])
 
 
-def validate_input_data(input_model, allow_bulk=False, none_means_remove=False):
+def validate_input_data(input_model, allow_bulk=False, none_means_remove=False, context=None):
     """
     :param input_model: a model to validate data against
     :param allow_bulk: if True, request.validated["data"] will be a list of valid inputs
     :param none_means_remove: if True, fields passed as None or empty list are kept in the result
         (they mean the field value is deleted, at any depth: see restore_none_fields), otherwise they are dropped
+    :param context: passed as pydantic's validation context (see `Model.validate_data`)
     :return:
     """
 
@@ -65,7 +66,7 @@ def validate_input_data(input_model, allow_bulk=False, none_means_remove=False):
 
         data = []
         for input_data in json_data:
-            valid_data = validate_data(request, input_model, input_data) or {}
+            valid_data = validate_data(request, input_model, input_data, context=context) or {}
             if none_means_remove:
                 restore_none_fields(input_data, valid_data)
             data.append(valid_data)
@@ -80,22 +81,23 @@ def validate_patch_input_data(input_model, allow_bulk=False):
     return validate_input_data(input_model, allow_bulk=allow_bulk, none_means_remove=True)
 
 
-def validate_data(request, model, data):
+def validate_data(request, model, data, context=None):
     with handle_data_exceptions(request):
-        return model.validate_data(data)
+        return model.validate_data(data, context=context)
 
 
-def validate_data_model(input_model):
+def validate_data_model(input_model, context=None):
     """
     Simple way to validate data in request.validated["data"] against a provided model
     the result is put back in request.validated["data"]
     :param input_model:
+    :param context: passed as pydantic's validation context (see `Model.validate_data`)
     :return:
     """
 
     def validate(request, **_):
         data = request.validated["data"]
-        data = validate_data(request, input_model, data)
+        data = validate_data(request, input_model, data, context=context)
         request.validated["data"] = data
         return data
 
@@ -152,7 +154,7 @@ def validate_item_owner(item_name, token_field_name="owner_token"):
     return validator
 
 
-def validate_patch_data(model, item_name):
+def validate_patch_data(model, item_name, context=None):
     """
     Because api supports questionable requests like
     PATCH /bids/uid {"parameters": [{}, {}, {"code": "new_code"}]}
@@ -165,6 +167,7 @@ def validate_patch_data(model, item_name):
     In fact, the output of the second model is what should be sent to the api, to make everything simple
     :param model:
     :param item_name:
+    :param context: passed as pydantic's validation context (see `Model.validate_data`)
     :return:
     """
 
@@ -174,19 +177,20 @@ def validate_patch_data(model, item_name):
 
         data = apply_data_patch(data_src, data_patch)
         if data:
-            data = validate_data(request, model, data)
+            data = validate_data(request, model, data, context=context)
         request.validated["data"] = data
         return data
 
     return validate
 
 
-def validate_patch_data_simple(model, item_name):
+def validate_patch_data_simple(model, item_name, context=None):
     """
     Does same thing as validate_patch_data
     but doesn't apply data recursively
     :param model:
     :param item_name:
+    :param context: passed as pydantic's validation context (see `Model.validate_data`)
     :return:
     """
 
@@ -221,7 +225,7 @@ def validate_patch_data_simple(model, item_name):
                 del data["lots"]
 
         data.update(patch_data)
-        request.validated["data"] = validate_data(request, model, data)
+        request.validated["data"] = validate_data(request, model, data, context=context)
         return request.validated["data"]
 
     return validate

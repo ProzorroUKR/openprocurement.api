@@ -450,7 +450,7 @@ def prepare_contracts_added(contracts, award=None):
         contract.update(additional_contract_data)
         drop_none_values(contract)
         try:
-            contract = PostContract.model_validate(contract).serialize()
+            contract = PostContract.model_validate(contract, context={"root": tender}).serialize()
         except ValidationError as e:
             fields = ", ".join(".".join(str(loc) for loc in err["loc"]) for err in e.errors())
             raise_operation_error(

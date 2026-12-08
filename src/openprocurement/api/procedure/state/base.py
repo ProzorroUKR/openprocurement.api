@@ -71,24 +71,29 @@ class BaseState:
             kind_central_levels=kind_central_levels,
         )(self.request)
 
-    def validate_input_data(self, model, allow_bulk=False, none_means_remove=False):
+    def validate_input_data(self, model, allow_bulk=False, none_means_remove=False, context=None):
         return validate_input_data(
             model,
             allow_bulk=allow_bulk,
             none_means_remove=none_means_remove,
+            context=context,
         )(self.request)
 
     def validate_patch_input_data(self, model, allow_bulk=False):
         return validate_patch_input_data(model, allow_bulk=allow_bulk)(self.request)
 
-    def validate_patch_data(self, model, item_name):
-        return validate_patch_data(model, item_name)(self.request)
+    def validate_patch_data(self, model, item_name, context=None):
+        if context is None:
+            context = {"root": self.request.validated.get(item_name)}
+        return validate_patch_data(model, item_name, context=context)(self.request)
 
-    def validate_patch_data_simple(self, model, item_name):
-        return validate_patch_data_simple(model, item_name)(self.request)
+    def validate_patch_data_simple(self, model, item_name, context=None):
+        if context is None:
+            context = {"root": self.request.validated.get(item_name)}
+        return validate_patch_data_simple(model, item_name, context=context)(self.request)
 
-    def validate_data_model(self, model):
-        return validate_data_model(model)(self.request)
+    def validate_data_model(self, model, context=None):
+        return validate_data_model(model, context=context)(self.request)
 
     def validate_config_data(self, default=None):
         return validate_config_data(default=default)(self.request)

@@ -2,6 +2,7 @@ from uuid import uuid4
 
 from openprocurement.api.auth import AccreditationLevel
 from openprocurement.api.context import get_request, get_request_now
+from openprocurement.api.procedure.context import get_tender
 from openprocurement.api.procedure.validation import validate_field_change
 from openprocurement.api.utils import raise_operation_error
 from openprocurement.contracting.core.procedure.models.access import AccessRole
@@ -45,7 +46,9 @@ class EContractState(ContractState):
         self.validate_termination_details_access()
         self.validate_input_data(self.termination_details_patch_data_model)
         self.prepare_termination_details_patch_data()
-        self.validate_patch_data_simple(self.termination_details_data_model, item_name="contract")
+        self.validate_patch_data_simple(
+            self.termination_details_data_model, item_name="contract", context={"root": get_tender()}
+        )
         self.validate_no_pending_changes()
 
     def validate_no_pending_changes(self):

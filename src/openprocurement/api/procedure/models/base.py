@@ -37,7 +37,7 @@ from openprocurement.api.procedure.errors import (
 from openprocurement.api.procedure.types import MD5
 
 
-def model_field_validator(field: str) -> Callable[[Callable[[Any, Any], None]], Any]:
+def model_field_validator(field: str, with_context: bool = False) -> Callable[[Callable[..., None]], Any]:
     """
     A validation of a field that needs the other fields of the model: it runs after the whole model is validated
     (`model_validator(mode="after")`), gets the model and the value of the field, its errors are attached
@@ -47,17 +47,26 @@ def model_field_validator(field: str) -> Callable[[Callable[[Any, Any], None]], 
         def validate_id(self, value):
             if self.scheme == KATOTTG_SCHEME and value not in KATOTTG:
                 raise ValueError(f"{KATOTTG_SCHEME} id not found in standards")
+
+    :param with_context: the method also gets pydantic's `ValidationInfo` (its `.context` is what the caller
+        passed to `Model.validate_data(data, context=...)`):
+
+        @model_field_validator("id", with_context=True)
+        def validate_id(self, value, info):
+            root = (info.context or {}).get("root")
+            ...
     """
 
-    def decorator(method: Callable[[Any, Any], None]) -> Any:
+    def decorator(method: Callable[..., None]) -> Any:
         @functools.wraps(method)
-        def validate(self):
+        def validate(self, info):
             with field_error(field):
-                method(self, getattr(self, field))
+                if with_context:
+                    method(self, getattr(self, field), info)
+                else:
+                    method(self, getattr(self, field))
             return self
 
-        # the name of the method is kept (a subclass overrides the validation by it), but not its signature:
-        # pydantic would take `value` for `info` of `(self, info)` after validators
         del validate.__wrapped__
         return model_validator(mode="after")(validate)
 
@@ -146,13 +155,16 @@ class Model(PydanticBaseModel):
         return result
 
     @classmethod
-    def validate_data(cls, data: Any) -> dict:
+    def validate_data(cls, data: Any, context: dict | None = None) -> dict:
         """
         Validates the data and returns its serialized representation.
+        :param context: passed as pydantic's validation context, propagated to nested models'
+            validators via `ValidationInfo.context` (e.g. `{"root": tender}` to gate a validator
+            by the creation date of the object being validated)
         :raises DataValidationError: with the errors in the API format (see `api_errors`)
         """
         try:
-            instance = cls.model_validate(data)
+            instance = cls.model_validate(data, context=context)
         except PydanticValidationError as e:
             raise DataValidationError(api_errors(e)) from None
         return instance.serialize()

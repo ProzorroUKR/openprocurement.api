@@ -2,14 +2,17 @@ import unittest
 from datetime import datetime, timedelta
 from decimal import Decimal
 from typing import Annotated
+from unittest import mock
 
 import pytest
 from isodate.duration import Duration
 from pytz import timezone
 
 from openprocurement.api.constants import TZ
+from openprocurement.api.context import set_request_now
 from openprocurement.api.procedure.models.base import Model
 from openprocurement.api.procedure.errors import DataValidationError
+from openprocurement.api.procedure.models.identifier import Identifier
 from openprocurement.api.procedure.types import (
     DecimalOf,
     IsoDateTime,
@@ -170,10 +173,60 @@ def test_decimal_type_conversion(raw_input, expected_conversion_error):
         assert expected_conversion_error is False
 
 
+class IdentifierFormatTest(BaseWebTest):
+    gate = TZ.localize(datetime(2024, 1, 1))
+
+    def setUp(self):
+        super().setUp()
+        set_request_now(self.gate + timedelta(days=1))
+        self.patcher = mock.patch(
+            "openprocurement.api.procedure.models.identifier.EDR_FORMAT_VALIDATION_FROM", self.gate
+        )
+        self.patcher.start()
+
+    def tearDown(self):
+        self.patcher.stop()
+        super().tearDown()
+
+    def test_valid_formats_pass(self):
+        for value in ("12345678", "1234567890", "АБ123456", "123456789"):
+            self.assertEqual(
+                Identifier.validate_data({"scheme": "UA-EDR", "id": value}),
+                {"scheme": "UA-EDR", "id": value},
+            )
+
+    def test_invalid_format_rejected_when_gate_active(self):
+        with self.assertRaises(DataValidationError) as e:
+            Identifier.validate_data({"scheme": "UA-EDR", "id": "bad"})
+        self.assertEqual(
+            e.exception.messages,
+            {"id": ["Identifier id 'bad' has invalid format for scheme 'UA-EDR'"]},
+        )
+
+    def test_other_schemes_are_not_checked(self):
+        self.assertEqual(
+            Identifier.validate_data({"scheme": "UA-IPN", "id": "bad"}),
+            {"scheme": "UA-IPN", "id": "bad"},
+        )
+
+    def test_gate_inactive_for_old_root_object(self):
+        old_tender = {"revisions": [{"date": (self.gate - timedelta(days=1)).isoformat()}]}
+        self.assertEqual(
+            Identifier.validate_data({"scheme": "UA-EDR", "id": "bad"}, context={"root": old_tender}),
+            {"scheme": "UA-EDR", "id": "bad"},
+        )
+
+    def test_gate_active_for_new_root_object(self):
+        new_tender = {"revisions": [{"date": (self.gate + timedelta(days=1)).isoformat()}]}
+        with self.assertRaises(DataValidationError):
+            Identifier.validate_data({"scheme": "UA-EDR", "id": "bad"}, context={"root": new_tender})
+
+
 def suite():
     suite = unittest.TestSuite()
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(IsoDurationTypeTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TestIsoDateTimeType))
+    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(IdentifierFormatTest))
     return suite
 
 
