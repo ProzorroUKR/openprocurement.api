@@ -467,7 +467,7 @@ class TenderPQResourceTest(BasePQWebTest, MockWebTestMixin):
                     "data": {
                         "rationale": "причина зміни укр",
                         "rationale_en": "change cause en",
-                        "rationaleTypes": ["priceReductionWithoutQuantity"],
+                        "rationaleTypes": ["itemPriceChange"],
                         "modifications": {"value": {"amount": 235, "amountNet": 235}},
                     }
                 },
@@ -584,7 +584,7 @@ class TenderPQResourceTest(BasePQWebTest, MockWebTestMixin):
                         "data": {
                             "rationale": "причина зміни укр",
                             "rationale_en": "change cause en",
-                            "rationaleTypes": ["priceReductionWithoutQuantity"],
+                            "rationaleTypes": ["itemPriceChange"],
                             "modifications": {
                                 "value": change_value,
                                 "items": change_items,

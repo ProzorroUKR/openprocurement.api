@@ -641,6 +641,7 @@ Tender
 
         * `rationaleTypes для LAW 922 <https://github.com/ProzorroUKR/standards/blob/master/codelists/contract_change_rationale_type_law_922.json>`_
         * `rationaleTypes для DECREE 1178 <https://github.com/ProzorroUKR/standards/blob/master/codelists/contract_change_rationale_type_decree_1178.json>`_
+        * `rationaleTypes для LAW 4888 <https://github.com/ProzorroUKR/standards/blob/master/codelists/contract_change_rationale_type_law_4888.json>`_
 
 
 .. important::

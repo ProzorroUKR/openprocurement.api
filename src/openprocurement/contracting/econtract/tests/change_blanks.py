@@ -38,7 +38,7 @@ def get_change(self):
                 "rationale": "Опис причини змін контракту",
                 "rationale_en": "Contract change cause",
                 "modifications": {"title": "New title of contract"},
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
             }
         },
     )
@@ -84,7 +84,7 @@ def create_change(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["qualityImprovement"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"title": "New title of contract"},
             }
         },
@@ -104,7 +104,7 @@ def create_change(self):
         {
             "data": {
                 "rationale": "трататата",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"title": "New"},
             }
         },
@@ -184,7 +184,7 @@ def create_change(self):
         {
             "data": {
                 "rationale": "трататата",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"title": "New title of contract"},
             }
         },
@@ -201,7 +201,7 @@ def create_change(self):
         {
             "data": {
                 "rationale": "трататата",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"title": "New title 2"},
             }
         },
@@ -357,7 +357,7 @@ def patch_change(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"title": "New"},
             }
         },
@@ -385,7 +385,7 @@ def change_contract_supplier_signer_info(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"suppliers": suppliers},
             }
         },
@@ -413,7 +413,7 @@ def change_contract_supplier_signer_info(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"suppliers": suppliers},
             }
         },
@@ -434,7 +434,7 @@ def change_contract_supplier_signer_info(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"suppliers": suppliers},
             }
         },
@@ -455,7 +455,7 @@ def change_contract_buyer_signer_info(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"buyer": buyer},
             }
         },
@@ -483,7 +483,7 @@ def change_contract_buyer_signer_info(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"buyer": buyer},
             }
         },
@@ -504,7 +504,7 @@ def change_contract_buyer_signer_info(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"buyer": buyer},
             }
         },
@@ -527,7 +527,7 @@ def activation_of_change(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"value": value, "items": items},
             }
         },
@@ -669,7 +669,7 @@ def cancellation_of_change(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"value": value, "items": items},
             }
         },
@@ -759,7 +759,7 @@ def cancellation_of_change(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"value": value, "items": items},
             }
         },
@@ -808,7 +808,7 @@ def change_contract_wo_amount_net(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"value": value, "items": items},
             }
         },
@@ -831,7 +831,7 @@ def change_contract_wo_amount_net(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"value": value, "items": items},
             }
         },
@@ -851,7 +851,7 @@ def change_contract_value_amount(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"value": value, "items": items},
             }
         },
@@ -874,7 +874,7 @@ def change_contract_value_amount(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"value": value, "items": items},
             }
         },
@@ -897,7 +897,7 @@ def change_contract_value_amount(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"value": value, "items": items},
             }
         },
@@ -941,7 +941,7 @@ def change_contract_value_vat_change(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"value": value, "items": items},
             }
         },
@@ -1006,7 +1006,7 @@ def change_contract_period(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {
                     "period": {
                         "startDate": "2016-06-10T18:47:47.155143+02:00",
@@ -1028,7 +1028,7 @@ def change_contract_period(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {
                     "period": {
                         "endDate": "2016-06-20T18:47:47.155143+02:00",
@@ -1050,7 +1050,7 @@ def change_contract_period(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {
                     "period": {
                         "endDate": "2016-06-01T18:47:47.155143+02:00",
@@ -1071,7 +1071,7 @@ def change_contract_period(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {
                     "period": {
                         "startDate": "2016-03-20T18:47:47.155143+02:00",
@@ -1105,7 +1105,7 @@ def change_with_termination_details_draft_forbidden(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"title": "new contract"},
             },
         },
@@ -1135,7 +1135,7 @@ def change_for_pending_contract_forbidden(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"title": "new contract"},
             },
         },
@@ -1161,7 +1161,7 @@ def contract_token_invalid(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"title": "new contract"},
             },
         },
@@ -1202,7 +1202,7 @@ def change_documents(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"value": value, "items": items},
             }
         },
@@ -1274,7 +1274,7 @@ def change_tender_contract_items_change(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {
                     "items": [item, item_2],
                 },
@@ -1302,7 +1302,7 @@ def change_tender_contract_items_change(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {
                     "items": [item, item_2],
                 },
@@ -1329,7 +1329,7 @@ def change_tender_contract_items_change(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {
                     "items": [{**item, "quantity": 12, "description": "тапочки для тараканів"}],
                 },
@@ -1354,7 +1354,7 @@ def change_tender_contract_items_change(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {
                     "items": [{**item, "quantity": -1, "description": "тапочки для тараканів"}],
                 },
@@ -1384,7 +1384,7 @@ def change_tender_contract_items_change(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {
                     "items": [item, item_2],
                 },
@@ -1411,7 +1411,7 @@ def change_tender_contract_items_change(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {
                     "items": [item, item_2],
                 },
@@ -1459,7 +1459,7 @@ def change_tender_contract_items_change(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {
                     "items": [
                         {
@@ -1836,7 +1836,7 @@ def change_contract_items_derived_fields(self):
             "data": {
                 "rationale": "причина зміни укр",
                 "rationale_en": "change cause en",
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
                 "modifications": {"items": items},
             },
         },

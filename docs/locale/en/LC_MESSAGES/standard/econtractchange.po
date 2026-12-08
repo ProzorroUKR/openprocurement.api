@@ -55,6 +55,9 @@ msgstr "`rationaleTypes for LAW 922 <https://github.com/ProzorroUKR/standards/bl
 msgid "`rationaleTypes для DECREE 1178 <https://github.com/ProzorroUKR/standards/blob/master/codelists/contract_change_rationale_type_decree_1178.json>`_"
 msgstr "`rationaleTypes for DECREE 1178 <https://github.com/ProzorroUKR/standards/blob/master/codelists/contract_change_rationale_type_decree_1178.json>`_"
 
+msgid "`rationaleTypes для LAW 4888 <https://github.com/ProzorroUKR/standards/blob/master/codelists/contract_change_rationale_type_law_4888.json>`_"
+msgstr "`rationaleTypes for LAW 4888 <https://github.com/ProzorroUKR/standards/blob/master/codelists/contract_change_rationale_type_law_4888.json>`_"
+
 msgid "`rationaleTypes general <https://github.com/ProzorroUKR/standards/blob/master/codelists/contract_change_rationale_type.json>`_ (діє до дати CONTRACT_CHANGE_RATIONALE_TYPES_SET_FROM)"
 msgstr "`rationaleTypes general <https://github.com/ProzorroUKR/standards/blob/master/codelists/contract_change_rationale_type.json>`_ (deprecated after date CONTRACT_CHANGE_RATIONALE_TYPES_SET_FROM)"
 
