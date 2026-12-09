@@ -1,4 +1,4 @@
-PATCH /api/2.5/submissions/7214c8a11f164206bfcb6020ead1410d?acc_token=dc7c4453beb54122b4a0186f0800f3ef HTTP/1.0
+PATCH /api/2.5/submissions/018084c2862d4db5bf664b0cb47c67e0?acc_token=dc7c4453beb54122b4a0186f0800f3ef HTTP/1.0
 Authorization: Bearer brokerr
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -45,14 +45,14 @@ Content-Type: application/json
         "title": "укр.doc",
         "format": "application/msword",
         "language": "uk",
-        "id": "8c4a808c6e4e453fa9e2af04c7156f16",
+        "id": "1f1602a0db6047e58c494544a8f715e5",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/881d14f2c96d4d3f969444e886f17d19?Signature=%2BYSWeyuhx29OQCi9wPrrL402c21EiQtIUycwntSEUhH%2FmLNV53qa8lfDWokPNdAUo8tDJOuw1CH2BX58%2Be34AQ%3D%3D&KeyID=a8968c46",
         "dateModified": "2027-01-01T00:00:00+02:00"
       }
     ],
-    "frameworkID": "6a0de779fb1441439fb25258425707a7",
+    "frameworkID": "260eb50431714dc5916fecbaab4e4aae",
     "status": "active",
     "dateModified": "2027-01-01T00:00:00+02:00",
     "date": "2027-01-01T00:00:00+02:00",
@@ -60,7 +60,7 @@ Content-Type: application/json
     "submissionType": "dynamicPurchasingSystem",
     "qualificationID": "8e3a5dc35d454c998240d46d1abc2579",
     "datePublished": "2027-01-01T00:00:00+02:00",
-    "id": "7214c8a11f164206bfcb6020ead1410d"
+    "id": "018084c2862d4db5bf664b0cb47c67e0"
   },
   "config": {
     "restricted": true

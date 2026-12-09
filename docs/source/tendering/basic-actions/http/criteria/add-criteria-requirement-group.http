@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/8c4b3ac47fa54f0bb422fad810bce326/criteria/3ca1f15e9a6e430bbd5497491f1f0bf0/requirement_groups?acc_token=47032dab34dc479cbde6b06ab3939299 HTTP/1.0
+POST /api/2.5/tenders/dd4b226a62034e7bacccb890c3e1144d/criteria/d0311e1a88874e4c94b473078367cdf0/requirement_groups?acc_token=47032dab34dc479cbde6b06ab3939299 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -39,16 +39,16 @@ Content-Type: application/json
             "title": "Документальне підтвердження",
             "description": "Довідка в довільній формі",
             "type": "document",
-            "id": "e29ac5d15f3c4d99b7057b88a2d313e1"
+            "id": "512aa2be567640cbaa003c4f299cff1f"
           }
         ],
         "status": "active",
         "expectedValue": true,
-        "id": "6b78c6c0e1ff4e7f8ab343fd1686bf38",
+        "id": "a89c8ea3ebf64b88a0b51bcc0cb84c34",
         "datePublished": "2027-01-01T00:00:00+02:00"
       }
     ],
-    "id": "775123ee02c04aa9a03b40ab9681ffb8"
+    "id": "1666a70cdb9547cf908437060eff2d57"
   }
 }
 

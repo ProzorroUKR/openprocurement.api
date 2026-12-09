@@ -1,11 +1,11 @@
-POST /api/2.5/plans/a0225855841941eaa687578935f6dcd2/ownership HTTP/1.0
+POST /api/2.5/plans/aa78f7fe4416427fa854f8b0b7517e90/ownership HTTP/1.0
 Authorization: Bearer broker2
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
 
 {
   "data": {
-    "id": "086e9c6e041047a5afb663248522cae0",
+    "id": "ca0cb3c3afee418fade9d1605704bf53",
     "transfer": "9192aab96d4b4959affa7d7644f539a6"
   }
 }

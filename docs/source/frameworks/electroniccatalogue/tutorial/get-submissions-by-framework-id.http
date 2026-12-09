@@ -1,4 +1,4 @@
-GET /api/2.5/frameworks/ddff31e7a2224dd384c0edf28d1edb87/submissions HTTP/1.0
+GET /api/2.5/frameworks/0dbf88163c7847a7a89b8eadd7928cd8/submissions HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -33,14 +33,14 @@ Content-Type: application/json
           "scale": "micro"
         }
       ],
-      "frameworkID": "ddff31e7a2224dd384c0edf28d1edb87",
+      "frameworkID": "0dbf88163c7847a7a89b8eadd7928cd8",
       "status": "complete",
       "dateCreated": "2027-01-17T00:00:00+02:00",
       "dateModified": "2027-01-17T00:00:00+02:00",
       "date": "2027-01-17T00:00:00+02:00",
       "qualificationID": "6fce332a98dc49939a6a6f0dc2fa33c6",
       "datePublished": "2027-01-17T00:00:00+02:00",
-      "id": "be7d5cc0ab9e489b9aeddfcf6cf93a26"
+      "id": "4fdcf356bf724c1787e5de89d4fae9a8"
     },
     {
       "tenderers": [
@@ -67,20 +67,20 @@ Content-Type: application/json
           "scale": "micro"
         }
       ],
-      "frameworkID": "ddff31e7a2224dd384c0edf28d1edb87",
+      "frameworkID": "0dbf88163c7847a7a89b8eadd7928cd8",
       "status": "complete",
       "dateCreated": "2027-01-17T00:00:00+02:00",
       "dateModified": "2027-01-17T00:00:00+02:00",
       "date": "2027-01-17T00:00:00+02:00",
       "qualificationID": "2efd8f11d2914763ab331e36e358d306",
       "datePublished": "2027-01-17T00:00:00+02:00",
-      "id": "6f5711401326499fa409ff486b323b6d"
+      "id": "ea2a63ea6c7d4358a3e552b3421b2e07"
     }
   ],
   "next_page": {
-    "offset": "1800136800.0.2.f018d3dbb4ddcd91bbe282aa00d78d4c",
-    "path": "/api/2.5/submissions?offset=1800136800.0.2.f018d3dbb4ddcd91bbe282aa00d78d4c",
-    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/submissions?offset=1800136800.0.2.f018d3dbb4ddcd91bbe282aa00d78d4c"
+    "offset": "1800136800.0.2.b56e0cd06579c7ac9ce17f5bdf892805",
+    "path": "/api/2.5/submissions?offset=1800136800.0.2.b56e0cd06579c7ac9ce17f5bdf892805",
+    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/submissions?offset=1800136800.0.2.b56e0cd06579c7ac9ce17f5bdf892805"
   }
 }
 

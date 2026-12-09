@@ -1,11 +1,11 @@
-POST /api/2.5/tenders/97647846add149749fe5a46795539de2/review_requests?acc_token=2f59a090d84c471c91ab4005dcdb2995 HTTP/1.0
+POST /api/2.5/tenders/13c7561e02eb49a38d1661f9ed9e405c/review_requests?acc_token=2f59a090d84c471c91ab4005dcdb2995 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
 
 {
   "data": {
-    "lotID": "4b6a892178ae43f49d397b98ae430dd6"
+    "lotID": "aebd2ff8a7514ae59f088d3e02a8f3c7"
   }
 }
 

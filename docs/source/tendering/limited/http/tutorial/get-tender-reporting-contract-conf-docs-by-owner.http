@@ -1,4 +1,4 @@
-GET /api/2.5/contracts/8d8f78b46db54f369a24f0c6e7110da8/documents/1a3824490bde446aa7a80f9e2f7c3854?acc_token=e009ef418c6d41b5b724c1c76b7f352b HTTP/1.0
+GET /api/2.5/contracts/8d8f78b46db54f369a24f0c6e7110da8/documents/2c30d09d91fa4a4dbde72f4457b8d1f1?acc_token=e009ef418c6d41b5b724c1c76b7f352b HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -15,8 +15,8 @@ Content-Type: application/json
     "format": "application/msword",
     "documentOf": "contract",
     "hash": "md5:00000000000000000000000000000000",
-    "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/8d8f78b46db54f369a24f0c6e7110da8/documents/1a3824490bde446aa7a80f9e2f7c3854?download=6867c78ea3ec4ca68a9bf8c374110b6a",
-    "id": "1a3824490bde446aa7a80f9e2f7c3854",
+    "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/8d8f78b46db54f369a24f0c6e7110da8/documents/2c30d09d91fa4a4dbde72f4457b8d1f1?download=6867c78ea3ec4ca68a9bf8c374110b6a",
+    "id": "2c30d09d91fa4a4dbde72f4457b8d1f1",
     "datePublished": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00"
   }

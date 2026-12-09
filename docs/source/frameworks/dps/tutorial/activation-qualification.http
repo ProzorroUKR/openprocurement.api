@@ -21,15 +21,15 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "9f170f4f1c844bf194855cf706cec6f5",
+        "id": "557131a4db7847e28c857709a51af4a9",
         "datePublished": "2027-01-17T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/8395d296066f4991a7f59f6f38e8134d?Signature=ZirsijPraaCgfVEEV8p6Pztlb1uMjmnYg%2FJxOlcBnLiIlvgCEhX8ZEQwQ2lcu6nKKS7XBc8vD%2FYLDXeQBS7TAw%3D%3D&KeyID=a8968c46",
         "dateModified": "2027-01-17T00:00:00+02:00"
       }
     ],
-    "submissionID": "bdb402017c264beb80cd9ddca7f6d8d3",
-    "frameworkID": "9530d2645fe54108ad6417065dc71e79",
+    "submissionID": "bfe76211999b4a5190d62a51ffabd45f",
+    "frameworkID": "4795bc2df3f64dc08eab91a1419affb7",
     "status": "active",
     "date": "2027-01-17T00:00:00+02:00",
     "dateModified": "2027-01-17T00:00:00+02:00",

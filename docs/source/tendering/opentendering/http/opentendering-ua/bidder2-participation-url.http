@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/edab11132947424f86cec5cf1f33082a/bids/6f0d6ed040424d61be2be37e19c0fe67?acc_token=facc00c347224d2aa7607f867506f1c5 HTTP/1.0
+GET /api/2.5/tenders/fbfe31b86cf34dc09cfe69ef21f482bb/bids/5254848a9d5c4cb693d5d7a67d756206?acc_token=facc00c347224d2aa7607f867506f1c5 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -10,7 +10,7 @@ Content-Type: application/json
   "data": {
     "items": [
       {
-        "id": "0e928e1e9a224758a5071a6e221ecd7f",
+        "id": "a25a20edfe204b67818d0676c760d020",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -40,7 +40,7 @@ Content-Type: application/json
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
-        "participationUrl": "http://auction-sandbox.prozorro.gov.ua/tenders/edab11132947424f86cec5cf1f33082a_063b6eeb2fa2412e8ec9eeec32b8c659?key_for_bid=6f0d6ed040424d61be2be37e19c0fe67"
+        "participationUrl": "http://auction-sandbox.prozorro.gov.ua/tenders/fbfe31b86cf34dc09cfe69ef21f482bb_063b6eeb2fa2412e8ec9eeec32b8c659?key_for_bid=5254848a9d5c4cb693d5d7a67d756206"
       }
     ],
     "tenderers": [
@@ -79,11 +79,11 @@ Content-Type: application/json
     "requirementResponses": [
       {
         "requirement": {
-          "id": "54fdf76e48e040c2858c02266985c9d5",
+          "id": "e06078e5a9714ad09d55abe437a42f44",
           "title": "Строк дії тендерної пропозиції із дати кінцевого строку подання тендерних пропозицій"
         },
         "value": 90,
-        "id": "e55b96ede0ee4dc1bdf7df5a1f5797e1",
+        "id": "6e6f185f4ccb454582e18e81729da596",
         "unit": {
           "name": "день",
           "name_en": "day",
@@ -96,13 +96,13 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "053f494dd3744871a6120ef0d41cf725",
+          "id": "a64840bd673f4a70aee0a98361f79c7c",
           "title": "Мова тендерної пропозиції"
         },
         "values": [
           "ukr"
         ],
-        "id": "9303972b0f5340e7bc1f96fd79bc5ea2",
+        "id": "1ed12b975b404e759dcc601580cc2745",
         "classification": {
           "scheme": "LAW4888",
           "id": "CRITERION.OTHER.BID.LANGUAGE"
@@ -111,11 +111,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "718d6459c0f7446c944a43d7ea710485",
+          "id": "89db10e939904956bc3b16c7151bc1a0",
           "title": "Відомості про суб’єкта господарювання не внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов’язані з корупцією правопорушення"
         },
         "value": true,
-        "id": "a95872804bde4051825d6d6f2d9e5f67",
+        "id": "b1f5173402bb470a92827e5d2d2fd87d",
         "classification": {
           "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.CORRUPTION"
@@ -123,11 +123,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "7ea34dadb1b94d5bb6bc204eb6438ac9",
+          "id": "4bc403c544b14b4dadc10313f109e595",
           "title": "Керівника суб’єкта господарювання або суб’єкта господарювання не було притягнуто до відповідальності згідно із законом за вчинення корупційного правопорушення або правопорушення, пов’язаного з корупцією"
         },
         "value": true,
-        "id": "6534ab66c5e5422688053c47185f3665",
+        "id": "86fac06384f64e6390e1a7750d7aaa95",
         "classification": {
           "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.CORRUPTION"
@@ -135,11 +135,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "e8b2b766a24b46049f8ab3c0ca581c32",
+          "id": "7fda98efb383415d875b003bc5e0a08b",
           "title": "Суб’єкт господарювання (учасник / кандидат) протягом останніх трьох років не притягувався до відповідальності за порушення, у вигляді вчинення антиконкурентних узгоджених дій, що стосуються спотворення результатів тендерів, торгів, аукціонів, конкурсів, відомості щодо якого містяться в Державному реєстрі суб’єктів господарювання, притягнутих до відповідальності за вчинення порушення"
         },
         "value": true,
-        "id": "76a7ef5f22f3488e9237d1759193d922",
+        "id": "786eacd4e30e4ab4b9c6e05c3ff34b71",
         "classification": {
           "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.FRAUD"
@@ -147,11 +147,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "24355c8157874e4da3f30fbbb6fe34dc",
+          "id": "1b66a5235e7f4c04b5fba8ae23a86303",
           "title": "Суб’єкта господарювання не було засуджено за кримінальне правопорушення, вчинене з корисливих мотивів, судимість з якого не знято або не погашено у встановленому законом порядку"
         },
         "value": true,
-        "id": "344bed5cb3534266a46372ae1cf3f7b6",
+        "id": "64580527be8747e89d13d73e18104728",
         "classification": {
           "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.PARTICIPATION_IN_CRIMINAL_ORGANISATION"
@@ -159,11 +159,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "392da253265e4d8282e5e28760cc4283",
+          "id": "e3f3eb2b96a446c9b8bf0f430a558b74",
           "title": "Керівника суб’єкта господарювання не було засуджено за кримінальне правопорушення, вчинене з корисливих мотивів, судимість з якого не знято або не погашено у встановленому законом порядку"
         },
         "value": true,
-        "id": "6fc39f6aa48b4e0d9213199b981eb4d6",
+        "id": "9c0b75f45cfd4555925795d487d6d6be",
         "classification": {
           "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.PARTICIPATION_IN_CRIMINAL_ORGANISATION"
@@ -171,11 +171,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "9e33ff42f0c24e41aa34e495b23f4501",
+          "id": "b5cefbb79bbd45e49691e03362a09ce9",
           "title": "Суб’єкта господарювання у встановленому законом порядку не визнано банкрутом та стосовно нього не відкрито ліквідаційну процедуру"
         },
         "value": true,
-        "id": "5f2a6937ca8b4ff19a78e21e7e20b864",
+        "id": "930c0a1a8fd448adab35cd894f8c0e91",
         "classification": {
           "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.BUSINESS.BANKRUPTCY"
@@ -183,11 +183,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "9db1ccca94bb49d083d831cc94394d3a",
+          "id": "e81ca16e6cde4ba6a9407c7534faffa6",
           "title": "В Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань присутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\""
         },
         "value": true,
-        "id": "92b56af7bd914761b3320e5e49f20d14",
+        "id": "473019cd37e744fcb2742fe33bca0b16",
         "classification": {
           "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.NATIONAL.OTHER"
@@ -195,11 +195,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "254ec784912f4219b99ecd2f44efcd4f",
+          "id": "a8669690ddab465e97ffd6b4f1790979",
           "title": "Суб’єкт господарювання або кінцевий бенефіціарний власник, член або учасник (акціонер) суб’єкта господарювання не є особою, до якої застосовано санкцію у виді заборони на здійснення у неї закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\", крім випадку, якщо активи такої особи у встановленому законодавством порядку передані в управління Національному агентству України з питань виявлення, розшуку та управління активами, одержаними від корупційних та інших злочинів"
         },
         "value": true,
-        "id": "16c439cd034c43bf9009f5ace3d788c5",
+        "id": "ac04c8a290e3425cb62aa2ed4739be4d",
         "classification": {
           "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
@@ -207,11 +207,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "406a7d116d86446fb8dd18d581c63e2e",
+          "id": "59e002be9190434ba0c26d6906585a7c",
           "title": "Керівника суб’єкта господарювання не було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов’язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми, фінансування тероризму, вчинення терористичного акту"
         },
         "value": true,
-        "id": "453dfc608c4047b58dce30115cf9dea9",
+        "id": "402c97e0abb240b682fcfb240fdaad2b",
         "classification": {
           "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.CHILD_LABOUR-HUMAN_TRAFFICKING"
@@ -219,11 +219,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "aba695d7195048418ba68ada2c4ebf06",
+          "id": "d6478262b17443c88d5e82d3c5ba3a8d",
           "title": "Суб’єкт господарювання не має заборгованості зі сплати податків і зборів (обов'язкових платежів)"
         },
         "value": true,
-        "id": "3fa030edbcb9471fa5abd3bd241a8e38",
+        "id": "667d8eff6bbb4854a591f6f3e020ac76",
         "classification": {
           "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONTRIBUTIONS.PAYMENT_OF_TAXES"
@@ -231,11 +231,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "d92babdc22c742a3a957f44e86461b0b",
+          "id": "910689f4624d476f87b37662b055eb38",
           "title": "Cуб’єкт господарювання не отримував від замовника під час проведення попередніх ринкових консультацій інформацію, що може надати йому конкурентну перевагу перед іншими учасниками, кандидатами, або попереднє залучення суб’єкта господарювання до підготовки процедури закупівлі призвело до порушення принципу недискримінації та рівного ставлення до суб’єктів господарювання"
         },
         "value": true,
-        "id": "09b3b62e92c24beab56cdddcd3a598f7",
+        "id": "5ee935ff52e64d7891c72f7f4d1c6476",
         "classification": {
           "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.PROCEDURE_PREPARATION"
@@ -243,11 +243,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "40ba33ef473e4f99bfd18e42c72239f6",
+          "id": "6bb0ec310bf74fa0b093116eaf9bb0fb",
           "title": "Відсутній конфлікт інтересів у розумінні частини п’ятої статті 14 цього Закону який неможливо врегулювати"
         },
         "value": true,
-        "id": "ee71fb1341a34e83beeae712c3570322",
+        "id": "145464346eae46709832388c71c417d7",
         "classification": {
           "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.PROCEDURE_PARTICIPATION"
@@ -255,11 +255,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "921ee02155b54c16b17ce2ae21fd47fd",
+          "id": "6a4c432660364d74b29a208acf0becb9",
           "title": "Суб’єкт господарювання не мав з цим самим замовником публічного договору, який було достроково розірвано через невиконання суб’єктом господарювання своїх зобов’язань із застосуванням санкції у виді неустойки та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору"
         },
         "value": true,
-        "id": "938635b73c2844189a04697a621797c1",
+        "id": "6348da37eff1456e8e62eba7fe4c2c16",
         "classification": {
           "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
@@ -267,11 +267,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "e61ca202f75f4b0bbb5b2f606e4ed241",
+          "id": "c57e45dd018546758bbea5633b0005c5",
           "title": "Учасник, кандидат разом із залученими спроможностями інших суб’єктів господарювання (за наявності), відповідає кваліфікаційним критеріям відповідно до частини третьої статті 20 Закону України від 27.05.2026 № 4888-IX \"Про публічні закупівлі\""
         },
         "value": true,
-        "id": "346ba1334e4447319f569764c3f4d07c",
+        "id": "27a1be8a79704e2bafc936f86b94b8cf",
         "classification": {
           "scheme": "LAW4888",
           "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.MANAGEMENT.SUBCONTRACTING_PROPORTION"
@@ -279,18 +279,18 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "7b85f2ccec3944729aeb656678062ad9",
+          "id": "5e00429983544378a5a13035fced076e",
           "title": "Текст заповнений користувачем"
         },
         "value": true,
-        "id": "656fa8ca57ca47578094653d27803144",
+        "id": "23d0d3d187804984ae23452098b73527",
         "classification": {
           "scheme": "LAW4888",
           "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.EQUIPMENT"
         }
       }
     ],
-    "id": "6f0d6ed040424d61be2be37e19c0fe67",
+    "id": "5254848a9d5c4cb693d5d7a67d756206",
     "date": "2027-01-01T00:02:01+02:00",
     "documents": [
       {
@@ -299,7 +299,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "84eb0a7b97474940b0d37d723d0f512a",
+        "id": "dba41746d51e4ff8a614d5f883640614",
         "datePublished": "2027-01-01T00:02:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/6975a76e25d34adc8041084ffb2382ba?Signature=rHROQ9PHD1YPih07RCTj2AKssfvfSVjlL9sUx%2BfUoFz98IwnnUqes%2Fmy8n%2FQUsOcOp7jSEzpeV37kPhNakwIDQ%3D%3D&KeyID=a8968c46",

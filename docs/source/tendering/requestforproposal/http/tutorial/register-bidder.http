@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/8dc20a5f5fcf4f6baaed6c36f53e9eac/bids HTTP/1.0
+POST /api/2.5/tenders/3e4d6d736185456a94dad32943635178/bids HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -43,7 +43,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "value": {
           "amount": 500
         },
-        "relatedLot": "c8c942c988fd4533879fbcfab446faad"
+        "relatedLot": "59ea8ef8a0ea4f3a9cd5243ccf6ad0db"
       }
     ],
     "items": [
@@ -60,7 +60,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
             "amount": 100.0
           }
         },
-        "relatedLot": "c8c942c988fd4533879fbcfab446faad"
+        "relatedLot": "59ea8ef8a0ea4f3a9cd5243ccf6ad0db"
       }
     ]
   }
@@ -69,7 +69,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/8dc20a5f5fcf4f6baaed6c36f53e9eac/bids/64497819cec7409cb699e8e0fb254415
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/3e4d6d736185456a94dad32943635178/bids/f071e9ee65b14c848aaaec68cba36417
 
 {
   "data": {
@@ -87,7 +87,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/8dc20a5f5fcf4f6b
           }
         },
         "quantity": 5.0,
-        "relatedLot": "c8c942c988fd4533879fbcfab446faad"
+        "relatedLot": "59ea8ef8a0ea4f3a9cd5243ccf6ad0db"
       }
     ],
     "lotValues": [
@@ -98,7 +98,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/8dc20a5f5fcf4f6b
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
-        "relatedLot": "c8c942c988fd4533879fbcfab446faad",
+        "relatedLot": "59ea8ef8a0ea4f3a9cd5243ccf6ad0db",
         "date": "2027-01-07T00:14:06+02:00"
       }
     ],
@@ -135,7 +135,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/8dc20a5f5fcf4f6b
       }
     ],
     "status": "draft",
-    "id": "64497819cec7409cb699e8e0fb254415",
+    "id": "f071e9ee65b14c848aaaec68cba36417",
     "date": "2027-01-07T00:14:06+02:00"
   },
   "access": {

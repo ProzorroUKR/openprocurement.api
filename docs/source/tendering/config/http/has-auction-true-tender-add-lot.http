@@ -21,14 +21,14 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d9400290749cb89e5d1cb8/lots/3194f121981f430d8b33954c50021373
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d9400290749cb89e5d1cb8/lots/0c6dd0bb9f5745938d99d5b0db932073
 
 {
   "data": {
     "title": "Лот №1",
     "description": "Опис Лот №1",
     "status": "active",
-    "id": "3194f121981f430d8b33954c50021373",
+    "id": "0c6dd0bb9f5745938d99d5b0db932073",
     "value": {
       "amount": 500.0,
       "currency": "UAH",

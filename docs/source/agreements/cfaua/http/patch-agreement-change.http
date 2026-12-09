@@ -1,4 +1,4 @@
-PATCH /api/2.5/agreements/8887db77f71c4a0496b39ac2c4eea78c/changes/14849a8b72d1405fb131a61875e43c3a?acc_token=9870067ea6e64d14adf4016d24d15f0c HTTP/1.0
+PATCH /api/2.5/agreements/8887db77f71c4a0496b39ac2c4eea78c/changes/0a820ffc0d7848d1be29eecb3770c6aa?acc_token=9870067ea6e64d14adf4016d24d15f0c HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -15,7 +15,7 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "14849a8b72d1405fb131a61875e43c3a",
+    "id": "0a820ffc0d7848d1be29eecb3770c6aa",
     "status": "pending",
     "date": "2027-01-01T00:00:00+02:00",
     "rationale": "Друга і третя поставка має бути розфасована",

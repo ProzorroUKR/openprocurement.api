@@ -1,4 +1,4 @@
-PUT /api/2.5/frameworks/9530d2645fe54108ad6417065dc71e79/documents/0278bef091c140bf852f6c40719921e1?acc_token=2a5f07868aed43bfb10588a5ac40185a HTTP/1.0
+PUT /api/2.5/frameworks/4795bc2df3f64dc08eab91a1419affb7/documents/4ba82d3eba4b46b48ca1cdeea976344a?acc_token=2a5f07868aed43bfb10588a5ac40185a HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -21,7 +21,7 @@ Content-Type: application/json
     "title": "framework_additional_docs.doc",
     "format": "application/msword",
     "language": "uk",
-    "id": "0278bef091c140bf852f6c40719921e1",
+    "id": "4ba82d3eba4b46b48ca1cdeea976344a",
     "datePublished": "2027-01-01T00:00:00+02:00",
     "hash": "md5:00000000000000000000000000000000",
     "url": "http://public-docs-sandbox.prozorro.gov.ua/get/d369fa8572584fffba4fe7fb70daffe2?Signature=%2B8G4s2LtJtEl9ij7xF17ayvO5H1BxrBWc7bAMhNt6pn9JkPAOCocA1BAkf3wIPgRzu8bKDe4qvayMpJcnL%2FlAQ%3D%3D&KeyID=a8968c46",

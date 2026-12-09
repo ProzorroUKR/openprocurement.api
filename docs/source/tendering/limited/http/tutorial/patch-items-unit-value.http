@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/59a4275771034adc96aecf54bbf5f67c?acc_token=0dbb85b39f3042b2994a32b25ee60c71 HTTP/1.0
+PATCH /api/2.5/tenders/fbfc75aa39244a2c8cb6e7ec9818fc8e?acc_token=0dbb85b39f3042b2994a32b25ee60c71 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -7,7 +7,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
   "data": {
     "items": [
       {
-        "id": "a9da8ab5e7784683a43c8ffae6a59229",
+        "id": "5ac65380b128493e93541e8c7980255f",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -227,7 +227,7 @@ Content-Type: application/json
     ],
     "items": [
       {
-        "id": "a9da8ab5e7784683a43c8ffae6a59229",
+        "id": "5ac65380b128493e93541e8c7980255f",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -307,7 +307,7 @@ Content-Type: application/json
       "description": "Здійснюється закупівля парових турбін, газопоршневих установок",
       "uri": "https://zakon.rada.gov.ua/laws/show/1178-2022-%D0%BF/ed20260901#n426"
     },
-    "id": "59a4275771034adc96aecf54bbf5f67c"
+    "id": "fbfc75aa39244a2c8cb6e7ec9818fc8e"
   },
   "config": {
     "hasAuction": false,

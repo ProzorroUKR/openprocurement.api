@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/d284c7cc7c9f462e875b773bd7061bbf/awards/27e7db41dfe740b4bed1811ce9316df0/complaints?acc_token=d7e7090b347b47dcb3fe96a8ffd23c79 HTTP/1.0
+POST /api/2.5/tenders/edf727f6342f4783b000429a0d907d2a/awards/2b1388cd30294b51845bb4e0fc36305b/complaints?acc_token=d7e7090b347b47dcb3fe96a8ffd23c79 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -35,7 +35,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "award",
-        "relatedItem": "989400b6e37b44288ae6b36f150d95bc",
+        "relatedItem": "949fc27b31214287b05b9c03ec314eee",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",
@@ -61,7 +61,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/d284c7cc7c9f462e875b773bd7061bbf/awards/27e7db41dfe740b4bed1811ce9316df0/complaints/8a160d06c9f34d58a82974179af02233
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783b000429a0d907d2a/awards/2b1388cd30294b51845bb4e0fc36305b/complaints/aa0280db5ad3442a8860d0986efd392a
 
 {
   "data": {
@@ -92,11 +92,11 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/d284c7cc7c9f462e
     "type": "complaint",
     "objections": [
       {
-        "id": "b2ba2afc537c433c88a07e6785f998f2",
+        "id": "e362f7ff680a4d5bacabf69d692a3ec6",
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "award",
-        "relatedItem": "989400b6e37b44288ae6b36f150d95bc",
+        "relatedItem": "949fc27b31214287b05b9c03ec314eee",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",
@@ -104,25 +104,25 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/d284c7cc7c9f462e
         },
         "requestedRemedies": [
           {
-            "id": "61ef92ed6de54a5699484d16682ef061",
+            "id": "7522d9ef049d443084bfdb574a84aed1",
             "type": "setAsideAward",
             "description": "test"
           }
         ],
         "arguments": [
           {
-            "id": "52e8ac08b7f7417db1e6d395cd608ea7",
+            "id": "55933e7a7f674b5bb02b3eed07f6233d",
             "description": "test argument"
           }
         ],
         "sequenceNumber": 1
       }
     ],
-    "id": "8a160d06c9f34d58a82974179af02233",
+    "id": "aa0280db5ad3442a8860d0986efd392a",
     "date": "2027-01-01T00:00:01+02:00",
-    "bid_id": "447a861dd88f4554a8b89257db64542e",
+    "bid_id": "42c547954af24f6489d37fb74c980873",
     "complaintID": "UA-2027-01-01-000001-a.a2",
-    "relatedLot": "8a51791b85224c01ad4b295719149b7a",
+    "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
     "value": {
       "amount": 3000,
       "currency": "UAH"

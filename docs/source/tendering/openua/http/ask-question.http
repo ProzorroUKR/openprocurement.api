@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/81a4035ab3d944e39a8044366f96e622/questions HTTP/1.0
+POST /api/2.5/tenders/9de74bec10a74b75b6f78f2e0e736a44/questions HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -34,7 +34,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/81a4035ab3d944e39a8044366f96e622/questions/661469c041fb41d9989c810ff383989a
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/9de74bec10a74b75b6f78f2e0e736a44/questions/f7287aab4a7348cca3a23b242d3705be
 
 {
   "data": {
@@ -44,7 +44,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/81a4035ab3d944e3
     "title": "Калорійність",
     "description": "Просимо додати таблицю потрібної калорійності харчування",
     "questionOf": "tender",
-    "id": "661469c041fb41d9989c810ff383989a",
+    "id": "f7287aab4a7348cca3a23b242d3705be",
     "date": "2027-01-01T00:00:00+02:00"
   }
 }

@@ -51,7 +51,7 @@ Content-Type: application/json
     ],
     "items": [
       {
-        "id": "2a71a02411a8486e82fbcebd22753eb4",
+        "id": "dd7edbc4d8e3462ab98530548cdd888e",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -83,7 +83,7 @@ Content-Type: application/json
         }
       },
       {
-        "id": "4b0f472add0f4cc8af5e25d25d189b80",
+        "id": "96d16e5b58294cd78cba4e2aca0f1a20",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -246,7 +246,7 @@ Content-Type: application/json
         "title": "Лот №1",
         "description": "Опис Лот №1",
         "status": "active",
-        "id": "3194f121981f430d8b33954c50021373",
+        "id": "0c6dd0bb9f5745938d99d5b0db932073",
         "value": {
           "amount": 500.0,
           "currency": "UAH",

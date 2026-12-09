@@ -8,8 +8,8 @@ Content-Type: application/json
 
 {
   "data": {
-    "frameworkID": "bc82b4008b7341fd87440bf1008f26b8",
-    "submissionID": "97d73136658f4755b2bddbea86cc0c29",
+    "frameworkID": "7cf8a5a77f434d97b56f0ae64fa88437",
+    "submissionID": "c276522ec4e44020868e5d474b7a0d7a",
     "qualificationType": "assetRecoveryManagementAgency",
     "status": "pending",
     "date": "2027-01-17T00:00:00+02:00",

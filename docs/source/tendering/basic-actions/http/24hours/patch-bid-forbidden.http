@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/de3288ec48bb44368328c2b72ad63196/bids/1a4ba68656f74f78abceae88d04c2407?acc_token=cc9c71a6465e4107bcd969a10eb66613 HTTP/1.0
+PATCH /api/2.5/tenders/3349cfcf103441a28cfba33011cd101c/bids/c07829cbfece4adea064e882dbce1774?acc_token=cc9c71a6465e4107bcd969a10eb66613 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua

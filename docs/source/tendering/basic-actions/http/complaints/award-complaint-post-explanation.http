@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/d284c7cc7c9f462e875b773bd7061bbf/awards/27e7db41dfe740b4bed1811ce9316df0/complaints/89354f45cfba4806aeadc025d42fa521/posts?acc_token=deea966239094a429ba35703e4e3ead0 HTTP/1.0
+POST /api/2.5/tenders/edf727f6342f4783b000429a0d907d2a/awards/2b1388cd30294b51845bb4e0fc36305b/complaints/b8899629f5ce4124b5adb9e622d8a251/posts?acc_token=deea966239094a429ba35703e4e3ead0 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -7,21 +7,21 @@ Host: lb-api-sandbox.prozorro.gov.ua
   "data": {
     "title": "Пояснення до скарги",
     "description": "Була така необхідність",
-    "relatedObjection": "8998cbd816c842feb84a37b776afc54b"
+    "relatedObjection": "1b1671357c5a45de8e8fb2246e8d748c"
   }
 }
 
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/d284c7cc7c9f462e875b773bd7061bbf/awards/27e7db41dfe740b4bed1811ce9316df0/complaints/89354f45cfba4806aeadc025d42fa521/posts/264e708433dd467f990d4e507cc9e44c
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783b000429a0d907d2a/awards/2b1388cd30294b51845bb4e0fc36305b/complaints/b8899629f5ce4124b5adb9e622d8a251/posts/68d39c9141ed41f6a919072e82ea36a2
 
 {
   "data": {
     "title": "Пояснення до скарги",
     "description": "Була така необхідність",
-    "relatedObjection": "8998cbd816c842feb84a37b776afc54b",
-    "id": "264e708433dd467f990d4e507cc9e44c",
+    "relatedObjection": "1b1671357c5a45de8e8fb2246e8d748c",
+    "id": "68d39c9141ed41f6a919072e82ea36a2",
     "datePublished": "2027-01-01T00:00:03+02:00",
     "author": "tender_owner"
   }

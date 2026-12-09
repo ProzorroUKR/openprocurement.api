@@ -252,7 +252,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/0abf9f1726ec49f6acfb084ffbbd843a
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/be422885de564156ae89bf24d9f67a26
 
 {
   "data": {
@@ -351,7 +351,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/0abf9f1726ec49f6
     ],
     "items": [
       {
-        "id": "528c9225d0604dfc8a048977b4ac0aa1",
+        "id": "9123e5dd92144f77bce6aa92432e3f73",
         "description": "Насіння гірчиці",
         "unit": {
           "name": "кг",
@@ -383,7 +383,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/0abf9f1726ec49f6
         "relatedBuyer": "3e32f23699ea4ac0b8e105e7babd2c86"
       },
       {
-        "id": "dc0a8b63220d4b378cec84c851779303",
+        "id": "efd4116a436c4722bd05d4e09958daeb",
         "description": "Насіння соняшнику",
         "unit": {
           "name": "кг",
@@ -415,7 +415,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/0abf9f1726ec49f6
         "relatedBuyer": "3e32f23699ea4ac0b8e105e7babd2c86"
       },
       {
-        "id": "1af50e3fa9464d8284581900a9b0cb02",
+        "id": "33c5c209e8e44f769d3d22dcdb889258",
         "description": "Насіння бавовнику",
         "unit": {
           "name": "кг",
@@ -572,7 +572,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/0abf9f1726ec49f6
     },
     "dateCreated": "2027-01-01T00:00:15+02:00",
     "dateModified": "2027-01-01T00:00:15+02:00",
-    "id": "0abf9f1726ec49f6acfb084ffbbd843a"
+    "id": "be422885de564156ae89bf24d9f67a26"
   },
   "config": {
     "hasAuction": true,

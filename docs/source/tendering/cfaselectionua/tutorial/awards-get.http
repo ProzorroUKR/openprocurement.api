@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/4e7591689c2f4791924d9c8ae340523a/awards HTTP/1.0
+GET /api/2.5/tenders/e90fca2f787940af9d1c4c1d3f4343c2/awards HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -9,7 +9,7 @@ Content-Type: application/json
 {
   "data": [
     {
-      "id": "cec1ab7679d748d7897bbf4493f884f9",
+      "id": "06c23b4121014f32aa0934208a4617b2",
       "status": "pending",
       "date": "2027-01-01T00:01:00+02:00",
       "value": {
@@ -44,7 +44,7 @@ Content-Type: application/json
           "scale": "micro"
         }
       ],
-      "bid_id": "0780c303ae4d4eeb8364cb302e57b931",
+      "bid_id": "3a490ad14e004db6b4616958a6075fe3",
       "lotID": "66bd7aa82b7d403cb3626390997acbaf",
       "period": {
         "startDate": "2027-01-01T00:01:00+02:00",

@@ -56,7 +56,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/bc82b4008b7341fd87440bf1008f26b8
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/7cf8a5a77f434d97b56f0ae64fa88437
 
 {
   "data": {
@@ -105,7 +105,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/bc82b4008b734
     "date": "2027-01-01T00:00:00+02:00",
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
-    "id": "bc82b4008b7341fd87440bf1008f26b8"
+    "id": "7cf8a5a77f434d97b56f0ae64fa88437"
   },
   "access": {
     "token": "cee9eb6518094660a3f497fa88a6bb33",

@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/fadfd357d95f414cbb83c333f5446183/complaints HTTP/1.0
+POST /api/2.5/tenders/afc997dddd7a433697e858b268cf188d/complaints HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -35,7 +35,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "tender",
-        "relatedItem": "fadfd357d95f414cbb83c333f5446183",
+        "relatedItem": "afc997dddd7a433697e858b268cf188d",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",

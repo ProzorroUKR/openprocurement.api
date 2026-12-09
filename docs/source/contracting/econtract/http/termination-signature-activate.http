@@ -16,7 +16,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/termination_details/documents/e47fe86ce1174ac19ea6d431499c9e05
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/termination_details/documents/aadd8816fe9444e5bb1499ae4c8b8ee1
 
 {
   "data": {
@@ -27,7 +27,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b715047
     "documentOf": "contract",
     "hash": "md5:00000000000000000000000000000000",
     "url": "http://public-docs-sandbox.prozorro.gov.ua/get/a80b4bc8414f47359b80c29da2eb98fd?Signature=ikQrOdxi2j3Ff8513SRCRAa5Z8Sycv%2FcEyoL2bhqxcw4wCA4tcsUwMuSO%2Fv3cIFZuldYiYAuCdN0wJwZcrjLAg%3D%3D&KeyID=a8968c46",
-    "id": "e47fe86ce1174ac19ea6d431499c9e05",
+    "id": "aadd8816fe9444e5bb1499ae4c8b8ee1",
     "datePublished": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
     "author": "buyer"

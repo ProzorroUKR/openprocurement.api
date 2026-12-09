@@ -1,4 +1,4 @@
-PUT /api/2.5/tenders/c3d8d95364384682aa7b64bf8b90b743/documents/fdaf654d550f4e6fbc7a9d2ac22162c4?acc_token=dfcc0af5edd24b37bd23f7ae15267808 HTTP/1.0
+PUT /api/2.5/tenders/313df00d45504a3b98ac7916b96545b6/documents/21016511638d491bbc301a6fb0e27c8c?acc_token=dfcc0af5edd24b37bd23f7ae15267808 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -22,7 +22,7 @@ Content-Type: application/json
     "title": "AwardCriteria.pdf",
     "format": "application/pdf",
     "language": "uk",
-    "id": "fdaf654d550f4e6fbc7a9d2ac22162c4",
+    "id": "21016511638d491bbc301a6fb0e27c8c",
     "datePublished": "2027-01-01T00:00:00+02:00",
     "hash": "md5:00000000000000000000000000000000",
     "url": "http://public-docs-sandbox.prozorro.gov.ua/get/6ac19343a5104b5f8fec8aa70c71cd5f?Signature=Bk6u%2F7sPPzxu1VrB2sxeM%2Byea5XKa2PZ%2BG2CagWQvv3FBwVVbHFkPIsZTA53OPJ1sAvMJFPd%2FRCJ4nABhB90CA%3D%3D&KeyID=a8968c46",

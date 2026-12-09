@@ -183,7 +183,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/1a7d51312dc14819b08cd100f828fec0
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/330fa259f07b4806a57c8f07c5c61fd0
 
 {
   "data": {
@@ -219,7 +219,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/1a7d51312dc14819
     ],
     "items": [
       {
-        "id": "c2f538bf23ba43bb95b5fc64fd15f4ff",
+        "id": "27ea84f36ee34993b129b03424047fee",
         "description": "футляри до державних нагород",
         "description_en": "Cases for state awards",
         "unit": {
@@ -253,7 +253,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/1a7d51312dc14819
         }
       },
       {
-        "id": "90fdc3c9845a49e199885b178e01cb2c",
+        "id": "fd803d362ffe435eabbcbe6f5eab8a4a",
         "description": "футляри до державних нагород",
         "description_en": "Cases for state awards",
         "unit": {
@@ -441,7 +441,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/1a7d51312dc14819
     },
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
-    "id": "1a7d51312dc14819b08cd100f828fec0"
+    "id": "330fa259f07b4806a57c8f07c5c61fd0"
   },
   "config": {
     "hasAuction": true,

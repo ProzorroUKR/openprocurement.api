@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/d284c7cc7c9f462e875b773bd7061bbf/awards/989400b6e37b44288ae6b36f150d95bc/milestones?acc_token=deea966239094a429ba35703e4e3ead0 HTTP/1.0
+POST /api/2.5/tenders/edf727f6342f4783b000429a0d907d2a/awards/949fc27b31214287b05b9c03ec314eee/milestones?acc_token=deea966239094a429ba35703e4e3ead0 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -13,13 +13,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/d284c7cc7c9f462e875b773bd7061bbf/awards/989400b6e37b44288ae6b36f150d95bc/milestones/bfe444173b7d460c90d8e7e87ac095bb
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783b000429a0d907d2a/awards/949fc27b31214287b05b9c03ec314eee/milestones/587df902b0354605bdaa851d4ea9824a
 
 {
   "data": {
     "code": "extensionPeriod",
     "description": "Обгрунтування продовження строків розгляду",
-    "id": "bfe444173b7d460c90d8e7e87ac095bb",
+    "id": "587df902b0354605bdaa851d4ea9824a",
     "date": "2027-01-01T00:00:00+02:00",
     "dueDate": "2027-01-29T00:00:00+02:00"
   }

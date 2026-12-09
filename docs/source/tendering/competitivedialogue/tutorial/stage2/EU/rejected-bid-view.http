@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/bbf02919d0af454985adcc172e1e1ddd/bids/501274692c4f4f49abf66ea0238e4cfb?acc_token=b26dbd42e5bc4b7b8cf9d32948e2c9ab HTTP/1.0
+GET /api/2.5/tenders/bbf02919d0af454985adcc172e1e1ddd/bids/5f0da9c2d75d4d06ac17becf8d2319b7?acc_token=b26dbd42e5bc4b7b8cf9d32948e2c9ab HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -11,7 +11,7 @@ Content-Type: application/json
     "lotValues": [
       {
         "status": "unsuccessful",
-        "relatedLot": "dfdd4fb51150455ebad390cc5e5f1ecc"
+        "relatedLot": "3c961f02bf1d4961afcaeeb6349f4207"
       }
     ],
     "tenderers": [
@@ -49,11 +49,11 @@ Content-Type: application/json
     "requirementResponses": [
       {
         "requirement": {
-          "id": "42ef120a69764225b8cd6a596f816b4f",
+          "id": "07af2ec4a8f14ab69a1269d73df45eb7",
           "title": "Строк дії тендерної пропозиції із дати кінцевого строку подання тендерних пропозицій"
         },
         "value": 90,
-        "id": "389045a8949b4bf9a02c89d0ab33b7ac",
+        "id": "e8ee23fb2e7c43dbb2ae105a04f3e8a4",
         "unit": {
           "name": "день",
           "code": "DAY"
@@ -65,13 +65,13 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "14b366823d9e4a2d9a6af017f739ccbe",
+          "id": "13f122c9aa3a4031b00a0867852b6293",
           "title": "Мова тендерної пропозиції"
         },
         "values": [
           "ukr"
         ],
-        "id": "8a8e195c77cb4c169127b3d896602f77",
+        "id": "710d47d0196f4fa39c0fd515d975a199",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.OTHER.BID.LANGUAGE"
@@ -80,11 +80,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "a460fc346ae64ba29a7bdcb74487ee4a",
+          "id": "58a0d824065243279768bb68e118eafc",
           "title": "Відомості про учасника процедури закупівлі не внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов'язані з корупцією правопорушення"
         },
         "value": true,
-        "id": "26edbcf4338047afb009c44f0021cdca",
+        "id": "75aaf8b18730441e9927919e9fcbf835",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.CORRUPTION"
@@ -92,11 +92,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "8f3afd38ef57488abf459524e9f9a9b8",
+          "id": "b3584124cafc47fe8ac80d9ee7a06de5",
           "title": "Службову (посадову) особу учасника процедури закупівлі, яку уповноважено учасником представляти його інтереси під час проведення процедури закупівлі, не було притягнуто згідно із законом до відповідальності за вчинення корупційного правопорушення або правопорушення, пов'язаного з корупцією"
         },
         "value": true,
-        "id": "158b1dfae18b40faa5b1a1e0ab0c22a6",
+        "id": "67a80f0f60d54fcba58fe1f085e61017",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.CORRUPTION"
@@ -104,11 +104,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "4813f222096d4ba5a8a84fcfc20bcec0",
+          "id": "aa9f2504d886455da45f3a1a98097ec8",
           "title": "Учасник процедури закупівлі протягом останніх трьох років не притягувався до відповідальності за порушення у вигляді вчинення антиконкурентних узгоджених дій, що стосуються спотворення результатів торгів, аукціонів, конкурсів, тендерів"
         },
         "value": true,
-        "id": "d013ea3b96bb4f7e851ddd59c16cc2fa",
+        "id": "0fb51362446f45ed81e1eca0b403745d",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.FRAUD"
@@ -116,11 +116,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "9d624da0fa454e8aa4fb0a210625a9a5",
+          "id": "a403c640564e491cbf8c37b5c4f644ce",
           "title": "Учасник процедури закупівлі не був засуджений за кримінальне правопорушення, вчинене з корисливих мотивів (зокрема, пов’язане з хабарництвом та відмиванням коштів), судимість з якої знято або погашено у встановленому законом порядку"
         },
         "value": true,
-        "id": "28c38020935e445eb061f0c9e410a950",
+        "id": "c69b6b058ff44ed2b4dce74c5bfc584b",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.PARTICIPATION_IN_CRIMINAL_ORGANISATION"
@@ -128,11 +128,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "f3f02e568d454527beee10d6f867497d",
+          "id": "454ab72512c346e888225574b824238a",
           "title": "Учасник процедури закупівлі не визнаний у встановленому законом порядку банкрутом та стосовно нього не відкрита ліквідаційна процедура"
         },
         "value": true,
-        "id": "7d80d53c6cd347a38fdf1c36e95b7c6f",
+        "id": "ed875362e8b0461886982dec6311939e",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.BUSINESS.BANKRUPTCY"
@@ -140,11 +140,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "b41639d81325418f945ea75e274de316",
+          "id": "4a28073ad78f4483809f708949932216",
           "title": "Учасник процедури закупівлі не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\""
         },
         "value": true,
-        "id": "08b392c0ed0c48cda39b417f4a0d3f19",
+        "id": "50a32b58fba54ac79817250e8d5c1976",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
@@ -152,11 +152,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "f55942a15b0a458ab91dbaa35f576cdc",
+          "id": "59b62850c2c44b13b915fd3efac8d943",
           "title": "Учасника процедури закупівлі не було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов'язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми"
         },
         "value": true,
-        "id": "c39b850e6f1f47e4b0aaff47fb498414",
+        "id": "b930aa2a2b204d2a811c43039ca5d432",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.CHILD_LABOUR-HUMAN_TRAFFICKING"
@@ -164,11 +164,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "d1451bfa6cb148d38040723779db798a",
+          "id": "8d7424959a654bedac20a5eb43c23841",
           "title": "Учасник процедури закупівлі не має заборгованості зі сплати податків і зборів (обов'язкових платежів)"
         },
         "value": true,
-        "id": "6198189db7204882b63fcdc785f98aae",
+        "id": "9e4aaa78f17141baa6efe1bc79d2a82a",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONTRIBUTIONS.PAYMENT_OF_TAXES"
@@ -176,11 +176,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "e424b14864cb472696b83551f4c46859",
+          "id": "49b2cfdc3c7a4a878188eb776774b01c",
           "title": "Учасник процедури закупівлі не мав з цим самим замовником договору про закупівлю, який було достроково розірвано через невиконання учасником своїх зобов’язань із застосуванням санкцій у вигляді штрафів та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору"
         },
         "value": true,
-        "id": "c1499700b9304865a23b0a996ef0f857",
+        "id": "8c960e2798934c04af49725dcdfdfbaf",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
@@ -188,11 +188,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "cf452a679b634cfb9130ef685e38f2ac",
+          "id": "a275263110ac4c1baa0ac40f4b1c45e1",
           "title": "У Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань присутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\""
         },
         "value": true,
-        "id": "816d10c570d3404faa1c59808ad4a825",
+        "id": "01e19575e4534701b1c0b3e073ade3a8",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.NATIONAL.OTHER"
@@ -200,11 +200,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "a3bcd40266604d2e92ffe04d7965f699",
+          "id": "77eb11904cd24b558c1524e4a3e549e4",
           "title": "Учасник закупівлі, разом із залученими спроможностями субпідрядника/співвиконавця (за наявності), відповідає кваліфікаційним критеріям відповідно до частини третьої статті 16 Закону України від 25.12.2015 № 922-VIII \"Про публічні закупівлі\""
         },
         "value": true,
-        "id": "aa1203d2990c4435bc75dbef2f12b77b",
+        "id": "52e9f0f53d2a49e39913fb93b26fed59",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.MANAGEMENT.SUBCONTRACTING_PROPORTION"
@@ -212,25 +212,25 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "a44c8b9f446f421f8e05e041d6834d69",
+          "id": "ea9ee9f4df734b6fa6a00f057b7eb5d7",
           "title": "Текст заповнений користувачем"
         },
         "value": true,
-        "id": "ac4ff65710814338bac5802da318a085",
+        "id": "0c1ff6b2cc8e44efb0e6d860fa56eded",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.EQUIPMENT"
         }
       }
     ],
-    "id": "501274692c4f4f49abf66ea0238e4cfb",
+    "id": "5f0da9c2d75d4d06ac17becf8d2319b7",
     "documents": [
       {
         "confidentiality": "public",
         "title": "Proposal_part1.pdf",
         "format": "application/pdf",
         "language": "uk",
-        "id": "d0038ad8685847aa860a82c88f0662e3",
+        "id": "d7f961f62da44dfd831c89f398cf6781",
         "datePublished": "2027-01-01T00:03:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/2bb75de80c514b19b1f38e1ca72079e5?Signature=OXTsXZs%2FXhK8vVGOM7ssY%2FQZhn0MTf6wgF7%2BoT2TxPVVVKF7%2BK3X%2FczC5XbV8BieQBAeSLEkFRbWfehIs3z8CA%3D%3D&KeyID=a8968c46",
@@ -243,10 +243,10 @@ Content-Type: application/json
         "title": "Proposal_part2.pdf",
         "format": "application/pdf",
         "language": "uk",
-        "id": "49da7ee6f4204fd4b6d8732d02c97cbe",
+        "id": "d17a0d4f0cd848689efef9845ab71402",
         "datePublished": "2027-01-01T00:03:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/tenders/bbf02919d0af454985adcc172e1e1ddd/bids/501274692c4f4f49abf66ea0238e4cfb/documents/49da7ee6f4204fd4b6d8732d02c97cbe?download=52f5d8e868fa4fc48e433bd1bb2861f1",
+        "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/tenders/bbf02919d0af454985adcc172e1e1ddd/bids/5f0da9c2d75d4d06ac17becf8d2319b7/documents/d17a0d4f0cd848689efef9845ab71402?download=52f5d8e868fa4fc48e433bd1bb2861f1",
         "documentOf": "tender",
         "dateModified": "2027-01-01T00:03:00+02:00"
       },
@@ -256,7 +256,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "c0be7f7b53cd4142a71b37710da4bab5",
+        "id": "7f001ad93f0e47b1bf75c58ea45eadbc",
         "datePublished": "2027-01-01T00:03:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/ae6cabb8591649e491cca97805548ef1?Signature=ja6%2FTpWOmnrhW2RTc1BTG2dKA%2FEyTYgT%2FM4IBbBXqHQ5GiDdjtsV0IJHIHvuXYatMqPSQVgzX23tmIO0Llp%2FCg%3D%3D&KeyID=a8968c46",
@@ -270,7 +270,7 @@ Content-Type: application/json
         "title": "eligibility_doc.pdf",
         "format": "application/pdf",
         "language": "uk",
-        "id": "e1618661a0d6490e95ea952303deca9d",
+        "id": "49d68966419445b0baa62b58073506e5",
         "datePublished": "2027-01-01T00:03:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/f9005257360b4b35a1f69e9c55536354?Signature=PCMQVibeK8Og45h3Z3m8kil%2BGjsgXz3XWypCEUb5T0axhY4SZWPsU8uIhiRJJIR0Gy%2BpFWByx%2FpuL7WOxBaeAw%3D%3D&KeyID=a8968c46",

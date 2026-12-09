@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/1a31e5e3e76f4e2ab282c4c799652a42?acc_token=d93528d296ca414c8c1ed91b57a0a414 HTTP/1.0
+PATCH /api/2.5/tenders/aee2ee2430dd45a5bb31f1a497ce24ce?acc_token=d93528d296ca414c8c1ed91b57a0a414 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -26,7 +26,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "b60d1fedb87848dab29694cfc78e6c85",
+        "id": "8d7af504cd904aeeb43e24b7cc51225e",
         "datePublished": "2027-01-01T00:01:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/d4872a7a4e4a46e59234251b0eebde2f?Signature=Ibt2cs4LaiOBNQJQ2BIjAPt11dYWCpIuy0yRLSpBEGraovdHSOh45OoSvPMT%2Bv8%2F%2FYDuwoz%2BL0njoX%2B%2BsUpoDQ%3D%3D&KeyID=a8968c46",
@@ -44,7 +44,7 @@ Content-Type: application/json
       {
         "items": [
           {
-            "id": "1112119d27ae40bd9d2785c2f2dddd5a",
+            "id": "653406547f7e47c69be5d35440a916d1",
             "description": "Послуги шкільних їдалень",
             "description_en": "Services in school canteens",
             "unit": {
@@ -52,12 +52,12 @@ Content-Type: application/json
               "code": "KGM"
             },
             "quantity": 1.0,
-            "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31"
+            "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268"
           }
         ],
         "lotValues": [
           {
-            "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31",
+            "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268",
             "status": "active"
           }
         ],
@@ -94,7 +94,7 @@ Content-Type: application/json
           }
         ],
         "status": "active",
-        "id": "0bf3149792074107af6ca907ec5ad642",
+        "id": "a6224e6d969c4bf1ba5ab272c2b5dd21",
         "documents": [
           {
             "confidentiality": "public",
@@ -102,7 +102,7 @@ Content-Type: application/json
             "title": "sign.p7s",
             "format": "application/pkcs7-signature",
             "language": "uk",
-            "id": "61af28cbc0d041258c9b9d51c837b620",
+            "id": "70bfc5260c624bfc90dd9df2030d84bf",
             "datePublished": "2027-01-01T00:00:00+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/4b252822257244ad88043516442077d2?Signature=q4ewE%2Bk5MUJVcLtUZr8D7LewQqIszknTKJFfg0mLJv42T3ZO6RoqkicMjyneSmsbtz%2BMqXevRZ81Lk%2BfAEfPDQ%3D%3D&KeyID=a8968c46",
@@ -116,7 +116,7 @@ Content-Type: application/json
             "title": "sign.p7s",
             "format": "application/pkcs7-signature",
             "language": "uk",
-            "id": "61af28cbc0d041258c9b9d51c837b620",
+            "id": "70bfc5260c624bfc90dd9df2030d84bf",
             "datePublished": "2027-01-01T00:01:00+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/d9455bb631094b518573fff998fb8a3b?Signature=F5VWBp1uR0XqLigY%2BJ7IDuf2Xt2vrjJ%2Fn9ghtfc4ClneD3xNLHCPV2LS69Q%2BMDXKp7a0FpvjEC4EKuraJddXAA%3D%3D&KeyID=a8968c46",
@@ -129,7 +129,7 @@ Content-Type: application/json
       {
         "items": [
           {
-            "id": "1112119d27ae40bd9d2785c2f2dddd5a",
+            "id": "653406547f7e47c69be5d35440a916d1",
             "description": "Послуги шкільних їдалень",
             "description_en": "Services in school canteens",
             "unit": {
@@ -137,10 +137,10 @@ Content-Type: application/json
               "code": "KGM"
             },
             "quantity": 1.0,
-            "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31"
+            "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268"
           },
           {
-            "id": "732d5d4b40114fff96636dfe29dd24ba",
+            "id": "0ad73dc9b5b8426ab7b93eb7f3da634d",
             "description": "Послуги шкільних їдалень",
             "description_en": "Services in school canteens",
             "unit": {
@@ -148,16 +148,16 @@ Content-Type: application/json
               "code": "PK"
             },
             "quantity": 1.0,
-            "relatedLot": "84af06be16424029858664919608ee69"
+            "relatedLot": "06402d1ec468456aa885fd8a2f7e7767"
           }
         ],
         "lotValues": [
           {
-            "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31",
+            "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268",
             "status": "active"
           },
           {
-            "relatedLot": "84af06be16424029858664919608ee69",
+            "relatedLot": "06402d1ec468456aa885fd8a2f7e7767",
             "status": "active"
           }
         ],
@@ -194,7 +194,7 @@ Content-Type: application/json
           }
         ],
         "status": "active",
-        "id": "576f3a198afe4c60a9cf7d6d97a68c4f",
+        "id": "60b9d98d93724541b8ff07078521ace4",
         "documents": [
           {
             "confidentiality": "public",
@@ -202,7 +202,7 @@ Content-Type: application/json
             "title": "sign.p7s",
             "format": "application/pkcs7-signature",
             "language": "uk",
-            "id": "9f17b44b15f742d7a0e6ed6721baca10",
+            "id": "4f79dca143274457927d379ea3dff538",
             "datePublished": "2027-01-01T00:00:00+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/5d1d76b0f8e3445e8a31e61f979f5573?Signature=E%2B5Iw8ryJ2jRjXPfJS8xzQxu55MCOlUOHWHlnqW1GrqI6U336XLU7%2F4AK2MTYW9FZQk%2BuH9z20shoiVWONzyAA%3D%3D&KeyID=a8968c46",
@@ -216,7 +216,7 @@ Content-Type: application/json
             "title": "sign.p7s",
             "format": "application/pkcs7-signature",
             "language": "uk",
-            "id": "9f17b44b15f742d7a0e6ed6721baca10",
+            "id": "4f79dca143274457927d379ea3dff538",
             "datePublished": "2027-01-01T00:01:00+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/9d78f7768a524fdbb67399d5f45f3f7d?Signature=%2FQ%2BpbvHU267Zu%2BQ6Eg3es4klQ5xVF5YQN5CK9KAwJdNmSYZNmAWiocqkemox3XmQ7RuhPe1KwFcuTHVldWuUAA%3D%3D&KeyID=a8968c46",
@@ -229,7 +229,7 @@ Content-Type: application/json
       {
         "items": [
           {
-            "id": "1112119d27ae40bd9d2785c2f2dddd5a",
+            "id": "653406547f7e47c69be5d35440a916d1",
             "description": "Послуги шкільних їдалень",
             "description_en": "Services in school canteens",
             "unit": {
@@ -237,10 +237,10 @@ Content-Type: application/json
               "code": "KGM"
             },
             "quantity": 1.0,
-            "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31"
+            "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268"
           },
           {
-            "id": "732d5d4b40114fff96636dfe29dd24ba",
+            "id": "0ad73dc9b5b8426ab7b93eb7f3da634d",
             "description": "Послуги шкільних їдалень",
             "description_en": "Services in school canteens",
             "unit": {
@@ -248,16 +248,16 @@ Content-Type: application/json
               "code": "PK"
             },
             "quantity": 1.0,
-            "relatedLot": "84af06be16424029858664919608ee69"
+            "relatedLot": "06402d1ec468456aa885fd8a2f7e7767"
           }
         ],
         "lotValues": [
           {
-            "relatedLot": "84af06be16424029858664919608ee69",
+            "relatedLot": "06402d1ec468456aa885fd8a2f7e7767",
             "status": "active"
           },
           {
-            "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31",
+            "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268",
             "status": "active"
           }
         ],
@@ -293,7 +293,7 @@ Content-Type: application/json
           }
         ],
         "status": "active",
-        "id": "f4142d256fca4057b43b55ac74494743",
+        "id": "65d55b0495ec4964862a874578c87c32",
         "documents": [
           {
             "confidentiality": "public",
@@ -301,7 +301,7 @@ Content-Type: application/json
             "title": "sign.p7s",
             "format": "application/pkcs7-signature",
             "language": "uk",
-            "id": "308d7dc875964ecc8a6d65d5f97606c3",
+            "id": "c36a2e87802b4681be21b529751c68ee",
             "datePublished": "2027-01-01T00:00:00+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/0d8284c993714be48e2151db18b081ad?Signature=jPUo4aE2Ou9Tihij1mSod9UxYx4CdqoqlzLn%2FfkDgDU8wvS9kmmoR%2F8RtA96d3jImGupPvCSbfc9uoB7BmFoDw%3D%3D&KeyID=a8968c46",
@@ -315,7 +315,7 @@ Content-Type: application/json
             "title": "sign.p7s",
             "format": "application/pkcs7-signature",
             "language": "uk",
-            "id": "308d7dc875964ecc8a6d65d5f97606c3",
+            "id": "c36a2e87802b4681be21b529751c68ee",
             "datePublished": "2027-01-01T00:01:00+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/fb072ee0e97645fe8d97143dd01bfd39?Signature=sG1sjsKWlvQONxTqKmJR4HKP6syZNOk0iAmkuvy5VqzLCq9OxmGI%2BCbIPCgzdpJe7QVn5w9eLajd0%2Fb16o0PBg%3D%3D&KeyID=a8968c46",
@@ -328,7 +328,7 @@ Content-Type: application/json
       {
         "items": [
           {
-            "id": "732d5d4b40114fff96636dfe29dd24ba",
+            "id": "0ad73dc9b5b8426ab7b93eb7f3da634d",
             "description": "Послуги шкільних їдалень",
             "description_en": "Services in school canteens",
             "unit": {
@@ -336,12 +336,12 @@ Content-Type: application/json
               "code": "PK"
             },
             "quantity": 1.0,
-            "relatedLot": "84af06be16424029858664919608ee69"
+            "relatedLot": "06402d1ec468456aa885fd8a2f7e7767"
           }
         ],
         "lotValues": [
           {
-            "relatedLot": "84af06be16424029858664919608ee69",
+            "relatedLot": "06402d1ec468456aa885fd8a2f7e7767",
             "status": "active"
           }
         ],
@@ -377,7 +377,7 @@ Content-Type: application/json
           }
         ],
         "status": "active",
-        "id": "5c004caf6443496595fee0c1bd8e5b9a",
+        "id": "df446f74e4e249ef92d6f52462f30512",
         "documents": [
           {
             "confidentiality": "public",
@@ -385,7 +385,7 @@ Content-Type: application/json
             "title": "sign.p7s",
             "format": "application/pkcs7-signature",
             "language": "uk",
-            "id": "e94cef3fbaaa4845886193e8c42330cd",
+            "id": "4487a4accbba4517ab275351b5495a0c",
             "datePublished": "2027-01-01T00:01:00+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/97b6b2fb61c747c0afa0e76ff2c30812?Signature=ndAqQQlWrUe39pk6Vlj1jSYdyy43qv58FHtQzsvukB41Se%2BBvkD%2BcRUK7xT9H2DGufNZqLo36k6FH2T3%2BmhHAg%3D%3D&KeyID=a8968c46",
@@ -402,9 +402,9 @@ Content-Type: application/json
         "status": "active",
         "qualified": true,
         "eligible": true,
-        "id": "8aced0b8c7e64866b61bc5b198e5261d",
-        "bidID": "0bf3149792074107af6ca907ec5ad642",
-        "lotID": "35a540eab5bd43f3b377b3ab3a888f31",
+        "id": "bc775127c32a49258a60cb9c6e514018",
+        "bidID": "a6224e6d969c4bf1ba5ab272c2b5dd21",
+        "lotID": "d73b42fe5f1d474b991c7edaf6a76268",
         "date": "2027-01-01T00:01:00+02:00",
         "complaintPeriod": {
           "startDate": "2027-01-01T00:01:00+02:00",
@@ -415,9 +415,9 @@ Content-Type: application/json
         "status": "active",
         "qualified": true,
         "eligible": true,
-        "id": "70299f7c957f40c59dc805bf47512eef",
-        "bidID": "576f3a198afe4c60a9cf7d6d97a68c4f",
-        "lotID": "35a540eab5bd43f3b377b3ab3a888f31",
+        "id": "3b1749d4a06e44dbbcc1bae70328ae04",
+        "bidID": "60b9d98d93724541b8ff07078521ace4",
+        "lotID": "d73b42fe5f1d474b991c7edaf6a76268",
         "date": "2027-01-01T00:01:00+02:00",
         "complaintPeriod": {
           "startDate": "2027-01-01T00:01:00+02:00",
@@ -428,9 +428,9 @@ Content-Type: application/json
         "status": "active",
         "qualified": true,
         "eligible": true,
-        "id": "1c18ee407e334227a58198b883b8964f",
-        "bidID": "576f3a198afe4c60a9cf7d6d97a68c4f",
-        "lotID": "84af06be16424029858664919608ee69",
+        "id": "6769420d4c784deabc2bc0f3ba22475c",
+        "bidID": "60b9d98d93724541b8ff07078521ace4",
+        "lotID": "06402d1ec468456aa885fd8a2f7e7767",
         "date": "2027-01-01T00:01:00+02:00",
         "complaintPeriod": {
           "startDate": "2027-01-01T00:01:00+02:00",
@@ -441,9 +441,9 @@ Content-Type: application/json
         "status": "active",
         "qualified": true,
         "eligible": true,
-        "id": "5163a53aaf024764b182bfeb79e7c1ff",
-        "bidID": "f4142d256fca4057b43b55ac74494743",
-        "lotID": "84af06be16424029858664919608ee69",
+        "id": "6aa185cd763545d392767154bcd443c2",
+        "bidID": "65d55b0495ec4964862a874578c87c32",
+        "lotID": "06402d1ec468456aa885fd8a2f7e7767",
         "date": "2027-01-01T00:01:00+02:00",
         "complaintPeriod": {
           "startDate": "2027-01-01T00:01:00+02:00",
@@ -454,9 +454,9 @@ Content-Type: application/json
         "status": "active",
         "qualified": true,
         "eligible": true,
-        "id": "dad1a8207cf64ff595682289b4462cc1",
-        "bidID": "f4142d256fca4057b43b55ac74494743",
-        "lotID": "35a540eab5bd43f3b377b3ab3a888f31",
+        "id": "02feec1286c74020b7000783b80f850e",
+        "bidID": "65d55b0495ec4964862a874578c87c32",
+        "lotID": "d73b42fe5f1d474b991c7edaf6a76268",
         "date": "2027-01-01T00:01:00+02:00",
         "complaintPeriod": {
           "startDate": "2027-01-01T00:01:00+02:00",
@@ -467,9 +467,9 @@ Content-Type: application/json
         "status": "active",
         "qualified": true,
         "eligible": true,
-        "id": "1cafcd8cda67466d879fa6ca774b4104",
-        "bidID": "5c004caf6443496595fee0c1bd8e5b9a",
-        "lotID": "84af06be16424029858664919608ee69",
+        "id": "b1e9d58b7c8b4a27be4638807ceec8fe",
+        "bidID": "df446f74e4e249ef92d6f52462f30512",
+        "lotID": "06402d1ec468456aa885fd8a2f7e7767",
         "date": "2027-01-01T00:01:00+02:00",
         "complaintPeriod": {
           "startDate": "2027-01-01T00:01:00+02:00",
@@ -600,7 +600,7 @@ Content-Type: application/json
     ],
     "items": [
       {
-        "id": "1112119d27ae40bd9d2785c2f2dddd5a",
+        "id": "653406547f7e47c69be5d35440a916d1",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -608,7 +608,7 @@ Content-Type: application/json
           "code": "KGM"
         },
         "quantity": 1.0,
-        "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31",
+        "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268",
         "classification": {
           "scheme": "ДК021",
           "id": "37810000-9",
@@ -634,7 +634,7 @@ Content-Type: application/json
         }
       },
       {
-        "id": "732d5d4b40114fff96636dfe29dd24ba",
+        "id": "0ad73dc9b5b8426ab7b93eb7f3da634d",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -642,7 +642,7 @@ Content-Type: application/json
           "code": "PK"
         },
         "quantity": 1.0,
-        "relatedLot": "84af06be16424029858664919608ee69",
+        "relatedLot": "06402d1ec468456aa885fd8a2f7e7767",
         "classification": {
           "scheme": "ДК021",
           "id": "37810000-9",
@@ -720,7 +720,7 @@ Content-Type: application/json
     },
     "lots": [
       {
-        "id": "35a540eab5bd43f3b377b3ab3a888f31",
+        "id": "d73b42fe5f1d474b991c7edaf6a76268",
         "date": "2027-01-01T00:00:00+02:00",
         "title": "Лот №1",
         "description": "Опис Лот №1",
@@ -737,7 +737,7 @@ Content-Type: application/json
         }
       },
       {
-        "id": "84af06be16424029858664919608ee69",
+        "id": "06402d1ec468456aa885fd8a2f7e7767",
         "date": "2027-01-01T00:00:00+02:00",
         "title": "Лот №2",
         "description": "Опис Лот №2",
@@ -755,7 +755,7 @@ Content-Type: application/json
       }
     ],
     "next_check": "2027-01-07T00:00:00+02:00",
-    "id": "1a31e5e3e76f4e2ab282c4c799652a42"
+    "id": "aee2ee2430dd45a5bb31f1a497ce24ce"
   },
   "config": {
     "hasAuction": false,

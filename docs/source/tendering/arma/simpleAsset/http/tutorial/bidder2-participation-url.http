@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/c3d8d95364384682aa7b64bf8b90b743/bids/31e89b4c9b8c4f5b95fc0bcf5ea584e5?acc_token=f681b01feae345daa0a5107f0b1dd701 HTTP/1.0
+GET /api/2.5/tenders/313df00d45504a3b98ac7916b96545b6/bids/a22c734d6e654852af9603ca04b1b8e4?acc_token=f681b01feae345daa0a5107f0b1dd701 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -10,7 +10,7 @@ Content-Type: application/json
   "data": {
     "items": [
       {
-        "id": "5485e03ef061455f91002df53d56c3e4",
+        "id": "2e5d442f0693400699be0bb99713b733",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -21,7 +21,7 @@ Content-Type: application/json
         "relatedLot": "e213c834ada84d04a1da0e74dd81125d"
       },
       {
-        "id": "20712f87973b4abd9359caa862cb5142",
+        "id": "a287cc5e8c7844b9bd299cf30c5b876a",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -43,7 +43,7 @@ Content-Type: application/json
         "initialValue": {
           "amountPercentage": 50.0
         },
-        "participationUrl": "http://auction-sandbox.prozorro.gov.ua/tenders/c3d8d95364384682aa7b64bf8b90b743_e213c834ada84d04a1da0e74dd81125d?key_for_bid=31e89b4c9b8c4f5b95fc0bcf5ea584e5"
+        "participationUrl": "http://auction-sandbox.prozorro.gov.ua/tenders/313df00d45504a3b98ac7916b96545b6_e213c834ada84d04a1da0e74dd81125d?key_for_bid=a22c734d6e654852af9603ca04b1b8e4"
       }
     ],
     "tenderers": [
@@ -71,7 +71,7 @@ Content-Type: application/json
       }
     ],
     "status": "active",
-    "id": "31e89b4c9b8c4f5b95fc0bcf5ea584e5",
+    "id": "a22c734d6e654852af9603ca04b1b8e4",
     "date": "2027-01-01T00:03:00+02:00",
     "documents": [
       {
@@ -80,7 +80,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "c68605117de34aaea10a61fb8720f8a6",
+        "id": "9f137943629c47358ade3985782153c6",
         "datePublished": "2027-01-01T00:03:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/119238f6fe7147f998b4cdb827191d13?Signature=F7ZqKi1sFhwsiw%2FSJYU0E75YyJxP6ibSabDflzw%2BhLKXVl5IH2Ah6oWAifGl7AOaZpCBBZ%2BR5azlvmUoix3QBQ%3D%3D&KeyID=a8968c46",

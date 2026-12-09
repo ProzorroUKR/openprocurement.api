@@ -207,13 +207,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/plans/ea32fda77331466da96d1075a6cf78fb
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/plans/bc92be85ea5a4e0bb09b3ad5a681855b
 
 {
   "data": {
     "status": "draft",
     "procuringEntity": {
-      "id": "f984e3fe2b854b1ba8ca76ebef5d5678",
+      "id": "d134d53e2dc341fab16054b2b5573e67",
       "name": "ДУС",
       "identifier": {
         "scheme": "UA-EDR",
@@ -262,7 +262,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/plans/ea32fda77331466da9
       },
       "breakdown": [
         {
-          "id": "198ab09e339a402b9b57520a499dcf85",
+          "id": "5c8abef6dfca4ce79c94918f7263b4a6",
           "title": "other",
           "description": "Breakdown other description.",
           "value": {
@@ -286,7 +286,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/plans/ea32fda77331466da9
     ],
     "items": [
       {
-        "id": "0e458dd87bfd46a1beda9a68b77a0b8f",
+        "id": "80fabaafe1564fada715cb2aa2bc8d32",
         "classification": {
           "scheme": "ДК021",
           "id": "03111600-8",
@@ -317,7 +317,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/plans/ea32fda77331466da9
         "description": "Насіння гірчиці"
       },
       {
-        "id": "5be7c845ee4046d2a6f252c104cc1023",
+        "id": "71d0aeaecbc647dfae0312c8cf98f922",
         "classification": {
           "scheme": "ДК021",
           "id": "03111300-5",
@@ -348,7 +348,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/plans/ea32fda77331466da9
         "description": "Насіння соняшнику"
       },
       {
-        "id": "f7183ef3a78a47a99aa86ad3cd1a8f3c",
+        "id": "188e261dc0a140f1b5e85c4d92a48bf1",
         "classification": {
           "scheme": "ДК021",
           "id": "03111400-6",
@@ -381,7 +381,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/plans/ea32fda77331466da9
     ],
     "buyers": [
       {
-        "id": "5e21b81a202c41d48949b1c12a8d2442",
+        "id": "e8d63811fecc4fe290c5de1103b80dc7",
         "name": "ДУС",
         "identifier": {
           "scheme": "UA-EDR",
@@ -419,7 +419,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/plans/ea32fda77331466da9
     "datePublished": "2027-01-01T00:00:00+02:00",
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
-    "id": "ea32fda77331466da96d1075a6cf78fb"
+    "id": "bc92be85ea5a4e0bb09b3ad5a681855b"
   },
   "access": {
     "token": "163f6405e03e4141be8a267aa9e7196f",

@@ -141,7 +141,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/990c86e9189644b5bea7113617ac0f53
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/bcde40c7f964408ba9b03d819623e9cd
 
 {
   "data": {
@@ -150,7 +150,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/990c86e9189644b5
     "title": "футляри до державних нагород",
     "milestones": [
       {
-        "id": "d9660e0fa0e34bd0826b8ed7221ef118",
+        "id": "87e965a4e1844addb307a07eaa9e17b6",
         "title": "signingTheContract",
         "type": "financing",
         "code": "prepayment",
@@ -162,7 +162,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/990c86e9189644b5
         "sequenceNumber": 1
       },
       {
-        "id": "d8ab6947545141fa958085b32544fd28",
+        "id": "0e703fc2b2b24f929116d705828711fa",
         "title": "deliveryOfGoods",
         "type": "financing",
         "code": "postpayment",
@@ -174,7 +174,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/990c86e9189644b5
         "sequenceNumber": 2
       },
       {
-        "id": "196be549e9764f1e998f072755aa8650",
+        "id": "5c714bade17c4e3687f61f834af9f2d2",
         "title": "signingTheContract",
         "type": "delivery",
         "code": "standard",
@@ -344,7 +344,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/990c86e9189644b5
     },
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
-    "id": "990c86e9189644b5bea7113617ac0f53"
+    "id": "bcde40c7f964408ba9b03d819623e9cd"
   },
   "config": {
     "hasAuction": true,

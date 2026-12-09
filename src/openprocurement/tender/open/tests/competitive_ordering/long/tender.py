@@ -92,6 +92,7 @@ class TenderCOResourceTest(BaseTenderCOLongWebTest, TenderResourceTestMixin, Ten
     test_create_tender_with_criteria_lcc = snitch(create_tender_with_criteria_lcc)
     test_create_tender_with_required_unit = snitch(create_tender_with_required_unit)
     test_get_ocds_schema = snitch(get_ocds_schema)
+    test_validate_procuring_entity_identifier_edr_format_patch = None
 
 
 @patch(

@@ -89,7 +89,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/60814fda5baf4bc394977867cbfadfd7
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/fdb1ae436af94230b69e37a0a5a633c4
 
 {
   "data": {
@@ -122,7 +122,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/60814fda5baf4
     },
     "items": [
       {
-        "id": "2e494a47368c492d80cf6124e0359af7",
+        "id": "a188f6bc2daa44a2b6b1be63a7e8c01c",
         "description": "футляри до державних нагород",
         "classification": {
           "scheme": "ДК021",
@@ -172,7 +172,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/60814fda5baf4
     "date": "2027-01-01T00:00:00+02:00",
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
-    "id": "60814fda5baf4bc394977867cbfadfd7"
+    "id": "fdb1ae436af94230b69e37a0a5a633c4"
   },
   "access": {
     "token": "0f2f2fe38721429aa3306518dd9dd942",

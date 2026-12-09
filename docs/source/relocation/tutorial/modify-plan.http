@@ -1,4 +1,4 @@
-PATCH /api/2.5/plans/a0225855841941eaa687578935f6dcd2?acc_token=387cfff9b93243ddaa148e5ea350ceb5 HTTP/1.0
+PATCH /api/2.5/plans/aa78f7fe4416427fa854f8b0b7517e90?acc_token=387cfff9b93243ddaa148e5ea350ceb5 HTTP/1.0
 Authorization: Bearer broker1
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -41,7 +41,7 @@ Content-Type: application/json
   "data": {
     "status": "scheduled",
     "procuringEntity": {
-      "id": "2b82a150577d4bd49cf7b28e141af587",
+      "id": "98da89e226304d49a6699d65ed14c492",
       "name": "ДУС",
       "identifier": {
         "scheme": "UA-EDR",
@@ -88,7 +88,7 @@ Content-Type: application/json
       },
       "breakdown": [
         {
-          "id": "7eac55e5ba70422a813e3a57c78c8aba",
+          "id": "55481bd3b67540f581a21861739d39c1",
           "title": "other",
           "description": "Breakdown other description.",
           "value": {
@@ -113,7 +113,7 @@ Content-Type: application/json
     "planID": "UA-P-2027-01-01-000001-a",
     "items": [
       {
-        "id": "7484144ce8ec44d0a15918a89001cf36",
+        "id": "87e1c1178a8e4a0bb6790207d687003c",
         "classification": {
           "scheme": "ДК021",
           "id": "03111600-8",
@@ -145,7 +145,7 @@ Content-Type: application/json
         "description": "Насіння гірчиці"
       },
       {
-        "id": "903de78ed04847f681f1ee6f3898016e",
+        "id": "2b5a04d1610c432785ae9caf902623c0",
         "classification": {
           "scheme": "ДК021",
           "id": "03111300-5",
@@ -177,7 +177,7 @@ Content-Type: application/json
         "description": "Насіння соняшнику"
       },
       {
-        "id": "f544407d40324690bd538522d917f743",
+        "id": "0646323f6d6947449a339ffa6571a80f",
         "classification": {
           "scheme": "ДК021",
           "id": "03111400-6",
@@ -211,7 +211,7 @@ Content-Type: application/json
     ],
     "buyers": [
       {
-        "id": "3254c532f9f642349c151718e7b1540b",
+        "id": "af2f35c39df94fe9945b6913807f9ec5",
         "name": "ДУС",
         "identifier": {
           "scheme": "UA-EDR",
@@ -248,7 +248,7 @@ Content-Type: application/json
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
     "datePublished": "2027-01-01T00:00:00+02:00",
-    "id": "a0225855841941eaa687578935f6dcd2"
+    "id": "aa78f7fe4416427fa854f8b0b7517e90"
   }
 }
 

@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/8dc20a5f5fcf4f6baaed6c36f53e9eac HTTP/1.0
+GET /api/2.5/tenders/3e4d6d736185456a94dad32943635178 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -208,7 +208,7 @@ Content-Type: application/json
     },
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
-    "id": "8dc20a5f5fcf4f6baaed6c36f53e9eac"
+    "id": "3e4d6d736185456a94dad32943635178"
   },
   "config": {
     "hasAuction": true,

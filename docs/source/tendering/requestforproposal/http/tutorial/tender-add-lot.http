@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/8dc20a5f5fcf4f6baaed6c36f53e9eac/lots?acc_token=d8581d628a634368ba91d9c19c84fcc9 HTTP/1.0
+POST /api/2.5/tenders/3e4d6d736185456a94dad32943635178/lots?acc_token=d8581d628a634368ba91d9c19c84fcc9 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -21,14 +21,14 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/8dc20a5f5fcf4f6baaed6c36f53e9eac/lots/c8c942c988fd4533879fbcfab446faad
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/3e4d6d736185456a94dad32943635178/lots/59ea8ef8a0ea4f3a9cd5243ccf6ad0db
 
 {
   "data": {
     "title": "lot title",
     "description": "lot description",
     "status": "active",
-    "id": "c8c942c988fd4533879fbcfab446faad",
+    "id": "59ea8ef8a0ea4f3a9cd5243ccf6ad0db",
     "value": {
       "amount": 500.0,
       "currency": "UAH",

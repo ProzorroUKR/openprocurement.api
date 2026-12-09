@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/a38cf6c8483d4f07b8af124726926110/complaints/b2f48517098646f3bda6994654539761 HTTP/1.0
+PATCH /api/2.5/tenders/224bddb9951f4e958aa0991467f2e0dc/complaints/10cd3899561a4e488b82e70eefb00715 HTTP/1.0
 Authorization: Bearer reviewer
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -15,7 +15,7 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "b2f48517098646f3bda6994654539761",
+    "id": "10cd3899561a4e488b82e70eefb00715",
     "complaintID": "UA-2027-01-01-000001-a.a4",
     "date": "2027-01-01T00:00:00+02:00",
     "status": "satisfied",
@@ -25,7 +25,7 @@ Content-Type: application/json
         "title": "ComplaintResolution.pdf",
         "format": "application/pdf",
         "language": "uk",
-        "id": "4784d4cc0963456996f0f88b5c7a3977",
+        "id": "3ac2631d4ecc46ee98f54b1c03df01cd",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/e54de546b85a4d67b8d541c624ab6c36?Signature=y2nY0tzn8KyDwg9YuaulyZnCDfozZ7TRTStPKv8qORYijdkzr3rmXQjcF%2FJAzVO06VtH7e%2ByWVWFI1SODaOkAA%3D%3D&KeyID=a8968c46",
@@ -61,11 +61,11 @@ Content-Type: application/json
     "dateSubmitted": "2027-01-01T00:00:00+02:00",
     "objections": [
       {
-        "id": "ec53a9a4fa0d4bb5bf4e2564ef74b048",
+        "id": "88a87e8a4d584706a453757e6a2187e6",
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "tender",
-        "relatedItem": "a38cf6c8483d4f07b8af124726926110",
+        "relatedItem": "224bddb9951f4e958aa0991467f2e0dc",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",
@@ -73,14 +73,14 @@ Content-Type: application/json
         },
         "requestedRemedies": [
           {
-            "id": "fc003a8f6cfd45fea72d099f30d3a44a",
+            "id": "19fa1210a92a43278adf014cdcc17f33",
             "type": "setAsideAward",
             "description": "test"
           }
         ],
         "arguments": [
           {
-            "id": "a703f871648841aa863a6531d31c17eb",
+            "id": "80f966743fcd4002a03f97e1f8f62caa",
             "description": "test argument"
           }
         ],

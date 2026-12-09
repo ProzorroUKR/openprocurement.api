@@ -232,7 +232,7 @@ Content-Type: application/json
         "category": "655360-30230000-889652"
       }
     ],
-    "tender_id": "721de0f02fe8401c9e55abb0f70e6886",
+    "tender_id": "792290fa2629408e93e5e615bd7d54a1",
     "tenderID": "UA-2027-01-01-000001-a",
     "mainProcurementCategory": "goods",
     "owner": "broker",
@@ -300,7 +300,7 @@ Content-Type: application/json
           "volumeCuts",
           "priceReductionWithoutQuantity"
         ],
-        "id": "539804d6e5e84577bd1fdcd9643dbf3d",
+        "id": "a292d22771b54a409b411b8b2b10d3aa",
         "status": "pending",
         "date": "2027-01-01T00:00:00+02:00"
       }
@@ -311,9 +311,9 @@ Content-Type: application/json
         "title": "contract_first_document.doc",
         "format": "application/msword",
         "documentOf": "contract",
-        "id": "fa63a1320fd448e09187aaf15115b3b7",
+        "id": "df7f17b86537401fb94ec304ac21ab53",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/contracts/ecd25be608804fc085fc7377b63a88f4/documents/fa63a1320fd448e09187aaf15115b3b7?download=3ef4769b01194c3fb9b85667d21a1307",
+        "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/contracts/ecd25be608804fc085fc7377b63a88f4/documents/df7f17b86537401fb94ec304ac21ab53?download=3ef4769b01194c3fb9b85667d21a1307",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00"
       },
@@ -322,9 +322,9 @@ Content-Type: application/json
         "title": "contract_second_document.doc",
         "format": "application/msword",
         "documentOf": "contract",
-        "id": "c49ac566864144f59967268438242603",
+        "id": "2167ad6f72334b1cab64b98d755da989",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/contracts/ecd25be608804fc085fc7377b63a88f4/documents/c49ac566864144f59967268438242603?download=fc53e793a7ae423e9d0b454a353d6e3e",
+        "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/contracts/ecd25be608804fc085fc7377b63a88f4/documents/2167ad6f72334b1cab64b98d755da989?download=fc53e793a7ae423e9d0b454a353d6e3e",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00"
       },
@@ -332,11 +332,11 @@ Content-Type: application/json
         "confidentiality": "public",
         "title": "contract_changes.doc",
         "format": "application/msword",
-        "relatedItem": "539804d6e5e84577bd1fdcd9643dbf3d",
+        "relatedItem": "a292d22771b54a409b411b8b2b10d3aa",
         "documentOf": "change",
-        "id": "184239d3e8b3440489f33f4f061b79d1",
+        "id": "b3c875e21c1a487a9c050aca19cfa5b8",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/contracts/ecd25be608804fc085fc7377b63a88f4/documents/184239d3e8b3440489f33f4f061b79d1?download=8951da71589746199cc3c8345d51fe37",
+        "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/contracts/ecd25be608804fc085fc7377b63a88f4/documents/b3c875e21c1a487a9c050aca19cfa5b8?download=8951da71589746199cc3c8345d51fe37",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00"
       }

@@ -9,7 +9,7 @@ Content-Type: application/json
 {
   "data": {
     "agreementID": "UA-2027-01-17-000001",
-    "frameworkID": "ddff31e7a2224dd384c0edf28d1edb87",
+    "frameworkID": "0dbf88163c7847a7a89b8eadd7928cd8",
     "agreementType": "electronicCatalogue",
     "status": "active",
     "period": {
@@ -53,7 +53,7 @@ Content-Type: application/json
       {
         "id": "835a18a5042142a1b24c75b5e938446e",
         "qualificationID": "2efd8f11d2914763ab331e36e358d306",
-        "submissionID": "6f5711401326499fa409ff486b323b6d",
+        "submissionID": "ea2a63ea6c7d4358a3e552b3421b2e07",
         "status": "active",
         "suppliers": [
           {

@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/8dc20a5f5fcf4f6baaed6c36f53e9eac/documents HTTP/1.0
+GET /api/2.5/tenders/3e4d6d736185456a94dad32943635178/documents HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -17,7 +17,7 @@ Content-Type: application/json
       "format": "application/msword",
       "language": "uk",
       "relatedItem": "ffffffffffffffffffffffffffffffff",
-      "id": "f2aa4d9763da418bab962991a06a75dd",
+      "id": "7317d1df64f44dcba1eff35f1c4ae156",
       "datePublished": "2027-01-01T00:00:01+02:00",
       "hash": "md5:00000000000000000000000000000000",
       "url": "http://public-docs-sandbox.prozorro.gov.ua/get/d990d4897b1a47a19bf707544e0c8c39?Signature=Odg7g4lnQq9K23uhoeviII9%2BTeGyK%2BZebhgl5aO%2FJj1M4qGN5N%2Fq0TCVhB39EYEVdlWkc0V%2B3rnS%2FDb4w%2Fd7Bg%3D%3D&KeyID=a8968c46",
@@ -32,7 +32,7 @@ Content-Type: application/json
       "description_en": "new version of the AwardCriteria document",
       "format": "application/pdf",
       "language": "en",
-      "id": "cb31f08a4cef414da99679408d319d2e",
+      "id": "9d776eeab2ab4c67900dd173a0b5aae4",
       "datePublished": "2027-01-01T00:10:05+02:00",
       "hash": "md5:11111111111111111111111111111111",
       "url": "http://public-docs-sandbox.prozorro.gov.ua/get/b1f6e46ecf5b4734b57a1aceb67834c1?Signature=%2Bq%2F%2FE5Sml8snWliS1olYK%2Bk9P5xg%2Bp0PVGPhAjQOELiMK882BsSWbDnohWwS9zCChlXkEgWdayK5lb2oDaVeBA%3D%3D&KeyID=a8968c46",

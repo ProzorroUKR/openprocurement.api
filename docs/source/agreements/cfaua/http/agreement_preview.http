@@ -66,7 +66,7 @@ Content-Type: application/json
         ],
         "unitPrices": [
           {
-            "relatedItem": "57a91685e3474a7285208c407f685f73",
+            "relatedItem": "07fb3dd2e25543809b06788ccbacaf40",
             "value": {
               "amount": 14.93,
               "currency": "UAH",
@@ -108,7 +108,7 @@ Content-Type: application/json
         ],
         "unitPrices": [
           {
-            "relatedItem": "57a91685e3474a7285208c407f685f73",
+            "relatedItem": "07fb3dd2e25543809b06788ccbacaf40",
             "value": {
               "amount": 14.93,
               "currency": "UAH",
@@ -150,7 +150,7 @@ Content-Type: application/json
         ],
         "unitPrices": [
           {
-            "relatedItem": "57a91685e3474a7285208c407f685f73",
+            "relatedItem": "07fb3dd2e25543809b06788ccbacaf40",
             "value": {
               "amount": 14.93,
               "currency": "UAH",
@@ -166,7 +166,7 @@ Content-Type: application/json
     "owner": "broker",
     "items": [
       {
-        "id": "57a91685e3474a7285208c407f685f73",
+        "id": "07fb3dd2e25543809b06788ccbacaf40",
         "description": "футляри до державних нагород",
         "description_en": "Cases for state awards",
         "classification": {
@@ -200,7 +200,7 @@ Content-Type: application/json
         "relatedLot": "41d9357c4d24494186fe2da6c7e8ad7d"
       }
     ],
-    "tender_id": "f789f84ec0d64a2285f7dc2654685079",
+    "tender_id": "2a59b4d88cf84ae69fc69e4eadb6e1dc",
     "milestones": [
       {
         "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -231,7 +231,7 @@ Content-Type: application/json
     "dateModified": "2027-01-01T00:00:00+02:00",
     "changes": [
       {
-        "id": "14849a8b72d1405fb131a61875e43c3a",
+        "id": "0a820ffc0d7848d1be29eecb3770c6aa",
         "status": "pending",
         "date": "2027-01-01T00:00:00+02:00",
         "rationale": "Друга і третя поставка має бути розфасована",
@@ -239,7 +239,7 @@ Content-Type: application/json
         "rationaleType": "taxRate",
         "modifications": [
           {
-            "itemId": "57a91685e3474a7285208c407f685f73",
+            "itemId": "07fb3dd2e25543809b06788ccbacaf40",
             "factor": 0.1605
           }
         ]
@@ -250,8 +250,8 @@ Content-Type: application/json
         "title": "agreement_changes.doc",
         "format": "application/msword",
         "language": "uk",
-        "relatedItem": "14849a8b72d1405fb131a61875e43c3a",
-        "id": "d03a1e89fe414a16acdb73be0ebf3e54",
+        "relatedItem": "0a820ffc0d7848d1be29eecb3770c6aa",
+        "id": "82fd54f3197c4329b08e17b5b1433520",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/6c343bcdd7d241068f88138036b4e52a?Signature=cU7WXirw65OUUhuS5lZDppSTLBBAEOZ6GMLIefKy1mqh5Qe9B9T8b%2B%2BfoucGKMRZRL2%2FSJeoZWpypUlbWdU5DA%3D%3D&KeyID=a8968c46",

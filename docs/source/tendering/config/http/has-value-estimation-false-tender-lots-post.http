@@ -228,7 +228,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5e6a56428364271
     ],
     "items": [
       {
-        "id": "9f0484fc1a284298ad07c3bd99fc4ab6",
+        "id": "038ee0fd90004da5a44f758b44d5bbe3",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -260,7 +260,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5e6a56428364271
         }
       },
       {
-        "id": "52c7fc493ec44d118478448ea8c76e8f",
+        "id": "b51788f29d344f58a06db3f5a87540f7",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {

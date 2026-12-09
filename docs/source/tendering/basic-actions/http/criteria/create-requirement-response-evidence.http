@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/f80731f27e254505bab424edce453068/bids/75c115e8e6ce4ee4bc327795ea1ea82c/requirement_responses/60a0a5ec3b3a4ff6bfd5891fc6ce540a/evidences?acc_token=ab89da5ceb3844178725d4f35e3853a4 HTTP/1.0
+POST /api/2.5/tenders/98f4e82ff4364015a6b1efa9cd55f7ae/bids/0a680b2871d84a22bfb447a5921ec2b3/requirement_responses/08cddc758aa84832bc77e5f9e5a9d9ff/evidences?acc_token=ab89da5ceb3844178725d4f35e3853a4 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -7,7 +7,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
   "data": {
     "title": "Requirement response",
     "relatedDocument": {
-      "id": "3a25dd58efd34e4eb4a704c0f9008c6e",
+      "id": "b2689de3c25741149e19c837e7a2be90",
       "title": "name.doc"
     },
     "type": "document"
@@ -23,10 +23,10 @@ Content-Type: application/json
     "title": "Requirement response",
     "type": "document",
     "relatedDocument": {
-      "id": "3a25dd58efd34e4eb4a704c0f9008c6e",
+      "id": "b2689de3c25741149e19c837e7a2be90",
       "title": "name.doc"
     },
-    "id": "823d9945cf824455b01f9d4057b269de"
+    "id": "4f1541026f414fd2b66c2f5305189418"
   }
 }
 

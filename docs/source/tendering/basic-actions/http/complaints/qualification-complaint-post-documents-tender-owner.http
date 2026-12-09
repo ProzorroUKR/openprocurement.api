@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/08312cd6d734432f88d7699c3ea75aa0/qualifications/fa3612c93a984e1ca3a6f2d1f6eea49d/complaints/53a03019999f4d5ebc39ff5047e71c09/documents?acc_token=eb770aa4542a4ea09844f4923f46a4d2 HTTP/1.0
+POST /api/2.5/tenders/e5fe65951d8043628d6d9ffa4136e1a1/qualifications/c2699ac735fd4e468ee272f2a9339462/complaints/33fb15c3e538485f8a870116dd0c54ae/documents?acc_token=eb770aa4542a4ea09844f4923f46a4d2 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -10,14 +10,14 @@ Host: lb-api-sandbox.prozorro.gov.ua
     "hash": "md5:00000000000000000000000000000000",
     "format": "application/pdf",
     "documentOf": "post",
-    "relatedItem": "6c4b8adde8d34ed09c65e02f601a7349"
+    "relatedItem": "45ce9b10bcb341798f47960aec48d671"
   }
 }
 
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/08312cd6d734432f88d7699c3ea75aa0/qualifications/fa3612c93a984e1ca3a6f2d1f6eea49d/complaints/53a03019999f4d5ebc39ff5047e71c09/documents/2c93a906ce564e4eaf0bf36ffdeade0d
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/e5fe65951d8043628d6d9ffa4136e1a1/qualifications/c2699ac735fd4e468ee272f2a9339462/complaints/33fb15c3e538485f8a870116dd0c54ae/documents/f4dbd6ec63634d829a1ee6f0f64d7e72
 
 {
   "data": {
@@ -25,11 +25,11 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/08312cd6d734432f
     "title": "post_document_tender.pdf",
     "format": "application/pdf",
     "language": "uk",
-    "relatedItem": "6c4b8adde8d34ed09c65e02f601a7349",
+    "relatedItem": "45ce9b10bcb341798f47960aec48d671",
     "hash": "md5:00000000000000000000000000000000",
     "url": "http://public-docs-sandbox.prozorro.gov.ua/get/49f578e96f5b42a18dead2c2259ea044?Signature=MQjwk5ex7srNRc53%2FVZJzEVSawrIZ1LmWo7q1Md9y8tF0MowbCzrLrwXwJ27rRpFwVeCiqtsiHaJCI1G0CIpBQ%3D%3D&KeyID=a8968c46",
     "documentOf": "post",
-    "id": "2c93a906ce564e4eaf0bf36ffdeade0d",
+    "id": "f4dbd6ec63634d829a1ee6f0f64d7e72",
     "datePublished": "2027-01-01T00:00:01+02:00",
     "dateModified": "2027-01-01T00:00:01+02:00",
     "author": "tender_owner"

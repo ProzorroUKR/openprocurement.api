@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/227382e2f47f47ed9c32b49097b38e23/awards/1fd04507afcf4809afa88cdb29669452?acc_token=e009ef418c6d41b5b724c1c76b7f352b HTTP/1.0
+PATCH /api/2.5/tenders/ab2532722df44f98a8c0f7a2ebe5d7d0/awards/b043797e589c45eda8bcd24a859d159c?acc_token=e009ef418c6d41b5b724c1c76b7f352b HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -19,11 +19,11 @@ Content-Type: application/json
     "requirementResponses": [
       {
         "requirement": {
-          "id": "4efb420a39b54757b79e54ffa5f06aa8",
+          "id": "9a21cf725b624da3ab35c2f69386a4cf",
           "title": "Ступінь локалізації виробництва товару, що є предметом закупівлі, перевищує або дорівнює ступеню локалізації виробництва, встановленому на відповідний рік"
         },
         "value": 35,
-        "id": "c475e82b814d4b82bdb033b769a05364",
+        "id": "8787e5ec459a4e83af122393f62bee13",
         "unit": {
           "name": "відсоток",
           "code": "P1"
@@ -34,7 +34,7 @@ Content-Type: application/json
         }
       }
     ],
-    "id": "1fd04507afcf4809afa88cdb29669452",
+    "id": "b043797e589c45eda8bcd24a859d159c",
     "status": "active",
     "date": "2027-01-01T00:00:00+02:00",
     "value": {
@@ -80,7 +80,7 @@ Content-Type: application/json
         "title": "award_first_document.doc",
         "format": "application/msword",
         "language": "uk",
-        "id": "fbe29d02e49443e9bf88ddc75573d30e",
+        "id": "55866573f6ad4820ae628910b880199a",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/a150b81d16504ae88167cb5c3cec719f?Signature=VyqNcmitdo%2BX1ROzZI%2BCiQeLLKhcAI6HyxGzEY%2B8MLH1k%2FV6%2BGyLywy3C8rwBiRTWU2cJK8Csm4tIv7OkwMvCA%3D%3D&KeyID=a8968c46",
@@ -93,7 +93,7 @@ Content-Type: application/json
         "title": "award_second_document.doc",
         "format": "application/msword",
         "language": "uk",
-        "id": "b3fdd5286d874eb08b6838304e8ab340",
+        "id": "8c1bd19eec79431eb995590d16fcc641",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/4b2e689a0efb48e09297e8f0781145df?Signature=0K0looxslsU82Br8cYEXz%2BfTVToPT1EghT2hkvYmOjQEXndfnbeD%2BYMkV5jHBzmhrM9WTCuD%2BG5auL%2FLjydTAA%3D%3D&KeyID=a8968c46",

@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/3eb1053807c44ca9823c0c9dd3463e15/awards/8a2099b2582c49f582db8c3e8b680577/requirement_responses/413a5b63e91648ef859888e249c3ce65/evidences/01a608c1c8c9428083259460c5eb719e HTTP/1.0
+GET /api/2.5/tenders/8ff18e73f9d24e28bae351c332dee57e/awards/73ca434e4e92461a9d838eb6e2db4ea5/requirement_responses/c1132a9a259749389438ee9d02e7f466/evidences/16220ae274554a66b788c2217ba38a24 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -11,10 +11,10 @@ Content-Type: application/json
     "title": "Update evidence title",
     "type": "document",
     "relatedDocument": {
-      "id": "d5f7e534a7d34211a222850fc0544ce1",
+      "id": "570d5166457547f29d98aaedbf1c53ce",
       "title": "name.doc"
     },
-    "id": "01a608c1c8c9428083259460c5eb719e"
+    "id": "16220ae274554a66b788c2217ba38a24"
   }
 }
 

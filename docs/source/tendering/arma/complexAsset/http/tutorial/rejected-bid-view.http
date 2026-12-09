@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/44189e39611e4a73ba710562f4c4e9d1/bids/74aa9d0b2394485687688ad1420ca613?acc_token=8fae24a80c614a26b8a50c09bf7533a1 HTTP/1.0
+GET /api/2.5/tenders/89b8e4acc33047138d1439eac13cb114/bids/529cfca368bf4cb69e6d1d75d778e6d3?acc_token=8fae24a80c614a26b8a50c09bf7533a1 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -39,14 +39,14 @@ Content-Type: application/json
       }
     ],
     "status": "unsuccessful",
-    "id": "74aa9d0b2394485687688ad1420ca613",
+    "id": "529cfca368bf4cb69e6d1d75d778e6d3",
     "documents": [
       {
         "confidentiality": "public",
         "title": "Proposal_part1.pdf",
         "format": "application/pdf",
         "language": "uk",
-        "id": "917e1759fcd9454cbfe3ec52e7f0f20c",
+        "id": "9e7c525da1cc4795afd47c53dcd1eb42",
         "datePublished": "2027-01-01T00:03:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/3da35c056a0b4b43952d0ecbf914fc15?Signature=NKWI4ugkCjb%2Bc8Nf233WH3Hatz9zb9iOtkbydQsMRybg8aup%2FVFNjZl3OKADkSYqH4qBKXOPWwpEl1LrXPNICA%3D%3D&KeyID=a8968c46",
@@ -58,7 +58,7 @@ Content-Type: application/json
         "title": "Proposal_part2.pdf",
         "format": "application/pdf",
         "language": "uk",
-        "id": "1c6566a13e3f4784a76a7587dc1e2b0a",
+        "id": "7ef63e53d26b4eeab52fab77d826f060",
         "datePublished": "2027-01-01T00:03:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/5ea295d5d35b423fa4348824a0a8422f?Signature=bgYRIF2Gvsw2FE2ElxUz%2FQcoQhbNYODuPnGryDEtfiCTzERejibJ0c%2BoYw%2BdirQDWVUYHpLqUcTC1aIvQGYODQ%3D%3D&KeyID=a8968c46",
@@ -71,7 +71,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "d85ba916fc084a5da2d3c69705610e9f",
+        "id": "9ad160947a9d401cbb1f6dce0b16c0ab",
         "datePublished": "2027-01-01T00:03:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/aad3c0f56ceb4a8eb64a1293c64ffbb2?Signature=jjZM8RpEHFPgaeixb0p7%2Bx5oZBXJun4HVISigzBVzLep3xNOEWU2NWxCDifRj5VTwm1AqaKnYvvH9GS3hdebAw%3D%3D&KeyID=a8968c46",
@@ -85,7 +85,7 @@ Content-Type: application/json
         "title": "eligibility_doc.pdf",
         "format": "application/pdf",
         "language": "uk",
-        "id": "74b8f391695d49ef848ec181bd9df26a",
+        "id": "9ccc5c2e54dd4cb68c67f820ffb9be70",
         "datePublished": "2027-01-01T00:03:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/de26f3bd29214a70b4dadeb8861e79e2?Signature=z79UHn9n%2FD1jVJ40V1mKr31XMTE1wSyPKvLppaDO0DpyIWUiNfpLxE2ctSeKtX2N3s3xZJ7k13yy21sEbqEzBQ%3D%3D&KeyID=a8968c46",

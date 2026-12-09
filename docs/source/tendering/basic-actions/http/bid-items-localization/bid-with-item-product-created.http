@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/abd1ff84bd1b48f69e51db7fe2f0f11e/bids HTTP/1.0
+POST /api/2.5/tenders/8a6b2a96286b4ab2aa55b168d5b41642/bids HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -44,7 +44,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "value": {
           "amount": 500
         },
-        "relatedLot": "e27c57149aec47619df5f8c0aec68c62"
+        "relatedLot": "14ae740609aa41bfb9d84f47f93f3853"
       }
     ],
     "items": [
@@ -63,7 +63,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           }
         },
         "quantity": 5.0,
-        "relatedLot": "e27c57149aec47619df5f8c0aec68c62",
+        "relatedLot": "14ae740609aa41bfb9d84f47f93f3853",
         "product": "11111111111111111111111111111111"
       }
     ]
@@ -73,7 +73,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/abd1ff84bd1b48f69e51db7fe2f0f11e/bids/f64b021b25cc4ac49eecaa409a26aab7
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/8a6b2a96286b4ab2aa55b168d5b41642/bids/99c74893580541e3934353a101689c77
 
 {
   "data": {
@@ -93,7 +93,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/abd1ff84bd1b48f6
           }
         },
         "quantity": 5.0,
-        "relatedLot": "e27c57149aec47619df5f8c0aec68c62",
+        "relatedLot": "14ae740609aa41bfb9d84f47f93f3853",
         "product": "11111111111111111111111111111111"
       }
     ],
@@ -105,7 +105,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/abd1ff84bd1b48f6
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
-        "relatedLot": "e27c57149aec47619df5f8c0aec68c62",
+        "relatedLot": "14ae740609aa41bfb9d84f47f93f3853",
         "date": "2027-01-01T00:00:00+02:00"
       }
     ],
@@ -143,7 +143,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/abd1ff84bd1b48f6
     ],
     "status": "draft",
     "subcontractingDetails": "ДКП «Орфей», Україна",
-    "id": "f64b021b25cc4ac49eecaa409a26aab7",
+    "id": "99c74893580541e3934353a101689c77",
     "date": "2027-01-01T00:00:00+02:00"
   },
   "access": {

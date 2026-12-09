@@ -26,9 +26,7 @@ class OrganizationIdentifierFormatTestMixin:
 
     def setUp(self):
         set_request_now(GATE + timedelta(days=1))
-        self.patcher = mock.patch(
-            "openprocurement.api.procedure.models.identifier.EDR_FORMAT_VALIDATION_FROM", GATE
-        )
+        self.patcher = mock.patch("openprocurement.api.procedure.models.identifier.EDR_FORMAT_VALIDATION_FROM", GATE)
         self.patcher.start()
 
     def tearDown(self):

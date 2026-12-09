@@ -1,4 +1,4 @@
-GET /api/2.5/frameworks/9530d2645fe54108ad6417065dc71e79/qualifications HTTP/1.0
+GET /api/2.5/frameworks/4795bc2df3f64dc08eab91a1419affb7/qualifications HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -14,10 +14,10 @@ Content-Type: application/json
           "title": "qualification.doc",
           "format": "application/msword",
           "language": "uk",
-          "id": "6f0a55ef0b5845b1a8a9ab43d48c9292",
+          "id": "3abad8bf973c423c874ed8edb242ca23",
           "datePublished": "2027-01-17T00:00:00+02:00",
           "hash": "md5:00000000000000000000000000000000",
-          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/6dc22ab2c87f41bb91375ca71951687c/documents/6f0a55ef0b5845b1a8a9ab43d48c9292?download=261302c61582415fa7ca7a5348f275ba",
+          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/6dc22ab2c87f41bb91375ca71951687c/documents/3abad8bf973c423c874ed8edb242ca23?download=261302c61582415fa7ca7a5348f275ba",
           "dateModified": "2027-01-17T00:00:00+02:00"
         },
         {
@@ -25,15 +25,15 @@ Content-Type: application/json
           "title": "sign.p7s",
           "format": "application/pkcs7-signature",
           "language": "uk",
-          "id": "634ce48ca39540d3b77fae7424b4921c",
+          "id": "3c5043b8622a45789e97974c253e8844",
           "datePublished": "2027-01-17T00:00:00+02:00",
           "hash": "md5:00000000000000000000000000000000",
-          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/6dc22ab2c87f41bb91375ca71951687c/documents/634ce48ca39540d3b77fae7424b4921c?download=9227b1be6f824b27a68117b66cb4d996",
+          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/6dc22ab2c87f41bb91375ca71951687c/documents/3c5043b8622a45789e97974c253e8844?download=9227b1be6f824b27a68117b66cb4d996",
           "dateModified": "2027-01-17T00:00:00+02:00"
         }
       ],
-      "submissionID": "e963a749632f4707830e91c936c93bc5",
-      "frameworkID": "9530d2645fe54108ad6417065dc71e79",
+      "submissionID": "37f7229da8b749ce94bb0b156c7c332f",
+      "frameworkID": "4795bc2df3f64dc08eab91a1419affb7",
       "status": "unsuccessful",
       "date": "2027-01-17T00:00:00+02:00",
       "dateCreated": "2027-01-17T00:00:00+02:00",
@@ -47,15 +47,15 @@ Content-Type: application/json
           "title": "sign.p7s",
           "format": "application/pkcs7-signature",
           "language": "uk",
-          "id": "9f170f4f1c844bf194855cf706cec6f5",
+          "id": "557131a4db7847e28c857709a51af4a9",
           "datePublished": "2027-01-17T00:00:00+02:00",
           "hash": "md5:00000000000000000000000000000000",
-          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/37edcfe4b6484dee80eecfdb03a03a08/documents/9f170f4f1c844bf194855cf706cec6f5?download=8395d296066f4991a7f59f6f38e8134d",
+          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/37edcfe4b6484dee80eecfdb03a03a08/documents/557131a4db7847e28c857709a51af4a9?download=8395d296066f4991a7f59f6f38e8134d",
           "dateModified": "2027-01-17T00:00:00+02:00"
         }
       ],
-      "submissionID": "bdb402017c264beb80cd9ddca7f6d8d3",
-      "frameworkID": "9530d2645fe54108ad6417065dc71e79",
+      "submissionID": "bfe76211999b4a5190d62a51ffabd45f",
+      "frameworkID": "4795bc2df3f64dc08eab91a1419affb7",
       "status": "active",
       "date": "2027-01-17T00:00:00+02:00",
       "dateCreated": "2027-01-17T00:00:00+02:00",

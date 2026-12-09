@@ -65,7 +65,7 @@ Content-Type: application/json
         ],
         "unitPrices": [
           {
-            "relatedItem": "57a91685e3474a7285208c407f685f73",
+            "relatedItem": "07fb3dd2e25543809b06788ccbacaf40",
             "value": {
               "amount": 93,
               "currency": "UAH",
@@ -107,7 +107,7 @@ Content-Type: application/json
         ],
         "unitPrices": [
           {
-            "relatedItem": "57a91685e3474a7285208c407f685f73",
+            "relatedItem": "07fb3dd2e25543809b06788ccbacaf40",
             "value": {
               "amount": 93,
               "currency": "UAH",
@@ -149,7 +149,7 @@ Content-Type: application/json
         ],
         "unitPrices": [
           {
-            "relatedItem": "57a91685e3474a7285208c407f685f73",
+            "relatedItem": "07fb3dd2e25543809b06788ccbacaf40",
             "value": {
               "amount": 93,
               "currency": "UAH",
@@ -165,7 +165,7 @@ Content-Type: application/json
     "owner": "broker",
     "items": [
       {
-        "id": "57a91685e3474a7285208c407f685f73",
+        "id": "07fb3dd2e25543809b06788ccbacaf40",
         "description": "футляри до державних нагород",
         "description_en": "Cases for state awards",
         "classification": {
@@ -199,7 +199,7 @@ Content-Type: application/json
         "relatedLot": "41d9357c4d24494186fe2da6c7e8ad7d"
       }
     ],
-    "tender_id": "f789f84ec0d64a2285f7dc2654685079",
+    "tender_id": "2a59b4d88cf84ae69fc69e4eadb6e1dc",
     "milestones": [
       {
         "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",

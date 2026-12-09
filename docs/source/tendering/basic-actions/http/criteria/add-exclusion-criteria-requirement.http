@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/8c4b3ac47fa54f0bb422fad810bce326/criteria/0fae05084e98460f938472a82d674062/requirement_groups/23d7618f1217445d9b9b4bbc15101df4/requirements?acc_token=47032dab34dc479cbde6b06ab3939299 HTTP/1.0
+POST /api/2.5/tenders/dd4b226a62034e7bacccb890c3e1144d/criteria/5a165a91cba8475a90dbf904697dd31a/requirement_groups/247a94210cd248819f782888409d4c50/requirements?acc_token=47032dab34dc479cbde6b06ab3939299 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -21,7 +21,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/8c4b3ac47fa54f0bb422fad810bce326/criteria/0fae05084e98460f938472a82d674062/requirement_groups/23d7618f1217445d9b9b4bbc15101df4/requirements/e0c4cd348055489f8c0fb243a006269f
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/dd4b226a62034e7bacccb890c3e1144d/criteria/5a165a91cba8475a90dbf904697dd31a/requirement_groups/247a94210cd248819f782888409d4c50/requirements/4cdd93a645e04a4b8b4670a0bdee84f4
 
 {
   "data": {
@@ -32,12 +32,12 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/8c4b3ac47fa54f0b
         "title": "Документальне підтвердження",
         "description": "Довідка в довільній формі",
         "type": "document",
-        "id": "e043222f69c64426b816c812cae8aa8c"
+        "id": "b99561f99f464979bdf8add2cad06698"
       }
     ],
     "status": "active",
     "expectedValue": true,
-    "id": "e0c4cd348055489f8c0fb243a006269f",
+    "id": "4cdd93a645e04a4b8b4670a0bdee84f4",
     "datePublished": "2027-01-01T00:00:00+02:00"
   }
 }

@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/edab11132947424f86cec5cf1f33082a/bids HTTP/1.0
+POST /api/2.5/tenders/fbfe31b86cf34dc09cfe69ef21f482bb/bids HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -49,7 +49,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
     ],
     "items": [
       {
-        "id": "0e928e1e9a224758a5071a6e221ecd7f",
+        "id": "a25a20edfe204b67818d0676c760d020",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -70,13 +70,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edab11132947424f86cec5cf1f33082a/bids/c41c2605a4a94412b3224601afa1b946
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/fbfe31b86cf34dc09cfe69ef21f482bb/bids/5dbee5919d9e434288f83fbcd935bdf5
 
 {
   "data": {
     "items": [
       {
-        "id": "0e928e1e9a224758a5071a6e221ecd7f",
+        "id": "a25a20edfe204b67818d0676c760d020",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -137,7 +137,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edab11132947424f
     ],
     "status": "draft",
     "subcontractingDetails": "ДКП «Орфей», Україна",
-    "id": "c41c2605a4a94412b3224601afa1b946",
+    "id": "5dbee5919d9e434288f83fbcd935bdf5",
     "date": "2027-01-01T00:00:00+02:00"
   },
   "access": {

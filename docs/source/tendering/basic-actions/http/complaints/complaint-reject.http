@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/a38cf6c8483d4f07b8af124726926110/complaints/1b16d9fe0eec4803bccbfb2af2c8d180 HTTP/1.0
+PATCH /api/2.5/tenders/224bddb9951f4e958aa0991467f2e0dc/complaints/421dcdc223b246e88c266f23ce66d6a1 HTTP/1.0
 Authorization: Bearer reviewer
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -16,7 +16,7 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "1b16d9fe0eec4803bccbfb2af2c8d180",
+    "id": "421dcdc223b246e88c266f23ce66d6a1",
     "complaintID": "UA-2027-01-01-000001-a.a7",
     "date": "2027-01-01T00:00:00+02:00",
     "status": "invalid",
@@ -47,11 +47,11 @@ Content-Type: application/json
     "dateSubmitted": "2027-01-01T00:00:00+02:00",
     "objections": [
       {
-        "id": "856748ea97544dc4b162334996f3266b",
+        "id": "d04194fb16b7486aaac1ea8b268d604b",
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "tender",
-        "relatedItem": "a38cf6c8483d4f07b8af124726926110",
+        "relatedItem": "224bddb9951f4e958aa0991467f2e0dc",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",
@@ -59,14 +59,14 @@ Content-Type: application/json
         },
         "requestedRemedies": [
           {
-            "id": "1f9035d33f2546b7a1af1ae957a87017",
+            "id": "8c5ce54234014954a48da8f5d786bae4",
             "type": "setAsideAward",
             "description": "test"
           }
         ],
         "arguments": [
           {
-            "id": "0753d82e32854260880b991b38373a2c",
+            "id": "e85d07edd27840f790607b6edb6fb1fd",
             "description": "test argument"
           }
         ],

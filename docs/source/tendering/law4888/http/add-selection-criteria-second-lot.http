@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/c100137633c1419b8f9072fa2aa1c262/criteria?acc_token=2f006e70c15246d18319f9a791c3e1ff HTTP/1.0
+POST /api/2.5/tenders/a9760ac0e96647db99907427f85f5642/criteria?acc_token=2f006e70c15246d18319f9a791c3e1ff HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -46,7 +46,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
                   "title_en": "",
                   "type": "document",
                   "relatedDocument": {
-                    "id": "bff5ae22a1b2492da90dbbd2fc4667c4"
+                    "id": "9b524c5cb3a040de9c0193a7928d1cda"
                   }
                 }
               ]
@@ -54,7 +54,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           ]
         }
       ],
-      "relatedItem": "934ce1c123f94e5eaa2f8f08110e4d27"
+      "relatedItem": "1fb47be4d7ab4212b70e9e082cef15ee"
     }
   ]
 }
@@ -72,12 +72,12 @@ Content-Type: application/json
       "description_en": "The economic operator has documented experience in performing one or more contracts similar to the subject matter of procurement.",
       "source": "tenderer",
       "relatesTo": "lot",
-      "relatedItem": "934ce1c123f94e5eaa2f8f08110e4d27",
+      "relatedItem": "1fb47be4d7ab4212b70e9e082cef15ee",
       "classification": {
         "scheme": "LAW4888",
         "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.REFERENCES.WORKS_PERFORMANCE"
       },
-      "id": "f22a5496a5044911869719a5ce01db2a",
+      "id": "8a74b6229ca147d5b6d97b9fa666f41f",
       "legislation": [
         {
           "version": "2026-05-27",
@@ -107,18 +107,18 @@ Content-Type: application/json
                   "title_en": "",
                   "type": "document",
                   "relatedDocument": {
-                    "id": "bff5ae22a1b2492da90dbbd2fc4667c4"
+                    "id": "9b524c5cb3a040de9c0193a7928d1cda"
                   },
-                  "id": "e0c6e6490c824cec82ca2d47adbbb367"
+                  "id": "a6f7963830c04cf5a9c2bd6f3b88e814"
                 }
               ],
               "status": "active",
               "expectedValue": true,
-              "id": "ef72258ae65d4503a37c305d8a7e8d3d",
+              "id": "eaabcbc3ae4a4caeac51d11d3e54b6b3",
               "datePublished": "2027-01-01T00:00:00+02:00"
             }
           ],
-          "id": "f352e8816ace47ff9b5b4ed38ef34694"
+          "id": "d461eb1ed3b241b7a018cd7221bd6b9e"
         }
       ]
     }

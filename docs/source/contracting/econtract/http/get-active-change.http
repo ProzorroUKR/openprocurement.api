@@ -1,4 +1,4 @@
-GET /api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/b2f996f094e74aaf84a53485f70aa278?acc_token=095f224d5ed54436b623b406684b80f1 HTTP/1.0
+GET /api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/40c5b4ea9f0744eeb250396bedf42540?acc_token=095f224d5ed54436b623b406684b80f1 HTTP/1.0
 Authorization: Bearer broker6
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -124,7 +124,7 @@ Content-Type: application/json
         }
       ]
     },
-    "id": "b2f996f094e74aaf84a53485f70aa278",
+    "id": "40c5b4ea9f0744eeb250396bedf42540",
     "status": "active",
     "date": "2027-01-01T00:00:00+02:00",
     "author": "supplier",
@@ -135,7 +135,7 @@ Content-Type: application/json
         "format": "application/pdf",
         "documentOf": "change",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/b2f996f094e74aaf84a53485f70aa278/documents/8c2217f581ac49e7b8f58f4a20dbd376?download=33830e473a1348d6a5a7e4eb3379672d",
+        "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/40c5b4ea9f0744eeb250396bedf42540/documents/8c2217f581ac49e7b8f58f4a20dbd376?download=33830e473a1348d6a5a7e4eb3379672d",
         "id": "8c2217f581ac49e7b8f58f4a20dbd376",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00",
@@ -148,8 +148,8 @@ Content-Type: application/json
         "format": "application/pkcs7-signature",
         "documentOf": "change",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/b2f996f094e74aaf84a53485f70aa278/documents/33c5db0230da4a0f992f3550a3e91923?download=9dc6bfe4683b4e63a799bbe366ba9376",
-        "id": "33c5db0230da4a0f992f3550a3e91923",
+        "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/40c5b4ea9f0744eeb250396bedf42540/documents/6fee9963418e41f98ad8b596e3520781?download=9dc6bfe4683b4e63a799bbe366ba9376",
+        "id": "6fee9963418e41f98ad8b596e3520781",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00",
         "author": "supplier"
@@ -161,8 +161,8 @@ Content-Type: application/json
         "format": "application/pkcs7-signature",
         "documentOf": "change",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/b2f996f094e74aaf84a53485f70aa278/documents/468d464c060943abab7a1b553a62e35b?download=9dc6bfe4683b4e63a799bbe366ba9376",
-        "id": "468d464c060943abab7a1b553a62e35b",
+        "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/40c5b4ea9f0744eeb250396bedf42540/documents/cd003ec6ea704d7491c8bc7d53ff6353?download=9dc6bfe4683b4e63a799bbe366ba9376",
+        "id": "cd003ec6ea704d7491c8bc7d53ff6353",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00",
         "author": "supplier"
@@ -174,8 +174,8 @@ Content-Type: application/json
         "format": "application/pkcs7-signature",
         "documentOf": "change",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/b2f996f094e74aaf84a53485f70aa278/documents/82db96ec59354ccd8730bc6f05e753eb?download=9dc6bfe4683b4e63a799bbe366ba9376",
-        "id": "82db96ec59354ccd8730bc6f05e753eb",
+        "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/40c5b4ea9f0744eeb250396bedf42540/documents/ad785b41d9f14cf2b3792d7a2df8bed5?download=9dc6bfe4683b4e63a799bbe366ba9376",
+        "id": "ad785b41d9f14cf2b3792d7a2df8bed5",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00",
         "author": "buyer"

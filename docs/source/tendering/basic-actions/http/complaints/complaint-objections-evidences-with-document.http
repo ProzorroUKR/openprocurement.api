@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/fadfd357d95f414cbb83c333f5446183/complaints/35045b8983e44b848b923795d60f97e0?acc_token=3249b93eba9d4119831a7f3708450101 HTTP/1.0
+PATCH /api/2.5/tenders/afc997dddd7a433697e858b268cf188d/complaints/9d297f50e16147c09927b883aaac830e?acc_token=3249b93eba9d4119831a7f3708450101 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -10,7 +10,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "tender",
-        "relatedItem": "fadfd357d95f414cbb83c333f5446183",
+        "relatedItem": "afc997dddd7a433697e858b268cf188d",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",
@@ -29,13 +29,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
               {
                 "title": "Evidence",
                 "description": "Test evidence",
-                "relatedDocument": "4618cbb7f58748b1a25a90737c210e4e"
+                "relatedDocument": "0ac94994bfbe4d7e858831631c563a76"
               }
             ]
           }
         ],
         "sequenceNumber": 1,
-        "id": "ffed8005a54147ae946cc53b2086b2bc"
+        "id": "a6b3a49cb44d4bd18bc7055ef8e36654"
       }
     ]
   }
@@ -47,7 +47,7 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "35045b8983e44b848b923795d60f97e0",
+    "id": "9d297f50e16147c09927b883aaac830e",
     "complaintID": "UA-2027-01-01-000001-a.a2",
     "date": "2027-01-01T00:00:00+02:00",
     "status": "draft",
@@ -57,7 +57,7 @@ Content-Type: application/json
         "title": "Evidence_Attachment.pdf",
         "format": "application/pdf",
         "language": "uk",
-        "id": "4618cbb7f58748b1a25a90737c210e4e",
+        "id": "0ac94994bfbe4d7e858831631c563a76",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/7b26be5ae7c34fba94a90ded82ea8f77?Signature=BUNzCuzNDxlsQErN6J%2BpEczxECckQ3X21eWWljMmudrqUDGMOXlyLAhh%2BAWSFauQxp8nprIF%2FJtKWUBHtSVICw%3D%3D&KeyID=a8968c46",
@@ -92,11 +92,11 @@ Content-Type: application/json
     "description": "Умови виставлені замовником не містять достатньо інформації, щоб заявка мала сенс.",
     "objections": [
       {
-        "id": "ffed8005a54147ae946cc53b2086b2bc",
+        "id": "a6b3a49cb44d4bd18bc7055ef8e36654",
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "tender",
-        "relatedItem": "fadfd357d95f414cbb83c333f5446183",
+        "relatedItem": "afc997dddd7a433697e858b268cf188d",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",
@@ -104,21 +104,21 @@ Content-Type: application/json
         },
         "requestedRemedies": [
           {
-            "id": "9987e7f5ad444ab3825fbf62425615bc",
+            "id": "b1abd85b365044a487f74b7c39676fdc",
             "type": "setAsideAward",
             "description": "test"
           }
         ],
         "arguments": [
           {
-            "id": "b76e6670b27f4490bfb7dd33cd7bc91c",
+            "id": "075a7948c0ef47f28754b8fe59e8ccfb",
             "description": "test argument",
             "evidences": [
               {
-                "id": "48a0f40f8f1c4d28a3ca4832a1426bdb",
+                "id": "6e58699da3374adcbdc393d6bd14523a",
                 "title": "Evidence",
                 "description": "Test evidence",
-                "relatedDocument": "4618cbb7f58748b1a25a90737c210e4e"
+                "relatedDocument": "0ac94994bfbe4d7e858831631c563a76"
               }
             ]
           }

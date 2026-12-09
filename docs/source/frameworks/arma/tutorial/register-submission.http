@@ -29,7 +29,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "scale": "micro"
       }
     ],
-    "frameworkID": "bc82b4008b7341fd87440bf1008f26b8"
+    "frameworkID": "7cf8a5a77f434d97b56f0ae64fa88437"
   },
   "config": {
     "restricted": false
@@ -39,7 +39,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/2ce146e3fc564ed88e0d668ffdd0e2a1
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/9becf7b102494cfda40a8825960c4882
 
 {
   "data": {
@@ -67,13 +67,13 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/2ce146e3fc56
         "scale": "micro"
       }
     ],
-    "frameworkID": "bc82b4008b7341fd87440bf1008f26b8",
+    "frameworkID": "7cf8a5a77f434d97b56f0ae64fa88437",
     "status": "draft",
     "submissionType": "assetRecoveryManagementAgency",
     "owner": "broker",
     "date": "2027-01-17T00:00:00+02:00",
     "dateModified": "2027-01-17T00:00:00+02:00",
-    "id": "2ce146e3fc564ed88e0d668ffdd0e2a1"
+    "id": "9becf7b102494cfda40a8825960c4882"
   },
   "access": {
     "token": "816862aad01045b6990c5d92fa43a83d",

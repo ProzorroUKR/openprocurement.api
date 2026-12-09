@@ -1,4 +1,4 @@
-POST /api/2.5/plans/9a34005ede3847c5ae9ee30e406f935a/milestones HTTP/1.0
+POST /api/2.5/plans/e5ac0aaf6e8341018704532868967d9f/milestones HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -31,7 +31,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/plans/9a34005ede3847c5ae9ee30e406f935a/milestones/09a8d24a8ab449edad799a3aa1d05727
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/plans/e5ac0aaf6e8341018704532868967d9f/milestones/70e6be572c3c466c99dc514516886c3f
 
 {
   "data": {
@@ -41,7 +41,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/plans/9a34005ede3847c5ae
     "description": "Узагальнення та аналіз отриманної інформації щодо проведення закупівель товарів, послуг (крім поточного ремонту) в інтересах замовників",
     "type": "approval",
     "author": {
-      "id": "f560fcf57d4e4f9ea020051c8353bf6d",
+      "id": "b6de2f1809f54fd894132e80dad0df69",
       "name": "ЦЗО №1",
       "identifier": {
         "scheme": "UA-EDR",
@@ -57,7 +57,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/plans/9a34005ede3847c5ae
       },
       "kind": "central"
     },
-    "id": "09a8d24a8ab449edad799a3aa1d05727",
+    "id": "70e6be572c3c466c99dc514516886c3f",
     "dateModified": "2027-01-01T00:00:03+02:00",
     "owner": "broker"
   },

@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/a2869580364445cbb2d044be16ea20ff/cancellations/fd98d335fb0f4b1fb8d8402b8948a27e/complaints/230490ea1de94b68ad67a31870c95684/posts?acc_token=a1a7e55de16a424b9af1ea3b061e1353 HTTP/1.0
+POST /api/2.5/tenders/b6825323580f434f9801606d74fb769d/cancellations/06ae24abc3ae42aaa2a55249f1c32b24/complaints/9e82a3b30b474785b9b34854a5eb68f6/posts?acc_token=a1a7e55de16a424b9af1ea3b061e1353 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -8,8 +8,8 @@ Host: lb-api-sandbox.prozorro.gov.ua
     "title": "Відповідь до пояснення",
     "description": "Відсутній документ",
     "recipient": "aboveThresholdReviewers",
-    "relatedObjection": "8f61984bfbb640f5b9121a7fd7a167cf",
-    "relatedPost": "a4644e16cf3e48b09faa79b82ff2aa4f"
+    "relatedObjection": "4fc6fad6d67f481984467959c1316dee",
+    "relatedPost": "b490103a3e544f74a381e11d663c1826"
   }
 }
 

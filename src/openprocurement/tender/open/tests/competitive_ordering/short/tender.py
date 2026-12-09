@@ -97,6 +97,7 @@ class TenderCOResourceTest(BaseTenderCOShortWebTest, TenderResourceTestMixin, Te
     test_get_ocds_schema = snitch(get_ocds_schema)
     test_create_tender_forbidden_complaints = snitch(create_tender_forbidden_complaints)
     test_create_tender_invalid_agreement = snitch(create_tender_invalid_agreement)
+    test_validate_procuring_entity_identifier_edr_format_patch = None
 
 
 @patch(

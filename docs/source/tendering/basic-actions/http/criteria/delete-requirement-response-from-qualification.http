@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/494d6fabdcce436a8816b44c669d8ee1/qualifications/ec7a6ac402714af390c725dd5d341eea?acc_token=1842bda96c574b0db7f8f2285d8443db HTTP/1.0
+PATCH /api/2.5/tenders/8d7347e02a784b3d81c84a72b0f11504/qualifications/b5cfbdb0483744998a702b7621ad2f1f?acc_token=1842bda96c574b0db7f8f2285d8443db HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -18,9 +18,9 @@ Content-Type: application/json
     "status": "pending",
     "qualified": false,
     "eligible": false,
-    "id": "ec7a6ac402714af390c725dd5d341eea",
-    "bidID": "f36ee20fd60246988ac57329205d0614",
-    "lotID": "890365611e004ef0b3ee52d9b8f67d4e",
+    "id": "b5cfbdb0483744998a702b7621ad2f1f",
+    "bidID": "fed6468af9684f0f84d39e28b4f86da8",
+    "lotID": "66ff207faa594a519d1d937e7c0091f9",
     "date": "2027-01-01T00:00:00+02:00",
     "documents": [
       {
@@ -28,7 +28,7 @@ Content-Type: application/json
         "title": "name.doc",
         "format": "application/msword",
         "language": "uk",
-        "id": "02271a835049440ab49672bffd3bfc9a",
+        "id": "27e3410747f046ea96325d69a0a5ed5d",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/c0e9ce2d85214717a9a8c36a8b8ead0e?Signature=wvbBm%2F5ovppg8BizL%2FmRQ1N5zsdTrC4p1vL%2FbZ5gGWdUSvfpnyw3jbH1FpYdqAEonMC%2FFLjWUPSi5dLPNvbcAQ%3D%3D&KeyID=a8968c46",

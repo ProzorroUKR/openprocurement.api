@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/378e03dd07374ae1873c8537dbd7d29c/awards/33db8db8537249278e8481252d2b1cd3/documents?acc_token=b9c88c159830478b817a78182b04aad0 HTTP/1.0
+POST /api/2.5/tenders/e5e0a58cc2f94fbe91771cbd5eab0df4/awards/2aed91b5dda7472f999697c5b5df5b1d/documents?acc_token=b9c88c159830478b817a78182b04aad0 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -16,7 +16,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/378e03dd07374ae1873c8537dbd7d29c/awards/33db8db8537249278e8481252d2b1cd3/documents/7d8bf57d1dba439c8541d3503d490590
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/e5e0a58cc2f94fbe91771cbd5eab0df4/awards/2aed91b5dda7472f999697c5b5df5b1d/documents/6bc333c19dd946b6a7ad4504498975a5
 
 {
   "data": {
@@ -28,7 +28,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/378e03dd07374ae1
     "hash": "md5:00000000000000000000000000000000",
     "url": "http://public-docs-sandbox.prozorro.gov.ua/get/ebc2849caddf44afb2332de41f267fb7?Signature=h16iJ5N%2Bmql7TOmjuydsVdlVKMpPDn4M%2BOGornqVOUSTCSJ5ePNSDvXZOUumb11MMh9no3t4B5%2F9jzIb4z5tCQ%3D%3D&KeyID=a8968c46",
     "documentOf": "tender",
-    "id": "7d8bf57d1dba439c8541d3503d490590",
+    "id": "6bc333c19dd946b6a7ad4504498975a5",
     "datePublished": "2027-01-01T00:06:00+02:00",
     "dateModified": "2027-01-01T00:06:00+02:00",
     "author": "tender_owner"

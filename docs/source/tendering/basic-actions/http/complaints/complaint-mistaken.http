@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/a38cf6c8483d4f07b8af124726926110/complaints/8d8187a3f47e455c942ee7aab2441179?acc_token=5a9f09c5bf63436199781177dfd3ca03 HTTP/1.0
+PATCH /api/2.5/tenders/224bddb9951f4e958aa0991467f2e0dc/complaints/1c272b38ec8a461ba44fec5e40f36dff?acc_token=5a9f09c5bf63436199781177dfd3ca03 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -15,7 +15,7 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "8d8187a3f47e455c942ee7aab2441179",
+    "id": "1c272b38ec8a461ba44fec5e40f36dff",
     "complaintID": "UA-2027-01-01-000001-a.a8",
     "date": "2027-01-01T00:00:00+02:00",
     "status": "mistaken",
@@ -45,11 +45,11 @@ Content-Type: application/json
     "description": "Умови виставлені замовником не містять достатньо інформації, щоб заявка мала сенс.",
     "objections": [
       {
-        "id": "0d983a22cc364a33b9d725ac27d8023a",
+        "id": "da5c4d3bccc74ee883aa958ccfb54397",
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "tender",
-        "relatedItem": "a38cf6c8483d4f07b8af124726926110",
+        "relatedItem": "224bddb9951f4e958aa0991467f2e0dc",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",
@@ -57,14 +57,14 @@ Content-Type: application/json
         },
         "requestedRemedies": [
           {
-            "id": "d6c5492a878f4cf48add64578f4eba70",
+            "id": "36c6d174548449c2a2669a32f9af91fd",
             "type": "setAsideAward",
             "description": "test"
           }
         ],
         "arguments": [
           {
-            "id": "1b3c500913594d1e917b4945e6ae0152",
+            "id": "2f264c19ee814da2a4dec0f6ca9ecda7",
             "description": "test argument"
           }
         ],

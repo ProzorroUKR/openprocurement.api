@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/c144cefcc0144a2894390cedad2f8d7f/awards HTTP/1.0
+GET /api/2.5/tenders/c2100c97811a41f19aec91eb446111e6/awards HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -48,7 +48,7 @@ Content-Type: application/json
         }
       ],
       "lotID": "11111111111111111111111111111111",
-      "id": "bade137147f04639af02996f377f4a1b",
+      "id": "d79e878840fc41898559947ff94f2163",
       "date": "2027-01-01T00:00:00+02:00",
       "period": {
         "startDate": "2027-01-01T00:00:00+02:00",
@@ -95,7 +95,7 @@ Content-Type: application/json
         }
       ],
       "lotID": "11111111111111111111111111111111",
-      "id": "df679140e4c943efb89d5592f8d93180",
+      "id": "557f8ce1e4f541aea87a84d4d0ad31a1",
       "date": "2027-01-01T00:00:00+02:00",
       "period": {
         "startDate": "2027-01-01T00:00:00+02:00",
@@ -141,8 +141,8 @@ Content-Type: application/json
           }
         }
       ],
-      "lotID": "ba78b38c574049c08b98324f173f21d3",
-      "id": "3d5b2144f1f44ad1a5f78702ebbc4c4c",
+      "lotID": "c6f009c8f6714f2ba2240b359f1ef893",
+      "id": "49d420def96f4660b6d163eca931d19d",
       "date": "2027-01-01T00:00:00+02:00",
       "period": {
         "startDate": "2027-01-01T00:00:00+02:00",
@@ -188,8 +188,8 @@ Content-Type: application/json
           }
         }
       ],
-      "lotID": "ba78b38c574049c08b98324f173f21d3",
-      "id": "e45e691e894a49c3b4aa2c559000fba2",
+      "lotID": "c6f009c8f6714f2ba2240b359f1ef893",
+      "id": "d00695eca3fb453594b09441515024b5",
       "date": "2027-01-01T00:00:00+02:00",
       "period": {
         "startDate": "2027-01-01T00:00:00+02:00",

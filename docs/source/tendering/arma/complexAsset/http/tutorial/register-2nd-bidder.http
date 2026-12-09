@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/44189e39611e4a73ba710562f4c4e9d1/bids HTTP/1.0
+POST /api/2.5/tenders/89b8e4acc33047138d1439eac13cb114/bids HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -40,7 +40,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
     ],
     "items": [
       {
-        "id": "d3a0a937a9aa4a29890c61f0a66e64d8",
+        "id": "0192558dbe0b4cdba39fa931e326b644",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -51,7 +51,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "relatedLot": "d9c1c86a51294d9f9e128b780416b344"
       },
       {
-        "id": "3fb10441035a453b9e6e37e42a339bc5",
+        "id": "2c1f19d2eab3450c9bc324804d77b8a1",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -68,13 +68,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/44189e39611e4a73ba710562f4c4e9d1/bids/b8270ccf492f4e1c8243a4d90eb57db4
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/89b8e4acc33047138d1439eac13cb114/bids/4ab942a8adb54f8888472702c8602cd2
 
 {
   "data": {
     "items": [
       {
-        "id": "d3a0a937a9aa4a29890c61f0a66e64d8",
+        "id": "0192558dbe0b4cdba39fa931e326b644",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -85,7 +85,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/44189e39611e4a73
         "relatedLot": "d9c1c86a51294d9f9e128b780416b344"
       },
       {
-        "id": "3fb10441035a453b9e6e37e42a339bc5",
+        "id": "2c1f19d2eab3450c9bc324804d77b8a1",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -131,7 +131,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/44189e39611e4a73
       }
     ],
     "status": "draft",
-    "id": "b8270ccf492f4e1c8243a4d90eb57db4",
+    "id": "4ab942a8adb54f8888472702c8602cd2",
     "date": "2027-01-01T00:03:00+02:00"
   },
   "access": {

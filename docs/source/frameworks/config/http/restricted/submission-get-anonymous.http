@@ -1,4 +1,4 @@
-GET /api/2.5/submissions/7214c8a11f164206bfcb6020ead1410d HTTP/1.0
+GET /api/2.5/submissions/018084c2862d4db5bf664b0cb47c67e0 HTTP/1.0
 Host: public-api-sandbox.prozorro.gov.ua
 
 
@@ -37,14 +37,14 @@ Content-Type: application/json
         "title": "Приховано",
         "format": "application/msword",
         "language": "uk",
-        "id": "8c4a808c6e4e453fa9e2af04c7156f16",
+        "id": "1f1602a0db6047e58c494544a8f715e5",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "Приховано",
         "dateModified": "2027-01-01T00:00:00+02:00"
       }
     ],
-    "frameworkID": "6a0de779fb1441439fb25258425707a7",
+    "frameworkID": "260eb50431714dc5916fecbaab4e4aae",
     "status": "active",
     "dateModified": "2027-01-01T00:00:00+02:00",
     "date": "2027-01-01T00:00:00+02:00",
@@ -52,7 +52,7 @@ Content-Type: application/json
     "submissionType": "dynamicPurchasingSystem",
     "qualificationID": "8e3a5dc35d454c998240d46d1abc2579",
     "datePublished": "2027-01-01T00:00:00+02:00",
-    "id": "7214c8a11f164206bfcb6020ead1410d"
+    "id": "018084c2862d4db5bf664b0cb47c67e0"
   },
   "config": {
     "restricted": true

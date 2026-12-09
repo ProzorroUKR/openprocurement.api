@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/d284c7cc7c9f462e875b773bd7061bbf/awards/27e7db41dfe740b4bed1811ce9316df0/complaints/18ac724f54364c0284a61cab4402b76c?acc_token=d1ca6ea71a5547a1a5a3affc26016842 HTTP/1.0
+PATCH /api/2.5/tenders/edf727f6342f4783b000429a0d907d2a/awards/2b1388cd30294b51845bb4e0fc36305b/complaints/0be363e0eceb412889a04f3cd634abbc?acc_token=d1ca6ea71a5547a1a5a3affc26016842 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -15,7 +15,7 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "18ac724f54364c0284a61cab4402b76c",
+    "id": "0be363e0eceb412889a04f3cd634abbc",
     "complaintID": "UA-2027-01-01-000001-a.a7",
     "date": "2027-01-01T00:00:03+02:00",
     "author": {
@@ -48,8 +48,8 @@ Content-Type: application/json
     "dateSubmitted": "2027-01-01T00:00:03+02:00",
     "satisfied": true,
     "type": "claim",
-    "relatedLot": "8a51791b85224c01ad4b295719149b7a",
-    "bid_id": "447a861dd88f4554a8b89257db64542e"
+    "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
+    "bid_id": "42c547954af24f6489d37fb74c980873"
   }
 }
 

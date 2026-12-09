@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/c144cefcc0144a2894390cedad2f8d7f HTTP/1.0
+GET /api/2.5/tenders/c2100c97811a41f19aec91eb446111e6 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -58,7 +58,7 @@ Content-Type: application/json
     ],
     "items": [
       {
-        "id": "530355e49fec498890597e1b0af58538",
+        "id": "b3f7262f8c2745fd869d821f5a9c5510",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -164,7 +164,7 @@ Content-Type: application/json
         "title": "Лот №2",
         "description": "Опис Лот №2",
         "status": "active",
-        "id": "ba78b38c574049c08b98324f173f21d3",
+        "id": "c6f009c8f6714f2ba2240b359f1ef893",
         "value": {
           "amount": 250000.0,
           "currency": "UAH",
@@ -302,7 +302,7 @@ Content-Type: application/json
     "dateModified": "2027-01-01T00:00:00+02:00",
     "awards": [
       {
-        "id": "bade137147f04639af02996f377f4a1b",
+        "id": "d79e878840fc41898559947ff94f2163",
         "status": "active",
         "date": "2027-01-01T00:00:00+02:00",
         "value": {
@@ -350,7 +350,7 @@ Content-Type: application/json
             "title": "sign.p7s",
             "format": "application/pkcs7-signature",
             "language": "uk",
-            "id": "31d1074251f040b78994d0b20ebec7c1",
+            "id": "1fd46b6b9333482681a43ac4e59289d4",
             "datePublished": "2027-01-01T00:00:00+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/9096eddfcdb74fcea367a3d01ad442d0?Signature=dpPOSeSdtFk4IMp4xQk2uRyJzujfoJNtvOto9XHrkoI6wQ6kGCBdxqmCHuVgtoUKAuYwqzjPU61unp5huUfBDw%3D%3D&KeyID=a8968c46",
@@ -410,7 +410,7 @@ Content-Type: application/json
           }
         ],
         "lotID": "11111111111111111111111111111111",
-        "id": "df679140e4c943efb89d5592f8d93180",
+        "id": "557f8ce1e4f541aea87a84d4d0ad31a1",
         "date": "2027-01-01T00:00:00+02:00",
         "period": {
           "startDate": "2027-01-01T00:00:00+02:00",
@@ -456,8 +456,8 @@ Content-Type: application/json
             }
           }
         ],
-        "lotID": "ba78b38c574049c08b98324f173f21d3",
-        "id": "3d5b2144f1f44ad1a5f78702ebbc4c4c",
+        "lotID": "c6f009c8f6714f2ba2240b359f1ef893",
+        "id": "49d420def96f4660b6d163eca931d19d",
         "date": "2027-01-01T00:00:00+02:00",
         "period": {
           "startDate": "2027-01-01T00:00:00+02:00",
@@ -503,8 +503,8 @@ Content-Type: application/json
             }
           }
         ],
-        "lotID": "ba78b38c574049c08b98324f173f21d3",
-        "id": "e45e691e894a49c3b4aa2c559000fba2",
+        "lotID": "c6f009c8f6714f2ba2240b359f1ef893",
+        "id": "d00695eca3fb453594b09441515024b5",
         "date": "2027-01-01T00:00:00+02:00",
         "period": {
           "startDate": "2027-01-01T00:00:00+02:00",
@@ -522,7 +522,7 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/26462eb20d2144e1ad9ce9573329f3ec?Signature=bCZY6zPLJSqUEVpqhj%2FLF7rnvKku9rAmdzJTJMsGopgq2RB%2BIyOPRS56YqOieS5M86n6V2bQOEjpAUmnYi2sCg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "id": "b7e423adca8040a6a732eeeb369b5f2b",
+        "id": "3f5e8c2a765c48fe92d72fb44beca004",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00",
         "author": "tender_owner"
@@ -533,7 +533,7 @@ Content-Type: application/json
       {
         "id": "c5676ef8332249359a12ad35f82b76b6",
         "status": "pending",
-        "awardID": "bade137147f04639af02996f377f4a1b",
+        "awardID": "d79e878840fc41898559947ff94f2163",
         "date": "2027-01-01T00:00:00+02:00",
         "contractID": "UA-2027-01-01-000003-a-a1",
         "title": "Лот №1",
@@ -546,7 +546,7 @@ Content-Type: application/json
         }
       }
     ],
-    "id": "c144cefcc0144a2894390cedad2f8d7f"
+    "id": "c2100c97811a41f19aec91eb446111e6"
   },
   "config": {
     "hasAuction": false,

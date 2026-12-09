@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/8dc20a5f5fcf4f6baaed6c36f53e9eac?acc_token=d8581d628a634368ba91d9c19c84fcc9 HTTP/1.0
+PATCH /api/2.5/tenders/3e4d6d736185456a94dad32943635178?acc_token=d8581d628a634368ba91d9c19c84fcc9 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -28,7 +28,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
             "description": "папір і картон гофровані, паперова й картонна тара"
           }
         ],
-        "relatedLot": "c8c942c988fd4533879fbcfab446faad"
+        "relatedLot": "59ea8ef8a0ea4f3a9cd5243ccf6ad0db"
       }
     ]
   }
@@ -177,7 +177,7 @@ Content-Type: application/json
           "code": "KGM"
         },
         "quantity": 5.0,
-        "relatedLot": "c8c942c988fd4533879fbcfab446faad",
+        "relatedLot": "59ea8ef8a0ea4f3a9cd5243ccf6ad0db",
         "classification": {
           "scheme": "ДК021",
           "id": "03111600-8",
@@ -239,7 +239,7 @@ Content-Type: application/json
     },
     "lots": [
       {
-        "id": "c8c942c988fd4533879fbcfab446faad",
+        "id": "59ea8ef8a0ea4f3a9cd5243ccf6ad0db",
         "date": "2027-01-01T00:00:00+02:00",
         "title": "lot title",
         "description": "lot description",
@@ -260,7 +260,7 @@ Content-Type: application/json
         }
       }
     ],
-    "id": "8dc20a5f5fcf4f6baaed6c36f53e9eac"
+    "id": "3e4d6d736185456a94dad32943635178"
   },
   "config": {
     "hasAuction": true,

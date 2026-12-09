@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/a38cf6c8483d4f07b8af124726926110/complaints/a816008248d1468b82980b7d9b42260e/posts HTTP/1.0
+POST /api/2.5/tenders/224bddb9951f4e958aa0991467f2e0dc/complaints/05382186e01d48c2b0b25f712bf61cb9/posts HTTP/1.0
 Authorization: Bearer reviewer
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -8,22 +8,22 @@ Host: lb-api-sandbox.prozorro.gov.ua
     "title": "Уточнення по вимозі",
     "description": "Відсутній документ",
     "recipient": "complaint_owner",
-    "relatedObjection": "69cac2f03a544e35950037187fc6499c"
+    "relatedObjection": "ae41452d89204bbebff4da59effa6c1f"
   }
 }
 
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/a38cf6c8483d4f07b8af124726926110/complaints/a816008248d1468b82980b7d9b42260e/posts/d4ca6eef06724feb9ba43bc7a97fa007
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/224bddb9951f4e958aa0991467f2e0dc/complaints/05382186e01d48c2b0b25f712bf61cb9/posts/c65afc087f54402fbc00673dcd3d2b71
 
 {
   "data": {
     "title": "Уточнення по вимозі",
     "description": "Відсутній документ",
     "recipient": "complaint_owner",
-    "relatedObjection": "69cac2f03a544e35950037187fc6499c",
-    "id": "d4ca6eef06724feb9ba43bc7a97fa007",
+    "relatedObjection": "ae41452d89204bbebff4da59effa6c1f",
+    "id": "c65afc087f54402fbc00673dcd3d2b71",
     "datePublished": "2027-01-01T00:00:00+02:00",
     "author": "aboveThresholdReviewers"
   }

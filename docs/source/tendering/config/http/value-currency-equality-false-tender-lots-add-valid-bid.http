@@ -56,7 +56,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
     ],
     "items": [
       {
-        "id": "2a71a02411a8486e82fbcebd22753eb4",
+        "id": "dd7edbc4d8e3462ab98530548cdd888e",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -71,7 +71,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
       },
       {
-        "id": "4b0f472add0f4cc8af5e25d25d189b80",
+        "id": "96d16e5b58294cd78cba4e2aca0f1a20",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -99,7 +99,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
   "data": {
     "items": [
       {
-        "id": "2a71a02411a8486e82fbcebd22753eb4",
+        "id": "dd7edbc4d8e3462ab98530548cdd888e",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -114,7 +114,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
         "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
       },
       {
-        "id": "4b0f472add0f4cc8af5e25d25d189b80",
+        "id": "96d16e5b58294cd78cba4e2aca0f1a20",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {

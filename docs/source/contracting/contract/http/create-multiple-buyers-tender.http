@@ -244,7 +244,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f7c7646ae3864d729af19b0ce6050365
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/b04d835d8d4740308d3159c1b8c6ed19
 
 {
   "data": {
@@ -329,7 +329,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f7c7646ae3864d72
     ],
     "items": [
       {
-        "id": "4681416496da472181db94c07caab285",
+        "id": "9acc1aef79ec4245a1676215c9a38700",
         "description": "телевізори",
         "unit": {
           "name": "кг",
@@ -362,7 +362,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f7c7646ae3864d72
         "relatedBuyer": "11111111111111111111111111111111"
       },
       {
-        "id": "71359b674a9e4cd6a1f29659d09c8815",
+        "id": "e1bf30a6ff6e454ea7e25452c4ff5f5d",
         "description": "портфелі",
         "unit": {
           "name": "кг",
@@ -395,7 +395,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f7c7646ae3864d72
         "relatedBuyer": "22222222222222222222222222222222"
       },
       {
-        "id": "bcad36b800614937a95e1f00b651587a",
+        "id": "7d543b1276904868a5fff5c93dde8abc",
         "description": "портфелі",
         "unit": {
           "name": "кг",
@@ -550,7 +550,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f7c7646ae3864d72
     },
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
-    "id": "f7c7646ae3864d729af19b0ce6050365"
+    "id": "b04d835d8d4740308d3159c1b8c6ed19"
   },
   "config": {
     "hasAuction": true,

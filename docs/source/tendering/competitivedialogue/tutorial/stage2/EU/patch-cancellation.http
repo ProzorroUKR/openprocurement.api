@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/bbf02919d0af454985adcc172e1e1ddd/cancellations/23070015736b47979a59f9accd19f00a/documents/5b458227e35346159ebac20ec67b31d1?acc_token=b26dbd42e5bc4b7b8cf9d32948e2c9ab HTTP/1.0
+PATCH /api/2.5/tenders/bbf02919d0af454985adcc172e1e1ddd/cancellations/38513e69a8ae4c83a9718d39ddba4f04/documents/60d4793d5e9044e4b71d0e4fa2406cc4?acc_token=b26dbd42e5bc4b7b8cf9d32948e2c9ab HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -20,7 +20,7 @@ Content-Type: application/json
     "description": "Changed description",
     "format": "application/pdf",
     "language": "uk",
-    "id": "5b458227e35346159ebac20ec67b31d1",
+    "id": "60d4793d5e9044e4b71d0e4fa2406cc4",
     "datePublished": "2027-01-01T00:03:00+02:00",
     "hash": "md5:00000000000000000000000000000000",
     "url": "http://public-docs-sandbox.prozorro.gov.ua/get/3f8d9c8005624716bf6567d90eddf47f?Signature=1aR77xAiiGL6frUnUgicFp8qKBLSWaGfAsA7pSQovn4WztWpThhtT00dIzv9A1MRD9u9sdyhZsoavxXXhMspAA%3D%3D&KeyID=a8968c46",

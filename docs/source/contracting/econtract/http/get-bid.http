@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/a9805a126c8248ca9ccc72fed6a560b7/bids/7fb7b6c3cab944f7a409f013735f7617?acc_token=534d10cd1e9e4135a8382091dda51455 HTTP/1.0
+GET /api/2.5/tenders/a06dd76a2d8240c09ec16ee75906290e/bids/7a7ec0c849be46eeb57c8a30c3fd056e?acc_token=534d10cd1e9e4135a8382091dda51455 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -80,13 +80,13 @@ Content-Type: application/json
     "requirementResponses": [
       {
         "requirement": {
-          "id": "00b94d54baa144efa4fcb68cb8e5cf85",
+          "id": "bfb7ebd0e8694cf3bada185337fd0600",
           "title": "Форма випуску"
         },
         "values": [
           "Розчин для інфузій"
         ],
-        "id": "8b74d044808049df8ffe5b2d5cc6395c",
+        "id": "64673f4142e14403ba0a8adf60f054da",
         "classification": {
           "scheme": "ESPD211",
           "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
@@ -94,11 +94,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "01fbca3297314a4ba9bee5b13f159cee",
+          "id": "5a24610016aa4aa682986626decd988e",
           "title": "Доза діючої речовини"
         },
         "value": 5,
-        "id": "cef7ecb716ef422cbd53f22e1fc52983",
+        "id": "b3e6454625f346858b72c2c7f75d8b8e",
         "unit": {
           "name": "кілограми",
           "code": "KGM"
@@ -110,21 +110,21 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "1bd5ad17c6414e07aab2b01ba4000242",
+          "id": "181c7858ba12401ebc1d6afa4c61b66b",
           "title": "Форма випуску 1"
         },
         "values": [
           "Відповідь1",
           "Відповідь2"
         ],
-        "id": "fb94cb164d92438a9f2b5c7c19b51c75",
+        "id": "06019b9993484ce289202700908b3cc6",
         "classification": {
           "scheme": "ESPD211",
           "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
         }
       }
     ],
-    "id": "7fb7b6c3cab944f7a409f013735f7617",
+    "id": "7a7ec0c849be46eeb57c8a30c3fd056e",
     "date": "2027-01-01T00:00:00+02:00",
     "submissionDate": "2027-01-01T00:00:00+02:00"
   }

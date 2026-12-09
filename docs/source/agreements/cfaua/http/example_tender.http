@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/f789f84ec0d64a2285f7dc2654685079 HTTP/1.0
+GET /api/2.5/tenders/2a59b4d88cf84ae69fc69e4eadb6e1dc HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -40,7 +40,7 @@ Content-Type: application/json
     ],
     "items": [
       {
-        "id": "57a91685e3474a7285208c407f685f73",
+        "id": "07fb3dd2e25543809b06788ccbacaf40",
         "description": "футляри до державних нагород",
         "description_en": "Cases for state awards",
         "unit": {
@@ -538,7 +538,7 @@ Content-Type: application/json
         "id": "8887db77f71c4a0496b39ac2c4eea78c",
         "items": [
           {
-            "id": "57a91685e3474a7285208c407f685f73",
+            "id": "07fb3dd2e25543809b06788ccbacaf40",
             "description": "футляри до державних нагород",
             "description_en": "Cases for state awards",
             "unit": {
@@ -607,7 +607,7 @@ Content-Type: application/json
             "date": "2027-01-01T00:00:00+02:00",
             "unitPrices": [
               {
-                "relatedItem": "57a91685e3474a7285208c407f685f73",
+                "relatedItem": "07fb3dd2e25543809b06788ccbacaf40",
                 "value": {
                   "currency": "UAH",
                   "valueAddedTaxIncluded": false,
@@ -649,7 +649,7 @@ Content-Type: application/json
             "date": "2027-01-01T00:00:00+02:00",
             "unitPrices": [
               {
-                "relatedItem": "57a91685e3474a7285208c407f685f73",
+                "relatedItem": "07fb3dd2e25543809b06788ccbacaf40",
                 "value": {
                   "currency": "UAH",
                   "valueAddedTaxIncluded": false,
@@ -691,7 +691,7 @@ Content-Type: application/json
             "date": "2027-01-01T00:00:00+02:00",
             "unitPrices": [
               {
-                "relatedItem": "57a91685e3474a7285208c407f685f73",
+                "relatedItem": "07fb3dd2e25543809b06788ccbacaf40",
                 "value": {
                   "currency": "UAH",
                   "valueAddedTaxIncluded": false,
@@ -731,7 +731,7 @@ Content-Type: application/json
         ]
       }
     ],
-    "id": "f789f84ec0d64a2285f7dc2654685079"
+    "id": "2a59b4d88cf84ae69fc69e4eadb6e1dc"
   },
   "config": {
     "hasAuction": true,

@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/3eb1053807c44ca9823c0c9dd3463e15/awards/8a2099b2582c49f582db8c3e8b680577/requirement_responses HTTP/1.0
+GET /api/2.5/tenders/8ff18e73f9d24e28bae351c332dee57e/awards/73ca434e4e92461a9d838eb6e2db4ea5/requirement_responses HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -10,7 +10,7 @@ Content-Type: application/json
   "data": [
     {
       "requirement": {
-        "id": "5fc2206219b14df4a3d76ff55bdaecab",
+        "id": "6e339b3160c94f8c87daed01accc9f5f",
         "title": "Учасник процедури закупівлі пропонує, дає або погоджується дати прямо чи опосередковано будь-якій службовій (посадовій) особі замовника, іншого державного органу винагороду в будь-якій формі (пропозиція щодо найму на роботу, цінна річ, послуга тощо) з метою вплинути на прийняття рішення щодо визначення переможця процедури закупівлі або застосування замовником певної процедури закупівлі"
       },
       "evidences": [
@@ -18,23 +18,23 @@ Content-Type: application/json
           "title": "Requirement response",
           "type": "document",
           "relatedDocument": {
-            "id": "d5f7e534a7d34211a222850fc0544ce1",
+            "id": "570d5166457547f29d98aaedbf1c53ce",
             "title": "name.doc"
           },
-          "id": "c7c1ec3802624502b6270dcd288eaf9b"
+          "id": "0abb4016208a4358bdb8f2b3f333d3c5"
         },
         {
           "title": "Update evidence title",
           "type": "document",
           "relatedDocument": {
-            "id": "d5f7e534a7d34211a222850fc0544ce1",
+            "id": "570d5166457547f29d98aaedbf1c53ce",
             "title": "name.doc"
           },
-          "id": "01a608c1c8c9428083259460c5eb719e"
+          "id": "16220ae274554a66b788c2217ba38a24"
         }
       ],
       "value": false,
-      "id": "413a5b63e91648ef859888e249c3ce65",
+      "id": "c1132a9a259749389438ee9d02e7f466",
       "classification": {
         "scheme": "LAW922",
         "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.MISINTERPRETATION"

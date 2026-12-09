@@ -88,6 +88,7 @@ from openprocurement.tender.open.tests.below_threshold.tender_blanks import (
     validate_enquiry_period,
     validate_procurement_entity_kind,
     validate_procurement_entity_kind_patch,
+    validate_procuring_entity_identifier_edr_format_patch,
     validate_tender_period,
 )
 from openprocurement.tender.core.tests.multi_sourcing_mixin import MultiSourcingTestMixin
@@ -133,6 +134,9 @@ class TenderResourceTestMixin:
     )
     test_validate_procurement_entity_kind = snitch(validate_procurement_entity_kind)
     test_validate_procurement_entity_kind_patch = snitch(validate_procurement_entity_kind_patch)
+    test_validate_procuring_entity_identifier_edr_format_patch = snitch(
+        validate_procuring_entity_identifier_edr_format_patch
+    )
     test_tender_contract_change_rationale_types = snitch(tender_contract_change_rationale_types)
 
 

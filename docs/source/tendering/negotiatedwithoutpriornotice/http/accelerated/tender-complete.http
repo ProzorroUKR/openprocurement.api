@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/c144cefcc0144a2894390cedad2f8d7f HTTP/1.0
+GET /api/2.5/tenders/c2100c97811a41f19aec91eb446111e6 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -58,7 +58,7 @@ Content-Type: application/json
     ],
     "items": [
       {
-        "id": "530355e49fec498890597e1b0af58538",
+        "id": "b3f7262f8c2745fd869d821f5a9c5510",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -290,7 +290,7 @@ Content-Type: application/json
     "dateModified": "2027-01-01T00:00:00+02:00",
     "awards": [
       {
-        "id": "bade137147f04639af02996f377f4a1b",
+        "id": "d79e878840fc41898559947ff94f2163",
         "status": "active",
         "date": "2027-01-01T00:00:00+02:00",
         "value": {
@@ -338,7 +338,7 @@ Content-Type: application/json
             "title": "sign.p7s",
             "format": "application/pkcs7-signature",
             "language": "uk",
-            "id": "21b0225a83fc49bebcc1f66ed9f12a07",
+            "id": "7d43ab0640f044e89d4a953c0519f851",
             "datePublished": "2027-01-01T00:00:00+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/b3a1f46619da4ca7b6a9e1a163eaab05?Signature=RC9dvyVEfC6cCNKMUlk6cZo%2B7DMEn0I91mvPGg%2FetLlhdRQ5X3qeZbSFe9%2BkkbtggO%2BCkBnj%2FdbxTFGFC6F3Ag%3D%3D&KeyID=a8968c46",
@@ -359,7 +359,7 @@ Content-Type: application/json
         }
       },
       {
-        "id": "df679140e4c943efb89d5592f8d93180",
+        "id": "557f8ce1e4f541aea87a84d4d0ad31a1",
         "status": "considered",
         "date": "2027-01-01T00:00:00+02:00",
         "value": {
@@ -417,7 +417,7 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/26462eb20d2144e1ad9ce9573329f3ec?Signature=bCZY6zPLJSqUEVpqhj%2FLF7rnvKku9rAmdzJTJMsGopgq2RB%2BIyOPRS56YqOieS5M86n6V2bQOEjpAUmnYi2sCg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "id": "b7e423adca8040a6a732eeeb369b5f2b",
+        "id": "3f5e8c2a765c48fe92d72fb44beca004",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00",
         "author": "tender_owner"
@@ -428,7 +428,7 @@ Content-Type: application/json
       {
         "id": "fda53780f1ec42a18dc69cba27216de4",
         "status": "active",
-        "awardID": "bade137147f04639af02996f377f4a1b",
+        "awardID": "d79e878840fc41898559947ff94f2163",
         "date": "2027-01-01T00:00:00+02:00",
         "contractID": "UA-2027-01-01-000003-a-a1",
         "title": "Лот №1",
@@ -441,7 +441,7 @@ Content-Type: application/json
         }
       }
     ],
-    "id": "c144cefcc0144a2894390cedad2f8d7f"
+    "id": "c2100c97811a41f19aec91eb446111e6"
   },
   "config": {
     "hasAuction": false,

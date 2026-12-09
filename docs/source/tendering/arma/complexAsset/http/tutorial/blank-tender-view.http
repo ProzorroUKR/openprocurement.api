@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/44189e39611e4a73ba710562f4c4e9d1 HTTP/1.0
+GET /api/2.5/tenders/89b8e4acc33047138d1439eac13cb114 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -13,7 +13,7 @@ Content-Type: application/json
     "title": "Послуги шкільних їдалень",
     "items": [
       {
-        "id": "d3a0a937a9aa4a29890c61f0a66e64d8",
+        "id": "0192558dbe0b4cdba39fa931e326b644",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -46,7 +46,7 @@ Content-Type: application/json
         }
       },
       {
-        "id": "3fb10441035a453b9e6e37e42a339bc5",
+        "id": "2c1f19d2eab3450c9bc324804d77b8a1",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -224,7 +224,7 @@ Content-Type: application/json
     },
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
-    "id": "44189e39611e4a73ba710562f4c4e9d1"
+    "id": "89b8e4acc33047138d1439eac13cb114"
   },
   "config": {
     "hasAuction": true,

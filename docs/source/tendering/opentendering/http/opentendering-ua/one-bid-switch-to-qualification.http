@@ -1,18 +1,18 @@
-PATCH /api/2.5/tenders/80c90f6c9c044299b55b4641b0a0a9f6/chronograph HTTP/1.0
+PATCH /api/2.5/tenders/276e969914354bd68940c6cdcf3b8c8e/chronograph HTTP/1.0
 Authorization: Bearer chronograph
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
 
 {
   "data": {
-    "id": "80c90f6c9c044299b55b4641b0a0a9f6"
+    "id": "276e969914354bd68940c6cdcf3b8c8e"
   }
 }
 
 
 HTTP/1.0 200 OK
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/80c90f6c9c044299b55b4641b0a0a9f6/awards/ca4e0085ba864f69b3fadabcec85d6aa
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/276e969914354bd68940c6cdcf3b8c8e/awards/5a44896f03714961b5647eb966eab355
 
 {
   "data": {
@@ -52,7 +52,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/80c90f6c9c044299
     },
     "awards": [
       {
-        "id": "ca4e0085ba864f69b3fadabcec85d6aa",
+        "id": "5a44896f03714961b5647eb966eab355",
         "status": "pending",
         "date": "2027-01-01T00:00:00+02:00",
         "value": {
@@ -92,7 +92,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/80c90f6c9c044299
             }
           }
         ],
-        "bid_id": "09f29f17bbb444db9eddfc5912e0e7bb",
+        "bid_id": "8223d1a89a7f4376ba285d758643dc95",
         "lotID": "063b6eeb2fa2412e8ec9eeec32b8c659",
         "period": {
           "startDate": "2027-01-01T00:00:00+02:00",
@@ -100,7 +100,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/80c90f6c9c044299
         }
       }
     ],
-    "id": "80c90f6c9c044299b55b4641b0a0a9f6"
+    "id": "276e969914354bd68940c6cdcf3b8c8e"
   },
   "config": {
     "hasAuction": true,

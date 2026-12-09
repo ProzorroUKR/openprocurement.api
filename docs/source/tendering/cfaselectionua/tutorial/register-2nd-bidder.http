@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/4e7591689c2f4791924d9c8ae340523a/bids HTTP/1.0
+POST /api/2.5/tenders/e90fca2f787940af9d1c4c1d3f4343c2/bids HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -83,7 +83,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/4e7591689c2f4791924d9c8ae340523a/bids/0780c303ae4d4eeb8364cb302e57b931
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/e90fca2f787940af9d1c4c1d3f4343c2/bids/3a490ad14e004db6b4616958a6075fe3
 
 {
   "data": {
@@ -159,7 +159,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/4e7591689c2f4791
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/3fa6d35497f649faafdc2dba7dcdecd5?Signature=wQyre6x8c9J%2BhDgF6s0ErHWpfTvY69rKWh0zTeBuAV%2FRCG3ULxdMVg0A3neC1CYwgROArxgXYK6efVfhOxzqDQ%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "id": "ef5b2bc051ae412e88c3ec116809eeb6",
+        "id": "93355fc0cf564f27a51c14bea35856eb",
         "datePublished": "2027-01-01T00:01:00+02:00",
         "dateModified": "2027-01-01T00:01:00+02:00"
       },
@@ -171,12 +171,12 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/4e7591689c2f4791
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/df847d0a972a47449fdbcfb6d0552db4?Signature=3Eg3y4sxqiCqbOiXdkha%2B6Yi%2BZm4mqrMqTB14pCZ8FRRMuk%2FyL2JMzmSEP3jkVfF%2FWRTTOeUjlfC29X8UShQDg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "id": "7c4acf58981d49ffb889c3c51c370ceb",
+        "id": "48243652374a40feb380d8aa8d8d05e9",
         "datePublished": "2027-01-01T00:01:00+02:00",
         "dateModified": "2027-01-01T00:01:00+02:00"
       }
     ],
-    "id": "0780c303ae4d4eeb8364cb302e57b931",
+    "id": "3a490ad14e004db6b4616958a6075fe3",
     "date": "2027-01-01T00:01:00+02:00"
   },
   "access": {

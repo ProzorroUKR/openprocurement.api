@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/34ea060f737748cb8ae1b341b56e4020/contracts HTTP/1.0
+GET /api/2.5/tenders/adb0924d2a794308a84cf07f4a4f5991/contracts HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -11,7 +11,7 @@ Content-Type: application/json
     {
       "id": "5d45bc257244451d952d666428ef1d3a",
       "status": "cancelled",
-      "awardID": "2c1287cd6624442cb1e4302bacb29496",
+      "awardID": "d5ba58c929524bd9a0b7f2fd2ab82a72",
       "date": "2024-01-01T00:00:01+02:00",
       "contractID": "UA-2024-01-01-000001-a-a1",
       "title": "Комп’ютерне обладнання",
@@ -25,7 +25,7 @@ Content-Type: application/json
     {
       "id": "56e619a41051446d8daabae2da11fd1f",
       "status": "pending",
-      "awardID": "c4bbed3fb1134783985bf83da7004b72",
+      "awardID": "3dd5dd70780241c9ba85f7b85e7cf3c4",
       "date": "2024-01-01T00:00:01+02:00",
       "contractID": "UA-2024-01-01-000001-a-a2",
       "title": "Комп’ютерне обладнання",

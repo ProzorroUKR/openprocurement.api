@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/3231afae3f2e4f578caa03956c304735?acc_token=19dcad98b0c94f409d29463ccbda97c3 HTTP/1.0
+PATCH /api/2.5/tenders/764f77bcf313475ea3cefd03632f9f37?acc_token=19dcad98b0c94f409d29463ccbda97c3 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -7,7 +7,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
   "data": {
     "items": [
       {
-        "id": "2eeecefc14554599868fabe442c65950",
+        "id": "008d3b0752d54ca38d2361b8c6960c77",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -45,7 +45,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         }
       },
       {
-        "id": "3da4fdaf6ae6464db11427975be79eee",
+        "id": "487d3d79ef1f4621ae5023b204e014c3",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",

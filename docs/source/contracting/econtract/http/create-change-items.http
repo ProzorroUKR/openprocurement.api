@@ -294,7 +294,7 @@ Content-Type: application/json
           "category": "655360-30230000-889652"
         },
         {
-          "id": "ba6de961d4284b30b81b77630fe10813",
+          "id": "b36d74f238c24391bfdd7bbc7fee20d6",
           "description": "Додаткове комп’ютерне обладнання",
           "classification": {
             "scheme": "ДК021",
@@ -357,7 +357,7 @@ Content-Type: application/json
         }
       ]
     },
-    "id": "a61760c546d3453e837c5293e881eaa7",
+    "id": "6e64c21516244d21a2126706154aa63c",
     "status": "pending",
     "date": "2027-01-01T00:00:00+02:00",
     "author": "supplier",
@@ -368,7 +368,7 @@ Content-Type: application/json
         "format": "application/pdf",
         "documentOf": "change",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/a61760c546d3453e837c5293e881eaa7/documents/917df58fef2e494c8bd5982227b98a79?download=33830e473a1348d6a5a7e4eb3379672d",
+        "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/6e64c21516244d21a2126706154aa63c/documents/917df58fef2e494c8bd5982227b98a79?download=33830e473a1348d6a5a7e4eb3379672d",
         "id": "917df58fef2e494c8bd5982227b98a79",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00",

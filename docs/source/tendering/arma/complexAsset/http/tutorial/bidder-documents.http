@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/44189e39611e4a73ba710562f4c4e9d1/bids/ea2134457d2240f58d2e46dbdac2f789/documents?acc_token=e821726838304fff98409ab63dc9e230 HTTP/1.0
+GET /api/2.5/tenders/89b8e4acc33047138d1439eac13cb114/bids/3b1feba537ee4c119534dd7dea361370/documents?acc_token=e821726838304fff98409ab63dc9e230 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -14,7 +14,7 @@ Content-Type: application/json
       "title": "Proposal.p7s",
       "format": "sign/p7s",
       "language": "uk",
-      "id": "e91db889b83b461195bb3b9511fbd678",
+      "id": "c4ce9a4f7c7247a6a9bcb764f27ba363",
       "datePublished": "2027-01-01T00:00:00+02:00",
       "hash": "md5:00000000000000000000000000000000",
       "url": "http://public-docs-sandbox.prozorro.gov.ua/get/538464f12cbd43c8bd9b3cbf0f4247f2?Signature=u1B7sYL8z3Ln6DTCRNsAfwcN3Y8vEtNqm5eS1a6lbaxljYs1hfvdrRMmMyqUp6D1Pr4sfiBSn5oRcOBV6JgHCw%3D%3D&KeyID=a8968c46",
@@ -27,10 +27,10 @@ Content-Type: application/json
       "title": "Proposal_top_secrets.pdf",
       "format": "application/pdf",
       "language": "uk",
-      "id": "52d943f24d2e4a4baed7c2df7f8a1390",
+      "id": "be49f54c915b4defa4875636320b2f26",
       "datePublished": "2027-01-01T00:00:00+02:00",
       "hash": "md5:00000000000000000000000000000000",
-      "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/tenders/44189e39611e4a73ba710562f4c4e9d1/bids/ea2134457d2240f58d2e46dbdac2f789/documents/52d943f24d2e4a4baed7c2df7f8a1390?download=68a6b3e65371402492995faa5acc2582",
+      "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/tenders/89b8e4acc33047138d1439eac13cb114/bids/3b1feba537ee4c119534dd7dea361370/documents/be49f54c915b4defa4875636320b2f26?download=68a6b3e65371402492995faa5acc2582",
       "documentOf": "tender",
       "dateModified": "2027-01-01T00:00:00+02:00"
     }

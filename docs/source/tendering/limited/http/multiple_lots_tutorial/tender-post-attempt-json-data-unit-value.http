@@ -222,7 +222,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/3231afae3f2e4f578caa03956c304735
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/764f77bcf313475ea3cefd03632f9f37
 
 {
   "data": {
@@ -276,7 +276,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/3231afae3f2e4f57
     ],
     "items": [
       {
-        "id": "2eeecefc14554599868fabe442c65950",
+        "id": "008d3b0752d54ca38d2361b8c6960c77",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -314,7 +314,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/3231afae3f2e4f57
         }
       },
       {
-        "id": "3da4fdaf6ae6464db11427975be79eee",
+        "id": "487d3d79ef1f4621ae5023b204e014c3",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -549,7 +549,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/3231afae3f2e4f57
     },
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
-    "id": "3231afae3f2e4f578caa03956c304735"
+    "id": "764f77bcf313475ea3cefd03632f9f37"
   },
   "config": {
     "hasAuction": false,

@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/81a4035ab3d944e39a8044366f96e622 HTTP/1.0
+GET /api/2.5/tenders/9de74bec10a74b75b6f78f2e0e736a44 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -51,7 +51,7 @@ Content-Type: application/json
     ],
     "items": [
       {
-        "id": "e8d9b57dc30f4a27b4b19c1838043e07",
+        "id": "4fa8af72c2f0432aaebd65ef45bd5857",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -217,7 +217,7 @@ Content-Type: application/json
     },
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
-    "id": "81a4035ab3d944e39a8044366f96e622"
+    "id": "9de74bec10a74b75b6f78f2e0e736a44"
   },
   "config": {
     "hasAuction": true,

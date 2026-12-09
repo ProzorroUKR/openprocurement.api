@@ -83,6 +83,7 @@ class TenderResourceTest(BaseTenderSimpleAssetWebTest, TenderResourceTestMixin):
 
     test_set_procuring_entity_contract_owner = None
     test_contract_template_name_set = None
+    test_validate_procuring_entity_identifier_edr_format_patch = None
 
 
 class TenderAgreementTest(BaseTenderSimpleAssetWebTest):

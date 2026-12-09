@@ -1,4 +1,4 @@
-GET /api/2.5/submissions/ef314912f23c4378856f7e721407d2e2 HTTP/1.0
+GET /api/2.5/submissions/104d839c94d34b6dadabf3f1b397d9ff HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -32,7 +32,7 @@ Content-Type: application/json
         "scale": "micro"
       }
     ],
-    "frameworkID": "ddff31e7a2224dd384c0edf28d1edb87",
+    "frameworkID": "0dbf88163c7847a7a89b8eadd7928cd8",
     "status": "draft",
     "submissionType": "electronicCatalogue",
     "owner": "broker",
@@ -46,7 +46,7 @@ Content-Type: application/json
         "language": "uk",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/d9006a35da3b4389bf1be5cd34a3071a?Signature=i8SHbMgp8F%2BDTPKCmPFxk0f7CTww8xsbmAdwhOky%2FgyFcAIuTveMDAT69TBjFyLOOYgdCosl%2FL%2FQ6JWzoPq%2BCA%3D%3D&KeyID=a8968c46",
-        "id": "dd71eaf62bd24e1ebf7d9f3d3901a764",
+        "id": "316f965dbaed4692b25b37b1023d6812",
         "datePublished": "2027-01-17T00:00:00+02:00",
         "dateModified": "2027-01-17T00:00:00+02:00"
       },
@@ -58,12 +58,12 @@ Content-Type: application/json
         "format": "application/msword",
         "language": "uk",
         "hash": "md5:00000000000000000000000000000000",
-        "id": "e2eb2a5ea96540b5a8ad5ddd5fed0cc7",
+        "id": "4f4e03912188462c99506cd511e6bf33",
         "datePublished": "2027-01-17T00:00:00+02:00",
         "dateModified": "2027-01-17T00:00:00+02:00"
       }
     ],
-    "id": "ef314912f23c4378856f7e721407d2e2"
+    "id": "104d839c94d34b6dadabf3f1b397d9ff"
   },
   "config": {
     "restricted": false

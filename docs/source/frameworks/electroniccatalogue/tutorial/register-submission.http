@@ -29,14 +29,14 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "scale": "micro"
       }
     ],
-    "frameworkID": "ddff31e7a2224dd384c0edf28d1edb87"
+    "frameworkID": "0dbf88163c7847a7a89b8eadd7928cd8"
   }
 }
 
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/ef314912f23c4378856f7e721407d2e2
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/104d839c94d34b6dadabf3f1b397d9ff
 
 {
   "data": {
@@ -64,13 +64,13 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/ef314912f23c
         "scale": "micro"
       }
     ],
-    "frameworkID": "ddff31e7a2224dd384c0edf28d1edb87",
+    "frameworkID": "0dbf88163c7847a7a89b8eadd7928cd8",
     "status": "draft",
     "submissionType": "electronicCatalogue",
     "owner": "broker",
     "date": "2027-01-17T00:00:00+02:00",
     "dateModified": "2027-01-17T00:00:00+02:00",
-    "id": "ef314912f23c4378856f7e721407d2e2"
+    "id": "104d839c94d34b6dadabf3f1b397d9ff"
   },
   "access": {
     "token": "680e74861490448a9177bf199cb6395b",

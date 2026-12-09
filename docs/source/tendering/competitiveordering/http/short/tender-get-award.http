@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/fdfd352897da4239b8e3caf55a58c918/awards/a469ff664e54425eb40e3d499eefcbb7 HTTP/1.0
+GET /api/2.5/tenders/27c38378586144dd80a105b3d1665c4b/awards/bfccc0b2fa084746befffec167e50f8f HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -10,14 +10,14 @@ Content-Type: application/json
   "data": {
     "milestones": [
       {
-        "id": "c28f0693e5ab44ae87ba41a3eed2fd65",
+        "id": "7a8c9bb2098e4d50940a701db739f60f",
         "code": "alp",
         "dueDate": "2026-12-31T00:00:00+02:00",
         "description": "найбільш економічно вигідна пропозиція є меншою на 40 або більше відсотків від середньоарифметичного значення ціни/приведеної ціни тендерних пропозицій інших учасників / найбільш економічно вигідна пропозиція є меншою на 30 або більше відсотків від наступної ціни/приведеної ціни тендерної пропозиції за результатами проведеного електронного аукціону",
         "date": "2027-01-01T00:00:00+02:00"
       }
     ],
-    "id": "a469ff664e54425eb40e3d499eefcbb7",
+    "id": "bfccc0b2fa084746befffec167e50f8f",
     "status": "active",
     "date": "2027-01-01T00:00:00+02:00",
     "value": {
@@ -52,7 +52,7 @@ Content-Type: application/json
         "scale": "micro"
       }
     ],
-    "bid_id": "e3042284eb03408eb2ab1adf8b85fc69",
+    "bid_id": "a005b64b12984c16b7a991a8b097e4ef",
     "lotID": "b57af820b63544f6a1ebe63bfb940e49",
     "documents": [
       {
@@ -61,7 +61,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "b0afab2b655543f5b155391d1695cfbc",
+        "id": "50c91354b4a74c4693dd67eea8840386",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/ecf321f435654b3ab55027f1d787b2aa?Signature=9dqr7d3yH9uapSY3SzUcqOCOzrVWgr2scpL7kKJ9hqUpqJCQhhAwq9HDktI9xLok1uZaNM1GOtfZe6VRxXpsAQ%3D%3D&KeyID=a8968c46",

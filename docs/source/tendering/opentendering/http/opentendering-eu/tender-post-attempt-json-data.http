@@ -188,7 +188,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edab11132947424f86cec5cf1f33082a
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/fbfe31b86cf34dc09cfe69ef21f482bb
 
 {
   "data": {
@@ -239,7 +239,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edab11132947424f
     ],
     "items": [
       {
-        "id": "7e87a2a8011d4cbfacc4f12e6f84ec53",
+        "id": "994364439a894d3d93aa8dd322e9449a",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -272,7 +272,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edab11132947424f
         }
       },
       {
-        "id": "d7d30e8f2657491d8688a7cee1b86b62",
+        "id": "e23a874c2e9447ce80124a0b29c8f300",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -447,7 +447,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edab11132947424f
     },
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
-    "id": "edab11132947424f86cec5cf1f33082a"
+    "id": "fbfe31b86cf34dc09cfe69ef21f482bb"
   },
   "config": {
     "hasAuction": true,

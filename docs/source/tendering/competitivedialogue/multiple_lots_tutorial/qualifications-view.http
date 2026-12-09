@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/1a31e5e3e76f4e2ab282c4c799652a42/qualifications?acc_token=d93528d296ca414c8c1ed91b57a0a414 HTTP/1.0
+GET /api/2.5/tenders/aee2ee2430dd45a5bb31f1a497ce24ce/qualifications?acc_token=d93528d296ca414c8c1ed91b57a0a414 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -12,54 +12,54 @@ Content-Type: application/json
       "status": "pending",
       "qualified": false,
       "eligible": false,
-      "id": "8aced0b8c7e64866b61bc5b198e5261d",
-      "bidID": "0bf3149792074107af6ca907ec5ad642",
-      "lotID": "35a540eab5bd43f3b377b3ab3a888f31",
+      "id": "bc775127c32a49258a60cb9c6e514018",
+      "bidID": "a6224e6d969c4bf1ba5ab272c2b5dd21",
+      "lotID": "d73b42fe5f1d474b991c7edaf6a76268",
       "date": "2027-01-01T00:01:00+02:00"
     },
     {
       "status": "pending",
       "qualified": false,
       "eligible": false,
-      "id": "70299f7c957f40c59dc805bf47512eef",
-      "bidID": "576f3a198afe4c60a9cf7d6d97a68c4f",
-      "lotID": "35a540eab5bd43f3b377b3ab3a888f31",
+      "id": "3b1749d4a06e44dbbcc1bae70328ae04",
+      "bidID": "60b9d98d93724541b8ff07078521ace4",
+      "lotID": "d73b42fe5f1d474b991c7edaf6a76268",
       "date": "2027-01-01T00:01:00+02:00"
     },
     {
       "status": "pending",
       "qualified": false,
       "eligible": false,
-      "id": "1c18ee407e334227a58198b883b8964f",
-      "bidID": "576f3a198afe4c60a9cf7d6d97a68c4f",
-      "lotID": "84af06be16424029858664919608ee69",
+      "id": "6769420d4c784deabc2bc0f3ba22475c",
+      "bidID": "60b9d98d93724541b8ff07078521ace4",
+      "lotID": "06402d1ec468456aa885fd8a2f7e7767",
       "date": "2027-01-01T00:01:00+02:00"
     },
     {
       "status": "pending",
       "qualified": false,
       "eligible": false,
-      "id": "5163a53aaf024764b182bfeb79e7c1ff",
-      "bidID": "f4142d256fca4057b43b55ac74494743",
-      "lotID": "84af06be16424029858664919608ee69",
+      "id": "6aa185cd763545d392767154bcd443c2",
+      "bidID": "65d55b0495ec4964862a874578c87c32",
+      "lotID": "06402d1ec468456aa885fd8a2f7e7767",
       "date": "2027-01-01T00:01:00+02:00"
     },
     {
       "status": "pending",
       "qualified": false,
       "eligible": false,
-      "id": "dad1a8207cf64ff595682289b4462cc1",
-      "bidID": "f4142d256fca4057b43b55ac74494743",
-      "lotID": "35a540eab5bd43f3b377b3ab3a888f31",
+      "id": "02feec1286c74020b7000783b80f850e",
+      "bidID": "65d55b0495ec4964862a874578c87c32",
+      "lotID": "d73b42fe5f1d474b991c7edaf6a76268",
       "date": "2027-01-01T00:01:00+02:00"
     },
     {
       "status": "pending",
       "qualified": false,
       "eligible": false,
-      "id": "1cafcd8cda67466d879fa6ca774b4104",
-      "bidID": "5c004caf6443496595fee0c1bd8e5b9a",
-      "lotID": "84af06be16424029858664919608ee69",
+      "id": "b1e9d58b7c8b4a27be4638807ceec8fe",
+      "bidID": "df446f74e4e249ef92d6f52462f30512",
+      "lotID": "06402d1ec468456aa885fd8a2f7e7767",
       "date": "2027-01-01T00:01:00+02:00"
     }
   ]

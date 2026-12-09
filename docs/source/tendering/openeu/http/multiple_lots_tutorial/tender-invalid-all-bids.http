@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/272120ac6b1841b99b1cd1548dc1d910/lots/51ff57a816884f7eb9141ab7eca0e5ca?acc_token=6eb42049fc6140bb865fa711639b7ca0 HTTP/1.0
+PATCH /api/2.5/tenders/70b037cd682048a288c28717553dc0cb/lots/323031f764964e3187d7efc618d3efdc?acc_token=6eb42049fc6140bb865fa711639b7ca0 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -19,7 +19,7 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "51ff57a816884f7eb9141ab7eca0e5ca",
+    "id": "323031f764964e3187d7efc618d3efdc",
     "date": "2027-01-01T00:00:00+02:00",
     "title": "Лот №2",
     "description": "Опис Лот №2",

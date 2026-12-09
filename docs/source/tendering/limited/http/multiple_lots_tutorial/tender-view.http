@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/6d8f33b813384dda9de6ce295c0e8832 HTTP/1.0
+GET /api/2.5/tenders/08f2b14132e7418f907784ce3470760c HTTP/1.0
 Host: public-api-sandbox.prozorro.gov.ua
 
 
@@ -181,14 +181,14 @@ Content-Type: application/json
     ],
     "items": [
       {
-        "id": "9a87c25d84f04870a6b0cbee6e75fb44",
+        "id": "a426fd82725f47d7a09923318eae3820",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
           "code": "KGM"
         },
         "quantity": 1.0,
-        "relatedLot": "664a24a23b5749febc87ace248f16c71",
+        "relatedLot": "0b024c3ae4c74b2193a12b116bd03850",
         "classification": {
           "scheme": "ДК021",
           "id": "55523100-3",
@@ -260,7 +260,7 @@ Content-Type: application/json
     },
     "lots": [
       {
-        "id": "664a24a23b5749febc87ace248f16c71",
+        "id": "0b024c3ae4c74b2193a12b116bd03850",
         "date": "2027-01-01T00:00:00+02:00",
         "title": "Лот №1",
         "description": "Опис Лот №1",
@@ -272,7 +272,7 @@ Content-Type: application/json
         }
       }
     ],
-    "id": "6d8f33b813384dda9de6ce295c0e8832"
+    "id": "08f2b14132e7418f907784ce3470760c"
   },
   "config": {
     "hasAuction": false,

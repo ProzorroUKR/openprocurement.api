@@ -11,7 +11,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
     },
     "items": [
       {
-        "id": "4681416496da472181db94c07caab285",
+        "id": "9acc1aef79ec4245a1676215c9a38700",
         "description": "телевізори",
         "classification": {
           "scheme": "ДК021",
@@ -59,14 +59,14 @@ Content-Type: application/json
 {
   "data": {
     "buyerID": "11111111111111111111111111111111",
-    "awardID": "41c0d0dc9d164772afbbb1dd9148f088",
+    "awardID": "1904e5ef174d4082837e1dfaa5adaaa7",
     "contractID": "UA-2027-01-01-000001-a-a1",
     "title": "футляри до державних нагород",
     "dateModified": "2027-01-01T00:00:01+02:00",
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "items": [
       {
-        "id": "4681416496da472181db94c07caab285",
+        "id": "9acc1aef79ec4245a1676215c9a38700",
         "description": "телевізори",
         "classification": {
           "scheme": "ДК021",
@@ -104,7 +104,7 @@ Content-Type: application/json
         "relatedBuyer": "11111111111111111111111111111111"
       }
     ],
-    "tender_id": "f7c7646ae3864d729af19b0ce6050365",
+    "tender_id": "b04d835d8d4740308d3159c1b8c6ed19",
     "tenderID": "UA-2027-01-01-000001-a",
     "mainProcurementCategory": "goods",
     "owner": "broker",

@@ -9,13 +9,13 @@ Content-Type: application/json
   "data": [
     {
       "dateModified": "2027-01-01T00:00:00+02:00",
-      "id": "390b8a0af38a48188324c8003466a26e"
+      "id": "e2c679ea9d344af09f5ae944e87afd3a"
     }
   ],
   "next_page": {
-    "offset": "1798754400.0.1.3423efb7bec4defb3600941f3ae3568d",
-    "path": "/api/2.5/tenders?offset=1798754400.0.1.3423efb7bec4defb3600941f3ae3568d",
-    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/tenders?offset=1798754400.0.1.3423efb7bec4defb3600941f3ae3568d"
+    "offset": "1798754400.0.1.5557bf04ec4a937a5d77ca54cdf8bfea",
+    "path": "/api/2.5/tenders?offset=1798754400.0.1.5557bf04ec4a937a5d77ca54cdf8bfea",
+    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/tenders?offset=1798754400.0.1.5557bf04ec4a937a5d77ca54cdf8bfea"
   }
 }
 

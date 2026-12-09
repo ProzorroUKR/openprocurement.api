@@ -44,12 +44,12 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "value": {
           "amount": 300
         },
-        "relatedLot": "84af06be16424029858664919608ee69"
+        "relatedLot": "06402d1ec468456aa885fd8a2f7e7767"
       }
     ],
     "items": [
       {
-        "id": "732d5d4b40114fff96636dfe29dd24ba",
+        "id": "0ad73dc9b5b8426ab7b93eb7f3da634d",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -62,7 +62,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           }
         },
         "quantity": 1.0,
-        "relatedLot": "84af06be16424029858664919608ee69"
+        "relatedLot": "06402d1ec468456aa885fd8a2f7e7767"
       }
     ]
   }

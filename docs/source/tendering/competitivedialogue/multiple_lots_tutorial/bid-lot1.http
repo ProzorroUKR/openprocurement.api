@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/1a31e5e3e76f4e2ab282c4c799652a42/bids HTTP/1.0
+POST /api/2.5/tenders/aee2ee2430dd45a5bb31f1a497ce24ce/bids HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -41,12 +41,12 @@ Host: lb-api-sandbox.prozorro.gov.ua
     "lotValues": [
       {
         "subcontractingDetails": "ДКП «Орфей», Україна",
-        "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31"
+        "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268"
       }
     ],
     "items": [
       {
-        "id": "1112119d27ae40bd9d2785c2f2dddd5a",
+        "id": "653406547f7e47c69be5d35440a916d1",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -54,7 +54,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "code": "KGM"
         },
         "quantity": 1.0,
-        "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31"
+        "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268"
       }
     ]
   }
@@ -63,13 +63,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/1a31e5e3e76f4e2ab282c4c799652a42/bids/0bf3149792074107af6ca907ec5ad642
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/aee2ee2430dd45a5bb31f1a497ce24ce/bids/a6224e6d969c4bf1ba5ab272c2b5dd21
 
 {
   "data": {
     "items": [
       {
-        "id": "1112119d27ae40bd9d2785c2f2dddd5a",
+        "id": "653406547f7e47c69be5d35440a916d1",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -77,12 +77,12 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/1a31e5e3e76f4e2a
           "code": "KGM"
         },
         "quantity": 1.0,
-        "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31"
+        "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268"
       }
     ],
     "lotValues": [
       {
-        "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31",
+        "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268",
         "subcontractingDetails": "ДКП «Орфей», Україна",
         "status": "pending",
         "date": "2027-01-01T00:00:00+02:00"
@@ -121,7 +121,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/1a31e5e3e76f4e2a
       }
     ],
     "status": "draft",
-    "id": "0bf3149792074107af6ca907ec5ad642",
+    "id": "a6224e6d969c4bf1ba5ab272c2b5dd21",
     "date": "2027-01-01T00:00:00+02:00"
   },
   "access": {

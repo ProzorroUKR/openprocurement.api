@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/c100137633c1419b8f9072fa2aa1c262/bids/385026a76fa4491a9f01c52b01507434?acc_token=5cb1b92166d549959f52dc9e99308c9d HTTP/1.0
+PATCH /api/2.5/tenders/a9760ac0e96647db99907427f85f5642/bids/392fea353b844630ac9b8b1c0e1f8221?acc_token=5cb1b92166d549959f52dc9e99308c9d HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -8,7 +8,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
     "requirementResponses": [
       {
         "requirement": {
-          "id": "600131e5d2444e5c8a4d595a96b6b45d"
+          "id": "87671bfda6864e32af29d1aa717c5fe5"
         },
         "value": true,
         "evidences": [
@@ -16,110 +16,110 @@ Host: lb-api-sandbox.prozorro.gov.ua
             "title": "Документальне підтвердження",
             "type": "document",
             "relatedDocument": {
-              "id": "9decfa0be13c41ff9aa01a579dfe919c"
+              "id": "b024f0eac84d47b180c3dac5794133f1"
             }
           }
         ]
       },
       {
         "requirement": {
-          "id": "36e62ded37054a09804999a9da1f99d1"
+          "id": "0f418c1473784d64861258c997d78dff"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "d259ec9aae03451995e60e2bc83b178e"
+          "id": "6a29c3d1ef264829a2767fe38b8edc79"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "6005928146034c05aa27a672d0273512"
+          "id": "fcff9fcce6044fda9eacbacadd5cecb6"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "50cbf566b88f49909c5a470141b20bcc"
+          "id": "ac103ade7e3d437aa89ece046efecee3"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "b190d0ceda3d4bd2afb62ba112e46a14"
+          "id": "0217a9e3842a446ea5f1b09e83f2d641"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "c2fa9ab02ec542538b6217a03ad902ba"
+          "id": "ac8521130bdf4ad1904d335fd1e27467"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "0b80e750780542668b0d70ece6a1c1bc"
+          "id": "970915026bf04b3bbb4673b94c610fd1"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "f19d9694f0d1435c99b52eaa12628701"
+          "id": "3f224bc1f5be45779cccc023a1eedd4e"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "ad575c3286d948dc9c5a603ce19cd0fa"
+          "id": "0055b0a4373a4b13a92895b416f9ce39"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "086a35588a3e40bcbe8879f80baf3b81"
+          "id": "d77d3dd00ee5420083ba1d9ef2962ace"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "9d4be1010351484db70f23b657aeff86"
+          "id": "7ebf846a6d874fdc9105da42e1ec148e"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "417eafd0ea3c49c7a762c32cd15e5b43"
+          "id": "54669f3fa0e7428aa70076ae0f02e868"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "b8499f79b69e4c3c8766de224ce7908d"
+          "id": "eeac8b2c45404521877d1535dc631b7a"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "e050ca1e78db4990b10edf8442021e40"
+          "id": "f6dec521e61949709817e09ff958dab8"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "8c42f327dd594885996fbd3cddd1662b"
+          "id": "7b3457b026ae499dbf38754fa860b766"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "97c58f0d96834768940818f434187269"
+          "id": "1e86e35dcf2f4df58ebf6abd759d91c3"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "ef72258ae65d4503a37c305d8a7e8d3d"
+          "id": "eaabcbc3ae4a4caeac51d11d3e54b6b3"
         },
         "value": true
       }
@@ -143,7 +143,7 @@ Content-Type: application/json
           "evidences": [
             {
               "relatedDocument": [
-                "relatedDocument.id should be one of bid documents (requirement 600131e5d2444e5c8a4d595a96b6b45d)"
+                "relatedDocument.id should be one of bid documents (requirement 87671bfda6864e32af29d1aa717c5fe5)"
               ]
             }
           ]

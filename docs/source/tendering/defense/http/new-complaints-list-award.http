@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/f80763d0229f4fc9a0caf3e903f26617/awards?acc_token=efc4ac214da7476cb1860681db9dd024 HTTP/1.0
+GET /api/2.5/tenders/9fc89061fa5d42cb8f94ea815d8c84c8/awards?acc_token=efc4ac214da7476cb1860681db9dd024 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -33,8 +33,8 @@ Content-Type: application/json
           "scale": "micro"
         }
       ],
-      "bid_id": "efad3a91a01044ac9ae579e2fc3b5ab6",
-      "id": "0fa8c4ef3d3b472286afc8b3d5889a55",
+      "bid_id": "62b2618865054e5e8bd3c1463eee9d74",
+      "id": "fb33795dcf014662bdfa463237339674",
       "date": "2027-01-01T00:00:00+02:00",
       "period": {
         "startDate": "2027-01-01T00:00:00+02:00",

@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/8dc20a5f5fcf4f6baaed6c36f53e9eac/bids/bf3c0b697c4449f0bbed374df3ef8996?acc_token=260a9cebc6f04230bb033c39eb07bb0c HTTP/1.0
+GET /api/2.5/tenders/3e4d6d736185456a94dad32943635178/bids/78c2cc6f7a8045e5aae5790c0860b973?acc_token=260a9cebc6f04230bb033c39eb07bb0c HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -22,7 +22,7 @@ Content-Type: application/json
           }
         },
         "quantity": 5.0,
-        "relatedLot": "c8c942c988fd4533879fbcfab446faad"
+        "relatedLot": "59ea8ef8a0ea4f3a9cd5243ccf6ad0db"
       }
     ],
     "lotValues": [
@@ -33,9 +33,9 @@ Content-Type: application/json
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
-        "relatedLot": "c8c942c988fd4533879fbcfab446faad",
+        "relatedLot": "59ea8ef8a0ea4f3a9cd5243ccf6ad0db",
         "date": "2027-01-07T00:15:06+02:00",
-        "participationUrl": "http://auction-sandbox.prozorro.gov.ua/tenders/8dc20a5f5fcf4f6baaed6c36f53e9eac_c8c942c988fd4533879fbcfab446faad?key_for_bid=bf3c0b697c4449f0bbed374df3ef8996"
+        "participationUrl": "http://auction-sandbox.prozorro.gov.ua/tenders/3e4d6d736185456a94dad32943635178_59ea8ef8a0ea4f3a9cd5243ccf6ad0db?key_for_bid=78c2cc6f7a8045e5aae5790c0860b973"
       }
     ],
     "tenderers": [
@@ -80,7 +80,7 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/231aaa76d39142b388c80d0ce567c1ee?Signature=umNNIjuZIzcikUd74nrYvvPmqcW01JAwbcNuDLTMWLul0cRMvIfeGyLpA59Zb1fsx%2FhNDqbszo1egr9mDZ9jAg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "id": "43e2cc607db34b3e8d3849b907b5cf85",
+        "id": "28953048cdf24b3fa16bf4b38956fa47",
         "datePublished": "2027-01-07T00:15:06+02:00",
         "dateModified": "2027-01-07T00:15:06+02:00"
       },
@@ -92,12 +92,12 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/d2e51a1f596f40c2a6e90757c5058e53?Signature=4CDauzjPXP0ralUP1Zw26KLUlSVbfZoA6SNizWwDJ7Qi%2BGYK5l4vD3457WrcTut81MWf1ef8wgl%2FEWxEHo%2FaCw%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "id": "a99276cd917e449f8a4914b3d8e65053",
+        "id": "343fd42ac6a04f4e853cfc68bfdb276e",
         "datePublished": "2027-01-07T00:15:06+02:00",
         "dateModified": "2027-01-07T00:15:06+02:00"
       }
     ],
-    "id": "bf3c0b697c4449f0bbed374df3ef8996",
+    "id": "78c2cc6f7a8045e5aae5790c0860b973",
     "date": "2027-01-07T00:15:06+02:00"
   }
 }

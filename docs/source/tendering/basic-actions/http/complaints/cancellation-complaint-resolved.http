@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/a2869580364445cbb2d044be16ea20ff/cancellations/fd98d335fb0f4b1fb8d8402b8948a27e/complaints/4e9e4685aeee459e9f0ce12f77e17bc1?acc_token=a1a7e55de16a424b9af1ea3b061e1353 HTTP/1.0
+PATCH /api/2.5/tenders/b6825323580f434f9801606d74fb769d/cancellations/06ae24abc3ae42aaa2a55249f1c32b24/complaints/7be1d39a0c994c43b8f83710a2259fc3?acc_token=a1a7e55de16a424b9af1ea3b061e1353 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -16,7 +16,7 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "4e9e4685aeee459e9f0ce12f77e17bc1",
+    "id": "7be1d39a0c994c43b8f83710a2259fc3",
     "complaintID": "UA-2027-01-01-000001-a.a1",
     "date": "2027-01-01T00:00:00+02:00",
     "status": "resolved",
@@ -26,7 +26,7 @@ Content-Type: application/json
         "title": "Complaint_Attachment.pdf",
         "format": "application/pdf",
         "language": "uk",
-        "id": "c426e82f8b764ae2a910684f6e7c248c",
+        "id": "0ebb47912c394a34be2fcc12870ee9c3",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/db520f79fbb14d0fb576c9963db55fa5?Signature=y1xCpcvs5c0Ahh70AYhin5QAJk8xw40uz6OfQdQzRGiEudAKA8lnJiU7lo4capt3KFWG0wyOLw4WdE6bQR8NBg%3D%3D&KeyID=a8968c46",
@@ -39,7 +39,7 @@ Content-Type: application/json
         "title": "ComplaintResolution.pdf",
         "format": "application/pdf",
         "language": "uk",
-        "id": "22a87184238b4200a2ada5110a8d63a6",
+        "id": "2d6d4bb6493b4f2a9abcc4b02c59d1da",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/322fd4d20227454eab0a224e75860448?Signature=Xdb5hL5KjGI8r7XTAw7ScV7ujouitZLOw3PwoOv1K814ZNF4D%2FRPNsqsl%2Fnp%2BQSOuzKRmJceSpiX389sCzvyBw%3D%3D&KeyID=a8968c46",
@@ -75,11 +75,11 @@ Content-Type: application/json
     "dateSubmitted": "2027-01-01T00:00:00+02:00",
     "objections": [
       {
-        "id": "218defd49edf4d829f5fd96346f9f9e0",
+        "id": "1443e5b56f1a46e991fde80d961ce261",
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "cancellation",
-        "relatedItem": "fd98d335fb0f4b1fb8d8402b8948a27e",
+        "relatedItem": "06ae24abc3ae42aaa2a55249f1c32b24",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",
@@ -87,14 +87,14 @@ Content-Type: application/json
         },
         "requestedRemedies": [
           {
-            "id": "2bc7ea5f040c404380909edd1091f9d1",
+            "id": "a35cd49af9b845a2b66d95101ee17fbe",
             "type": "setAsideAward",
             "description": "test"
           }
         ],
         "arguments": [
           {
-            "id": "113a6a28502140e5862e94be5d6cfdd3",
+            "id": "e873146510034b0a917991ac1df9e068",
             "description": "test argument"
           }
         ],

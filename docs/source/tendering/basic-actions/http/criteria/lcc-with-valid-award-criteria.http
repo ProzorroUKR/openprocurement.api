@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/2135474c069d47a4afe69c20aebc53d3/criteria?acc_token=07637dd756264becb136090e764af09e HTTP/1.0
+POST /api/2.5/tenders/e2a64e22a31049f0b89ae4bc4367f99b/criteria?acc_token=07637dd756264becb136090e764af09e HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -175,7 +175,7 @@ Content-Type: application/json
         "scheme": "LCC",
         "id": "CRITERION.OTHER.LIFE_CYCLE_COST.COST_OF_USE"
       },
-      "id": "921d5b459c1f468b86822df09391d102",
+      "id": "09b95d9f33be4e2ea2207a290901632f",
       "legislation": [
         {
           "version": "2020-09-28",
@@ -201,11 +201,11 @@ Content-Type: application/json
                 "code": "E50"
               },
               "minValue": 0.0,
-              "id": "53d4fcb53c454a5cb9afa413aed37396",
+              "id": "3f9ce5c815f54b8fb42bcfc15ea75491",
               "datePublished": "2027-01-01T00:00:00+02:00"
             }
           ],
-          "id": "b17ce2b4e85240048600c363d34ccaef"
+          "id": "27bc6227e8aa425da634a1d4e4aa33c8"
         }
       ]
     },
@@ -218,7 +218,7 @@ Content-Type: application/json
         "scheme": "LCC",
         "id": "CRITERION.OTHER.LIFE_CYCLE_COST.MAINTENANCE_COST"
       },
-      "id": "f7c74314e39847bcaab803c55c576b48",
+      "id": "0f2fdb2b7cb740feba190b8497e7a51a",
       "legislation": [
         {
           "version": "2020-09-28",
@@ -244,11 +244,11 @@ Content-Type: application/json
                 "code": "E50"
               },
               "minValue": 0.0,
-              "id": "43d86a74c1384ab2b6c10a54fde72684",
+              "id": "79a6f4933d9b4aada7af91646a1ac01a",
               "datePublished": "2027-01-01T00:00:00+02:00"
             }
           ],
-          "id": "375fd9ae79bc4bc8af9044294a711a3c"
+          "id": "b8ef53a0a5b44dd3baf2cf45d3a03635"
         }
       ]
     },
@@ -261,7 +261,7 @@ Content-Type: application/json
         "scheme": "LCC",
         "id": "CRITERION.OTHER.LIFE_CYCLE_COST.END_OF_LIFE_COST"
       },
-      "id": "7546ce26be584c2fa5a5f69713be7a04",
+      "id": "0b995a4da1544376872d88e678064f52",
       "legislation": [
         {
           "version": "2020-09-28",
@@ -287,11 +287,11 @@ Content-Type: application/json
                 "code": "E50"
               },
               "minValue": 0.0,
-              "id": "60cae9c2ec354bd79012ce2c4333ceaa",
+              "id": "1b98692add6b4c2abe2c11582777e68d",
               "datePublished": "2027-01-01T00:00:00+02:00"
             }
           ],
-          "id": "648561b6efa5447aae97537d6fed7aa8"
+          "id": "562ae88f7c9744a28f8a30cc685c4a3d"
         }
       ]
     },
@@ -304,7 +304,7 @@ Content-Type: application/json
         "scheme": "LCC",
         "id": "CRITERION.OTHER.LIFE_CYCLE_COST.ECOLOGICAL_COST"
       },
-      "id": "c8730dba358c4fd38814f2a481619f09",
+      "id": "01b140e25ca049a681fb2eb9f8250c36",
       "legislation": [
         {
           "version": "2020-09-28",
@@ -330,11 +330,11 @@ Content-Type: application/json
                 "code": "E50"
               },
               "minValue": 0.0,
-              "id": "b4f4ca2753f94e9d8d1bf100881ca182",
+              "id": "27de05ddf4254b5fb7d769a5536144aa",
               "datePublished": "2027-01-01T00:00:00+02:00"
             }
           ],
-          "id": "9227d8eb1b5b4fc58eee256880210aad"
+          "id": "54cb66bcd25c4328bcfac7a3f34f69e2"
         }
       ]
     }

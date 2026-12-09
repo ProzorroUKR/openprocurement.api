@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/d8ed15de4c82436b93f3d2772452a2eb/cancellations/ab473e1d1f804e448405bdb2a2f6e6e5?acc_token=1ce7204d96e84cd78d475fddc5220b8d HTTP/1.0
+GET /api/2.5/tenders/d8ed15de4c82436b93f3d2772452a2eb/cancellations/21f0ec3bf81b4cc9a49443a83a673f44?acc_token=1ce7204d96e84cd78d475fddc5220b8d HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -8,7 +8,7 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "ab473e1d1f804e448405bdb2a2f6e6e5",
+    "id": "21f0ec3bf81b4cc9a49443a83a673f44",
     "status": "active",
     "date": "2027-01-12T00:07:02+02:00",
     "reasonType": "unFixable",
@@ -21,7 +21,7 @@ Content-Type: application/json
         "description": "Changed description",
         "format": "application/pdf",
         "language": "uk",
-        "id": "5952c10eafe04f0493d921fbde6c9f51",
+        "id": "f049d6918065455688c145a5fca60c33",
         "datePublished": "2027-01-01T00:05:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/024cd1d617ca4020a32c9c9b2446c7e8?Signature=QxNto2wmSINEyvaZmY2X59DI6C2H9Y8NLi7YifwDLg2oLIbsGFUYEHflSqaACxChm3ODqWOKVi7DUCC%2FuWEfCw%3D%3D&KeyID=a8968c46",
@@ -34,7 +34,7 @@ Content-Type: application/json
         "description": "Changed description",
         "format": "application/pdf",
         "language": "uk",
-        "id": "5952c10eafe04f0493d921fbde6c9f51",
+        "id": "f049d6918065455688c145a5fca60c33",
         "datePublished": "2027-01-01T00:05:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/7c2f9e6b683c4d8f8fd7ac4129503971?Signature=oOw6g7zYQriyD%2BoNLVqwyWXZcKF75nwU5K9ryGwNOUpeaLkWe%2B3qwQ5GZK52VJLv3nx2f0QWJSCrRTgaIMfGCw%3D%3D&KeyID=a8968c46",
@@ -50,7 +50,7 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/36e054a64210420db99b6bdf255b3928?Signature=TKLHhEwbv0agPknqHfOBGVVNWekaMovZOt5hBJmwhmConDw7hFA%2BITzxsU8Gt6ejCAUrJFrZbLGDYSa1XW7jDA%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "id": "08d9135871de4a529da2632872e22ef8",
+        "id": "c060229a560a4bca9e358d853cf4b6a9",
         "datePublished": "2027-01-01T00:05:01+02:00",
         "dateModified": "2027-01-01T00:05:01+02:00"
       }

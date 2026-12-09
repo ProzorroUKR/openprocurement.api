@@ -35,7 +35,7 @@ Content-Type: application/json
         "startDate": "2027-01-06T00:00:00+02:00"
       }
     },
-    "id": "4495d10fc0824189af7b9afbbe386bcf",
+    "id": "99fc04aa489147f3bbd1cc8cc7998d66",
     "status": "pending",
     "date": "2027-01-01T00:00:00+02:00",
     "author": "supplier",
@@ -46,7 +46,7 @@ Content-Type: application/json
         "format": "application/pdf",
         "documentOf": "change",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/4495d10fc0824189af7b9afbbe386bcf/documents/510e389b93e94dd29caa3a8eb2afa4e2?download=33830e473a1348d6a5a7e4eb3379672d",
+        "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/99fc04aa489147f3bbd1cc8cc7998d66/documents/510e389b93e94dd29caa3a8eb2afa4e2?download=33830e473a1348d6a5a7e4eb3379672d",
         "id": "510e389b93e94dd29caa3a8eb2afa4e2",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00",
