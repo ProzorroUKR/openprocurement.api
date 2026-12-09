@@ -89,6 +89,7 @@ class NegotiatedWithoutPriorNoticeAwardResource(TenderAwardResource):
             (Allow, Everyone, "view_tender"),
             (Allow, "g:brokers", "create_award"),
             (Allow, "g:brokers", "edit_award"),
+            (Allow, "g:brokers", "delete_award"),
             (Allow, "g:brokers", "upload_award_documents"),
             (Allow, "g:brokers", "edit_award_documents"),
             (Allow, "g:admins", "create_award"),

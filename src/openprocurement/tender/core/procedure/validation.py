@@ -288,7 +288,13 @@ def validate_doc_type_quantity(documents, document_type="notice", obj_name="tend
             )
 
 
-def validate_doc_type_required(documents, document_type="notice", document_of=None, after_date=None):
+def validate_doc_type_required(
+    documents,
+    document_type="notice",
+    document_of=None,
+    after_date=None,
+    after_date_strict=True,
+):
     """
     Check whether there is document in list which is required.
     If there is no document the error will be raised.
@@ -296,6 +302,7 @@ def validate_doc_type_required(documents, document_type="notice", document_of=No
     :param document_type: type of document
     :param document_of: str. What kind of object doc relates to
     :param after_date: date after which document should be published
+    :param after_date_strict: True - published after after_date (>), False - not before it (>=)
     """
     new_doc_versions = set()
     for doc in reversed(documents):
@@ -306,7 +313,11 @@ def validate_doc_type_required(documents, document_type="notice", document_of=No
             and doc.get("documentOf") == document_of
             and (
                 after_date is None
-                or datetime.fromisoformat(doc.get("datePublished")) > datetime.fromisoformat(after_date)
+                or (
+                    datetime.fromisoformat(doc.get("datePublished")) > datetime.fromisoformat(after_date)
+                    if after_date_strict
+                    else datetime.fromisoformat(doc.get("datePublished")) >= datetime.fromisoformat(after_date)
+                )
             )
         ):
             break

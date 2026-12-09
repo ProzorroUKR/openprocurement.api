@@ -378,7 +378,7 @@ https://github.com/ProzorroUKR/standards/blob/master/codelists/tender/tender_pro
 
 .. code-block:: python
 
-   class NegotiatedWithoutPriorNoticeAwardState(AwardStateMixin, NegotiationTenderState):
+   class NegotiatedWithoutPriorNoticeAwardState(AwardStateMixin, TenderState):
        post_data_model = ...  # limited award models + "considered"
        patch_data_model = ...
        data_model = ...

@@ -16,6 +16,8 @@ from openprocurement.tender.core.tests.mock import patch_market_category, patch_
 from openprocurement.tender.core.tests.utils import activate_contract, change_auth
 from openprocurement.tender.limited.tests.utils import get_award_data
 from openprocurement.tender.open.tests.above_threshold_ua.bid_blanks import clean_requirement_responses
+from openprocurement.api.constants import RATIONALE_TYPES_DECREE_1178
+from openprocurement.tender.limited.tests.base import test_lots, test_other_supplier
 
 
 def create_tender_award_invalid(self):
@@ -4081,3 +4083,223 @@ def award_activation_requires_product_for_localization_level_answer(self):
         )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "active")
+
+
+def awards_flow(self):
+    winner = self.create_award()
+    other = self.create_award(supplier=test_other_supplier)
+    self.assertEqual(winner["status"], "pending")
+    self.assertNotIn("period", winner)
+
+    response = self.activate_award(winner["id"], status=422, sign=False)
+    self.assertEqual(
+        response.json["errors"][0]["description"],
+        "Document with type 'notice' and format pkcs7-signature is required",
+    )
+
+    self.activate_award(winner["id"])
+    response = self.activate_award(other["id"], status=422)
+    self.assertEqual(
+        response.json["errors"][0]["description"],
+        "Can't activate award as tender already has active award for this lot",
+    )
+    self.publish()
+    tender = self.get_tender()
+    self.assertEqual(len(tender["contracts"]), 1)
+    self.assertEqual(tender["contracts"][0]["awardID"], winner["id"])
+    self.assertIn("complaintPeriod", tender["awards"][0])
+
+    response = self.patch_award(other["id"], {"status": "considered", "description": "too expensive"}, status=403)
+    self.assertEqual(response.json["errors"][0]["description"], "Can't update award in current (pending) status")
+    response = self.patch_award(other["id"], {"status": "unsuccessful", "qualified": False}, status=422)
+    self.assertEqual(response.json["errors"][0]["name"], "status")
+
+    response = self.app.post_json(
+        f"/tenders/{self.tender_id}/awards/{winner['id']}/complaints",
+        {"data": test_tender_below_draft_complaint},
+    )
+    self.assertEqual(response.status, "201 Created")
+
+
+def cancel_winner(self):
+    winner = self.create_award()
+    other = self.create_award(supplier=test_other_supplier)
+    self.publish(winner["id"])
+
+    response = self.patch_award(winner["id"], {"status": "cancelled"})
+    self.assertEqual(response.json["data"]["status"], "cancelled")
+
+    tender = self.get_tender()
+    self.assertEqual(tender["status"], "active.awarded")
+    self.assertEqual([a["status"] for a in tender["awards"]], ["cancelled", "pending"])
+    self.assertEqual(tender["contracts"][0]["status"], "cancelled")
+
+    self.activate_award(other["id"])
+    tender = self.get_tender()
+    self.assertEqual(len(tender["contracts"]), 2)
+    self.assertEqual(tender["contracts"][1]["awardID"], other["id"])
+
+
+def award_milestones_not_allowed(self):
+    award = self.create_award()
+    milestone = {"code": "extensionPeriod", "description": "Обгрунтування продовження строків"}
+    self.app.post_json(self.tender_url(f"/awards/{award['id']}/milestones"), {"data": milestone}, status=404)
+
+
+def complete_tender(self):
+    self.create_award(supplier=test_other_supplier)
+    self.publish(self.create_award()["id"])
+
+    self.end_award_complaint_periods()
+    contract_id = self.get_tender()["contracts"][0]["id"]
+    activate_contract(self, self.tender_id, contract_id, self.tender_token, self.tender_token)
+    tender = self.get_tender()
+    self.assertEqual(tender["status"], "complete")
+    self.assertEqual([a["status"] for a in tender["awards"]], ["pending", "active"])
+    contract = self.app.get(f"/contracts/{contract_id}").json["data"]
+    self.assertEqual(contract["contractChangeRationaleTypes"].keys(), RATIONALE_TYPES_DECREE_1178.keys())
+
+
+def lot_awards_flow(self):
+    lot_1, lot_2 = (lot["id"] for lot in self.get_tender()["lots"])
+    winner_1 = self.create_award(lot_id=lot_1)
+    other_1 = self.create_award(supplier=test_other_supplier, lot_id=lot_1)
+    winner_2 = self.create_award(lot_id=lot_2)
+
+    self.activate_award(winner_1["id"])
+    response = self.app.patch_json(self.tender_url(), {"data": {"status": "active.awarded"}}, status=403)
+    self.assertEqual(
+        response.json["errors"][0]["description"],
+        f"Can't update tender to active.awarded status: lot {lot_2} has no active award",
+    )
+    self.publish(winner_2["id"])
+    response = self.activate_award(other_1["id"], status=422)
+    self.assertEqual(
+        response.json["errors"][0]["description"],
+        "Can't activate award as tender already has active award for this lot",
+    )
+
+    self.end_award_complaint_periods()
+    contracts = {c["awardID"]: c["id"] for c in self.get_tender()["contracts"]}
+    activate_contract(self, self.tender_id, contracts[winner_1["id"]], self.tender_token, self.tender_token)
+    tender = self.get_tender()
+    self.assertEqual([lot["status"] for lot in tender["lots"]], ["complete", "active"])
+    self.assertEqual(tender["status"], "active.awarded")
+
+    activate_contract(self, self.tender_id, contracts[winner_2["id"]], self.tender_token, self.tender_token)
+    tender = self.get_tender()
+    self.assertEqual([lot["status"] for lot in tender["lots"]], ["complete", "complete"])
+    self.assertEqual(tender["status"], "complete")
+
+
+def sign_award_after_tender_changes(self):
+    lot_1, lot_2 = (lot["id"] for lot in self.get_tender()["lots"])
+    award_1 = self.create_award(lot_id=lot_1)
+    award_2 = self.create_award(lot_id=lot_2)
+    error = [
+        {
+            "location": "body",
+            "name": "documents",
+            "description": "Document with type 'notice' and format pkcs7-signature is required",
+        }
+    ]
+
+    # the tender is changed after the signature
+    self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award_1['id']}/documents")
+    self.app.patch_json(self.tender_url(), {"data": {"title": "new title"}})
+    response = self.activate_award(award_1["id"], status=422, sign=False)
+    self.assertEqual(response.json["errors"], error)
+
+    # any other change of the tender (another award signature) requires to sign again too
+    self.sign_award_again(award_1["id"])
+    self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award_2['id']}/documents")
+    response = self.activate_award(award_1["id"], status=422, sign=False)
+    self.assertEqual(response.json["errors"], error)
+
+    # the award is changed after the signature
+    response = self.patch_award(award_2["id"], {"value": {"amount": 400}})
+    response = self.activate_award(award_2["id"], status=422, sign=False)
+    self.assertEqual(response.json["errors"], error)
+
+    # the signature is the last change of the tender
+    self.sign_award_again(award_1["id"])
+    self.activate_award(award_1["id"], sign=False)
+    self.sign_award_again(award_2["id"])
+    self.activate_award(award_2["id"], sign=False)
+    self.publish()
+
+
+def sign_award_after_lot_changes(self):
+    award = self.create_award()
+    self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award['id']}/documents")
+    lot_3 = self.app.post_json(self.tender_url("/lots"), {"data": deepcopy(test_lots[0])}).json["data"]["id"]
+    self.app.delete(self.tender_url(f"/lots/{lot_3}"))
+    response = self.activate_award(award["id"], status=422, sign=False)
+    self.assertEqual(
+        response.json["errors"][0]["description"],
+        "Document with type 'notice' and format pkcs7-signature is required",
+    )
+    self.sign_award_again(award["id"])
+    self.activate_award(award["id"], sign=False)
+
+
+def delete_award(self):
+    award = self.create_award()
+    other = self.create_award(supplier=test_other_supplier)
+    url = self.tender_url(f"/awards/{award['id']}")
+
+    response = self.app.delete(f"/tenders/{self.tender_id}/awards/{award['id']}?acc_token=wrong", status=403)
+    self.assertEqual(response.json["errors"][0]["name"], "permission")
+    with change_auth(self.app, ("Basic", ("test", "token"))):
+        response = self.app.delete(url, status=403)
+    self.assertEqual(response.json["errors"][0]["description"], "Forbidden")
+
+    response = self.app.delete(url)
+    self.assertEqual(response.json["data"]["id"], award["id"])
+    self.app.get(f"/tenders/{self.tender_id}/awards/{award['id']}", status=404)
+    self.assertEqual([a["id"] for a in self.get_tender()["awards"]], [other["id"]])
+
+    # the decisions can't be deleted
+    self.activate_award(other["id"])
+    response = self.app.delete(self.tender_url(f"/awards/{other['id']}"), status=403)
+    self.assertEqual(response.json["errors"][0]["description"], "Can't delete award in current (active) status")
+    self.patch_award(other["id"], {"status": "cancelled"})
+    response = self.app.delete(self.tender_url(f"/awards/{other['id']}"), status=403)
+    self.assertEqual(response.json["errors"][0]["description"], "Can't delete award in current (cancelled) status")
+
+
+def delete_award_after_publication(self):
+    pending = self.create_award(supplier=test_other_supplier)
+    self.publish(self.create_award()["id"])
+
+    self.app.delete(self.tender_url(f"/awards/{pending['id']}"))
+    self.assertEqual([a["status"] for a in self.get_tender()["awards"]], ["active"])
+
+    self.end_award_complaint_periods()
+    activate_contract(
+        self, self.tender_id, self.get_tender()["contracts"][0]["id"], self.tender_token, self.tender_token
+    )
+    response = self.app.delete(self.tender_url(f"/awards/{self.get_tender()['awards'][0]['id']}"), status=403)
+    self.assertEqual(
+        response.json["errors"][0]["description"], "Can't update award in current (complete) tender status"
+    )
+
+
+def delete_lot_after_award_deletion(self):
+    lot_1, lot_2 = (lot["id"] for lot in self.get_tender()["lots"])
+    award = self.create_award(lot_id=lot_2)
+    response = self.app.delete(self.tender_url(f"/lots/{lot_2}"), status=422)
+    self.assertEqual(response.json["errors"][0]["description"], "Cannot delete lot with related awards")
+
+    self.app.delete(self.tender_url(f"/awards/{award['id']}"))
+    self.app.delete(self.tender_url(f"/lots/{lot_2}"))
+    self.assertEqual([lot["id"] for lot in self.get_tender()["lots"]], [lot_1])
+
+
+def delete_award_forbidden(self):
+    request_path = "/tenders/{}/awards?acc_token={}".format(self.tender_id, self.tender_token)
+    award = self.app.post_json(request_path, {"data": get_award_data(self)}).json["data"]
+    response = self.app.delete(
+        "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token), status=403
+    )
+    self.assertEqual(response.json["errors"][0]["description"], "Forbidden")

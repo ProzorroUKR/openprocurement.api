@@ -93,11 +93,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/c2100c97811a41f1
     ],
     "lotID": "11111111111111111111111111111111",
     "id": "557f8ce1e4f541aea87a84d4d0ad31a1",
-    "date": "2027-01-01T00:00:00+02:00",
-    "period": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-08T00:00:00+02:00"
-    }
+    "date": "2027-01-01T00:00:00+02:00"
   }
 }
 

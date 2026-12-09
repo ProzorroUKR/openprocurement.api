@@ -78,7 +78,8 @@
 .. http:example:: http/standard/tender-add-lot-2.http
    :code:
 
-Закупівлю не можна оприлюднити вручну, вона оприлюднюється автоматично при визначенні переможця:
+Закупівля оприлюднюється замовником (``PATCH`` зі статусом ``active.awarded``) лише після визначення переможців
+у всіх лотах, тому активувати закупівлю без переможців не вдасться:
 
 .. http:example:: http/standard/tender-activating.http
    :code:
@@ -104,28 +105,25 @@
 .. http:example:: http/standard/create-award-lot-2-other.http
    :code:
 
-При створенні першого учасника закупівля перевіряється так, як вона буде оприлюднена: вона має містити лоти
-(``lots``) та предмети закупівлі, пов'язані з лотами (``relatedLot``). Наприклад, для закупівлі без лотів
-учасника створити не вдасться:
-
-.. http:example:: http/standard/create-award-without-lots.http
-   :code:
-
-Після створення першого учасника закупівлю, її лоти та критерії змінити не можна.
-
 Можна переглянути всіх учасників:
 
 .. http:example:: http/standard/awards-listing.http
    :code:
 
-Рішення ``considered`` можна прийняти лише після оприлюднення закупівлі:
+Помилково доданого учасника (авард у статусі ``pending``) можна видалити:
 
-.. http:example:: http/standard/award-considered-in-draft.http
+.. http:example:: http/standard/delete-award.http
+   :code:
+
+Поки жоден учасник не визначений переможцем, закупівлю, її лоти та критерії можна змінювати. Не можна лише
+видалити лот, до якого додані учасники (спочатку потрібно видалити їх аварди):
+
+.. http:example:: http/standard/tender-patch-with-pending-awards.http
    :code:
 
 
-Визначення переможця та оприлюднення
-------------------------------------
+Визначення переможців
+---------------------
 
 Перед прийняттям рішення по переможцю необхідно обов'язково додати файл підпису до аварду. Якщо такого документу нема, під час активації буде помилка:
 
@@ -137,22 +135,54 @@
 .. http:example:: http/standard/award-add-notice-document.http
    :code:
 
-Визначення першого переможця оприлюднює закупівлю, тому до закупівлі також необхідно додати файл підпису повідомлення. Якщо такого документу нема, буде помилка:
+Підпис має бути накладений після останньої зміни закупівлі (``dateModified``), тобто будь-яка зміна закупівлі,
+її лотів, критеріїв, авардів чи документів після підпису вимагає повторного підпису. Тому підпис аварду
+накладається безпосередньо перед визначенням переможця. Наприклад, змінимо закупівлю після підпису:
 
-.. http:example:: http/standard/notice-document-required.http
+.. http:example:: http/standard/tender-patch-after-award-sign.http
    :code:
 
-Файл підпису повинен мати `documentType: notice` та `title: *.p7s`. Додамо такий документ:
+Тепер визначити переможця з цим підписом не вдасться:
 
-.. http:example:: http/standard/add-notice-document.http
+.. http:example:: http/standard/award-notice-signed-before-changes.http
    :code:
 
-Замовник визначає переможця лоту №1:
+Аварду дозволений лише один файл підпису, тому повторний підпис завантажується новою версією документа:
+
+.. http:example:: http/standard/award-sign-again.http
+   :code:
+
+Замовник визначає переможця лоту №1. Для переможця розпочався період оскарження ``complaintPeriod``
+(10 календарних днів) та створено договір:
 
 .. http:example:: http/standard/confirm-winner.http
    :code:
 
-Для переможця розпочався період оскарження ``complaintPeriod`` (10 календарних днів). Закупівля оприлюднена: статус ``active.awarded``, ``noticePublicationDate`` - дата публікації повідомлення, створено договір:
+Після визначення переможця змінювати закупівлю, її лоти та критерії не можна (поки рішення про переможця не
+скасоване):
+
+.. http:example:: http/standard/tender-patch-with-active-award.http
+   :code:
+
+Закупівлю не можна оприлюднити, поки не визначені переможці всіх лотів:
+
+.. http:example:: http/standard/tender-activating-lot-without-winner.http
+   :code:
+
+Визначимо переможця лоту №2:
+
+.. http:example:: http/standard/confirm-winner-lot-2.http
+   :code:
+
+
+Оприлюднення закупівлі
+----------------------
+
+Закупівля оприлюднюється замовником. Файл підпису до закупівлі не потрібен, ``noticePublicationDate`` -
+дата оприлюднення:
+
+.. http:example:: http/standard/tender-activate.http
+   :code:
 
 .. http:example:: http/standard/tender-active-awarded.http
    :code:
@@ -167,32 +197,22 @@
 .. http:example:: http/standard/create-award-after-publication.http
    :code:
 
-Переможець лоту №2 визначається вже після оприлюднення:
-
-.. http:example:: http/standard/confirm-winner-lot-2.http
-   :code:
-
 У лоті може бути лише один переможець:
 
 .. http:example:: http/standard/confirm-second-winner.http
    :code:
 
+Учасники, які не стали переможцями, залишаються в статусі ``pending``.
 
-Розгляд інших учасників
------------------------
+При оприлюдненні закупівля перевіряється за загальними правилами: вона має містити лоти (``lots``) та предмети
+закупівлі, пов'язані з лотами (``relatedLot``). Наприклад, закупівлю без лотів оприлюднити не вдасться:
 
-Учасник, який не став переможцем, переводиться в статус ``considered`` з описом результатів переговорів:
-
-.. http:example:: http/standard/award-considered.http
+.. http:example:: http/standard/tender-activating-without-lots.http
    :code:
 
-Статус ``considered`` кінцевий:
-
-.. http:example:: http/standard/award-considered-patch.http
-   :code:
 
 Скасування рішення про переможця
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+--------------------------------
 
 Рішення про переможця можна скасувати:
 

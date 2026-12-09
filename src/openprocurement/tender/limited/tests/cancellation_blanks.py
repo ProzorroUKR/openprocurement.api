@@ -810,3 +810,20 @@ def patch_tender_cancellation_2020_04_19(self):
             }
         ],
     )
+
+
+def cancellation_reasons(self):
+    cancellation = {"reason": "cancellation reason", "reasonType": "forceMajeure"}
+    response = self.app.post_json(self.tender_url("/cancellations"), {"data": cancellation}, status=422)
+    self.assertEqual(
+        response.json["errors"][0]["description"],
+        [
+            "Value must be one of ['noObjectiveness', 'unFixable', 'noDemand', 'expensesCut', "
+            "'dateViolation', 'noLocalization']"
+        ],
+    )
+
+    cancellation["reasonType"] = "dateViolation"
+    response = self.app.post_json(self.tender_url("/cancellations"), {"data": cancellation})
+    self.assertEqual(response.status, "201 Created")
+    self.assertEqual(response.json["data"]["reasonType"], "dateViolation")

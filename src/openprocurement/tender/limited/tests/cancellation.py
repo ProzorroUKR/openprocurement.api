@@ -20,6 +20,7 @@ from openprocurement.tender.open.tests.below_threshold.cancellation_blanks impor
     permission_cancellation_pending,
 )
 from openprocurement.tender.limited.tests.base import (
+    BaseNegotiatedWithoutPriorNoticeWebTest,
     BaseTenderContentWebTest,
     test_lots,
     test_tender_negotiation_config,
@@ -31,6 +32,7 @@ from openprocurement.tender.limited.tests.base import (
 from openprocurement.tender.limited.tests.cancellation_blanks import (  # TenderNegotiationLotsCancellationResourceTest; TenderNegotiationCancellationResourceTest; TenderCancellationResourceTest
     cancel_tender,
     cancellation_on_not_active_lot,
+    cancellation_reasons,
     cancelled_lot_without_relatedLot,
     create_cancellation_on_lot,
     create_cancellation_on_tender_with_one_complete_lot,
@@ -291,10 +293,22 @@ class TenderNegotiationQuickLotsCancellationResourceTest(TenderNegotiationLotsCa
     initial_config = test_tender_negotiation_quick_config
 
 
+class NegotiatedWithoutPriorNoticeCancellationResourceTest(BaseNegotiatedWithoutPriorNoticeWebTest):
+    def setUp(self):
+        super().setUp()
+        self.publish(self.create_award()["id"])
+        self.end_award_complaint_periods()
+
+    test_cancellation_reasons = snitch(cancellation_reasons)
+
+
 def suite():
     suite = unittest.TestSuite()
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderCancellationDocumentResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderCancellationResourceTest))
+    suite.addTest(
+        unittest.defaultTestLoader.loadTestsFromTestCase(NegotiatedWithoutPriorNoticeCancellationResourceTest)
+    )
     return suite
 
 

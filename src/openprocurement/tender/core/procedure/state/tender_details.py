@@ -1701,6 +1701,8 @@ class TenderLotRulesMixin(BaseState):
         for collection_name in ("cancellations", "milestones", "items"):
             if any(i.get("relatedLot", "") == lot_id for i in tender.get(collection_name, "")):
                 raise_operation_error(get_request(), f"Cannot delete lot with related {collection_name}", status=422)
+        if any(i.get("lotID") == lot_id for i in tender.get("awards", "")):
+            raise_operation_error(get_request(), "Cannot delete lot with related awards", status=422)
 
     def validate_lots_unique(self, tender: dict) -> None:
         ids = [lot["id"] for lot in tender.get("lots") or []]
@@ -2980,13 +2982,11 @@ class BaseTenderDetailsMixin(
             # even without document `notice` it is required to set `noticePublicationDate` for RFP (CS-19667)
             after["noticePublicationDate"] = get_request_now().isoformat()
 
-    def on_activation(self, before, after, check_status=True):
+    def on_activation(self, before, after):
         """
         validations of the tender leaving the draft status
         """
-        if check_status and (
-            before["status"] not in ("draft", "draft.stage2") or after["status"] in ("draft", "draft.stage2")
-        ):
+        if before["status"] not in ("draft", "draft.stage2") or after["status"] in ("draft", "draft.stage2"):
             return
         if tender_created_after(MINIMAL_STEP_TENDERS_WITH_LOTS_VALIDATION_FROM):
             self.validate_minimal_step(after, before=before)
@@ -2998,11 +2998,11 @@ class BaseTenderDetailsMixin(
         self.validate_criteria_requirement_groups(after)
         self.validate_criteria_requirement_from_market(after.get("criteria", []))
 
-    def after_activation(self, tender, check_status=True):
+    def after_activation(self, tender):
         """
         validations of the tender that has left the draft status
         """
-        if check_status and tender["status"] == "draft":
+        if tender["status"] == "draft":
             return
         self.validate_items_required(tender)
         if self.related_lot_in_items_check:

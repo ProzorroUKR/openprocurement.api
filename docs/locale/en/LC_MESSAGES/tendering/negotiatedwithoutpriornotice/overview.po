@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openprocurement.api 2.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 19:05+0200\n"
+"POT-Creation-Date: 2026-12-08 16:27+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -70,17 +70,17 @@ msgstr "The kind defines the tender config values and the allowed grounds (see t
 msgid "Спільне для обох видів"
 msgstr "Common for both kinds"
 
-msgid "закупівля створюється в статусі ``draft`` і оприлюднюється автоматично при визначенні першого переможця (``active.awarded``); статусу ``active`` немає;"
-msgstr "the tender is created in the ``draft`` status and is published automatically when the first winner is chosen (``active.awarded``); there is no ``active`` status;"
+msgid "закупівля створюється в статусі ``draft``, замовник додає учасників переговорів, визначає переможців та оприлюднює закупівлю (``active.awarded``); статусу ``active`` немає;"
+msgstr "the tender is created in the ``draft`` status, the procuring entity adds the negotiation participants, chooses the winners and publishes the tender (``active.awarded``); there is no ``active`` status;"
 
-msgid "у системі фіксуються всі учасники, з якими проводились переговори, а не лише переможець: учасники, які не стали переможцями, отримують кінцевий статус ``considered``;"
-msgstr "all participants the negotiations were held with are recorded in the system, not only the winner: the participants that did not win get the final ``considered`` status;"
+msgid "у системі фіксуються всі учасники, з якими проводились переговори, а не лише переможець;"
+msgstr "all participants the negotiations were held with are recorded in the system, not only the winner;"
 
 msgid "підстава застосування - ``causeDetails`` за схемою ``LAW4888`` (поле ``cause`` не приймається);"
 msgstr "the ground is ``causeDetails`` with the ``LAW4888`` scheme (the ``cause`` field is not accepted);"
 
-msgid "оскарження рішення про переможця та скасування працюють за загальними правилами; рішення ``considered`` не оскаржується;"
-msgstr "complaints on the winner decision and cancellations work according to the general rules; the ``considered`` decision can't be appealed;"
+msgid "оскарження рішення про переможця та скасування працюють за загальними правилами;"
+msgstr "complaints on the winner decision and cancellations work according to the general rules;"
 
 msgid "категорії замовників (``procuringEntity.kind``): ``authority``, ``general``, ``special``, ``defense``;"
 msgstr "procuring entity kinds (``procuringEntity.kind``): ``authority``, ``general``, ``special``, ``defense``;"
