@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/721de0f02fe8401c9e55abb0f70e6886 HTTP/1.0
+GET /api/2.5/tenders/792290fa2629408e93e5e615bd7d54a1 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -164,7 +164,7 @@ Content-Type: application/json
           "scheme": "ESPD211",
           "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
         },
-        "id": "77f18b21b0694000ad8d944749fdae82",
+        "id": "2e2911b4b15c40f7824a23eec9ce2fd6",
         "legislation": [
           {
             "version": "2020-04-19",
@@ -188,7 +188,7 @@ Content-Type: application/json
                   "Розчин для інфузій"
                 ],
                 "expectedMinItems": 1,
-                "id": "cb22b877c41e4308a3928b71547894d8",
+                "id": "00b4233234b3475ab0dc510d82e37614",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               },
               {
@@ -200,7 +200,7 @@ Content-Type: application/json
                   "code": "KGM"
                 },
                 "minValue": 5,
-                "id": "3ee849bdca1844ab8612ca594b4c1c5a",
+                "id": "4ca195faa1604c1fac5074b6ff1b39d5",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               },
               {
@@ -215,11 +215,11 @@ Content-Type: application/json
                 ],
                 "expectedMinItems": 1,
                 "expectedMaxItems": 3,
-                "id": "bb3e721526fa4f2482886843dfbd8b34",
+                "id": "407fdde13db749e993b73f794790612f",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "a6d81291865048c7bdab20075d38379b"
+            "id": "b79d151fe4344fb9a2dad84e95c28ca5"
           }
         ]
       }
@@ -420,13 +420,13 @@ Content-Type: application/json
         "requirementResponses": [
           {
             "requirement": {
-              "id": "cb22b877c41e4308a3928b71547894d8",
+              "id": "00b4233234b3475ab0dc510d82e37614",
               "title": "Форма випуску"
             },
             "values": [
               "Розчин для інфузій"
             ],
-            "id": "44dbcdd0c5e74c9fab2757801dc71d6a",
+            "id": "fc88bfd1cc4948b2801772865aabdeb1",
             "classification": {
               "scheme": "ESPD211",
               "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
@@ -434,11 +434,11 @@ Content-Type: application/json
           },
           {
             "requirement": {
-              "id": "3ee849bdca1844ab8612ca594b4c1c5a",
+              "id": "4ca195faa1604c1fac5074b6ff1b39d5",
               "title": "Доза діючої речовини"
             },
             "value": 5,
-            "id": "046de1403f144f8abf7d7ce1397e7a3e",
+            "id": "0d263cfe76d742778fdf2ecb90dd7836",
             "unit": {
               "name": "кілограми",
               "code": "KGM"
@@ -450,21 +450,21 @@ Content-Type: application/json
           },
           {
             "requirement": {
-              "id": "bb3e721526fa4f2482886843dfbd8b34",
+              "id": "407fdde13db749e993b73f794790612f",
               "title": "Форма випуску 1"
             },
             "values": [
               "Відповідь1",
               "Відповідь2"
             ],
-            "id": "4bf87950b2fb4228ad1f4108f64bf1bd",
+            "id": "3c64754f608943778a16f2e74b85d79c",
             "classification": {
               "scheme": "ESPD211",
               "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
             }
           }
         ],
-        "id": "1d4ef66909274b8e9c2f1b65891555c4",
+        "id": "c9402b2d260a488ca03e72fa715b41f2",
         "date": "2027-01-01T00:00:00+02:00",
         "submissionDate": "2027-01-01T00:00:00+02:00",
         "initialValue": {
@@ -509,7 +509,7 @@ Content-Type: application/json
             "scale": "micro"
           }
         ],
-        "bid_id": "1d4ef66909274b8e9c2f1b65891555c4",
+        "bid_id": "c9402b2d260a488ca03e72fa715b41f2",
         "documents": [
           {
             "confidentiality": "public",
@@ -517,7 +517,7 @@ Content-Type: application/json
             "title": "sign.p7s",
             "format": "application/pkcs7-signature",
             "language": "uk",
-            "id": "2bb1b35fc9734fdda12cae6fe12cd273",
+            "id": "469027aa81c8425187f55316c9f27a53",
             "datePublished": "2027-01-01T00:00:00+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/19490ea9427f4458b9607cd94d20b5e3?Signature=yCoELtqowpqESVTm03OLr9Gm%2B9kkSxZUiUcpD3rkM7e6gsTbJJd0t1YVxjXL3eWFweY%2B0Ocl48YHMi6cJCJPDQ%3D%3D&KeyID=a8968c46",
@@ -529,7 +529,7 @@ Content-Type: application/json
         "qualified": true
       },
       {
-        "id": "9df4cf0ea0dc4bb9a060e55e742c9e4f",
+        "id": "e3b7e721e255409b936d189e2742bab9",
         "status": "pending",
         "date": "2027-01-01T00:00:00+02:00",
         "value": {
@@ -559,7 +559,7 @@ Content-Type: application/json
             "scale": "micro"
           }
         ],
-        "bid_id": "1d4ef66909274b8e9c2f1b65891555c4",
+        "bid_id": "c9402b2d260a488ca03e72fa715b41f2",
         "period": {
           "startDate": "2027-01-01T00:00:00+02:00",
           "endDate": "2027-01-05T00:00:00+02:00"
@@ -582,7 +582,7 @@ Content-Type: application/json
         }
       }
     ],
-    "id": "721de0f02fe8401c9e55abb0f70e6886"
+    "id": "792290fa2629408e93e5e615bd7d54a1"
   },
   "config": {
     "hasAuction": false,

@@ -12,7 +12,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
     },
     "items": [
       {
-        "id": "b0f9a0d9571a4e22b5a2832a1381836f",
+        "id": "1dee9be43fff488a9a0be67a35f40941",
         "description": "папір",
         "classification": {
           "scheme": "ДК021",
@@ -46,7 +46,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "startDate": "2027-01-21T00:00:00+02:00",
           "endDate": "2027-02-20T00:00:00+02:00"
         },
-        "relatedLot": "25cf713f9c4146978cc9dcdd141d86fb"
+        "relatedLot": "4599ac3a8f6941589ab6778f29d5ac1b"
       }
     ]
   }
@@ -58,7 +58,7 @@ Content-Type: application/json
 
 {
   "data": {
-    "awardID": "1b6ae45b69bc4adfac345c5f7c9de692",
+    "awardID": "b738dcebecee4e67a9527b8e97d93810",
     "contractID": "UA-2027-01-01-000001-a-a1",
     "title": "Лот №1",
     "description": "Опис Лот №1",
@@ -66,7 +66,7 @@ Content-Type: application/json
     "dateCreated": "2027-01-31T00:00:00+02:00",
     "items": [
       {
-        "id": "b0f9a0d9571a4e22b5a2832a1381836f",
+        "id": "1dee9be43fff488a9a0be67a35f40941",
         "description": "папір",
         "classification": {
           "scheme": "ДК021",
@@ -101,10 +101,10 @@ Content-Type: application/json
           "startDate": "2027-01-21T00:00:00+02:00",
           "endDate": "2027-02-20T00:00:00+02:00"
         },
-        "relatedLot": "25cf713f9c4146978cc9dcdd141d86fb"
+        "relatedLot": "4599ac3a8f6941589ab6778f29d5ac1b"
       }
     ],
-    "tender_id": "815a850b23af4fbe956d5c3c52cdef88",
+    "tender_id": "a5ee85a2ede6493dbe5b2cc625da11a4",
     "tenderID": "UA-2027-01-01-000001-a",
     "mainProcurementCategory": "goods",
     "owner": "broker",

@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/c100137633c1419b8f9072fa2aa1c262/criteria?acc_token=2f006e70c15246d18319f9a791c3e1ff HTTP/1.0
+POST /api/2.5/tenders/a9760ac0e96647db99907427f85f5642/criteria?acc_token=2f006e70c15246d18319f9a791c3e1ff HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -58,7 +58,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
                   "title_en": "",
                   "type": "document",
                   "relatedDocument": {
-                    "id": "bff5ae22a1b2492da90dbbd2fc4667c4"
+                    "id": "9b524c5cb3a040de9c0193a7928d1cda"
                   }
                 }
               ]
@@ -66,7 +66,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           ]
         }
       ],
-      "relatedItem": "38ee279db3fd4027900b0f50f22169f3"
+      "relatedItem": "1c4136db2152439789fbaa6effdc7503"
     }
   ]
 }
@@ -84,12 +84,12 @@ Content-Type: application/json
       "description_en": "The economic operator possesses the necessary equipment, material and technical facilities, and technologies. A bidder in a procurement procedure for works or services, or a candidate, may rely on the capacities of other economic operators acting as subcontractors/co-contractors to demonstrate compliance with this qualification criterion (except in the case of procurement conducted by the method specified in Clause 2 of Part 1 of Article 16 of this Law). Reliance on the capacities of other economic operators shall be documented by the bidder or candidate.",
       "source": "tenderer",
       "relatesTo": "lot",
-      "relatedItem": "38ee279db3fd4027900b0f50f22169f3",
+      "relatedItem": "1c4136db2152439789fbaa6effdc7503",
       "classification": {
         "scheme": "LAW4888",
         "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.EQUIPMENT"
       },
-      "id": "c006c2c301ad43fda7481cd136fa4456",
+      "id": "24799d0683ac43ab80663907ef1833e2",
       "legislation": [
         {
           "version": "2026-05-27",
@@ -131,18 +131,18 @@ Content-Type: application/json
                   "title_en": "",
                   "type": "document",
                   "relatedDocument": {
-                    "id": "bff5ae22a1b2492da90dbbd2fc4667c4"
+                    "id": "9b524c5cb3a040de9c0193a7928d1cda"
                   },
-                  "id": "f88bf70fe5b44c6bbd3ebc9c3019c354"
+                  "id": "24ec1ce74e204b1dbd6f8e8ac08ce1cf"
                 }
               ],
               "status": "active",
               "expectedValue": true,
-              "id": "600131e5d2444e5c8a4d595a96b6b45d",
+              "id": "87671bfda6864e32af29d1aa717c5fe5",
               "datePublished": "2027-01-01T00:00:00+02:00"
             }
           ],
-          "id": "23161db0f88a413e9e9feba235f9baae"
+          "id": "46364d0df44140bd93c6a5ba57df27bb"
         }
       ]
     }

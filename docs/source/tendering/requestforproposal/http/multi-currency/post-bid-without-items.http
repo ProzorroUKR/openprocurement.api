@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/815a850b23af4fbe956d5c3c52cdef88/bids HTTP/1.0
+POST /api/2.5/tenders/a5ee85a2ede6493dbe5b2cc625da11a4/bids HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -44,14 +44,14 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "amount": 200,
           "currency": "USD"
         },
-        "relatedLot": "25cf713f9c4146978cc9dcdd141d86fb"
+        "relatedLot": "4599ac3a8f6941589ab6778f29d5ac1b"
       },
       {
         "value": {
           "amount": 400,
           "currency": "EUR"
         },
-        "relatedLot": "d89d209f35d544d1a1521bf7fc260955"
+        "relatedLot": "a0bf65e47fdc445b8f4b3c6de420c321"
       }
     ]
   }

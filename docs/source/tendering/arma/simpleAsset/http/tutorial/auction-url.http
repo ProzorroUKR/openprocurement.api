@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/c3d8d95364384682aa7b64bf8b90b743 HTTP/1.0
+GET /api/2.5/tenders/313df00d45504a3b98ac7916b96545b6 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -18,7 +18,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "cc813f63c6f84217807d7bc63cd5727c",
+        "id": "2345f1c410944edfbd8b67e1c6af024a",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/160624db04d544858159de7ce1186f0d?Signature=5PQMJiK3eWOYu8uv%2BtTxCGEfcquXeaZ4VWZIeGLPa84%2BzuUjJO7BZjySlIy52a95mqct%2FQW%2BdF151VLB%2BB4MCg%3D%3D&KeyID=a8968c46",
@@ -31,7 +31,7 @@ Content-Type: application/json
         "title": "Notice.pdf",
         "format": "application/pdf",
         "language": "uk",
-        "id": "fdaf654d550f4e6fbc7a9d2ac22162c4",
+        "id": "21016511638d491bbc301a6fb0e27c8c",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/16b9977b2d9746d7b46fa5f1ae5c33d8?Signature=GrIK4pdB1krre7DiF3WPArMiixiYrrEKLvpX%2BKSXCRO7eOmtQKJwz4TWCClplOO%2FNdGYqGYwFPuZiQ3uMIuEAg%3D%3D&KeyID=a8968c46",
@@ -44,7 +44,7 @@ Content-Type: application/json
         "title": "AwardCriteria.pdf",
         "format": "application/pdf",
         "language": "uk",
-        "id": "2026bee4893e4a499b7ee7ec41fa570f",
+        "id": "e7b5ba488b3649ada1eaaa27fa9da4a5",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/872409cb3f4a465bad8c03c8dc523e0d?Signature=IHVmRIbaBrb2MdtbAgIXPNM6twR03HqvC5JR1GVBwNz8ivftzyqJhH0e4c2aJJ5iata%2BO9yL%2F8Mg0HvibK6PDw%3D%3D&KeyID=a8968c46",
@@ -57,7 +57,7 @@ Content-Type: application/json
         "title": "AwardCriteria.pdf",
         "format": "application/pdf",
         "language": "uk",
-        "id": "fdaf654d550f4e6fbc7a9d2ac22162c4",
+        "id": "21016511638d491bbc301a6fb0e27c8c",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/6ac19343a5104b5f8fec8aa70c71cd5f?Signature=Bk6u%2F7sPPzxu1VrB2sxeM%2Byea5XKa2PZ%2BG2CagWQvv3FBwVVbHFkPIsZTA53OPJ1sAvMJFPd%2FRCJ4nABhB90CA%3D%3D&KeyID=a8968c46",
@@ -151,7 +151,7 @@ Content-Type: application/json
     },
     "items": [
       {
-        "id": "5485e03ef061455f91002df53d56c3e4",
+        "id": "2e5d442f0693400699be0bb99713b733",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -185,7 +185,7 @@ Content-Type: application/json
         }
       },
       {
-        "id": "20712f87973b4abd9359caa862cb5142",
+        "id": "a287cc5e8c7844b9bd299cf30c5b876a",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -272,7 +272,7 @@ Content-Type: application/json
           "startDate": "2027-01-04T12:29:40.230000+02:00",
           "shouldStartAfter": "2027-01-02T00:00:00+02:00"
         },
-        "auctionUrl": "http://auction-sandbox.prozorro.gov.ua/tenders/c3d8d95364384682aa7b64bf8b90b743_e213c834ada84d04a1da0e74dd81125d"
+        "auctionUrl": "http://auction-sandbox.prozorro.gov.ua/tenders/313df00d45504a3b98ac7916b96545b6_e213c834ada84d04a1da0e74dd81125d"
       }
     ],
     "procurementMethodType": "simpleAsset.arma",
@@ -280,7 +280,7 @@ Content-Type: application/json
       "id": "0bb343f347124a3dbe08e138e0629852"
     },
     "auctionPeriod": {},
-    "id": "c3d8d95364384682aa7b64bf8b90b743"
+    "id": "313df00d45504a3b98ac7916b96545b6"
   },
   "config": {
     "hasAuction": true,

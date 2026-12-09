@@ -1,4 +1,4 @@
-GET /api/2.5/transfers/392122ded9ad4bf78d95236b347eae7b HTTP/1.0
+GET /api/2.5/transfers/cebc2600a164496681166572ae1193a6 HTTP/1.0
 Authorization: Bearer broker1
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -9,8 +9,8 @@ Content-Type: application/json
 {
   "data": {
     "date": "2027-01-01T00:00:00+02:00",
-    "usedFor": "/tenders/86eb4850582047268d8c34efa05d5f48",
-    "id": "392122ded9ad4bf78d95236b347eae7b"
+    "usedFor": "/tenders/c68632860ca3456284299e2096cbc7d1",
+    "id": "cebc2600a164496681166572ae1193a6"
   }
 }
 

@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/34ea060f737748cb8ae1b341b56e4020/bids HTTP/1.0
+POST /api/2.5/tenders/adb0924d2a794308a84cf07f4a4f5991/bids HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -36,13 +36,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
     "requirementResponses": [
       {
         "requirement": {
-          "id": "e7dad8abb64840e3bc5528ccdda8741d"
+          "id": "b1b5b044d5f84a24b0b7468d9a1e62c2"
         },
         "value": 23.8
       },
       {
         "requirement": {
-          "id": "17c9ce592586499fab7086a600951ace"
+          "id": "2b331f19d1f24edfa6e9bdf3cd28f9fc"
         },
         "values": [
           "1920x1080"
@@ -50,7 +50,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
       },
       {
         "requirement": {
-          "id": "8c4e9b67d88249acb54b8f11eaea2399"
+          "id": "14e7512426404d42b5ac7f74854d882d"
         },
         "values": [
           "16:9"
@@ -58,13 +58,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
       },
       {
         "requirement": {
-          "id": "8afc11d451264563aaf40f9acdc9cd0e"
+          "id": "09a61d1fce2b46549bb957198275602b"
         },
         "value": 0
       },
       {
         "requirement": {
-          "id": "86a55339ee714a4b9ce38d5ad4427587"
+          "id": "ac34de73a7e14b35aa6bc14609827977"
         },
         "values": [
           "1000:1"
@@ -72,19 +72,19 @@ Host: lb-api-sandbox.prozorro.gov.ua
       },
       {
         "requirement": {
-          "id": "0d761db328ec46b7849750842ae406e9"
+          "id": "59d9f949e2a74c009a12f50885ea3664"
         },
         "value": 1
       },
       {
         "requirement": {
-          "id": "4439472e5d354221833fb67180fe2b2e"
+          "id": "bda942a9b9c14cf4b09ca63140aaf935"
         },
         "value": 1
       },
       {
         "requirement": {
-          "id": "4aa944ace2c041a0977198d89c58ce52"
+          "id": "a5df10a080414b4696be40bf1e7c472b"
         },
         "values": [
           "HDMI"
@@ -92,19 +92,19 @@ Host: lb-api-sandbox.prozorro.gov.ua
       },
       {
         "requirement": {
-          "id": "dfbfb7b746354b488a050d0699a42935"
+          "id": "8be950dd67e84d99908843e3e69232d6"
         },
         "value": 36
       },
       {
         "requirement": {
-          "id": "302c920d93b9460baf139d687dff79ff"
+          "id": "011f5fd373724fa9a7522e3bc5519387"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "a622201ed83a4d39a8fa92c16a2a286c"
+          "id": "5ba34c84d6f840978cd2f56222bdb187"
         },
         "value": true
       }

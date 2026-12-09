@@ -9,7 +9,7 @@ Content-Type: application/json
 {
   "data": [
     {
-      "frameworkID": "6a0de779fb1441439fb25258425707a7",
+      "frameworkID": "260eb50431714dc5916fecbaab4e4aae",
       "status": "pending",
       "dateModified": "2027-01-01T00:00:00+02:00",
       "documents": [
@@ -18,8 +18,8 @@ Content-Type: application/json
           "format": "application/msword",
           "language": "uk",
           "hash": "md5:00000000000000000000000000000000",
-          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/8e3a5dc35d454c998240d46d1abc2579/documents/cb75e8a90bc64b2db03b28574f0cc91d?download=7b79a13cee8a432da99736d71b78fa04",
-          "id": "cb75e8a90bc64b2db03b28574f0cc91d",
+          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/8e3a5dc35d454c998240d46d1abc2579/documents/0c5e4a3444c54f6d9e3446f44f88ad15?download=7b79a13cee8a432da99736d71b78fa04",
+          "id": "0c5e4a3444c54f6d9e3446f44f88ad15",
           "datePublished": "2027-01-01T00:00:00+02:00",
           "dateModified": "2027-01-01T00:00:00+02:00"
         }

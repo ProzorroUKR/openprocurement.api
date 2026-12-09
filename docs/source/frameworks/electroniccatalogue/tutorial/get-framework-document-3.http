@@ -1,4 +1,4 @@
-GET /api/2.5/frameworks/ddff31e7a2224dd384c0edf28d1edb87/documents/f818657a967b478da63c13ec980f80d0?acc_token=9572f49b75ef46ed864c472ca9eff903 HTTP/1.0
+GET /api/2.5/frameworks/0dbf88163c7847a7a89b8eadd7928cd8/documents/cd49b45cfcc649c39690ce2a4a73f59e?acc_token=9572f49b75ef46ed864c472ca9eff903 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -11,7 +11,7 @@ Content-Type: application/json
     "title": "framework_additional_docs.doc",
     "format": "application/msword",
     "language": "uk",
-    "id": "f818657a967b478da63c13ec980f80d0",
+    "id": "cd49b45cfcc649c39690ce2a4a73f59e",
     "datePublished": "2027-01-01T00:00:00+02:00",
     "hash": "md5:00000000000000000000000000000000",
     "url": "http://public-docs-sandbox.prozorro.gov.ua/get/0f4300d9a1594cfc800f2ea11c9a38d1?Signature=%2FEIDl4zhMc%2FQIlBBsuAcBovf0l1hIzOWn0E%2BS7E45QoXJ0ZAOOPKXmO2jUWxMhgObJloZ9%2FVLIiar4eop2K7Dg%3D%3D&KeyID=a8968c46",
@@ -23,7 +23,7 @@ Content-Type: application/json
         "language": "uk",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/dc4a665229114a72993b89bb20d7874b?Signature=cdTNyz3oB7rPP2%2Fou8SnYPoxabwo%2BQcAzgKapCGy9PY%2Fo3NSfRnJlvm9jzPX3Maq8xi6wTSODTEEEXWyEhYpCg%3D%3D&KeyID=a8968c46",
-        "id": "f818657a967b478da63c13ec980f80d0",
+        "id": "cd49b45cfcc649c39690ce2a4a73f59e",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00"
       }

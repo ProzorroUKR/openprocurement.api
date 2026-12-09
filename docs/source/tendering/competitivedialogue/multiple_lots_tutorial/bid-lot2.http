@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/1a31e5e3e76f4e2ab282c4c799652a42/bids HTTP/1.0
+POST /api/2.5/tenders/aee2ee2430dd45a5bb31f1a497ce24ce/bids HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -40,16 +40,16 @@ Host: lb-api-sandbox.prozorro.gov.ua
     ],
     "lotValues": [
       {
-        "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31"
+        "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268"
       },
       {
         "subcontractingDetails": "ДКП «Укр Прінт», Україна",
-        "relatedLot": "84af06be16424029858664919608ee69"
+        "relatedLot": "06402d1ec468456aa885fd8a2f7e7767"
       }
     ],
     "items": [
       {
-        "id": "1112119d27ae40bd9d2785c2f2dddd5a",
+        "id": "653406547f7e47c69be5d35440a916d1",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -57,10 +57,10 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "code": "KGM"
         },
         "quantity": 1.0,
-        "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31"
+        "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268"
       },
       {
-        "id": "732d5d4b40114fff96636dfe29dd24ba",
+        "id": "0ad73dc9b5b8426ab7b93eb7f3da634d",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -68,7 +68,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "code": "PK"
         },
         "quantity": 1.0,
-        "relatedLot": "84af06be16424029858664919608ee69"
+        "relatedLot": "06402d1ec468456aa885fd8a2f7e7767"
       }
     ]
   }
@@ -77,13 +77,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/1a31e5e3e76f4e2ab282c4c799652a42/bids/576f3a198afe4c60a9cf7d6d97a68c4f
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/aee2ee2430dd45a5bb31f1a497ce24ce/bids/60b9d98d93724541b8ff07078521ace4
 
 {
   "data": {
     "items": [
       {
-        "id": "1112119d27ae40bd9d2785c2f2dddd5a",
+        "id": "653406547f7e47c69be5d35440a916d1",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -91,10 +91,10 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/1a31e5e3e76f4e2a
           "code": "KGM"
         },
         "quantity": 1.0,
-        "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31"
+        "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268"
       },
       {
-        "id": "732d5d4b40114fff96636dfe29dd24ba",
+        "id": "0ad73dc9b5b8426ab7b93eb7f3da634d",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -102,17 +102,17 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/1a31e5e3e76f4e2a
           "code": "PK"
         },
         "quantity": 1.0,
-        "relatedLot": "84af06be16424029858664919608ee69"
+        "relatedLot": "06402d1ec468456aa885fd8a2f7e7767"
       }
     ],
     "lotValues": [
       {
-        "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31",
+        "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268",
         "status": "pending",
         "date": "2027-01-01T00:00:00+02:00"
       },
       {
-        "relatedLot": "84af06be16424029858664919608ee69",
+        "relatedLot": "06402d1ec468456aa885fd8a2f7e7767",
         "subcontractingDetails": "ДКП «Укр Прінт», Україна",
         "status": "pending",
         "date": "2027-01-01T00:00:00+02:00"
@@ -151,7 +151,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/1a31e5e3e76f4e2a
       }
     ],
     "status": "draft",
-    "id": "576f3a198afe4c60a9cf7d6d97a68c4f",
+    "id": "60b9d98d93724541b8ff07078521ace4",
     "date": "2027-01-01T00:00:00+02:00"
   },
   "access": {

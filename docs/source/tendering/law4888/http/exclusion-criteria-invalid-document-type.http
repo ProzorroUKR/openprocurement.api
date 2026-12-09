@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/c100137633c1419b8f9072fa2aa1c262/criteria?acc_token=2f006e70c15246d18319f9a791c3e1ff HTTP/1.0
+POST /api/2.5/tenders/a9760ac0e96647db99907427f85f5642/criteria?acc_token=2f006e70c15246d18319f9a791c3e1ff HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -45,7 +45,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
                   "title_en": "",
                   "type": "document",
                   "relatedDocument": {
-                    "id": "bff5ae22a1b2492da90dbbd2fc4667c4"
+                    "id": "9b524c5cb3a040de9c0193a7928d1cda"
                   }
                 }
               ]
@@ -120,7 +120,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
                   "title_en": "",
                   "type": "document",
                   "relatedDocument": {
-                    "id": "bff5ae22a1b2492da90dbbd2fc4667c4"
+                    "id": "9b524c5cb3a040de9c0193a7928d1cda"
                   }
                 }
               ]
@@ -246,7 +246,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
                   "title_en": "",
                   "type": "document",
                   "relatedDocument": {
-                    "id": "bff5ae22a1b2492da90dbbd2fc4667c4"
+                    "id": "9b524c5cb3a040de9c0193a7928d1cda"
                   }
                 }
               ]
@@ -262,7 +262,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
                   "title_en": "",
                   "type": "document",
                   "relatedDocument": {
-                    "id": "bff5ae22a1b2492da90dbbd2fc4667c4"
+                    "id": "9b524c5cb3a040de9c0193a7928d1cda"
                   }
                 }
               ]
@@ -311,7 +311,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
                   "title_en": "",
                   "type": "document",
                   "relatedDocument": {
-                    "id": "bff5ae22a1b2492da90dbbd2fc4667c4"
+                    "id": "9b524c5cb3a040de9c0193a7928d1cda"
                   }
                 }
               ]
@@ -574,7 +574,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
                   "title_en": "",
                   "type": "document",
                   "relatedDocument": {
-                    "id": "bff5ae22a1b2492da90dbbd2fc4667c4"
+                    "id": "9b524c5cb3a040de9c0193a7928d1cda"
                   }
                 }
               ]
@@ -596,7 +596,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
                   "title_en": "",
                   "type": "document",
                   "relatedDocument": {
-                    "id": "bff5ae22a1b2492da90dbbd2fc4667c4"
+                    "id": "9b524c5cb3a040de9c0193a7928d1cda"
                   }
                 }
               ]
@@ -646,7 +646,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
                   "title_en": "",
                   "type": "document",
                   "relatedDocument": {
-                    "id": "bff5ae22a1b2492da90dbbd2fc4667c4"
+                    "id": "9b524c5cb3a040de9c0193a7928d1cda"
                   }
                 }
               ]
@@ -668,7 +668,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
                   "title_en": "",
                   "type": "document",
                   "relatedDocument": {
-                    "id": "bff5ae22a1b2492da90dbbd2fc4667c4"
+                    "id": "9b524c5cb3a040de9c0193a7928d1cda"
                   }
                 }
               ]
@@ -833,7 +833,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
                   "title_en": "",
                   "type": "document",
                   "relatedDocument": {
-                    "id": "bff5ae22a1b2492da90dbbd2fc4667c4"
+                    "id": "9b524c5cb3a040de9c0193a7928d1cda"
                   }
                 }
               ]
@@ -862,7 +862,7 @@ Content-Type: application/json
               "eligibleEvidences": [
                 {
                   "relatedDocument": [
-                    "relatedDocument should have documentType eligibilityCriteria (requirement 90a557904a144e0daae107d8daa2a236)"
+                    "relatedDocument should have documentType eligibilityCriteria (requirement a79c6ab4bb474c4793b2b8d2475b9238)"
                   ]
                 }
               ]

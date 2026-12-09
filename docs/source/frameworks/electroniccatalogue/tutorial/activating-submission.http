@@ -1,4 +1,4 @@
-PATCH /api/2.5/submissions/be7d5cc0ab9e489b9aeddfcf6cf93a26?acc_token=b30af78ba8964a839295518c1e083123 HTTP/1.0
+PATCH /api/2.5/submissions/4fdcf356bf724c1787e5de89d4fae9a8?acc_token=b30af78ba8964a839295518c1e083123 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -39,7 +39,7 @@ Content-Type: application/json
         "scale": "micro"
       }
     ],
-    "frameworkID": "ddff31e7a2224dd384c0edf28d1edb87",
+    "frameworkID": "0dbf88163c7847a7a89b8eadd7928cd8",
     "status": "active",
     "dateModified": "2027-01-17T00:00:00+02:00",
     "date": "2027-01-17T00:00:00+02:00",
@@ -47,7 +47,7 @@ Content-Type: application/json
     "submissionType": "electronicCatalogue",
     "qualificationID": "6fce332a98dc49939a6a6f0dc2fa33c6",
     "datePublished": "2027-01-17T00:00:00+02:00",
-    "id": "be7d5cc0ab9e489b9aeddfcf6cf93a26"
+    "id": "4fdcf356bf724c1787e5de89d4fae9a8"
   },
   "config": {
     "restricted": false

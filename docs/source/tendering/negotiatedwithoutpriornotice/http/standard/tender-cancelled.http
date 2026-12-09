@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/48770c6b7838452f99dec19b46295b6e HTTP/1.0
+GET /api/2.5/tenders/c933cf9a183a4bcb92ea3088efb950ac HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -58,7 +58,7 @@ Content-Type: application/json
     ],
     "items": [
       {
-        "id": "5257c8c966c14463b5b6c1d741ab4bf8",
+        "id": "8461ea93eb87470ebf2cd4a7d2663470",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -290,7 +290,7 @@ Content-Type: application/json
     "dateModified": "2027-01-12T00:00:00+02:00",
     "awards": [
       {
-        "id": "82b1890095044a0b827fd8fe13e1c191",
+        "id": "11cd5751057b476aa2685b21a057d9bd",
         "status": "active",
         "date": "2027-01-01T00:00:00+02:00",
         "value": {
@@ -338,7 +338,7 @@ Content-Type: application/json
             "title": "sign.p7s",
             "format": "application/pkcs7-signature",
             "language": "uk",
-            "id": "22a0d1fbfd0147e9b77e44b7236e8f91",
+            "id": "8241536e97e24ee585c1fc2cedca6b3a",
             "datePublished": "2027-01-01T00:00:00+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/d58c5a5d56964dc68acb4db56a885320?Signature=qpqEuOi5HTSZZyhvXShEbn45a2Ck5M7JxPuDys3vLzqdl1K0TvOAkjp2KyLCgpidrkBjWQr7xlDbOEPrrWWMDQ%3D%3D&KeyID=a8968c46",
@@ -369,7 +369,7 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/92665b323cdf4b7a80e3e2c8b0f52592?Signature=T1WC7dQbKlTNDpJN2Dlz5fHLCUbbttX0y18gwmkMtiF7nANY3SoTlZC2glLmzFR2%2F4%2F7J2q1phiJWFHH%2B7l0Dw%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "id": "137a9be5bb714bd0bb1ed8218ebf646d",
+        "id": "6c345ba5130248cdbd6452a625662e7d",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00",
         "author": "tender_owner"
@@ -380,7 +380,7 @@ Content-Type: application/json
       {
         "id": "89f3e03acb7b4c01880bcea07bd39750",
         "status": "cancelled",
-        "awardID": "82b1890095044a0b827fd8fe13e1c191",
+        "awardID": "11cd5751057b476aa2685b21a057d9bd",
         "date": "2027-01-12T00:00:00+02:00",
         "contractID": "UA-2027-01-01-000001-a-a1",
         "title": "Лот №1",
@@ -395,7 +395,7 @@ Content-Type: application/json
     ],
     "cancellations": [
       {
-        "id": "ec226d3bddd64390ac0bb5717ba0fad0",
+        "id": "8cfde6f6df2045ee9d85879e1c43b0f3",
         "status": "active",
         "date": "2027-01-12T00:00:00+02:00",
         "reasonType": "dateViolation",
@@ -410,7 +410,7 @@ Content-Type: application/json
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/6e2ebc1d50c543eeb845e30e66d0e70c?Signature=6s6s0CBlE8aYedHDTqjFBqEX2xo%2FrqmKruc9CVRpMgr4WPlPHRz%2BuwO0ZM6DJF1QfrHIa59Nn6ceTHqGS9cECQ%3D%3D&KeyID=a8968c46",
             "documentOf": "tender",
-            "id": "2c94e829177d4d4a8c2c278df5499dae",
+            "id": "d5b682d1691045e7b6da3ac5a1771e4c",
             "datePublished": "2027-01-01T00:00:00+02:00",
             "dateModified": "2027-01-01T00:00:00+02:00"
           },
@@ -423,7 +423,7 @@ Content-Type: application/json
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/30b8b8ff49b34a05a76d09937f81c4c6?Signature=PaHvHxJfXaX2P0xoIcULPLHPtvK2NTgKuxmSaUWqzM6sIcri3ODkeNkB9aiiVCfk8a27H8cq5baJubKyCVDeDQ%3D%3D&KeyID=a8968c46",
             "documentOf": "tender",
-            "id": "247a9f7cae694d768d18b42d85a4f96e",
+            "id": "fef2d47e2f2d4df6aed1e496e12dda42",
             "datePublished": "2027-01-01T00:00:00+02:00",
             "dateModified": "2027-01-01T00:00:00+02:00"
           }
@@ -434,7 +434,7 @@ Content-Type: application/json
         }
       }
     ],
-    "id": "48770c6b7838452f99dec19b46295b6e"
+    "id": "c933cf9a183a4bcb92ea3088efb950ac"
   },
   "config": {
     "hasAuction": false,

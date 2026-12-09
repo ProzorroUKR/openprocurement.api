@@ -31,6 +31,7 @@ from openprocurement.api.utils import (
     calculate_full_date,
     context_unpack,
     get_first_revision_date,
+    get_root_tender,
     raise_operation_error,
     request_fetch_root_tender_for_tender,
 )
@@ -733,7 +734,9 @@ class ContractState(
         if not exempt:
             self.validate_contract_owner()
         self.validate_patch_input_data(self.get_contract_patch_data_model())
-        self.validate_patch_data_simple(self.get_data_model(), item_name="contract")
+        self.validate_patch_data_simple(
+            self.get_data_model(), item_name="contract", context={"root": get_root_tender(self.request)}
+        )
         if not exempt:
             self.validate_contract_update_allowed()
 

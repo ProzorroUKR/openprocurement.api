@@ -17,7 +17,7 @@ Content-Type: application/json
         "title": "name.doc",
         "format": "application/msword",
         "language": "uk",
-        "id": "2d8475c1160145999d6324a2b81be487",
+        "id": "ff05f7224005443b854a8e5259c2303e",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/a5737ca8b48e4ad782a8a01422d302c0?Signature=OSlChSl0ur3pYDpplmugf%2BvGvfOOA9KQecOlg5aohwWuQwu5cLGvRQ%2F8ay2GEWS6EEGKQ9Y3l6bzWQlwHRl8BA%3D%3D&KeyID=a8968c46",
@@ -31,7 +31,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "a3f212b7333e4cbf831ef671ac8395e4",
+        "id": "15a809e272f24fa298cf2a8004301b09",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/a76041aab0b3490d850f9b57029a4c6b?Signature=gbN7ujOPv07BjjO3GCu1Ew%2BVApHs2wv%2FfQTq3syTVLjAdExDKOQMbQHl6AaFwIF9jADp2C4vK%2FZBNy72EykyAQ%3D%3D&KeyID=a8968c46",
@@ -51,7 +51,7 @@ Content-Type: application/json
           "scheme": "LAW922",
           "id": "CRITERION.OTHER.BID.VALIDITY_PERIOD"
         },
-        "id": "49e3cc34996d4432ab7962945eecb352",
+        "id": "4089d58682284a889f698a3c5b712dc0",
         "legislation": [
           {
             "version": "2025-10-31",
@@ -77,11 +77,11 @@ Content-Type: application/json
                   "code": "DAY"
                 },
                 "minValue": 90,
-                "id": "7e1371e08201429c8f5cf63b32bfcbfb",
+                "id": "b51f43b2da5049b38134e49e82253a4a",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "90b6068e1f6b4be3a7599d03b3e98d30"
+            "id": "b8c0a8da604a4438b366f2448cc0cd52"
           }
         ]
       },
@@ -94,7 +94,7 @@ Content-Type: application/json
           "scheme": "LAW922",
           "id": "CRITERION.OTHER.BID.LANGUAGE"
         },
-        "id": "189bb7aecc2e42679a60d6acdb853a0b",
+        "id": "dba21a4ce0714f49bfaa845d3439ab50",
         "legislation": [
           {
             "version": "2025-10-31",
@@ -123,11 +123,11 @@ Content-Type: application/json
                   "spa"
                 ],
                 "expectedMinItems": 1,
-                "id": "8ef2a75237154bc59972ade16e3a0815",
+                "id": "fa507ad90a5d4aa89a234df34178372d",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "ebee3e97f198403e9f9e390dee18f9f5"
+            "id": "caca28905301432ea93a0884d56b2e91"
           }
         ]
       },
@@ -140,7 +140,7 @@ Content-Type: application/json
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.MISINTERPRETATION"
         },
-        "id": "f9e2949052164a0298fe7f334ba1042a",
+        "id": "18128296d7c049ca9ae53b3d004cb445",
         "legislation": [
           {
             "version": "2025-10-31",
@@ -164,15 +164,15 @@ Content-Type: application/json
                   {
                     "title": "Документальне підтвердження",
                     "type": "document",
-                    "id": "f81947d717fc44b7a02e9ce697c2f433"
+                    "id": "72d75add66084c9ead55e5583092476e"
                   }
                 ],
                 "status": "active",
-                "id": "87752185e02d4c5d983e0a4f896669a1",
+                "id": "00c5ff01e4564886832e704f07a55c13",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "42b9d6afdc9948dda19430fb359397b7"
+            "id": "b47f6f66772f4770acb1204433416c3f"
           }
         ]
       },
@@ -185,7 +185,7 @@ Content-Type: application/json
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.CORRUPTION"
         },
-        "id": "00fefcb821b94f178c531e21e98fd017",
+        "id": "145c7f5803034f92a94d1c8d37502d0d",
         "legislation": [
           {
             "version": "2025-10-31",
@@ -219,12 +219,12 @@ Content-Type: application/json
                   {
                     "title": "Документальне підтвердження",
                     "type": "document",
-                    "id": "e5174e1e08a141b984ac08376d12d4ca"
+                    "id": "df2144e3dfda4cde90ce5c48ca9ce277"
                   }
                 ],
                 "status": "active",
                 "expectedValue": true,
-                "id": "0ca14db9e3134006b43e0d0d88311d9e",
+                "id": "76ee4733052c49dba72050b2f71f12f1",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               },
               {
@@ -234,16 +234,16 @@ Content-Type: application/json
                   {
                     "title": "Документальне підтвердження",
                     "type": "document",
-                    "id": "5c957d8c065a4219bf86adf8ea1c3ec2"
+                    "id": "6161a119cdae4746b226c0939ca876ad"
                   }
                 ],
                 "status": "active",
                 "expectedValue": true,
-                "id": "56c04ba5ee2e4611bb70ca6dc5983c5a",
+                "id": "fc276a2e4a8b42a091c8f43b103ae4aa",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "944d500a0a814784a7d56e5d0be0cb93"
+            "id": "29bb167f8dfc4defa184f32208127d0e"
           },
           {
             "description": "Фізичною особою підтверджується, що",
@@ -255,16 +255,16 @@ Content-Type: application/json
                   {
                     "title": "Документальне підтвердження",
                     "type": "document",
-                    "id": "68c4c950365b4167bafe80d4cc87877d"
+                    "id": "8db59fa27e22415991daa045bd326c7f"
                   }
                 ],
                 "status": "active",
                 "expectedValue": true,
-                "id": "6508759a8540413cadc7ec2e8cf0c3c3",
+                "id": "6a60974437d9473e83e524f89dbbb1b2",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "d67b8115b2b44919827e0b6f8ebe6718"
+            "id": "4fef3214c03f48819ea97ffa1fbe24ba"
           }
         ]
       },
@@ -277,7 +277,7 @@ Content-Type: application/json
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.FRAUD"
         },
-        "id": "140af3f8f1914b5fbef0e26230fc09c3",
+        "id": "e11c23e50c12437c8128fa38b8254997",
         "legislation": [
           {
             "version": "2025-10-31",
@@ -319,11 +319,11 @@ Content-Type: application/json
                 "dataType": "boolean",
                 "status": "active",
                 "expectedValue": true,
-                "id": "90c0e3c682184c1892a0c41cd7d0dd93",
+                "id": "dd27211b81ea470f84571c404e2e266c",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "d52f31ffb01742038df9e1885f445495"
+            "id": "092e3a04b680429a8c5e9917dec212cd"
           }
         ]
       },
@@ -336,7 +336,7 @@ Content-Type: application/json
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.PARTICIPATION_IN_CRIMINAL_ORGANISATION"
         },
-        "id": "423bcf6245fb453286d5524d650ab03c",
+        "id": "a0a255ed45b24b979c358cb0a1a1eaab",
         "legislation": [
           {
             "version": "2025-10-31",
@@ -370,16 +370,16 @@ Content-Type: application/json
                   {
                     "title": "Документальне підтвердження",
                     "type": "document",
-                    "id": "29719afd548149b8a390bfb1dcc81bf5"
+                    "id": "67ed5eb0d92a4e99a9f3c86895a434b4"
                   }
                 ],
                 "status": "active",
                 "expectedValue": true,
-                "id": "344a9aa4fe274db4ac4ca5d86a2156d1",
+                "id": "c73b6eda7b5342329b19f14accf77a28",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "baa5c212bae3426ea0a73470431fdd7a"
+            "id": "4e3f87ba53a141be89c6b37f9b629c5b"
           },
           {
             "description": "Юридичною особою підтверджується, що",
@@ -391,16 +391,16 @@ Content-Type: application/json
                   {
                     "title": "Документальне підтвердження",
                     "type": "document",
-                    "id": "b743c50a73fa42ca8662f2a04644c299"
+                    "id": "99e42fdb534d40edb60d8a38ddb6b74c"
                   }
                 ],
                 "status": "active",
                 "expectedValue": true,
-                "id": "f3a5720fd53b4ac1b004fda98c5d720c",
+                "id": "9ed3cd62f83047a2b2b44ae9dc8caabc",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "e9eb1a860dc54486841c8ee9560e5dc9"
+            "id": "34af84470bc64362a5709fea541e1bfb"
           }
         ]
       },
@@ -413,7 +413,7 @@ Content-Type: application/json
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.MISCONDUCT.MARKET_DISTORTION"
         },
-        "id": "b439370caae44a25bfb501502d2fd4db",
+        "id": "aa2d45afdf9243a6901945591280b609",
         "legislation": [
           {
             "version": "2025-10-31",
@@ -437,15 +437,15 @@ Content-Type: application/json
                   {
                     "title": "Документальне підтвердження",
                     "type": "document",
-                    "id": "5285dbe1dd574d058a57a24a95f673af"
+                    "id": "93597aa37deb4ee39f224df34fbd880b"
                   }
                 ],
                 "status": "active",
-                "id": "07d8ecbcc268464eb068819a5ddd783e",
+                "id": "06263df67e32480ca75357f32f7243e6",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "a5e536a621eb46e68d49f49581660394"
+            "id": "2a3f22a5e15e47fa91d460e9071aba9d"
           }
         ]
       },
@@ -458,7 +458,7 @@ Content-Type: application/json
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.BUSINESS.BANKRUPTCY"
         },
-        "id": "83795e28d0f348d2ae9d051ac35dbd5f",
+        "id": "4c287e7176a94425a9fc9a5e11022697",
         "legislation": [
           {
             "version": "2025-10-31",
@@ -482,16 +482,16 @@ Content-Type: application/json
                   {
                     "title": "Документальне підтвердження",
                     "type": "document",
-                    "id": "9fe277db50d14781b1e63ce1a2e39659"
+                    "id": "f111578586f640688f57fc8788d2e3d4"
                   }
                 ],
                 "status": "active",
                 "expectedValue": true,
-                "id": "1d1d3f3d21ea4d7b960f2a8329d8e60d",
+                "id": "ffa33d208b294cd593df1eed50d0a899",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "4e4ff2f16ab74bce99738d5380212d1f"
+            "id": "bc351b2d13e04a64a83a191894b9911d"
           }
         ]
       },
@@ -504,7 +504,7 @@ Content-Type: application/json
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
         },
-        "id": "7d2ca404c59a4069b69b74fd13ddd6a7",
+        "id": "302ecd30208e412b97d8a169c82b6a59",
         "legislation": [
           {
             "version": "2025-10-31",
@@ -535,11 +535,11 @@ Content-Type: application/json
                 "dataType": "boolean",
                 "status": "active",
                 "expectedValue": true,
-                "id": "3ce7a9a94b9449b4a55ec74c273adb4a",
+                "id": "db54e3fc88e740b0a93da88b7bb9edd0",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "ae5a5d176cb946529b52c5e169b529a2"
+            "id": "29f7880837c2429bb71fb1de3fdb13a5"
           }
         ]
       },
@@ -552,7 +552,7 @@ Content-Type: application/json
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.CHILD_LABOUR-HUMAN_TRAFFICKING"
         },
-        "id": "eda4067fd91b4e178dcbb04b7b9cc6f5",
+        "id": "1e4ab76097ec474aa1d10d2414e27a00",
         "legislation": [
           {
             "version": "2025-10-31",
@@ -576,16 +576,16 @@ Content-Type: application/json
                   {
                     "title": "Документальне підтвердження",
                     "type": "document",
-                    "id": "4826c8c504af4c6590d95bd2aef93680"
+                    "id": "92516f82572149afb81168f086aaacdc"
                   }
                 ],
                 "status": "active",
                 "expectedValue": true,
-                "id": "63b1ba3232dd4f419d508cb9907a6d37",
+                "id": "242bc2ea4a0747f2a902f111295df1e8",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "5c5571a1bc0e4dcb8954547c34cbbe61"
+            "id": "354d690122fa4622baedcce428d27dcf"
           },
           {
             "description": "Юридичною особою підтверджується, що",
@@ -597,16 +597,16 @@ Content-Type: application/json
                   {
                     "title": "Документальне підтвердження",
                     "type": "document",
-                    "id": "91b34014e99a412aae27745c27760032"
+                    "id": "665e80f73d094e088b7389382096b7f0"
                   }
                 ],
                 "status": "active",
                 "expectedValue": true,
-                "id": "05f0492c4f6d4a57a4ec64570b39abec",
+                "id": "29bd5de0efeb4207bb9f042753e5fd93",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "1e2d853402ba471ea796fdcd454468df"
+            "id": "6b4164477f684abc89118479d9a2ef07"
           }
         ]
       },
@@ -619,7 +619,7 @@ Content-Type: application/json
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONTRIBUTIONS.PAYMENT_OF_TAXES"
         },
-        "id": "af7416fc0abf4099bc718c1ae2b451ea",
+        "id": "48a51e5b98124bc195ef5a84fab7c57c",
         "legislation": [
           {
             "version": "2025-10-31",
@@ -643,16 +643,16 @@ Content-Type: application/json
                   {
                     "title": "Документальне підтвердження",
                     "type": "document",
-                    "id": "96f3e264e4354cda830018fcff01bbf4"
+                    "id": "cddf0063de784c9c90714ccf150c6347"
                   }
                 ],
                 "status": "active",
                 "expectedValue": true,
-                "id": "95ea4a2e1fc340c8a2ce75ffc48a93d1",
+                "id": "70a8e2c189dc47e5863a1653288be9d2",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "e3675af969884c908348e4268a8913c8"
+            "id": "e93753539b6e4054b3c4015db718cc55"
           },
           {
             "description": "При наявності заборгованності підтверджується, що",
@@ -664,12 +664,12 @@ Content-Type: application/json
                   {
                     "title": "Документальне підтвердження",
                     "type": "document",
-                    "id": "447d7f3ab96945f79f7f773dc7a9405d"
+                    "id": "7c9fe7e586d3431e860c65462794e59a"
                   }
                 ],
                 "status": "active",
                 "expectedValue": true,
-                "id": "c5672427cb3d44119a96113354753804",
+                "id": "77f3b6040e9541779334ec7262fb2b62",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               },
               {
@@ -683,7 +683,7 @@ Content-Type: application/json
                   "Особливості діяльності під час воєнного стану"
                 ],
                 "expectedMinItems": 1,
-                "id": "3671a06bbdca42089da9d5e2141884ba",
+                "id": "29a273f5748c4a89aaac6e6ade488a66",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               },
               {
@@ -695,11 +695,11 @@ Content-Type: application/json
                   "code": "E50"
                 },
                 "minValue": 0.0,
-                "id": "3c9ad75e4fb74ccb933c558b3a74458f",
+                "id": "060bdf5a9c1f46d6acde402b973e5281",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "a88f03fdce1b492ca54f5d4980904a38"
+            "id": "08eb60a4612340a0b970c7222ae64d33"
           }
         ]
       },
@@ -712,7 +712,7 @@ Content-Type: application/json
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
         },
-        "id": "4045b4e8987c4990910acfc95c7d7580",
+        "id": "daff269c387c4d9982bf283ab8fb9964",
         "legislation": [
           {
             "version": "2025-10-31",
@@ -734,11 +734,11 @@ Content-Type: application/json
                 "dataType": "boolean",
                 "status": "active",
                 "expectedValue": true,
-                "id": "88ab9351ee0c426fb48da147abec440b",
+                "id": "202081bee17e4275951cb6aaa3814dc2",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "9a1594e362b847dba07510d5e5d03863"
+            "id": "5c85b838ff114ecab4fcfc811ab5032a"
           },
           {
             "description": "При наявності не виконаних зобов'язань за раніше укладеним договором підтверджується, що",
@@ -750,16 +750,16 @@ Content-Type: application/json
                   {
                     "title": "Документальне підтвердження",
                     "type": "document",
-                    "id": "c31966cb399743bbb424683050ccc820"
+                    "id": "e90b76488c1148879d15a5e7f02b5363"
                   }
                 ],
                 "status": "active",
                 "expectedValue": true,
-                "id": "0aecb9631df343af9c45ebd5cd5c6dea",
+                "id": "42e43d8b2e41447b82f165105639d463",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "17d99be11fa64b2e8bde144a9c2242e9"
+            "id": "b775ba27a7834ad8b1cd3aacc4c61f70"
           }
         ]
       },
@@ -772,7 +772,7 @@ Content-Type: application/json
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.NATIONAL.OTHER"
         },
-        "id": "ea562de336024e6685a8b0f9110a2188",
+        "id": "b60137ef9887483ba7cad3a5076b9675",
         "legislation": [
           {
             "version": "2025-10-31",
@@ -804,11 +804,11 @@ Content-Type: application/json
                 "dataType": "boolean",
                 "status": "active",
                 "expectedValue": true,
-                "id": "1c273a02eb564c40a5a06bdc8633be0a",
+                "id": "062c560fc876415b86510cc9f7b7a33b",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "0aa2e849fdc545d2a636a654f33eff64"
+            "id": "c4463d60f1be4ebda6c4d2cc224e3b37"
           },
           {
             "description": "Нерезидентом підтверджується, що",
@@ -818,11 +818,11 @@ Content-Type: application/json
                 "dataType": "boolean",
                 "status": "active",
                 "expectedValue": true,
-                "id": "a51509d0253b4570948d684ed0bba547",
+                "id": "9a64ebfc2b3b4c919bd4eebef5107681",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "e5ed7b80e4d343c19344ea57eb7bbd5c"
+            "id": "b19bca586d744d23960c27f24538fc49"
           }
         ]
       }
@@ -958,7 +958,7 @@ Content-Type: application/json
     ],
     "items": [
       {
-        "id": "2a71a02411a8486e82fbcebd22753eb4",
+        "id": "dd7edbc4d8e3462ab98530548cdd888e",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",

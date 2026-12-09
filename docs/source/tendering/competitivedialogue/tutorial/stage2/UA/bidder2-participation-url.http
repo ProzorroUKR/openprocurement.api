@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/d8ed15de4c82436b93f3d2772452a2eb/bids/cacd481f9441457aadb43d87bfe7dda2?acc_token=cf5d63a9984641ff9cc279010811d4fe HTTP/1.0
+GET /api/2.5/tenders/d8ed15de4c82436b93f3d2772452a2eb/bids/29c3953e9bfb423596b64696e26c560c?acc_token=cf5d63a9984641ff9cc279010811d4fe HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -10,7 +10,7 @@ Content-Type: application/json
   "data": {
     "items": [
       {
-        "id": "0eb926b567654eed98dcd1af6ec3ba95",
+        "id": "26ff00004e8b47918ac3581f0b151828",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -23,10 +23,10 @@ Content-Type: application/json
           }
         },
         "quantity": 1.0,
-        "relatedLot": "8623644a5e16441693855937d65305f0"
+        "relatedLot": "44a2989e1dad460da098e47890e2c117"
       },
       {
-        "id": "6e01576135114a6a8ee5ea2bbadb5f50",
+        "id": "5ac8143c6b5942bf830eba2557526d00",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -39,7 +39,7 @@ Content-Type: application/json
           }
         },
         "quantity": 1.0,
-        "relatedLot": "8623644a5e16441693855937d65305f0"
+        "relatedLot": "44a2989e1dad460da098e47890e2c117"
       }
     ],
     "lotValues": [
@@ -50,9 +50,9 @@ Content-Type: application/json
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
-        "relatedLot": "8623644a5e16441693855937d65305f0",
+        "relatedLot": "44a2989e1dad460da098e47890e2c117",
         "date": "2027-01-01T00:03:00+02:00",
-        "participationUrl": "http://auction-sandbox.prozorro.gov.ua/tenders/d8ed15de4c82436b93f3d2772452a2eb_8623644a5e16441693855937d65305f0?key_for_bid=cacd481f9441457aadb43d87bfe7dda2"
+        "participationUrl": "http://auction-sandbox.prozorro.gov.ua/tenders/d8ed15de4c82436b93f3d2772452a2eb_44a2989e1dad460da098e47890e2c117?key_for_bid=29c3953e9bfb423596b64696e26c560c"
       }
     ],
     "tenderers": [
@@ -88,7 +88,7 @@ Content-Type: application/json
       }
     ],
     "status": "draft",
-    "id": "cacd481f9441457aadb43d87bfe7dda2",
+    "id": "29c3953e9bfb423596b64696e26c560c",
     "date": "2027-01-01T00:03:00+02:00"
   }
 }

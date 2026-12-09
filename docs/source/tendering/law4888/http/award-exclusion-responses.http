@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/c100137633c1419b8f9072fa2aa1c262/awards/d6fe54cc00bb4d11adfe0a73d322eabd/requirement_responses?acc_token=2f006e70c15246d18319f9a791c3e1ff HTTP/1.0
+POST /api/2.5/tenders/a9760ac0e96647db99907427f85f5642/awards/bfa3d79556a14214a0797595ac67bb21/requirement_responses?acc_token=2f006e70c15246d18319f9a791c3e1ff HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -7,13 +7,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
   "data": [
     {
       "requirement": {
-        "id": "7640e73082724dd0af240168f9995582"
+        "id": "885dfa27d9694d2788c268b0153e0417"
       },
       "value": true
     },
     {
       "requirement": {
-        "id": "1281bdbaedc0468f91999c5496198100"
+        "id": "5dc4de6a01b546df8dcc0280f90938dd"
       },
       "value": true
     }
@@ -28,11 +28,11 @@ Content-Type: application/json
   "data": [
     {
       "requirement": {
-        "id": "7640e73082724dd0af240168f9995582",
+        "id": "885dfa27d9694d2788c268b0153e0417",
         "title": "Суб’єкт господарювання надає або погоджується надати прямо чи опосередковано будь-якій службовій (посадовій) особі замовника, іншого державного органу винагороду в будь-якій формі (пропозиція про найм на роботу, цінна річ, послуга або інша винагорода) з метою впливу на прийняття рішення про визначення переможця або розгляд документів, поданих суб’єктом господарювання, або застосування замовником певного способу закупівель, визначеного цим Законом"
       },
       "value": true,
-      "id": "7383c7fd092f4e38a90c6a9153ab23e4",
+      "id": "e48cc0b1b4f544c8962194644626b117",
       "classification": {
         "scheme": "LAW4888",
         "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.MISINTERPRETATION"
@@ -40,11 +40,11 @@ Content-Type: application/json
     },
     {
       "requirement": {
-        "id": "1281bdbaedc0468f91999c5496198100",
+        "id": "5dc4de6a01b546df8dcc0280f90938dd",
         "title": "Суб’єкт господарювання є пов’язаною особою з іншими суб’єктами господарювання, що беруть участь у закупівлі, та/або з уповноваженою особою, та/або з керівником замовника"
       },
       "value": true,
-      "id": "b9c6f68c060543dd9dd94883636911d4",
+      "id": "9e08ba93a16d44369170dcba8a218d26",
       "classification": {
         "scheme": "LAW4888",
         "id": "CRITERION.EXCLUSION.MISCONDUCT.MARKET_DISTORTION"

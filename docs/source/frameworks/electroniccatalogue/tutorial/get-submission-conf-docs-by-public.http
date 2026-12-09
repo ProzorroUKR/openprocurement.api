@@ -1,4 +1,4 @@
-GET /api/2.5/submissions/ef314912f23c4378856f7e721407d2e2/documents/e2eb2a5ea96540b5a8ad5ddd5fed0cc7 HTTP/1.0
+GET /api/2.5/submissions/104d839c94d34b6dadabf3f1b397d9ff/documents/4f4e03912188462c99506cd511e6bf33 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -15,7 +15,7 @@ Content-Type: application/json
     "format": "application/msword",
     "language": "uk",
     "hash": "md5:00000000000000000000000000000000",
-    "id": "e2eb2a5ea96540b5a8ad5ddd5fed0cc7",
+    "id": "4f4e03912188462c99506cd511e6bf33",
     "datePublished": "2027-01-17T00:00:00+02:00",
     "dateModified": "2027-01-17T00:00:00+02:00"
   }

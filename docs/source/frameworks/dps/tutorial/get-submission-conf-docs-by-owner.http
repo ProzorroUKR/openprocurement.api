@@ -1,4 +1,4 @@
-GET /api/2.5/submissions/0082df6083f048e79f2044fc2bdac86c/documents/fe80b911e5764013b1bbfb9c25b563bd?acc_token=c495172bd73f464e8d3b724b58bf84a8 HTTP/1.0
+GET /api/2.5/submissions/05184f8d98d44c15b62885c82bdff93c/documents/2758138a7d7c480ca62da8ec64076517?acc_token=c495172bd73f464e8d3b724b58bf84a8 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -15,8 +15,8 @@ Content-Type: application/json
     "format": "application/msword",
     "language": "uk",
     "hash": "md5:00000000000000000000000000000000",
-    "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/submissions/0082df6083f048e79f2044fc2bdac86c/documents/fe80b911e5764013b1bbfb9c25b563bd?download=abddfc43e82f4085a26ecce77f495ef7",
-    "id": "fe80b911e5764013b1bbfb9c25b563bd",
+    "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/submissions/05184f8d98d44c15b62885c82bdff93c/documents/2758138a7d7c480ca62da8ec64076517?download=abddfc43e82f4085a26ecce77f495ef7",
+    "id": "2758138a7d7c480ca62da8ec64076517",
     "datePublished": "2027-01-17T00:00:00+02:00",
     "dateModified": "2027-01-17T00:00:00+02:00"
   }

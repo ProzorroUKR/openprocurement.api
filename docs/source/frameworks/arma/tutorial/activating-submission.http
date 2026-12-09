@@ -1,4 +1,4 @@
-PATCH /api/2.5/submissions/97d73136658f4755b2bddbea86cc0c29?acc_token=6663117bc0464e6492e61c47a254cff3 HTTP/1.0
+PATCH /api/2.5/submissions/c276522ec4e44020868e5d474b7a0d7a?acc_token=6663117bc0464e6492e61c47a254cff3 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -39,7 +39,7 @@ Content-Type: application/json
         "scale": "micro"
       }
     ],
-    "frameworkID": "bc82b4008b7341fd87440bf1008f26b8",
+    "frameworkID": "7cf8a5a77f434d97b56f0ae64fa88437",
     "status": "active",
     "dateModified": "2027-01-17T00:00:00+02:00",
     "date": "2027-01-17T00:00:00+02:00",
@@ -47,7 +47,7 @@ Content-Type: application/json
     "submissionType": "assetRecoveryManagementAgency",
     "qualificationID": "c2579ad5c86d4c5a8f56b1376c8bd1ae",
     "datePublished": "2027-01-17T00:00:00+02:00",
-    "id": "97d73136658f4755b2bddbea86cc0c29"
+    "id": "c276522ec4e44020868e5d474b7a0d7a"
   },
   "config": {
     "restricted": false

@@ -8,7 +8,7 @@ Content-Type: application/json
 
 {
   "data": {
-    "awardID": "4a61296fa8ff44fda533a319dcea4266",
+    "awardID": "c4ac5b96bbdb4cd194e15e427f2d608f",
     "contractID": "UA-2027-01-01-000002-a-a3",
     "title": "Комп’ютерне обладнання",
     "period": {
@@ -177,7 +177,7 @@ Content-Type: application/json
       }
     ],
     "owner": "broker",
-    "tender_id": "a9805a126c8248ca9ccc72fed6a560b7",
+    "tender_id": "a06dd76a2d8240c09ec16ee75906290e",
     "tenderID": "UA-2027-01-01-000002-a",
     "mainProcurementCategory": "goods",
     "contractTemplateName": "GENERAL.0001.01",
@@ -365,8 +365,8 @@ Content-Type: application/json
         "format": "application/pkcs7-signature",
         "documentOf": "contract",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/documents/c899ee1b7b7942c59c46495189472694?download=9dc6bfe4683b4e63a799bbe366ba9376",
-        "id": "c899ee1b7b7942c59c46495189472694",
+        "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/documents/bcb723bada64453ab96a539de51f566f?download=9dc6bfe4683b4e63a799bbe366ba9376",
+        "id": "bcb723bada64453ab96a539de51f566f",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00",
         "author": "supplier"
@@ -378,8 +378,8 @@ Content-Type: application/json
         "format": "application/pkcs7-signature",
         "documentOf": "contract",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/documents/50ebd9db6cbc4a62b1ac3722fb18428d?download=9dc6bfe4683b4e63a799bbe366ba9376",
-        "id": "50ebd9db6cbc4a62b1ac3722fb18428d",
+        "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/documents/39eedb49da2540db845961d7527ab692?download=9dc6bfe4683b4e63a799bbe366ba9376",
+        "id": "39eedb49da2540db845961d7527ab692",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00",
         "author": "supplier"
@@ -391,8 +391,8 @@ Content-Type: application/json
         "format": "application/pkcs7-signature",
         "documentOf": "contract",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/documents/ff487a5be3ec41a1a78078e891c4e9dd?download=9dc6bfe4683b4e63a799bbe366ba9376",
-        "id": "ff487a5be3ec41a1a78078e891c4e9dd",
+        "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/documents/5e96390daab4496bacab547c2bc7d4ea?download=9dc6bfe4683b4e63a799bbe366ba9376",
+        "id": "5e96390daab4496bacab547c2bc7d4ea",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00",
         "author": "buyer"

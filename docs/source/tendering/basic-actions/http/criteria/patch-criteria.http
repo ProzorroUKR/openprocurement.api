@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/8c4b3ac47fa54f0bb422fad810bce326/criteria/3ca1f15e9a6e430bbd5497491f1f0bf0?acc_token=47032dab34dc479cbde6b06ab3939299 HTTP/1.0
+PATCH /api/2.5/tenders/dd4b226a62034e7bacccb890c3e1144d/criteria/d0311e1a88874e4c94b473078367cdf0?acc_token=47032dab34dc479cbde6b06ab3939299 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -23,7 +23,7 @@ Content-Type: application/json
       "scheme": "ESPD211",
       "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES"
     },
-    "id": "3ca1f15e9a6e430bbd5497491f1f0bf0",
+    "id": "d0311e1a88874e4c94b473078367cdf0",
     "legislation": [
       {
         "version": "2024-10-23",
@@ -68,16 +68,16 @@ Content-Type: application/json
                 "title": "Документальне підтвердження",
                 "description": "Довідка в довільній формі",
                 "type": "document",
-                "id": "0e7012934e4a44c08de0bc64cca6c2e2"
+                "id": "5937daa5362e4b5087ed631b68bb71e4"
               }
             ],
             "status": "active",
             "expectedValue": true,
-            "id": "92b73a6d82334347b3c2ee196d6cbdcf",
+            "id": "d98ca220ce5543e49172970733775b57",
             "datePublished": "2027-01-01T00:00:00+02:00"
           }
         ],
-        "id": "7e0ef0e7c38142d9b817b2c6f0a6e1d9"
+        "id": "f89cb4a44e9f4a2c9d0a458cf4af6019"
       }
     ]
   }

@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/48770c6b7838452f99dec19b46295b6e/cancellations/ec226d3bddd64390ac0bb5717ba0fad0?acc_token=8da40efc2f2b4ac7bd46a4ccaaf06285 HTTP/1.0
+GET /api/2.5/tenders/c933cf9a183a4bcb92ea3088efb950ac/cancellations/8cfde6f6df2045ee9d85879e1c43b0f3?acc_token=8da40efc2f2b4ac7bd46a4ccaaf06285 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -8,7 +8,7 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "ec226d3bddd64390ac0bb5717ba0fad0",
+    "id": "8cfde6f6df2045ee9d85879e1c43b0f3",
     "status": "active",
     "date": "2027-01-12T00:00:00+02:00",
     "reasonType": "dateViolation",
@@ -23,7 +23,7 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/6e2ebc1d50c543eeb845e30e66d0e70c?Signature=6s6s0CBlE8aYedHDTqjFBqEX2xo%2FrqmKruc9CVRpMgr4WPlPHRz%2BuwO0ZM6DJF1QfrHIa59Nn6ceTHqGS9cECQ%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "id": "2c94e829177d4d4a8c2c278df5499dae",
+        "id": "d5b682d1691045e7b6da3ac5a1771e4c",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00"
       },
@@ -36,7 +36,7 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/30b8b8ff49b34a05a76d09937f81c4c6?Signature=PaHvHxJfXaX2P0xoIcULPLHPtvK2NTgKuxmSaUWqzM6sIcri3ODkeNkB9aiiVCfk8a27H8cq5baJubKyCVDeDQ%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "id": "247a9f7cae694d768d18b42d85a4f96e",
+        "id": "fef2d47e2f2d4df6aed1e496e12dda42",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00"
       }

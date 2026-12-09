@@ -1,4 +1,4 @@
-DELETE /api/2.5/tenders/34ea060f737748cb8ae1b341b56e4020/bids/f87a480ce1c84a5b864e1dbeb71856a4?acc_token=4cc971ff80f6475bba3703bf18f2b85d HTTP/1.0
+DELETE /api/2.5/tenders/adb0924d2a794308a84cf07f4a4f5991/bids/4d49cfd671ea4bcb8e93cd9bc9161156?acc_token=4cc971ff80f6475bba3703bf18f2b85d HTTP/1.0
 Authorization: Bearer broker
 Host: lb-api-sandbox.prozorro.gov.ua
 
@@ -56,11 +56,11 @@ Content-Type: application/json
     "requirementResponses": [
       {
         "requirement": {
-          "id": "e7dad8abb64840e3bc5528ccdda8741d",
+          "id": "b1b5b044d5f84a24b0b7468d9a1e62c2",
           "title": "Діагональ екрану"
         },
         "value": 23.8,
-        "id": "c025112ebf1048ca8e18241137d26750",
+        "id": "28128f16467e412680113122de593cd9",
         "unit": {
           "name": "дюйм",
           "code": "INH"
@@ -72,13 +72,13 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "17c9ce592586499fab7086a600951ace",
+          "id": "2b331f19d1f24edfa6e9bdf3cd28f9fc",
           "title": "Роздільна здатність"
         },
         "values": [
           "1920x1080"
         ],
-        "id": "0ace91251577445f8c14c1d784084ba3",
+        "id": "687fcabefd2b44388bcd91e8c66b62c1",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
@@ -86,13 +86,13 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "8c4e9b67d88249acb54b8f11eaea2399",
+          "id": "14e7512426404d42b5ac7f74854d882d",
           "title": "Співвідношення сторін"
         },
         "values": [
           "16:9"
         ],
-        "id": "9467cda4b76d42a1b2469222563c7447",
+        "id": "73a921a9e93f44d1a8fcfb66402a16d3",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
@@ -100,11 +100,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "8afc11d451264563aaf40f9acdc9cd0e",
+          "id": "09a61d1fce2b46549bb957198275602b",
           "title": "Яскравість дисплея"
         },
         "value": 0,
-        "id": "689a8d72ca4a4c8988cfb9d5dd5d03cf",
+        "id": "b18818bbd4eb440eb8448bf1c24d01da",
         "unit": {
           "name": "кд/м²",
           "code": "A24"
@@ -116,13 +116,13 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "86a55339ee714a4b9ce38d5ad4427587",
+          "id": "ac34de73a7e14b35aa6bc14609827977",
           "title": "Контрастність (статична)"
         },
         "values": [
           "1000:1"
         ],
-        "id": "44a3d512d35c480db39ab7fefbc97a34",
+        "id": "78986301837f408e8b00bbc5ca451a10",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
@@ -130,11 +130,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "0d761db328ec46b7849750842ae406e9",
+          "id": "59d9f949e2a74c009a12f50885ea3664",
           "title": "Кількість портів HDMI"
         },
         "value": 1,
-        "id": "9f5413b456674e55aadd1f4ece9fd8e9",
+        "id": "7958106e5b04430c920f72bdefb11b1e",
         "unit": {
           "name": "штук",
           "code": "H87"
@@ -146,11 +146,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "4439472e5d354221833fb67180fe2b2e",
+          "id": "bda942a9b9c14cf4b09ca63140aaf935",
           "title": "Кількість портів D-sub"
         },
         "value": 1,
-        "id": "80dc0575afb74ba19eb429f897279edc",
+        "id": "65734720abd446d2adb0cb3acd18e9cc",
         "unit": {
           "name": "штук",
           "code": "H87"
@@ -162,13 +162,13 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "4aa944ace2c041a0977198d89c58ce52",
+          "id": "a5df10a080414b4696be40bf1e7c472b",
           "title": "Кабель для під’єднання"
         },
         "values": [
           "HDMI"
         ],
-        "id": "c1e5133b9d5f45a3877c56ad494a8232",
+        "id": "661baf6a0caa4ba4ba6f13264e3e8633",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
@@ -176,11 +176,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "dfbfb7b746354b488a050d0699a42935",
+          "id": "8be950dd67e84d99908843e3e69232d6",
           "title": "Гарантія"
         },
         "value": 36,
-        "id": "dc9c85a063274a56a0dd102408903a4c",
+        "id": "dfdac2a49b9b447e8388c6813ff19e2f",
         "unit": {
           "name": "місяців",
           "code": "MON"
@@ -192,11 +192,11 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "302c920d93b9460baf139d687dff79ff",
+          "id": "011f5fd373724fa9a7522e3bc5519387",
           "title": "Учасник процедури закупівлі не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\""
         },
         "value": true,
-        "id": "59ad9e2a2e514ba583aa1757cc4ad964",
+        "id": "4eef024a8b454ce8aed172b87da23a23",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
@@ -204,18 +204,18 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "a622201ed83a4d39a8fa92c16a2a286c",
+          "id": "5ba34c84d6f840978cd2f56222bdb187",
           "title": "Учасник процедури закупівлі не мав з цим самим замовником договору про закупівлю, який було достроково розірвано через невиконання учасником своїх зобов’язань із застосуванням санкцій у вигляді штрафів та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору"
         },
         "value": true,
-        "id": "5b12e9bbbe084eaaa114d20818e77c4f",
+        "id": "4a9a74b828e54c01b3135b140ff87dbf",
         "classification": {
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
         }
       }
     ],
-    "id": "f87a480ce1c84a5b864e1dbeb71856a4",
+    "id": "4d49cfd671ea4bcb8e93cd9bc9161156",
     "date": "2024-01-01T00:00:01+02:00"
   }
 }

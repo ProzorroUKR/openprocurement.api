@@ -38,8 +38,8 @@ Content-Type: application/json
       "format": "application/msword",
       "documentOf": "contract",
       "hash": "md5:00000000000000000000000000000000",
-      "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/contracts/8d8f78b46db54f369a24f0c6e7110da8/documents/1a3824490bde446aa7a80f9e2f7c3854?download=1066f87343c8444996cc74fa9b08ed6e",
-      "id": "1a3824490bde446aa7a80f9e2f7c3854",
+      "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/contracts/8d8f78b46db54f369a24f0c6e7110da8/documents/2c30d09d91fa4a4dbde72f4457b8d1f1?download=1066f87343c8444996cc74fa9b08ed6e",
+      "id": "2c30d09d91fa4a4dbde72f4457b8d1f1",
       "datePublished": "2027-01-01T00:00:00+02:00",
       "dateModified": "2027-01-01T00:00:00+02:00"
     },
@@ -51,7 +51,7 @@ Content-Type: application/json
       "documentOf": "contract",
       "hash": "md5:00000000000000000000000000000000",
       "url": "http://public-docs-sandbox.prozorro.gov.ua/get/406d025b64f04b06b7c226963c495758?Signature=LC8Q3dTbC0wavOf2OfyJzV3mLWJYIjD%2BX9wxIHyuMu4YZGzWQe15Hk4GepgwHCrcZQDdg6RgTnROKzriF7ThBg%3D%3D&KeyID=a8968c46",
-      "id": "41bb8b1290cf4902b2606bf2c54d7b03",
+      "id": "62bf31ab4275433fa5739cc961c8486a",
       "datePublished": "2027-01-01T00:00:00+02:00",
       "dateModified": "2027-01-01T00:00:00+02:00"
     }

@@ -248,7 +248,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/3c08b9d270144467993586c2b4f31acb
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/af3af7a9e5b84079b9cce831e62299af
 
 {
   "data": {
@@ -418,7 +418,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/3c08b9d270144467
           "scheme": "ESPD211",
           "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
         },
-        "id": "e925d9ded2244411aee7c61d83876de5",
+        "id": "6ab11a3d965c4a38b684628f28b9add6",
         "legislation": [
           {
             "version": "2020-04-19",
@@ -442,7 +442,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/3c08b9d270144467
                   "Розчин для інфузій"
                 ],
                 "expectedMinItems": 1,
-                "id": "5793df98d99743d4b501fc9d593397f1",
+                "id": "30349f3f418e455f87d9e6a745fe6ad4",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               },
               {
@@ -454,7 +454,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/3c08b9d270144467
                   "code": "KGM"
                 },
                 "minValue": 5,
-                "id": "0af757c2fb1b4a448d8ce4b2dc595239",
+                "id": "7cc3bf8282ff4ddf8027524b400c2821",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               },
               {
@@ -469,11 +469,11 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/3c08b9d270144467
                 ],
                 "expectedMinItems": 1,
                 "expectedMaxItems": 3,
-                "id": "65acae73818d443d8d126f338c7fd1a6",
+                "id": "4a99463ae3c642fe943922b83e7426f3",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
             ],
-            "id": "abd9c77761f14686aa1c8137b5a4f869"
+            "id": "5b5fad457bf54a6c9c1fa44eadc33978"
           }
         ]
       }
@@ -606,7 +606,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/3c08b9d270144467
     },
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
-    "id": "3c08b9d270144467993586c2b4f31acb"
+    "id": "af3af7a9e5b84079b9cce831e62299af"
   },
   "config": {
     "hasAuction": false,

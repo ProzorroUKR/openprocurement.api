@@ -1385,6 +1385,54 @@ def validate_procurement_entity_kind_patch(self):
                 )
 
 
+def validate_procuring_entity_identifier_edr_format_patch(self):
+    """
+    procuringEntity identifier with scheme UA-EDR is validated against the EDR regex masks,
+    gated by the EDR_FORMAT_VALIDATION_FROM constant.
+    """
+    self.app.authorization = ("Basic", ("broker", ""))
+    data = deepcopy(self.initial_data)
+    data.update({"status": "draft"})
+    entity = deepcopy(data["procuringEntity"])
+    entity["identifier"] = {**entity["identifier"], "scheme": "UA-EDR", "id": "bad"}
+
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config}, status=201)
+    tender_id = response.json["data"]["id"]
+    token = response.json["access"]["token"]
+
+    with mock.patch(
+        "openprocurement.api.procedure.models.identifier.EDR_FORMAT_VALIDATION_FROM",
+        get_now() + timedelta(days=1),
+    ):
+        response = self.app.patch_json(
+            f"/tenders/{tender_id}?acc_token={token}",
+            {"data": {"procuringEntity": entity}},
+        )
+    self.assertEqual(response.status, "200 OK")
+    self.assertEqual(response.json["data"]["procuringEntity"]["identifier"]["id"], "bad")
+
+    with mock.patch(
+        "openprocurement.api.procedure.models.identifier.EDR_FORMAT_VALIDATION_FROM",
+        get_now() - timedelta(days=1),
+    ):
+        response = self.app.patch_json(
+            f"/tenders/{tender_id}?acc_token={token}",
+            {"data": {"procuringEntity": entity}},
+            status=422,
+        )
+    self.assertEqual(response.status, "422 Unprocessable Entity")
+    self.assertEqual(
+        response.json["errors"],
+        [
+            {
+                "description": {"identifier": {"id": ["Identifier id 'bad' has invalid format for scheme 'UA-EDR'"]}},
+                "location": "body",
+                "name": "procuringEntity",
+            }
+        ],
+    )
+
+
 def create_tender_draft(self):
     data = self.initial_data.copy()
     data.update({"status": "draft"})

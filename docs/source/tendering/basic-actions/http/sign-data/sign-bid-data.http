@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/d284c7cc7c9f462e875b773bd7061bbf/bids/447a861dd88f4554a8b89257db64542e?acc_token=d7e7090b347b47dcb3fe96a8ffd23c79&opt_context=true HTTP/1.0
+GET /api/2.5/tenders/edf727f6342f4783b000429a0d907d2a/bids/42c547954af24f6489d37fb74c980873?acc_token=d7e7090b347b47dcb3fe96a8ffd23c79&opt_context=true HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -10,7 +10,7 @@ Content-Type: application/json
   "data": {
     "items": [
       {
-        "id": "b78748100fb94b19881e1d52490b2c3b",
+        "id": "f30122eeb3204caf9d52f7bda2ad267c",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -23,10 +23,10 @@ Content-Type: application/json
           }
         },
         "quantity": 1.0,
-        "relatedLot": "8a51791b85224c01ad4b295719149b7a"
+        "relatedLot": "787e6d22991746dab84ea4e9658f38ff"
       },
       {
-        "id": "800a2533818d4ed7b17af89e3c4bbd53",
+        "id": "d201fbb705df45cdae5260178646b2ea",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -39,7 +39,7 @@ Content-Type: application/json
           }
         },
         "quantity": 1.0,
-        "relatedLot": "8a51791b85224c01ad4b295719149b7a"
+        "relatedLot": "787e6d22991746dab84ea4e9658f38ff"
       }
     ],
     "lotValues": [
@@ -50,7 +50,7 @@ Content-Type: application/json
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
-        "relatedLot": "8a51791b85224c01ad4b295719149b7a",
+        "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
         "date": "2027-01-01T00:00:00+02:00"
       }
     ],
@@ -88,7 +88,7 @@ Content-Type: application/json
     ],
     "status": "pending",
     "subcontractingDetails": "ДКП «Орфей», Україна",
-    "id": "447a861dd88f4554a8b89257db64542e",
+    "id": "42c547954af24f6489d37fb74c980873",
     "date": "2027-01-01T00:00:00+02:00",
     "documents": [
       {
@@ -97,7 +97,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "03849b80ec9f41989101a11e47a55a53",
+        "id": "a7e527f1796b4dd891c5a0e5d325c4cb",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/783414d72ee7415fab328000b8fc6860?Signature=luZV1hzhm9xFwWB7xezmoVCmtpzsUMWHX%2FDD5axusoMLuualBd03sgMMWhCLPAiA7Mi1WTVF1%2B5HFRTRJagTCg%3D%3D&KeyID=a8968c46",
@@ -241,7 +241,7 @@ Content-Type: application/json
       ],
       "items": [
         {
-          "id": "b78748100fb94b19881e1d52490b2c3b",
+          "id": "f30122eeb3204caf9d52f7bda2ad267c",
           "description": "Послуги шкільних їдалень",
           "description_en": "Services in school canteens",
           "unit": {
@@ -249,7 +249,7 @@ Content-Type: application/json
             "code": "KGM"
           },
           "quantity": 1.0,
-          "relatedLot": "8a51791b85224c01ad4b295719149b7a",
+          "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
           "classification": {
             "scheme": "ДК021",
             "id": "37810000-9",
@@ -275,7 +275,7 @@ Content-Type: application/json
           }
         },
         {
-          "id": "800a2533818d4ed7b17af89e3c4bbd53",
+          "id": "d201fbb705df45cdae5260178646b2ea",
           "description": "Послуги шкільних їдалень",
           "description_en": "Services in school canteens",
           "unit": {
@@ -283,7 +283,7 @@ Content-Type: application/json
             "code": "PK"
           },
           "quantity": 1.0,
-          "relatedLot": "8a51791b85224c01ad4b295719149b7a",
+          "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
           "classification": {
             "scheme": "ДК021",
             "id": "37810000-9",
@@ -361,7 +361,7 @@ Content-Type: application/json
       },
       "lots": [
         {
-          "id": "8a51791b85224c01ad4b295719149b7a",
+          "id": "787e6d22991746dab84ea4e9658f38ff",
           "date": "2027-01-01T00:00:00+02:00",
           "title": "Лот №1",
           "description": "Опис Лот №1",
@@ -383,7 +383,7 @@ Content-Type: application/json
         }
       ],
       "next_check": "2027-02-01T00:00:00+02:00",
-      "id": "d284c7cc7c9f462e875b773bd7061bbf"
+      "id": "edf727f6342f4783b000429a0d907d2a"
     }
   }
 }

@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/d284c7cc7c9f462e875b773bd7061bbf/awards/27e7db41dfe740b4bed1811ce9316df0/complaints/b48b0384f9cc45bd8a01a7a9de50827a HTTP/1.0
+PATCH /api/2.5/tenders/edf727f6342f4783b000429a0d907d2a/awards/2b1388cd30294b51845bb4e0fc36305b/complaints/195653d3bccc4357bc27e91b3fb2323e HTTP/1.0
 Authorization: Bearer reviewer
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -17,13 +17,13 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "b48b0384f9cc45bd8a01a7a9de50827a",
+    "id": "195653d3bccc4357bc27e91b3fb2323e",
     "complaintID": "UA-2027-01-01-000001-a.a6",
     "date": "2027-01-01T00:00:03+02:00",
     "status": "stopped",
     "type": "complaint",
-    "relatedLot": "8a51791b85224c01ad4b295719149b7a",
-    "bid_id": "447a861dd88f4554a8b89257db64542e",
+    "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
+    "bid_id": "42c547954af24f6489d37fb74c980873",
     "author": {
       "name": "ДКП «Школяр»",
       "identifier": {
@@ -50,11 +50,11 @@ Content-Type: application/json
     "dateSubmitted": "2027-01-01T00:00:03+02:00",
     "objections": [
       {
-        "id": "60196895771846408af0ae6e3c640c66",
+        "id": "03d598c02c4c440c888999802b134afe",
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "award",
-        "relatedItem": "989400b6e37b44288ae6b36f150d95bc",
+        "relatedItem": "949fc27b31214287b05b9c03ec314eee",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",
@@ -62,14 +62,14 @@ Content-Type: application/json
         },
         "requestedRemedies": [
           {
-            "id": "c93cd6f3b561463b9f5dc51a2d012506",
+            "id": "abab759fec924a08b4d2e8b96a963e5b",
             "type": "setAsideAward",
             "description": "test"
           }
         ],
         "arguments": [
           {
-            "id": "6da23b50812d4bd8bb0297c1a7d576d0",
+            "id": "8838d2b3e8a147c2a07ae6873bfc9b4b",
             "description": "test argument"
           }
         ],

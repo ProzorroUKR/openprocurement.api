@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/c100137633c1419b8f9072fa2aa1c262/awards/d6fe54cc00bb4d11adfe0a73d322eabd?acc_token=2f006e70c15246d18319f9a791c3e1ff HTTP/1.0
+PATCH /api/2.5/tenders/a9760ac0e96647db99907427f85f5642/awards/bfa3d79556a14214a0797595ac67bb21?acc_token=2f006e70c15246d18319f9a791c3e1ff HTTP/1.0
 Authorization: Bearer token
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -20,11 +20,11 @@ Content-Type: application/json
     "requirementResponses": [
       {
         "requirement": {
-          "id": "7640e73082724dd0af240168f9995582",
+          "id": "885dfa27d9694d2788c268b0153e0417",
           "title": "Суб’єкт господарювання надає або погоджується надати прямо чи опосередковано будь-якій службовій (посадовій) особі замовника, іншого державного органу винагороду в будь-якій формі (пропозиція про найм на роботу, цінна річ, послуга або інша винагорода) з метою впливу на прийняття рішення про визначення переможця або розгляд документів, поданих суб’єктом господарювання, або застосування замовником певного способу закупівель, визначеного цим Законом"
         },
         "value": false,
-        "id": "7383c7fd092f4e38a90c6a9153ab23e4",
+        "id": "e48cc0b1b4f544c8962194644626b117",
         "classification": {
           "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.MISINTERPRETATION"
@@ -32,18 +32,18 @@ Content-Type: application/json
       },
       {
         "requirement": {
-          "id": "1281bdbaedc0468f91999c5496198100",
+          "id": "5dc4de6a01b546df8dcc0280f90938dd",
           "title": "Суб’єкт господарювання є пов’язаною особою з іншими суб’єктами господарювання, що беруть участь у закупівлі, та/або з уповноваженою особою, та/або з керівником замовника"
         },
         "value": false,
-        "id": "b9c6f68c060543dd9dd94883636911d4",
+        "id": "9e08ba93a16d44369170dcba8a218d26",
         "classification": {
           "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.MISCONDUCT.MARKET_DISTORTION"
         }
       }
     ],
-    "id": "d6fe54cc00bb4d11adfe0a73d322eabd",
+    "id": "bfa3d79556a14214a0797595ac67bb21",
     "status": "active",
     "date": "2027-01-01T00:00:00+02:00",
     "suppliers": [
@@ -78,8 +78,8 @@ Content-Type: application/json
         }
       }
     ],
-    "bid_id": "385026a76fa4491a9f01c52b01507434",
-    "lotID": "38ee279db3fd4027900b0f50f22169f3",
+    "bid_id": "392fea353b844630ac9b8b1c0e1f8221",
+    "lotID": "1c4136db2152439789fbaa6effdc7503",
     "documents": [
       {
         "confidentiality": "public",
@@ -87,7 +87,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "4db542fc27d348ec93a5c5b52be59f3e",
+        "id": "5ba669c3a050407fa672d972e7a753dc",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/6db468e426044a5ca36d85ece3b52e94?Signature=VitpfsOpAXEjsCoB8%2BBm2Ch8xsYIuWxGx9bpuOpHxy4A5YmdP6WRmtgW93febsuhjaTq9YX1GRBAlnUleSrNAg%3D%3D&KeyID=a8968c46",

@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/321cfb028d8b4877b1d445ccc567977b/review_requests/66d4ebcf415b49549e56f12190dcc2b5 HTTP/1.0
+PATCH /api/2.5/tenders/ba7c104ab4674ae185806ed84007d16a/review_requests/66d4ebcf415b49549e56f12190dcc2b5 HTTP/1.0
 Authorization: Bearer inspector
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua

@@ -150,7 +150,7 @@ Content-Type: application/json
     ],
     "items": [
       {
-        "id": "0eb926b567654eed98dcd1af6ec3ba95",
+        "id": "26ff00004e8b47918ac3581f0b151828",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -158,7 +158,7 @@ Content-Type: application/json
           "code": "KGM"
         },
         "quantity": 1.0,
-        "relatedLot": "8623644a5e16441693855937d65305f0",
+        "relatedLot": "44a2989e1dad460da098e47890e2c117",
         "classification": {
           "scheme": "ДК021",
           "id": "37810000-9",
@@ -184,7 +184,7 @@ Content-Type: application/json
         }
       },
       {
-        "id": "6e01576135114a6a8ee5ea2bbadb5f50",
+        "id": "5ac8143c6b5942bf830eba2557526d00",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -192,7 +192,7 @@ Content-Type: application/json
           "code": "PK"
         },
         "quantity": 1.0,
-        "relatedLot": "8623644a5e16441693855937d65305f0",
+        "relatedLot": "44a2989e1dad460da098e47890e2c117",
         "classification": {
           "scheme": "ДК021",
           "id": "37810000-9",
@@ -270,7 +270,7 @@ Content-Type: application/json
     },
     "lots": [
       {
-        "id": "8623644a5e16441693855937d65305f0",
+        "id": "44a2989e1dad460da098e47890e2c117",
         "date": "2027-01-01T00:00:00+02:00",
         "title": "Лот №1",
         "description": "Опис Лот №1",
@@ -291,7 +291,7 @@ Content-Type: application/json
         }
       }
     ],
-    "dialogueID": "77749df043704f25aaa8612d0bf86e5f",
+    "dialogueID": "4817f7453dae41088db5113549a11db1",
     "shortlistedFirms": [
       {
         "identifier": {
@@ -303,7 +303,7 @@ Content-Type: application/json
         "name": "ДКП «Школяр»",
         "lots": [
           {
-            "id": "8623644a5e16441693855937d65305f0"
+            "id": "44a2989e1dad460da098e47890e2c117"
           }
         ]
       },
@@ -317,7 +317,7 @@ Content-Type: application/json
         "name": "ДКП «Книга»",
         "lots": [
           {
-            "id": "8623644a5e16441693855937d65305f0"
+            "id": "44a2989e1dad460da098e47890e2c117"
           }
         ]
       },
@@ -330,7 +330,7 @@ Content-Type: application/json
         "name": "«Снігур»",
         "lots": [
           {
-            "id": "8623644a5e16441693855937d65305f0"
+            "id": "44a2989e1dad460da098e47890e2c117"
           }
         ]
       }

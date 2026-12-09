@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/abd1ff84bd1b48f69e51db7fe2f0f11e/bids/c1673ad28cca45d09ca292c374e6f528?acc_token=5192b6a6756948bea06f91f28112895a HTTP/1.0
+PATCH /api/2.5/tenders/8a6b2a96286b4ab2aa55b168d5b41642/bids/b37d46314e43431a911c838fddcb6825?acc_token=5192b6a6756948bea06f91f28112895a HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -21,7 +21,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           }
         },
         "quantity": 5.0,
-        "relatedLot": "e27c57149aec47619df5f8c0aec68c62",
+        "relatedLot": "14ae740609aa41bfb9d84f47f93f3853",
         "product": "22222222222222222222222222222222"
       }
     ]
@@ -50,7 +50,7 @@ Content-Type: application/json
           }
         },
         "quantity": 5.0,
-        "relatedLot": "e27c57149aec47619df5f8c0aec68c62",
+        "relatedLot": "14ae740609aa41bfb9d84f47f93f3853",
         "product": "22222222222222222222222222222222"
       }
     ],
@@ -62,7 +62,7 @@ Content-Type: application/json
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
-        "relatedLot": "e27c57149aec47619df5f8c0aec68c62",
+        "relatedLot": "14ae740609aa41bfb9d84f47f93f3853",
         "date": "2027-01-01T00:00:00+02:00"
       }
     ],
@@ -100,7 +100,7 @@ Content-Type: application/json
     ],
     "status": "draft",
     "subcontractingDetails": "ДКП «Орфей», Україна",
-    "id": "c1673ad28cca45d09ca292c374e6f528",
+    "id": "b37d46314e43431a911c838fddcb6825",
     "date": "2027-01-01T00:00:00+02:00"
   }
 }

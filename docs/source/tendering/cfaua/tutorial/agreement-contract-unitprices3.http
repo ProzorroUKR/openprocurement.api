@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/1a7d51312dc14819b08cd100f828fec0/agreements/9ed77f9be3594c058f334504330db2a0/contracts/962f56827dfc4fefa1366e9451f2a0ba?acc_token=2a6de43658e2421ebba95a5081d6b8e7 HTTP/1.0
+PATCH /api/2.5/tenders/330fa259f07b4806a57c8f07c5c61fd0/agreements/9ed77f9be3594c058f334504330db2a0/contracts/962f56827dfc4fefa1366e9451f2a0ba?acc_token=2a6de43658e2421ebba95a5081d6b8e7 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -7,7 +7,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
   "data": {
     "unitPrices": [
       {
-        "relatedItem": "c2f538bf23ba43bb95b5fc64fd15f4ff",
+        "relatedItem": "27ea84f36ee34993b129b03424047fee",
         "value": {
           "amount": 0.5,
           "currency": "UAH",
@@ -15,7 +15,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         }
       },
       {
-        "relatedItem": "90fdc3c9845a49e199885b178e01cb2c",
+        "relatedItem": "fd803d362ffe435eabbcbe6f5eab8a4a",
         "value": {
           "amount": 0.5,
           "currency": "UAH",
@@ -60,7 +60,7 @@ Content-Type: application/json
     ],
     "unitPrices": [
       {
-        "relatedItem": "c2f538bf23ba43bb95b5fc64fd15f4ff",
+        "relatedItem": "27ea84f36ee34993b129b03424047fee",
         "value": {
           "amount": 0.5,
           "currency": "UAH",
@@ -68,7 +68,7 @@ Content-Type: application/json
         }
       },
       {
-        "relatedItem": "90fdc3c9845a49e199885b178e01cb2c",
+        "relatedItem": "fd803d362ffe435eabbcbe6f5eab8a4a",
         "value": {
           "amount": 0.5,
           "currency": "UAH",
@@ -76,8 +76,8 @@ Content-Type: application/json
         }
       }
     ],
-    "awardID": "87ebb3976cfa415197a2250afadc0a03",
-    "bidID": "5ff15b6ffde94405b05fb0bba2fcedc1",
+    "awardID": "38348aae9a9d4370ad9c3db460b124fa",
+    "bidID": "4d89f440e15842aeb2c590148ac57730",
     "date": "2027-01-01T00:02:01+02:00"
   }
 }

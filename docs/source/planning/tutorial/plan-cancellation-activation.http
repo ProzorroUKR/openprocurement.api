@@ -1,4 +1,4 @@
-PATCH /api/2.5/plans/ba8537d5e26242de9f02687d8b96bd3c?acc_token=d995817ea96d4dd897846ab1f81b9eb8 HTTP/1.0
+PATCH /api/2.5/plans/85ff90c705a644dbbd9f8afc183f64d8?acc_token=d995817ea96d4dd897846ab1f81b9eb8 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -20,7 +20,7 @@ Content-Type: application/json
   "data": {
     "status": "cancelled",
     "procuringEntity": {
-      "id": "e9675191dd4848148cac1c8d76f6cd87",
+      "id": "2062584c2ecc4699970770775031f241",
       "name": "ДУС",
       "identifier": {
         "scheme": "UA-EDR",
@@ -67,7 +67,7 @@ Content-Type: application/json
       },
       "breakdown": [
         {
-          "id": "6da21398c1374bbc93f0f37638937ffb",
+          "id": "58aac241d57c4fd9aa70da1278a183de",
           "title": "other",
           "description": "Breakdown other description.",
           "value": {
@@ -92,7 +92,7 @@ Content-Type: application/json
     "planID": "UA-P-2027-01-02-000002-a",
     "items": [
       {
-        "id": "8642ae1d0b4f4c3e9f3c3608d9c45691",
+        "id": "5b114daa6a8b4fc6a3c6edd932591a26",
         "classification": {
           "scheme": "ДК021",
           "id": "03111600-8",
@@ -123,7 +123,7 @@ Content-Type: application/json
         "description": "Насіння гірчиці"
       },
       {
-        "id": "01c6735680aa48549c303180a8799bb3",
+        "id": "38b4fcd8e7284051bf65a6d0e157eea8",
         "classification": {
           "scheme": "ДК021",
           "id": "03111300-5",
@@ -154,7 +154,7 @@ Content-Type: application/json
         "description": "Насіння соняшнику"
       },
       {
-        "id": "159d121cef7d42dea247cd6147336824",
+        "id": "b6c7704bb7664ca1b0510f1e53dda105",
         "classification": {
           "scheme": "ДК021",
           "id": "03111400-6",
@@ -187,7 +187,7 @@ Content-Type: application/json
     ],
     "buyers": [
       {
-        "id": "b217a6e4a7e9497d848c349b7b731e7f",
+        "id": "2807f79400654d218ab190ea1e17eebe",
         "name": "ДУС",
         "identifier": {
           "scheme": "UA-EDR",
@@ -215,7 +215,7 @@ Content-Type: application/json
     "cancellation": {
       "reason": "Підстава для скасування",
       "status": "active",
-      "id": "01527beaba974fd299447537cd1903b4",
+      "id": "b5551f0cc0d54b63bfacb625465a5c3a",
       "date": "2027-01-02T01:00:33+02:00"
     },
     "rationale": {
@@ -230,7 +230,7 @@ Content-Type: application/json
     "dateCreated": "2027-01-02T01:00:33+02:00",
     "dateModified": "2027-01-02T01:00:33+02:00",
     "datePublished": "2027-01-02T01:00:33+02:00",
-    "id": "ba8537d5e26242de9f02687d8b96bd3c"
+    "id": "85ff90c705a644dbbd9f8afc183f64d8"
   }
 }
 

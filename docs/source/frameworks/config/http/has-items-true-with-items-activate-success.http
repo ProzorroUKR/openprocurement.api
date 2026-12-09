@@ -1,4 +1,4 @@
-PATCH /api/2.5/frameworks/60814fda5baf4bc394977867cbfadfd7?acc_token=0f2f2fe38721429aa3306518dd9dd942 HTTP/1.0
+PATCH /api/2.5/frameworks/fdb1ae436af94230b69e37a0a5a633c4?acc_token=0f2f2fe38721429aa3306518dd9dd942 HTTP/1.0
 Authorization: Bearer brokerr
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -43,7 +43,7 @@ Content-Type: application/json
     },
     "items": [
       {
-        "id": "2e494a47368c492d80cf6124e0359af7",
+        "id": "a188f6bc2daa44a2b6b1be63a7e8c01c",
         "description": "футляри до державних нагород",
         "classification": {
           "scheme": "ДК021",
@@ -105,7 +105,7 @@ Content-Type: application/json
       "endDate": "2028-01-06T00:00:00+02:00"
     },
     "next_check": "2027-01-16T00:00:00+02:00",
-    "id": "60814fda5baf4bc394977867cbfadfd7"
+    "id": "fdb1ae436af94230b69e37a0a5a633c4"
   },
   "config": {
     "restrictedDerivatives": false,

@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/272120ac6b1841b99b1cd1548dc1d910?acc_token=6eb42049fc6140bb865fa711639b7ca0 HTTP/1.0
+PATCH /api/2.5/tenders/70b037cd682048a288c28717553dc0cb?acc_token=6eb42049fc6140bb865fa711639b7ca0 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -7,7 +7,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
   "data": {
     "items": [
       {
-        "id": "7e858e3ce05a45e08d71047bab55d2f2",
+        "id": "d62c5edd456e4a82a62fa9343886c4e4",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -38,10 +38,10 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "postalCode": "79000",
           "countryName": "Україна"
         },
-        "relatedLot": "1b50f3b6b2154a6fa4f7bc3f602a746e"
+        "relatedLot": "44ddf4abaee2422caec0ccdebcdec01c"
       },
       {
-        "id": "2964a404a3364df79de99792a9a676f1",
+        "id": "a84b87513c7e4c1cb3b33ce175643d7b",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -72,7 +72,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "postalCode": "79000",
           "countryName": "Україна"
         },
-        "relatedLot": "51ff57a816884f7eb9141ab7eca0e5ca"
+        "relatedLot": "323031f764964e3187d7efc618d3efdc"
       }
     ]
   }
@@ -216,7 +216,7 @@ Content-Type: application/json
     ],
     "items": [
       {
-        "id": "7e858e3ce05a45e08d71047bab55d2f2",
+        "id": "d62c5edd456e4a82a62fa9343886c4e4",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -224,7 +224,7 @@ Content-Type: application/json
           "code": "KGM"
         },
         "quantity": 1.0,
-        "relatedLot": "1b50f3b6b2154a6fa4f7bc3f602a746e",
+        "relatedLot": "44ddf4abaee2422caec0ccdebcdec01c",
         "classification": {
           "scheme": "ДК021",
           "id": "37810000-9",
@@ -250,7 +250,7 @@ Content-Type: application/json
         }
       },
       {
-        "id": "2964a404a3364df79de99792a9a676f1",
+        "id": "a84b87513c7e4c1cb3b33ce175643d7b",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -258,7 +258,7 @@ Content-Type: application/json
           "code": "PK"
         },
         "quantity": 1.0,
-        "relatedLot": "51ff57a816884f7eb9141ab7eca0e5ca",
+        "relatedLot": "323031f764964e3187d7efc618d3efdc",
         "classification": {
           "scheme": "ДК021",
           "id": "37810000-9",
@@ -336,7 +336,7 @@ Content-Type: application/json
     },
     "lots": [
       {
-        "id": "1b50f3b6b2154a6fa4f7bc3f602a746e",
+        "id": "44ddf4abaee2422caec0ccdebcdec01c",
         "date": "2027-01-01T00:00:00+02:00",
         "title": "Лот №1",
         "description": "Опис Лот №1",
@@ -357,7 +357,7 @@ Content-Type: application/json
         }
       },
       {
-        "id": "51ff57a816884f7eb9141ab7eca0e5ca",
+        "id": "323031f764964e3187d7efc618d3efdc",
         "date": "2027-01-01T00:00:00+02:00",
         "title": "Лот №2",
         "description": "Опис Лот №2",
@@ -378,7 +378,7 @@ Content-Type: application/json
         }
       }
     ],
-    "id": "272120ac6b1841b99b1cd1548dc1d910"
+    "id": "70b037cd682048a288c28717553dc0cb"
   },
   "config": {
     "hasAuction": true,

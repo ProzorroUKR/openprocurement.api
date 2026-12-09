@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/a2869580364445cbb2d044be16ea20ff/cancellations/fd98d335fb0f4b1fb8d8402b8948a27e/complaints/f5e624c8e63448f6bf08ae5a78136f89 HTTP/1.0
+PATCH /api/2.5/tenders/b6825323580f434f9801606d74fb769d/cancellations/06ae24abc3ae42aaa2a55249f1c32b24/complaints/065cd4ad4e6b4689b405e646bef78f9a HTTP/1.0
 Authorization: Bearer reviewer
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -17,7 +17,7 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "f5e624c8e63448f6bf08ae5a78136f89",
+    "id": "065cd4ad4e6b4689b405e646bef78f9a",
     "complaintID": "UA-2027-01-01-000001-a.a3",
     "date": "2027-01-01T00:00:00+02:00",
     "status": "invalid",
@@ -48,11 +48,11 @@ Content-Type: application/json
     "dateSubmitted": "2027-01-01T00:00:00+02:00",
     "objections": [
       {
-        "id": "c302994ca83c4cd8bc47c73976aa8d30",
+        "id": "d4034b12c5bd45c294c102ad4a7a62c5",
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "cancellation",
-        "relatedItem": "fd98d335fb0f4b1fb8d8402b8948a27e",
+        "relatedItem": "06ae24abc3ae42aaa2a55249f1c32b24",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",
@@ -60,14 +60,14 @@ Content-Type: application/json
         },
         "requestedRemedies": [
           {
-            "id": "58caaf45c23b4e00bae03498ac9202fb",
+            "id": "fe3bd2118eb24a9c890e2689a9bb9db3",
             "type": "setAsideAward",
             "description": "test"
           }
         ],
         "arguments": [
           {
-            "id": "d1dad4bb695c427fa608203ae4179052",
+            "id": "26dcaba8bf914e1183b37306bfd135d6",
             "description": "test argument"
           }
         ],

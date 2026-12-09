@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/44189e39611e4a73ba710562f4c4e9d1?acc_token=8fae24a80c614a26b8a50c09bf7533a1 HTTP/1.0
+PATCH /api/2.5/tenders/89b8e4acc33047138d1439eac13cb114?acc_token=8fae24a80c614a26b8a50c09bf7533a1 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -28,7 +28,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "de71e818f5af4b7095b2bd8c6de250b7",
+        "id": "36db178ea9dd41ed8892c01f73b57e6b",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/4e663a08f75a4dcd93c884221b53761c?Signature=fFid5irMDeuYCSm8AyopbowsXU01KbROImd1wPSajrgzLBsvSlG5LlgVlwJBjKc0B8p%2F9EG1QlquP4b8FOhDDQ%3D%3D&KeyID=a8968c46",
@@ -123,7 +123,7 @@ Content-Type: application/json
     },
     "items": [
       {
-        "id": "d3a0a937a9aa4a29890c61f0a66e64d8",
+        "id": "0192558dbe0b4cdba39fa931e326b644",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -157,7 +157,7 @@ Content-Type: application/json
         }
       },
       {
-        "id": "3fb10441035a453b9e6e37e42a339bc5",
+        "id": "2c1f19d2eab3450c9bc324804d77b8a1",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -255,7 +255,7 @@ Content-Type: application/json
     "procurementMethodType": "complexAsset.arma",
     "noticePublicationDate": "2027-01-01T00:00:00+02:00",
     "next_check": "2027-01-30T00:00:00+02:00",
-    "id": "44189e39611e4a73ba710562f4c4e9d1"
+    "id": "89b8e4acc33047138d1439eac13cb114"
   },
   "config": {
     "hasAuction": true,

@@ -9,7 +9,7 @@ Content-Type: application/json
 {
   "data": {
     "agreementID": "UA-2027-01-01-000002",
-    "frameworkID": "60814fda5baf4bc394977867cbfadfd7",
+    "frameworkID": "fdb1ae436af94230b69e37a0a5a633c4",
     "agreementType": "dynamicPurchasingSystem",
     "status": "active",
     "period": {
@@ -53,7 +53,7 @@ Content-Type: application/json
       {
         "id": "b68dbac1cb764c26b721248d7c0fa580",
         "qualificationID": "670f61175e264618a43b8a4bf7713f07",
-        "submissionID": "bb499c4dee7446c2a2270727a8c63499",
+        "submissionID": "ac058ae9e4674b799d1115bb164e09a5",
         "status": "active",
         "suppliers": [
           {
@@ -100,7 +100,7 @@ Content-Type: application/json
     "date": "2027-01-01T00:00:00+02:00",
     "items": [
       {
-        "id": "2e494a47368c492d80cf6124e0359af7",
+        "id": "a188f6bc2daa44a2b6b1be63a7e8c01c",
         "description": "футляри до державних нагород",
         "classification": {
           "scheme": "ДК021",

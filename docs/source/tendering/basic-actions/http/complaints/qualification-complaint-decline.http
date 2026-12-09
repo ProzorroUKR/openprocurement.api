@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/08312cd6d734432f88d7699c3ea75aa0/qualifications/fa3612c93a984e1ca3a6f2d1f6eea49d/complaints/7defccabc6014024a8b1ca067b859277 HTTP/1.0
+PATCH /api/2.5/tenders/e5fe65951d8043628d6d9ffa4136e1a1/qualifications/c2699ac735fd4e468ee272f2a9339462/complaints/e7adbb2574294306833b022bfc681b6b HTTP/1.0
 Authorization: Bearer reviewer
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -15,13 +15,13 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "7defccabc6014024a8b1ca067b859277",
+    "id": "e7adbb2574294306833b022bfc681b6b",
     "complaintID": "UA-2027-01-01-000001-a.a3",
     "date": "2027-01-01T00:00:01+02:00",
     "status": "declined",
     "type": "complaint",
-    "relatedLot": "43028010689345adbc070ce99067a14d",
-    "bid_id": "e59b196d34244d779ad5f7d2c6f9c32a",
+    "relatedLot": "1e0170a0cadb47dc90175c1ee4125341",
+    "bid_id": "70f3a58f6f984e41a32fbcdc96170082",
     "author": {
       "name": "ДКП «Школяр»",
       "identifier": {
@@ -48,11 +48,11 @@ Content-Type: application/json
     "dateSubmitted": "2027-01-01T00:00:01+02:00",
     "objections": [
       {
-        "id": "13e1e67e5c7044dfa4877d86521c0227",
+        "id": "4c3cad3afdd344c9afa4193c4ee87348",
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "qualification",
-        "relatedItem": "fa3612c93a984e1ca3a6f2d1f6eea49d",
+        "relatedItem": "c2699ac735fd4e468ee272f2a9339462",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",
@@ -60,14 +60,14 @@ Content-Type: application/json
         },
         "requestedRemedies": [
           {
-            "id": "16bbbfa5d1a24115a7bd62917323b147",
+            "id": "91b93d2498b44169bd471026e69d718d",
             "type": "setAsideAward",
             "description": "test"
           }
         ],
         "arguments": [
           {
-            "id": "0bba80dd9a9d4e8c9f71edcfc4df3723",
+            "id": "137c554a2374431f8ddf5ceed7a56003",
             "description": "test argument"
           }
         ],

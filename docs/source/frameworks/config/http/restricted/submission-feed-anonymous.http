@@ -14,23 +14,23 @@ Content-Type: application/json
           "title": "Приховано",
           "format": "application/msword",
           "language": "uk",
-          "id": "8c4a808c6e4e453fa9e2af04c7156f16",
+          "id": "1f1602a0db6047e58c494544a8f715e5",
           "datePublished": "2027-01-01T00:00:00+02:00",
           "hash": "md5:00000000000000000000000000000000",
           "url": "Приховано",
           "dateModified": "2027-01-01T00:00:00+02:00"
         }
       ],
-      "frameworkID": "6a0de779fb1441439fb25258425707a7",
+      "frameworkID": "260eb50431714dc5916fecbaab4e4aae",
       "status": "active",
       "dateModified": "2027-01-01T00:00:00+02:00",
-      "id": "7214c8a11f164206bfcb6020ead1410d"
+      "id": "018084c2862d4db5bf664b0cb47c67e0"
     }
   ],
   "next_page": {
-    "offset": "1798754400.0.1.65bcd853edc8e66efeb77353e5d717d9",
-    "path": "/api/2.5/submissions?opt_fields=documents%2CframeworkID%2Cstatus&offset=1798754400.0.1.65bcd853edc8e66efeb77353e5d717d9",
-    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/submissions?opt_fields=documents%2CframeworkID%2Cstatus&offset=1798754400.0.1.65bcd853edc8e66efeb77353e5d717d9"
+    "offset": "1798754400.0.1.2ae1d1d7694c47cb5218cd5c2a9ec861",
+    "path": "/api/2.5/submissions?opt_fields=documents%2CframeworkID%2Cstatus&offset=1798754400.0.1.2ae1d1d7694c47cb5218cd5c2a9ec861",
+    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/submissions?opt_fields=documents%2CframeworkID%2Cstatus&offset=1798754400.0.1.2ae1d1d7694c47cb5218cd5c2a9ec861"
   }
 }
 

@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/09f40c1edf214c948ac5fcf3dadb62d4 HTTP/1.0
+GET /api/2.5/tenders/9f5edcb5eec443df9d8b3a77ae451c75 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -18,7 +18,7 @@ Content-Type: application/json
         "title": "name.doc",
         "format": "application/msword",
         "language": "uk",
-        "id": "bc3a842208bc42878fe6ae81355b908a",
+        "id": "88a0b5456f7a40669cf16acf6caa736d",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/03a139af718d4f44a208c07ac60d32c8?Signature=IE09GTizTTvK%2BR6AGPOIRBPtrjRNA5UrUnRhM5kz9Yia%2FcTwnsojgrKgkFSZPk4zA%2FVXpqGExUX%2FahUOdmWgAA%3D%3D&KeyID=a8968c46",
@@ -32,7 +32,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "fe55e26a13f74c3d97d402ed3837457a",
+        "id": "b08ab39cd326445ba919babc18c2fdd6",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/28ead5b46c074f4faf2188518029eeda?Signature=yz3QviIT0rhmN2R%2FoW%2FuouBXwElCrPboBXdHQFBjPrl77FrI1u1zRIUG3NwxoIPM9OjspxObxfANznaO5nkACA%3D%3D&KeyID=a8968c46",
@@ -49,7 +49,7 @@ Content-Type: application/json
         "format": "application/msword",
         "language": "uk",
         "relatedItem": "ffffffffffffffffffffffffffffffff",
-        "id": "b3e811820abd4e0b91e2b42cf99908b3",
+        "id": "a173c8cc48f547d78534f379ade4fedb",
         "datePublished": "2027-01-01T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/325d0d7a8e034710bf0f2fdfb91712c5?Signature=iiX0fHzPf9KaOdu%2FjOWJEQLrGxiuLxf34yzcBvHEQu5zF0wQauBfsYPexgAZx7V940YScpEO%2BObVJJx1RkDmDQ%3D%3D&KeyID=a8968c46",
@@ -65,7 +65,7 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/6306049946ae4528b91128df0c649981?Signature=82%2B8iXiCeIz%2BiC%2B%2FhZpYJc%2B45RABxdPfQ0xTUI2WtzGrZQmUrUEvIAWhZ%2FJOJLloN%2BsCZV6FQm%2BcSMmiS6xeCg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "id": "9887df726ca34da5af196dc8f6c116c8",
+        "id": "534922a4f5ea4bf1a4d97307e25ade28",
         "datePublished": "2027-01-01T00:06:04+02:00",
         "dateModified": "2027-01-01T00:06:04+02:00",
         "author": "tender_owner"
@@ -77,7 +77,7 @@ Content-Type: application/json
         "description_en": "new version of the AwardCriteria document",
         "format": "application/pdf",
         "language": "en",
-        "id": "9887df726ca34da5af196dc8f6c116c8",
+        "id": "534922a4f5ea4bf1a4d97307e25ade28",
         "datePublished": "2027-01-01T00:10:05+02:00",
         "hash": "md5:11111111111111111111111111111111",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/50ef0208169a47979218f1f8919a46c6?Signature=epfCSA6FbFLil0mdrT2fGD9HH1Cb6YvKWDe025wBAAKayzHMzuAiy5fycJgQXHuU1ASOy6QroiPWtGNgiyjWBQ%3D%3D&KeyID=a8968c46",
@@ -241,7 +241,7 @@ Content-Type: application/json
           "code": "KGM"
         },
         "quantity": 5.0,
-        "relatedLot": "5227f13a086749289688875271b008a3",
+        "relatedLot": "268d45caf9664d078edc858b4259086b",
         "classification": {
           "scheme": "ДК021",
           "id": "44617100-9",
@@ -307,7 +307,7 @@ Content-Type: application/json
     },
     "lots": [
       {
-        "id": "5227f13a086749289688875271b008a3",
+        "id": "268d45caf9664d078edc858b4259086b",
         "date": "2027-01-01T00:00:00+02:00",
         "title": "lot title",
         "description": "lot description",
@@ -325,12 +325,12 @@ Content-Type: application/json
         "auctionPeriod": {
           "startDate": "2027-01-07T00:15:06+02:00"
         },
-        "auctionUrl": "http://auction-sandbox.prozorro.gov.ua/tenders/09f40c1edf214c948ac5fcf3dadb62d4_5227f13a086749289688875271b008a3"
+        "auctionUrl": "http://auction-sandbox.prozorro.gov.ua/tenders/9f5edcb5eec443df9d8b3a77ae451c75_268d45caf9664d078edc858b4259086b"
       }
     ],
     "questions": [
       {
-        "id": "982a6587aece45229de0fce0075762f0",
+        "id": "9b1836971e234ceeaee5383c76b36f63",
         "author": {
           "hash": "c3a50a5b8d3ddc93ac2d62df80c633d1"
         },
@@ -343,7 +343,7 @@ Content-Type: application/json
       }
     ],
     "auctionPeriod": {},
-    "id": "09f40c1edf214c948ac5fcf3dadb62d4"
+    "id": "9f5edcb5eec443df9d8b3a77ae451c75"
   },
   "config": {
     "hasAuction": true,

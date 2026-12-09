@@ -38,8 +38,8 @@ class AgreementState(BaseState, AgreementChronographEventsMixing):
 
     def validate_agreement_patch_request(self):
         validate_patch_input_data_from_resolved_model()(self.request)
-        self.validate_patch_data(self.get_data_model(), item_name="agreement")
         self.fetch_agreement_framework()
+        self.validate_patch_data(self.get_data_model(), item_name="agreement", context={"root": get_framework()})
         if self.request.authenticated_role not in ("chronograph", "Administrator"):
             self.validate_agreement_status()
 

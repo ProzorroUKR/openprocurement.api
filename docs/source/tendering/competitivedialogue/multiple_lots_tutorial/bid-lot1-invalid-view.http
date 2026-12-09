@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/1a31e5e3e76f4e2ab282c4c799652a42/bids/0bf3149792074107af6ca907ec5ad642?acc_token=9b19cdd2c23743e88912d8dd606e9acf HTTP/1.0
+GET /api/2.5/tenders/aee2ee2430dd45a5bb31f1a497ce24ce/bids/a6224e6d969c4bf1ba5ab272c2b5dd21?acc_token=9b19cdd2c23743e88912d8dd606e9acf HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -10,7 +10,7 @@ Content-Type: application/json
   "data": {
     "items": [
       {
-        "id": "1112119d27ae40bd9d2785c2f2dddd5a",
+        "id": "653406547f7e47c69be5d35440a916d1",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -18,12 +18,12 @@ Content-Type: application/json
           "code": "KGM"
         },
         "quantity": 1.0,
-        "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31"
+        "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268"
       }
     ],
     "lotValues": [
       {
-        "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31",
+        "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268",
         "subcontractingDetails": "ДКП «Орфей», Україна",
         "status": "pending",
         "date": "2027-01-01T00:00:00+02:00"
@@ -62,7 +62,7 @@ Content-Type: application/json
       }
     ],
     "status": "invalid",
-    "id": "0bf3149792074107af6ca907ec5ad642",
+    "id": "a6224e6d969c4bf1ba5ab272c2b5dd21",
     "date": "2027-01-01T00:00:00+02:00",
     "documents": [
       {
@@ -71,7 +71,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "61af28cbc0d041258c9b9d51c837b620",
+        "id": "70bfc5260c624bfc90dd9df2030d84bf",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/4b252822257244ad88043516442077d2?Signature=q4ewE%2Bk5MUJVcLtUZr8D7LewQqIszknTKJFfg0mLJv42T3ZO6RoqkicMjyneSmsbtz%2BMqXevRZ81Lk%2BfAEfPDQ%3D%3D&KeyID=a8968c46",

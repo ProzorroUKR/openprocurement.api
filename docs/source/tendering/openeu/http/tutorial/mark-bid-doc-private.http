@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/1f5f399778ac4d49b32ca1566c92049c/bids/48e295a510804e08aa335296f9ebc1f6/documents/3573a725afcc4c52a082b3fe47d19155?acc_token=bd01c64b858e48caa1898d0b138ace97 HTTP/1.0
+PATCH /api/2.5/tenders/c5771b117c8f470cbd02e219b3bc0492/bids/7c793a2d3613447cb3aaee6ecd3db7a6/documents/d4da013cdd4144ebbf037cd87dc3304a?acc_token=bd01c64b858e48caa1898d0b138ace97 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -21,10 +21,10 @@ Content-Type: application/json
     "title": "Proposal_top_secrets.pdf",
     "format": "application/pdf",
     "language": "uk",
-    "id": "3573a725afcc4c52a082b3fe47d19155",
+    "id": "d4da013cdd4144ebbf037cd87dc3304a",
     "datePublished": "2027-01-01T00:00:00+02:00",
     "hash": "md5:00000000000000000000000000000000",
-    "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/1f5f399778ac4d49b32ca1566c92049c/bids/48e295a510804e08aa335296f9ebc1f6/documents/3573a725afcc4c52a082b3fe47d19155?download=0529d526671941f9a44290ac0e5c9891",
+    "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/c5771b117c8f470cbd02e219b3bc0492/bids/7c793a2d3613447cb3aaee6ecd3db7a6/documents/d4da013cdd4144ebbf037cd87dc3304a?download=0529d526671941f9a44290ac0e5c9891",
     "documentOf": "tender",
     "dateModified": "2027-01-01T00:00:00+02:00"
   }

@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/34ea060f737748cb8ae1b341b56e4020?acc_token=bcf435ceb4af483c9d4ad3c1289e1a98 HTTP/1.0
+PATCH /api/2.5/tenders/adb0924d2a794308a84cf07f4a4f5991?acc_token=bcf435ceb4af483c9d4ad3c1289e1a98 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -39,7 +39,7 @@ Content-Type: application/json
         "title": "name.doc",
         "format": "application/msword",
         "language": "uk",
-        "id": "f1db96a046b141f19b9b14f5cb0e4903",
+        "id": "277ba1d3fca24ae98afb41437174b6c1",
         "datePublished": "2024-01-01T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/aa3734020b2f47f189df384ba5003966?Signature=pcm45sUiDd2RFRHmrjGZNvfJXVjXrLql40cHt47tmJ1kKX%2BSeAaNsip70s%2BLdrtoejMAxMJcEFZjn1qLYMuVDg%3D%3D&KeyID=a8968c46",
@@ -53,7 +53,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "5fd1394a7ff7445d9f66881ae7fc886c",
+        "id": "1a5322bc695140db88b04acaec4f7186",
         "datePublished": "2024-01-01T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/17fcf59747f74e2f91397a15ecb36c53?Signature=VsT7Y9HMROGoWjJC%2FHlgpCTPfOJ0y7dPVkd%2BxJkiTSk3YgboJrkXPZp1iYoc%2Byu4bOiGoAc0cY5MUO3%2FbpGxCw%3D%3D&KeyID=a8968c46",
@@ -74,7 +74,7 @@ Content-Type: application/json
           "scheme": "LAW922",
           "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
         },
-        "id": "2e17695e973d4adb94be5b069373a220",
+        "id": "48b0131e5aa84bb190f8e5cf89180bfa",
         "legislation": [
           {
             "version": "2025-10-31",
@@ -120,7 +120,7 @@ Content-Type: application/json
                   "code": "INH"
                 },
                 "minValue": 23.8,
-                "id": "e7dad8abb64840e3bc5528ccdda8741d",
+                "id": "b1b5b044d5f84a24b0b7468d9a1e62c2",
                 "datePublished": "2024-01-01T00:00:00+02:00"
               },
               {
@@ -131,7 +131,7 @@ Content-Type: application/json
                   "1920x1080"
                 ],
                 "expectedMinItems": 1,
-                "id": "17c9ce592586499fab7086a600951ace",
+                "id": "2b331f19d1f24edfa6e9bdf3cd28f9fc",
                 "datePublished": "2024-01-01T00:00:00+02:00"
               },
               {
@@ -142,7 +142,7 @@ Content-Type: application/json
                   "16:9"
                 ],
                 "expectedMinItems": 1,
-                "id": "8c4e9b67d88249acb54b8f11eaea2399",
+                "id": "14e7512426404d42b5ac7f74854d882d",
                 "datePublished": "2024-01-01T00:00:00+02:00"
               },
               {
@@ -155,7 +155,7 @@ Content-Type: application/json
                 },
                 "minValue": 0,
                 "maxValue": 250,
-                "id": "8afc11d451264563aaf40f9acdc9cd0e",
+                "id": "09a61d1fce2b46549bb957198275602b",
                 "datePublished": "2024-01-01T00:00:00+02:00"
               },
               {
@@ -166,7 +166,7 @@ Content-Type: application/json
                   "1000:1"
                 ],
                 "expectedMinItems": 1,
-                "id": "86a55339ee714a4b9ce38d5ad4427587",
+                "id": "ac34de73a7e14b35aa6bc14609827977",
                 "datePublished": "2024-01-01T00:00:00+02:00"
               },
               {
@@ -178,7 +178,7 @@ Content-Type: application/json
                   "code": "H87"
                 },
                 "minValue": 1,
-                "id": "0d761db328ec46b7849750842ae406e9",
+                "id": "59d9f949e2a74c009a12f50885ea3664",
                 "datePublished": "2024-01-01T00:00:00+02:00"
               },
               {
@@ -190,7 +190,7 @@ Content-Type: application/json
                   "code": "H87"
                 },
                 "minValue": 1,
-                "id": "4439472e5d354221833fb67180fe2b2e",
+                "id": "bda942a9b9c14cf4b09ca63140aaf935",
                 "datePublished": "2024-01-01T00:00:00+02:00"
               },
               {
@@ -201,7 +201,7 @@ Content-Type: application/json
                   "HDMI"
                 ],
                 "expectedMinItems": 1,
-                "id": "4aa944ace2c041a0977198d89c58ce52",
+                "id": "a5df10a080414b4696be40bf1e7c472b",
                 "datePublished": "2024-01-01T00:00:00+02:00"
               },
               {
@@ -213,11 +213,11 @@ Content-Type: application/json
                   "code": "MON"
                 },
                 "minValue": 36,
-                "id": "dfbfb7b746354b488a050d0699a42935",
+                "id": "8be950dd67e84d99908843e3e69232d6",
                 "datePublished": "2024-01-01T00:00:00+02:00"
               }
             ],
-            "id": "7e5b173938ab468590129c26273c2a42"
+            "id": "34f756b3f2cc459cbab150027e7dee0e"
           }
         ]
       },
@@ -230,7 +230,7 @@ Content-Type: application/json
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
         },
-        "id": "dd857bf37b9b4e02aa9668ea181b4344",
+        "id": "4c36b895274f463294bb3e93d9f41b54",
         "legislation": [
           {
             "version": "2025-10-31",
@@ -261,11 +261,11 @@ Content-Type: application/json
                 "dataType": "boolean",
                 "status": "active",
                 "expectedValue": true,
-                "id": "302c920d93b9460baf139d687dff79ff",
+                "id": "011f5fd373724fa9a7522e3bc5519387",
                 "datePublished": "2024-01-01T00:00:00+02:00"
               }
             ],
-            "id": "820518fe226643ebaa6bf1c649ed5faf"
+            "id": "04e87d302d854409bec5e9d0089ec713"
           }
         ]
       },
@@ -278,7 +278,7 @@ Content-Type: application/json
           "scheme": "LAW922",
           "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
         },
-        "id": "2eb4266263684dec8a710afe4587fdf9",
+        "id": "4ca9c2f9c3554c2d9bcdbd92e8b18a5a",
         "legislation": [
           {
             "version": "2025-10-31",
@@ -300,11 +300,11 @@ Content-Type: application/json
                 "dataType": "boolean",
                 "status": "active",
                 "expectedValue": true,
-                "id": "a622201ed83a4d39a8fa92c16a2a286c",
+                "id": "5ba34c84d6f840978cd2f56222bdb187",
                 "datePublished": "2024-01-01T00:00:00+02:00"
               }
             ],
-            "id": "87658c1457ea4dafb3dd69a67e5ca75a"
+            "id": "80d1805153e045b0bbb78a958d292658"
           },
           {
             "description": "При наявності не виконаних зобов'язань за раніше укладеним договором підтверджується, що",
@@ -319,16 +319,16 @@ Content-Type: application/json
                     "relatedDocument": {
                       "id": "36eb3e84653748b8a12c6731da3ded51"
                     },
-                    "id": "5e79dabd5fe0453f876abaa62e335b23"
+                    "id": "730ca8c043524b1e8d9be1bcb744344a"
                   }
                 ],
                 "status": "active",
                 "expectedValue": true,
-                "id": "f7a2bd902b4a4470a0a0488a0ffbe34c",
+                "id": "b026ee3f85d64a7bbebdeaf71e199805",
                 "datePublished": "2024-01-01T00:00:00+02:00"
               }
             ],
-            "id": "cf8578a75f6248008861830f9129b4b4"
+            "id": "03352258762b4c26b40472615822c0a7"
           }
         ]
       }
@@ -570,7 +570,7 @@ Content-Type: application/json
     },
     "noticePublicationDate": "2024-01-01T00:00:01+02:00",
     "next_check": "2024-01-16T00:00:11+02:00",
-    "id": "34ea060f737748cb8ae1b341b56e4020"
+    "id": "adb0924d2a794308a84cf07f4a4f5991"
   },
   "config": {
     "hasAuction": false,

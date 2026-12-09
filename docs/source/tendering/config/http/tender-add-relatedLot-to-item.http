@@ -7,7 +7,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
   "data": {
     "items": [
       {
-        "id": "4b0f472add0f4cc8af5e25d25d189b80",
+        "id": "96d16e5b58294cd78cba4e2aca0f1a20",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -100,7 +100,7 @@ Content-Type: application/json
     ],
     "items": [
       {
-        "id": "4b0f472add0f4cc8af5e25d25d189b80",
+        "id": "96d16e5b58294cd78cba4e2aca0f1a20",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",

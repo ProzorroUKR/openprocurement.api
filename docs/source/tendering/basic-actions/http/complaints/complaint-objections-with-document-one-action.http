@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/fadfd357d95f414cbb83c333f5446183/complaints HTTP/1.0
+POST /api/2.5/tenders/afc997dddd7a433697e858b268cf188d/complaints HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -35,7 +35,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "tender",
-        "relatedItem": "fadfd357d95f414cbb83c333f5446183",
+        "relatedItem": "afc997dddd7a433697e858b268cf188d",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",
@@ -77,7 +77,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/fadfd357d95f414cbb83c333f5446183/complaints/1342806ddba04a86855e5c765c5c13af
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/afc997dddd7a433697e858b268cf188d/complaints/ab939cee315a40179abf88ef5a2b0c72
 
 {
   "data": {
@@ -108,11 +108,11 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/fadfd357d95f414c
     "type": "complaint",
     "objections": [
       {
-        "id": "409d2de812c241db84d12e5f55ce1c01",
+        "id": "00c1bf3eeea049ac8f8908aea4bff7b0",
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "tender",
-        "relatedItem": "fadfd357d95f414cbb83c333f5446183",
+        "relatedItem": "afc997dddd7a433697e858b268cf188d",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",
@@ -120,18 +120,18 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/fadfd357d95f414c
         },
         "requestedRemedies": [
           {
-            "id": "9f9ee5d2f67d4a2283a418093c6f70fa",
+            "id": "b2275cd467cf40fdaa2a89341f596cfb",
             "type": "setAsideAward",
             "description": "test"
           }
         ],
         "arguments": [
           {
-            "id": "a8062834fc334b7ba88d369f30d252d5",
+            "id": "024f39c9f43c4ee49ac285fff51357cd",
             "description": "test argument",
             "evidences": [
               {
-                "id": "24151d95a2a84f5eb3ac4a7247d36223",
+                "id": "410c5c94089e4c22b6273f29e0639a00",
                 "title": "Evidence",
                 "description": "Test evidence",
                 "relatedDocument": "22e48e4e4a834e79b06761fe00e6e42d"
@@ -157,7 +157,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/fadfd357d95f414c
         "author": "complaint_owner"
       }
     ],
-    "id": "1342806ddba04a86855e5c765c5c13af",
+    "id": "ab939cee315a40179abf88ef5a2b0c72",
     "date": "2027-01-01T00:00:00+02:00",
     "complaintID": "UA-2027-01-01-000001-a.a3",
     "value": {

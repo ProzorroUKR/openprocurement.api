@@ -13,14 +13,14 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/d8ed15de4c82436b93f3d2772452a2eb/cancellations/ab473e1d1f804e448405bdb2a2f6e6e5
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/d8ed15de4c82436b93f3d2772452a2eb/cancellations/21f0ec3bf81b4cc9a49443a83a673f44
 
 {
   "data": {
     "status": "draft",
     "reasonType": "noDemand",
     "reason": "cancellation reason",
-    "id": "ab473e1d1f804e448405bdb2a2f6e6e5",
+    "id": "21f0ec3bf81b4cc9a49443a83a673f44",
     "date": "2027-01-01T00:05:01+02:00",
     "cancellationOf": "tender"
   }

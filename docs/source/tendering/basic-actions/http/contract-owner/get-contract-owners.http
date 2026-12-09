@@ -177,7 +177,7 @@ Content-Type: application/json
       }
     ],
     "owner": "broker",
-    "tender_id": "3c08b9d270144467993586c2b4f31acb",
+    "tender_id": "af3af7a9e5b84079b9cce831e62299af",
     "tenderID": "UA-2027-01-01-000003-a",
     "mainProcurementCategory": "goods",
     "contractTemplateName": "GENERAL.0001.01",

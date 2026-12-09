@@ -16,14 +16,14 @@ Content-Type: application/json
 {
   "data": {
     "buyerID": "11111111111111111111111111111111",
-    "awardID": "616dcb500d8a46458cd6527f321a31b7",
+    "awardID": "be9d12b0804e4aefb98417de773b0a7e",
     "contractID": "UA-2027-01-01-000001-a-a1",
     "title": "футляри до державних нагород",
     "dateModified": "2027-01-01T00:00:01+02:00",
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "items": [
       {
-        "id": "abb95f2161c54bef88ca924ae8943bc0",
+        "id": "21f135e0876541518d244d8ed7059fe6",
         "description": "телевізори",
         "classification": {
           "scheme": "ДК021",
@@ -61,7 +61,7 @@ Content-Type: application/json
         "relatedBuyer": "11111111111111111111111111111111"
       }
     ],
-    "tender_id": "3217387122e04795be83ea3e3200c2ed",
+    "tender_id": "9410ee0aa05a4a44b461a4d1cd369281",
     "tenderID": "UA-2027-01-01-000001-a",
     "mainProcurementCategory": "goods",
     "owner": "broker",

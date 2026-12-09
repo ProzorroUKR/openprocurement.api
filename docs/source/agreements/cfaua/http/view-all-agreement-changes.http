@@ -9,7 +9,7 @@ Content-Type: application/json
 {
   "data": [
     {
-      "id": "14849a8b72d1405fb131a61875e43c3a",
+      "id": "0a820ffc0d7848d1be29eecb3770c6aa",
       "status": "active",
       "date": "2027-01-01T00:00:00+02:00",
       "rationale": "Друга і третя поставка має бути розфасована",
@@ -18,7 +18,7 @@ Content-Type: application/json
       "rationaleType": "taxRate",
       "modifications": [
         {
-          "itemId": "57a91685e3474a7285208c407f685f73",
+          "itemId": "07fb3dd2e25543809b06788ccbacaf40",
           "factor": 0.1605
         }
       ]

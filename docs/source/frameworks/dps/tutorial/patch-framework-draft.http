@@ -1,4 +1,4 @@
-PATCH /api/2.5/frameworks/9530d2645fe54108ad6417065dc71e79?acc_token=2a5f07868aed43bfb10588a5ac40185a HTTP/1.0
+PATCH /api/2.5/frameworks/4795bc2df3f64dc08eab91a1419affb7?acc_token=2a5f07868aed43bfb10588a5ac40185a HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -65,7 +65,7 @@ Content-Type: application/json
     "qualificationPeriod": {
       "endDate": "2028-02-05T00:00:00+02:00"
     },
-    "id": "9530d2645fe54108ad6417065dc71e79"
+    "id": "4795bc2df3f64dc08eab91a1419affb7"
   },
   "config": {
     "restrictedDerivatives": false,

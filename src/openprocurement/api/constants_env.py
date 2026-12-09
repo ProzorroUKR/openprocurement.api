@@ -238,6 +238,8 @@ CONFIDENTIAL_EDRPOU_LIST = get_constant(
     parse_func=parse_str_list,
 )
 
+EDR_FORMAT_VALIDATION_FROM = get_constant(CONSTANTS_CONFIG, "EDR_FORMAT_VALIDATION_FROM")
+
 # Logging headers Authorization and X-Request-ID during each request
 CRITICAL_HEADERS_LOG_ENABLED = get_constant(
     CONSTANTS_CONFIG,

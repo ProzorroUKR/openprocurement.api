@@ -1,4 +1,4 @@
-PATCH /api/2.5/submissions/5be450dbe01a43bea8a8e40ad3bc27df?acc_token=2cac1d46cb17481595607b2d32aef48f HTTP/1.0
+PATCH /api/2.5/submissions/4f3307e5d42142cdab4ce5272c02ec41?acc_token=2cac1d46cb17481595607b2d32aef48f HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -68,7 +68,7 @@ Content-Type: application/json
         "title": "submission_docs.doc",
         "format": "application/msword",
         "language": "uk",
-        "id": "40befda395f842f1bd61c623f3cf91fe",
+        "id": "e114924b97b24b828a40fea1722ad80c",
         "datePublished": "2027-01-17T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/07db5aa1fd3447f095c5729879cbba50?Signature=NH9XIEgn09VgF1sfuu%2F20ArTAa1mluQh4JRbQwpiui6Zq6KxFlKHN1FWCghmFuRDNHiNvaNLVmZ2UnVgIroZBA%3D%3D&KeyID=a8968c46",
@@ -81,20 +81,20 @@ Content-Type: application/json
         "title": "specs.doc",
         "format": "application/msword",
         "language": "uk",
-        "id": "3d983ba60c784bc58f6729ab657af7ca",
+        "id": "bb5986ef40e445b98b031b675ba4ebd3",
         "datePublished": "2027-01-17T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/5be450dbe01a43bea8a8e40ad3bc27df/documents/3d983ba60c784bc58f6729ab657af7ca?download=7f19dbc3120f4fb7b70d566828100d5c",
+        "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/4f3307e5d42142cdab4ce5272c02ec41/documents/bb5986ef40e445b98b031b675ba4ebd3?download=7f19dbc3120f4fb7b70d566828100d5c",
         "dateModified": "2027-01-17T00:00:00+02:00"
       }
     ],
-    "frameworkID": "94ba949d20d04517bbe706e50b297739",
+    "frameworkID": "144f19842be84b78ad971234bb0d8fba",
     "status": "draft",
     "dateModified": "2027-01-17T00:00:00+02:00",
     "date": "2027-01-17T00:00:00+02:00",
     "owner": "broker",
     "submissionType": "internationalFinancialInstitutions",
-    "id": "5be450dbe01a43bea8a8e40ad3bc27df"
+    "id": "4f3307e5d42142cdab4ce5272c02ec41"
   },
   "config": {
     "restricted": false

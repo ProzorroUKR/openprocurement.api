@@ -1,4 +1,4 @@
-POST /api/2.5/submissions/2ce146e3fc564ed88e0d668ffdd0e2a1/documents?acc_token=816862aad01045b6990c5d92fa43a83d HTTP/1.0
+POST /api/2.5/submissions/9becf7b102494cfda40a8825960c4882/documents?acc_token=816862aad01045b6990c5d92fa43a83d HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -18,7 +18,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/2ce146e3fc564ed88e0d668ffdd0e2a1/documents/655e11aa5e11476ca4a643ad79f89fb5
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/9becf7b102494cfda40a8825960c4882/documents/9a9274533c314287926844336130d1fb
 
 {
   "data": {
@@ -29,8 +29,8 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/2ce146e3fc56
     "format": "application/msword",
     "language": "uk",
     "hash": "md5:00000000000000000000000000000000",
-    "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/2ce146e3fc564ed88e0d668ffdd0e2a1/documents/655e11aa5e11476ca4a643ad79f89fb5?download=07b7c6880f574d9eba920c11d9e891eb",
-    "id": "655e11aa5e11476ca4a643ad79f89fb5",
+    "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/9becf7b102494cfda40a8825960c4882/documents/9a9274533c314287926844336130d1fb?download=07b7c6880f574d9eba920c11d9e891eb",
+    "id": "9a9274533c314287926844336130d1fb",
     "datePublished": "2027-01-17T00:00:00+02:00",
     "dateModified": "2027-01-17T00:00:00+02:00"
   }

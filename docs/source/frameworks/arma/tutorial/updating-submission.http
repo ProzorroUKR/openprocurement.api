@@ -1,4 +1,4 @@
-PATCH /api/2.5/submissions/2ce146e3fc564ed88e0d668ffdd0e2a1?acc_token=816862aad01045b6990c5d92fa43a83d HTTP/1.0
+PATCH /api/2.5/submissions/9becf7b102494cfda40a8825960c4882?acc_token=816862aad01045b6990c5d92fa43a83d HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -68,7 +68,7 @@ Content-Type: application/json
         "title": "submission_docs.doc",
         "format": "application/msword",
         "language": "uk",
-        "id": "f27be2fd8fda4231966566d24817bdbc",
+        "id": "a6928db8298844388b87463280d4688b",
         "datePublished": "2027-01-17T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/b47a4f5b104a404092e8d33a6049f3fd?Signature=g4bx59SQBrn0X2zAa11JNMHjTq7q20ojWGKhVn%2BoQPaQ0gSbcmpRGp2cpnrZujJmXFTbUd%2Bu5AabcXWHq1N1AQ%3D%3D&KeyID=a8968c46",
@@ -81,20 +81,20 @@ Content-Type: application/json
         "title": "specs.doc",
         "format": "application/msword",
         "language": "uk",
-        "id": "655e11aa5e11476ca4a643ad79f89fb5",
+        "id": "9a9274533c314287926844336130d1fb",
         "datePublished": "2027-01-17T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/2ce146e3fc564ed88e0d668ffdd0e2a1/documents/655e11aa5e11476ca4a643ad79f89fb5?download=07b7c6880f574d9eba920c11d9e891eb",
+        "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/9becf7b102494cfda40a8825960c4882/documents/9a9274533c314287926844336130d1fb?download=07b7c6880f574d9eba920c11d9e891eb",
         "dateModified": "2027-01-17T00:00:00+02:00"
       }
     ],
-    "frameworkID": "bc82b4008b7341fd87440bf1008f26b8",
+    "frameworkID": "7cf8a5a77f434d97b56f0ae64fa88437",
     "status": "draft",
     "dateModified": "2027-01-17T00:00:00+02:00",
     "date": "2027-01-17T00:00:00+02:00",
     "owner": "broker",
     "submissionType": "assetRecoveryManagementAgency",
-    "id": "2ce146e3fc564ed88e0d668ffdd0e2a1"
+    "id": "9becf7b102494cfda40a8825960c4882"
   },
   "config": {
     "restricted": false

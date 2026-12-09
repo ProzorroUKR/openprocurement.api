@@ -8,8 +8,8 @@ Content-Type: application/json
 
 {
   "data": {
-    "frameworkID": "9530d2645fe54108ad6417065dc71e79",
-    "submissionID": "e963a749632f4707830e91c936c93bc5",
+    "frameworkID": "4795bc2df3f64dc08eab91a1419affb7",
+    "submissionID": "37f7229da8b749ce94bb0b156c7c332f",
     "qualificationType": "dynamicPurchasingSystem",
     "status": "pending",
     "date": "2027-01-17T00:00:00+02:00",

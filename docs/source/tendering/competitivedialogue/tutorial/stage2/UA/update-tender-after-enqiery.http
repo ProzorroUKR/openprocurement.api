@@ -7,7 +7,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
   "data": {
     "items": [
       {
-        "id": "0eb926b567654eed98dcd1af6ec3ba95",
+        "id": "26ff00004e8b47918ac3581f0b151828",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -15,7 +15,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "code": "KGM"
         },
         "quantity": 1.0,
-        "relatedLot": "8623644a5e16441693855937d65305f0",
+        "relatedLot": "44a2989e1dad460da098e47890e2c117",
         "classification": {
           "scheme": "ДК021",
           "id": "37810000-9",
@@ -41,7 +41,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         }
       },
       {
-        "id": "6e01576135114a6a8ee5ea2bbadb5f50",
+        "id": "5ac8143c6b5942bf830eba2557526d00",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -49,7 +49,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "code": "PK"
         },
         "quantity": 1.0,
-        "relatedLot": "8623644a5e16441693855937d65305f0",
+        "relatedLot": "44a2989e1dad460da098e47890e2c117",
         "classification": {
           "scheme": "ДК021",
           "id": "37810000-9",

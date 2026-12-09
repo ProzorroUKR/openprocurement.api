@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/1a31e5e3e76f4e2ab282c4c799652a42/bids/576f3a198afe4c60a9cf7d6d97a68c4f?acc_token=f1c2256e48ea4b2e9323bf119e129ce6 HTTP/1.0
+PATCH /api/2.5/tenders/aee2ee2430dd45a5bb31f1a497ce24ce/bids/60b9d98d93724541b8ff07078521ace4?acc_token=f1c2256e48ea4b2e9323bf119e129ce6 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -7,11 +7,11 @@ Host: lb-api-sandbox.prozorro.gov.ua
   "data": {
     "lotValues": [
       {
-        "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31"
+        "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268"
       },
       {
         "subcontractingDetails": "ДКП «Укр Прінт», Україна",
-        "relatedLot": "84af06be16424029858664919608ee69"
+        "relatedLot": "06402d1ec468456aa885fd8a2f7e7767"
       }
     ],
     "status": "pending"
@@ -26,7 +26,7 @@ Content-Type: application/json
   "data": {
     "items": [
       {
-        "id": "1112119d27ae40bd9d2785c2f2dddd5a",
+        "id": "653406547f7e47c69be5d35440a916d1",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -34,10 +34,10 @@ Content-Type: application/json
           "code": "KGM"
         },
         "quantity": 1.0,
-        "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31"
+        "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268"
       },
       {
-        "id": "732d5d4b40114fff96636dfe29dd24ba",
+        "id": "0ad73dc9b5b8426ab7b93eb7f3da634d",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -45,17 +45,17 @@ Content-Type: application/json
           "code": "PK"
         },
         "quantity": 1.0,
-        "relatedLot": "84af06be16424029858664919608ee69"
+        "relatedLot": "06402d1ec468456aa885fd8a2f7e7767"
       }
     ],
     "lotValues": [
       {
-        "relatedLot": "35a540eab5bd43f3b377b3ab3a888f31",
+        "relatedLot": "d73b42fe5f1d474b991c7edaf6a76268",
         "status": "pending",
         "date": "2027-01-01T00:01:00+02:00"
       },
       {
-        "relatedLot": "84af06be16424029858664919608ee69",
+        "relatedLot": "06402d1ec468456aa885fd8a2f7e7767",
         "subcontractingDetails": "ДКП «Укр Прінт», Україна",
         "status": "pending",
         "date": "2027-01-01T00:01:00+02:00"
@@ -94,7 +94,7 @@ Content-Type: application/json
       }
     ],
     "status": "pending",
-    "id": "576f3a198afe4c60a9cf7d6d97a68c4f",
+    "id": "60b9d98d93724541b8ff07078521ace4",
     "date": "2027-01-01T00:01:00+02:00",
     "submissionDate": "2027-01-01T00:01:00+02:00",
     "documents": [
@@ -104,7 +104,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "9f17b44b15f742d7a0e6ed6721baca10",
+        "id": "4f79dca143274457927d379ea3dff538",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/5d1d76b0f8e3445e8a31e61f979f5573?Signature=E%2B5Iw8ryJ2jRjXPfJS8xzQxu55MCOlUOHWHlnqW1GrqI6U336XLU7%2F4AK2MTYW9FZQk%2BuH9z20shoiVWONzyAA%3D%3D&KeyID=a8968c46",
@@ -118,7 +118,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "9f17b44b15f742d7a0e6ed6721baca10",
+        "id": "4f79dca143274457927d379ea3dff538",
         "datePublished": "2027-01-01T00:01:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/9d78f7768a524fdbb67399d5f45f3f7d?Signature=%2FQ%2BpbvHU267Zu%2BQ6Eg3es4klQ5xVF5YQN5CK9KAwJdNmSYZNmAWiocqkemox3XmQ7RuhPe1KwFcuTHVldWuUAA%3D%3D&KeyID=a8968c46",

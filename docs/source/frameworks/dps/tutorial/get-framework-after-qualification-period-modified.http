@@ -1,4 +1,4 @@
-GET /api/2.5/frameworks/9530d2645fe54108ad6417065dc71e79?acc_token=2a5f07868aed43bfb10588a5ac40185a HTTP/1.0
+GET /api/2.5/frameworks/4795bc2df3f64dc08eab91a1419affb7?acc_token=2a5f07868aed43bfb10588a5ac40185a HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -51,7 +51,7 @@ Content-Type: application/json
         "title": "framework.doc",
         "format": "application/msword",
         "language": "uk",
-        "id": "ff211f41fd34424f898decba78d91413",
+        "id": "3556bc791aa742ff9d4ca3602d06efdf",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/f5cb842886f141e681b47175faee1ea1?Signature=G7BvnAz3bGtcoEJQ4VMw2s9ARIPKFD0ZsNnTzvkGoYumAUv61r%2BTP0NXiTQhwebXxqUJM1d5aNg5AU8LtKBSCw%3D%3D&KeyID=a8968c46",
@@ -61,7 +61,7 @@ Content-Type: application/json
         "title": "framework_additional_docs.doc",
         "format": "application/msword",
         "language": "uk",
-        "id": "0278bef091c140bf852f6c40719921e1",
+        "id": "4ba82d3eba4b46b48ca1cdeea976344a",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/beda32f664fb459291d362e650147d5d?Signature=pcYNBP%2FAj04nzgykslGVmqMOd3wtV9PptoB5NuzsDBne78GS2HGn9hmq%2ByTIhaYOr%2Bdtv6mO63IBY8NkQ3jrAg%3D%3D&KeyID=a8968c46",
@@ -71,7 +71,7 @@ Content-Type: application/json
         "title": "framework_additional_docs.doc",
         "format": "application/msword",
         "language": "uk",
-        "id": "0278bef091c140bf852f6c40719921e1",
+        "id": "4ba82d3eba4b46b48ca1cdeea976344a",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/d369fa8572584fffba4fe7fb70daffe2?Signature=%2B8G4s2LtJtEl9ij7xF17ayvO5H1BxrBWc7bAMhNt6pn9JkPAOCocA1BAkf3wIPgRzu8bKDe4qvayMpJcnL%2FlAQ%3D%3D&KeyID=a8968c46",
@@ -106,7 +106,7 @@ Content-Type: application/json
             "endDate": "2027-03-08T00:00:00+02:00"
           }
         },
-        "id": "ace18e2960a44d839350ff57f60ac132",
+        "id": "e0fde17ddbbf489a944c1834698549c6",
         "previous": {
           "qualificationPeriod": {
             "startDate": "2027-01-01T00:00:00+02:00",
@@ -122,14 +122,14 @@ Content-Type: application/json
             "language": "uk",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/b918ae66049e4e8fab32e44e60b0da36?Signature=t6oKKlAjwt2pMqT%2FvFNVTUpcSGKbSnBE1fdIKj5KJNePGQTbXS9FTDRTjwILv7uvBjlT5qoyjBgNnfOURSDFDw%3D%3D&KeyID=a8968c46",
-            "id": "a4e432572da14ad397a37d137b2405ec",
+            "id": "944615fb520c466ea9cd784045b19d6c",
             "datePublished": "2027-01-17T00:00:00+02:00",
             "dateModified": "2027-01-17T00:00:00+02:00"
           }
         ]
       }
     ],
-    "id": "9530d2645fe54108ad6417065dc71e79"
+    "id": "4795bc2df3f64dc08eab91a1419affb7"
   },
   "config": {
     "restrictedDerivatives": false,

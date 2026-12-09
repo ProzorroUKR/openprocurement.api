@@ -8,8 +8,8 @@ Content-Type: application/json
 
 {
   "data": {
-    "frameworkID": "ddff31e7a2224dd384c0edf28d1edb87",
-    "submissionID": "be7d5cc0ab9e489b9aeddfcf6cf93a26",
+    "frameworkID": "0dbf88163c7847a7a89b8eadd7928cd8",
+    "submissionID": "4fdcf356bf724c1787e5de89d4fae9a8",
     "qualificationType": "electronicCatalogue",
     "status": "pending",
     "date": "2027-01-17T00:00:00+02:00",

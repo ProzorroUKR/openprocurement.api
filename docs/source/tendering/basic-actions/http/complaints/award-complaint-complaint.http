@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/d284c7cc7c9f462e875b773bd7061bbf/awards/27e7db41dfe740b4bed1811ce9316df0/complaints/8a160d06c9f34d58a82974179af02233 HTTP/1.0
+PATCH /api/2.5/tenders/edf727f6342f4783b000429a0d907d2a/awards/2b1388cd30294b51845bb4e0fc36305b/complaints/aa0280db5ad3442a8860d0986efd392a HTTP/1.0
 Authorization: Bearer bot
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -15,7 +15,7 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "8a160d06c9f34d58a82974179af02233",
+    "id": "aa0280db5ad3442a8860d0986efd392a",
     "complaintID": "UA-2027-01-01-000001-a.a2",
     "date": "2027-01-01T00:00:03+02:00",
     "status": "pending",
@@ -25,7 +25,7 @@ Content-Type: application/json
         "title": "Complaint_Attachment.pdf",
         "format": "application/pdf",
         "language": "uk",
-        "id": "3c66f33260bd474cbd08338b5ec2e98d",
+        "id": "17784a2d441b419180baf416da3dd7e9",
         "datePublished": "2027-01-01T00:00:03+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/387779db79c3467fa8b929a750b5dbc6?Signature=%2B61%2FzHlwM2Do1rNjoS4OBZ2LnROIdHfx8JQuqiiwO%2FJNdUgC7MihOoc4rOQr7yJi7Ik%2BME2t4mPeEsuBYZRKCg%3D%3D&KeyID=a8968c46",
@@ -35,8 +35,8 @@ Content-Type: application/json
       }
     ],
     "type": "complaint",
-    "relatedLot": "8a51791b85224c01ad4b295719149b7a",
-    "bid_id": "447a861dd88f4554a8b89257db64542e",
+    "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
+    "bid_id": "42c547954af24f6489d37fb74c980873",
     "author": {
       "name": "ДКП «Школяр»",
       "identifier": {
@@ -62,11 +62,11 @@ Content-Type: application/json
     "description": "Умови виставлені замовником не містять достатньо інформації, щоб заявка мала сенс.",
     "objections": [
       {
-        "id": "b2ba2afc537c433c88a07e6785f998f2",
+        "id": "e362f7ff680a4d5bacabf69d692a3ec6",
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "award",
-        "relatedItem": "989400b6e37b44288ae6b36f150d95bc",
+        "relatedItem": "949fc27b31214287b05b9c03ec314eee",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",
@@ -74,14 +74,14 @@ Content-Type: application/json
         },
         "requestedRemedies": [
           {
-            "id": "61ef92ed6de54a5699484d16682ef061",
+            "id": "7522d9ef049d443084bfdb574a84aed1",
             "type": "setAsideAward",
             "description": "test"
           }
         ],
         "arguments": [
           {
-            "id": "52e8ac08b7f7417db1e6d395cd608ea7",
+            "id": "55933e7a7f674b5bb02b3eed07f6233d",
             "description": "test argument"
           }
         ],

@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/8dc20a5f5fcf4f6baaed6c36f53e9eac?acc_token=d8581d628a634368ba91d9c19c84fcc9 HTTP/1.0
+PATCH /api/2.5/tenders/3e4d6d736185456a94dad32943635178?acc_token=d8581d628a634368ba91d9c19c84fcc9 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -34,7 +34,7 @@ Content-Type: application/json
         "format": "application/msword",
         "language": "uk",
         "relatedItem": "ffffffffffffffffffffffffffffffff",
-        "id": "f2aa4d9763da418bab962991a06a75dd",
+        "id": "7317d1df64f44dcba1eff35f1c4ae156",
         "datePublished": "2027-01-01T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/d990d4897b1a47a19bf707544e0c8c39?Signature=Odg7g4lnQq9K23uhoeviII9%2BTeGyK%2BZebhgl5aO%2FJj1M4qGN5N%2Fq0TCVhB39EYEVdlWkc0V%2B3rnS%2FDb4w%2Fd7Bg%3D%3D&KeyID=a8968c46",
@@ -47,7 +47,7 @@ Content-Type: application/json
         "title": "AwardCriteria.pdf",
         "format": "application/pdf",
         "language": "uk",
-        "id": "cb31f08a4cef414da99679408d319d2e",
+        "id": "9d776eeab2ab4c67900dd173a0b5aae4",
         "datePublished": "2027-01-01T00:06:04+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/67b500f3327a4160bff847fa3b925862?Signature=QDxTKt%2F6a6o%2F969%2BED3IcEBTGuad5zzNYo28gOuxadXnyR0axXnzhPWvrEHCP4VwkSewBFtL2VvUFUHm%2FE9PBw%3D%3D&KeyID=a8968c46",
@@ -62,7 +62,7 @@ Content-Type: application/json
         "description_en": "new version of the AwardCriteria document",
         "format": "application/pdf",
         "language": "en",
-        "id": "cb31f08a4cef414da99679408d319d2e",
+        "id": "9d776eeab2ab4c67900dd173a0b5aae4",
         "datePublished": "2027-01-01T00:10:05+02:00",
         "hash": "md5:11111111111111111111111111111111",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/b1f6e46ecf5b4734b57a1aceb67834c1?Signature=%2Bq%2F%2FE5Sml8snWliS1olYK%2Bk9P5xg%2Bp0PVGPhAjQOELiMK882BsSWbDnohWwS9zCChlXkEgWdayK5lb2oDaVeBA%3D%3D&KeyID=a8968c46",
@@ -102,7 +102,7 @@ Content-Type: application/json
     "tenderID": "UA-2027-01-01-000001-a",
     "questions": [
       {
-        "id": "74c9b3588e7a4469b8450a8976508db6",
+        "id": "2d680fb3f8894002b16551385a6be467",
         "author": {
           "hash": "de0ae6b3e78dc1fe517f2eef1ae8b8fe"
         },
@@ -245,7 +245,7 @@ Content-Type: application/json
           "code": "KGM"
         },
         "quantity": 5.0,
-        "relatedLot": "c8c942c988fd4533879fbcfab446faad",
+        "relatedLot": "59ea8ef8a0ea4f3a9cd5243ccf6ad0db",
         "classification": {
           "scheme": "ДК021",
           "id": "03111600-8",
@@ -311,7 +311,7 @@ Content-Type: application/json
     },
     "lots": [
       {
-        "id": "c8c942c988fd4533879fbcfab446faad",
+        "id": "59ea8ef8a0ea4f3a9cd5243ccf6ad0db",
         "date": "2027-01-01T00:00:00+02:00",
         "title": "lot title",
         "description": "lot description",
@@ -332,7 +332,7 @@ Content-Type: application/json
         }
       }
     ],
-    "id": "8dc20a5f5fcf4f6baaed6c36f53e9eac"
+    "id": "3e4d6d736185456a94dad32943635178"
   },
   "config": {
     "hasAuction": true,

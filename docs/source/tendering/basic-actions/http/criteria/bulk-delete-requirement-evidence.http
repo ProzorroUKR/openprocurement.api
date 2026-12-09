@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/8c4b3ac47fa54f0bb422fad810bce326/criteria/3ca1f15e9a6e430bbd5497491f1f0bf0/requirement_groups/7e0ef0e7c38142d9b817b2c6f0a6e1d9/requirements/92b73a6d82334347b3c2ee196d6cbdcf?acc_token=47032dab34dc479cbde6b06ab3939299 HTTP/1.0
+PATCH /api/2.5/tenders/dd4b226a62034e7bacccb890c3e1144d/criteria/d0311e1a88874e4c94b473078367cdf0/requirement_groups/f89cb4a44e9f4a2c9d0a458cf4af6019/requirements/d98ca220ce5543e49172970733775b57?acc_token=47032dab34dc479cbde6b06ab3939299 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -10,7 +10,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "title": "Документальне підтвердження",
         "description": "Довідка в довільній формі",
         "type": "statement",
-        "id": "161dc88b12cb463fb3ef80a2a1bf2428"
+        "id": "ed6b316a539a44518efc8d261e69aa00"
       }
     ]
   }
@@ -29,12 +29,12 @@ Content-Type: application/json
         "title": "Документальне підтвердження",
         "description": "Довідка в довільній формі",
         "type": "statement",
-        "id": "161dc88b12cb463fb3ef80a2a1bf2428"
+        "id": "ed6b316a539a44518efc8d261e69aa00"
       }
     ],
     "status": "active",
     "expectedValue": true,
-    "id": "92b73a6d82334347b3c2ee196d6cbdcf",
+    "id": "d98ca220ce5543e49172970733775b57",
     "datePublished": "2027-01-01T00:00:00+02:00"
   }
 }

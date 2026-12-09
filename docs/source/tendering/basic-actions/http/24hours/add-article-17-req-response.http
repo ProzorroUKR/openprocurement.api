@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/de3288ec48bb44368328c2b72ad63196/bids/1a4ba68656f74f78abceae88d04c2407/requirement_responses?acc_token=cc9c71a6465e4107bcd969a10eb66613 HTTP/1.0
+POST /api/2.5/tenders/3349cfcf103441a28cfba33011cd101c/bids/c07829cbfece4adea064e882dbce1774/requirement_responses?acc_token=cc9c71a6465e4107bcd969a10eb66613 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -6,7 +6,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 {
   "data": {
     "requirement": {
-      "id": "b69228c32e4f4fef939bbc50d1979da4"
+      "id": "7f7f05d39f5d447ba25944c23f659c67"
     },
     "value": true
   }
@@ -20,11 +20,11 @@ Content-Type: application/json
   "data": [
     {
       "requirement": {
-        "id": "b69228c32e4f4fef939bbc50d1979da4",
+        "id": "7f7f05d39f5d447ba25944c23f659c67",
         "title": "Службова (посадова) особа учасника процедури закупівлі, яка підписала тендерну пропозицію (або уповноважена на підписання договору в разі переговорної процедури закупівлі), не була засуджена за кримінальне правопорушення, вчинене з корисливих мотивів (зокрема, пов’язане з хабарництвом, шахрайством та відмиванням коштів), судимість з якої знято або погашено у встановленому законом порядку"
       },
       "value": true,
-      "id": "043ce994a1344ac6b369090b80409354",
+      "id": "be7f93dcf6e147629f6833dc11226c8d",
       "classification": {
         "scheme": "LAW922",
         "id": "CRITERION.EXCLUSION.CONVICTIONS.PARTICIPATION_IN_CRIMINAL_ORGANISATION"

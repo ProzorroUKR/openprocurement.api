@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/1a7d51312dc14819b08cd100f828fec0/awards/9b2d24902d0741cc8a04b472ec3080ee?acc_token=2a6de43658e2421ebba95a5081d6b8e7 HTTP/1.0
+PATCH /api/2.5/tenders/330fa259f07b4806a57c8f07c5c61fd0/awards/4f4ef95d7899493a9350ed7082a266e7?acc_token=2a6de43658e2421ebba95a5081d6b8e7 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -17,7 +17,7 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "9b2d24902d0741cc8a04b472ec3080ee",
+    "id": "4f4ef95d7899493a9350ed7082a266e7",
     "status": "active",
     "date": "2027-01-01T00:02:01+02:00",
     "value": {
@@ -56,7 +56,7 @@ Content-Type: application/json
         }
       }
     ],
-    "bid_id": "b4563a6d6be54c6ea6c61c75eba2b382",
+    "bid_id": "7611a165c6024797afde1fbac883b81b",
     "lotID": "1045105100a341998426114b17a5c1ff",
     "documents": [
       {
@@ -65,7 +65,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "d29c616fb49b4ff8a6674100c44e8f21",
+        "id": "4acbd75d8e7147ea93161c2debcedaf6",
         "datePublished": "2027-01-01T00:02:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/4156406367fb480e89aeb0b9c054db99?Signature=z5b%2FEQl8%2BR8%2Fbd1Tc50pDv3iUZtNc97I0TVMtNS6Ebdwjs3QegOBaE921f2D%2Bsit9bGigDnJ96Jcxu1%2F5Cm2DA%3D%3D&KeyID=a8968c46",

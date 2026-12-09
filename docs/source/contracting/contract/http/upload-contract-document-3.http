@@ -1,4 +1,4 @@
-PUT /api/2.5/contracts/ecd25be608804fc085fc7377b63a88f4/documents/aa8baef57b8a44b5990b98514ddde6f7?acc_token=5974259f79cf4f0eb3e8a912c2dd8244 HTTP/1.0
+PUT /api/2.5/contracts/ecd25be608804fc085fc7377b63a88f4/documents/e0167cb9a0394304af722e8194f266e1?acc_token=5974259f79cf4f0eb3e8a912c2dd8244 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -22,7 +22,7 @@ Content-Type: application/json
     "title": "contract_additional_docs.doc",
     "format": "application/pdf",
     "documentOf": "contract",
-    "id": "aa8baef57b8a44b5990b98514ddde6f7",
+    "id": "e0167cb9a0394304af722e8194f266e1",
     "hash": "md5:00000000000000000000000000000000",
     "url": "http://public-docs-sandbox.prozorro.gov.ua/get/a9311975ab314480acfbb59c2e09b9a8?Signature=eLLNv1wdCAVGGf7H9Hwp21H7crlhV%2B%2Fq4mOML4yjIThwAfk7XkkajH0O39kI9meZU68FWK6qokxpJAhZxRBCCw%3D%3D&KeyID=a8968c46",
     "datePublished": "2027-01-01T00:00:00+02:00",

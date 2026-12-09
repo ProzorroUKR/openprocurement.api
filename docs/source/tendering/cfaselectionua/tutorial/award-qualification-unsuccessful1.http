@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/4e7591689c2f4791924d9c8ae340523a/awards/4ac4160234bb404bb30254af5f8c6126?acc_token=824e314dadea45d7ac8e49e0ff8477b9 HTTP/1.0
+PATCH /api/2.5/tenders/e90fca2f787940af9d1c4c1d3f4343c2/awards/28ee665c3792459497635d705d16f7ad?acc_token=824e314dadea45d7ac8e49e0ff8477b9 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -13,11 +13,11 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 200 OK
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/4e7591689c2f4791924d9c8ae340523a/awards/3d2e666c085544dca43485456b57bedf
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/e90fca2f787940af9d1c4c1d3f4343c2/awards/7b171c5da9ec4adaa1b4b69343dccda1
 
 {
   "data": {
-    "id": "4ac4160234bb404bb30254af5f8c6126",
+    "id": "28ee665c3792459497635d705d16f7ad",
     "status": "unsuccessful",
     "date": "2027-01-01T00:01:00+02:00",
     "value": {
@@ -52,7 +52,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/4e7591689c2f4791
         "scale": "micro"
       }
     ],
-    "bid_id": "0780c303ae4d4eeb8364cb302e57b931",
+    "bid_id": "3a490ad14e004db6b4616958a6075fe3",
     "lotID": "66bd7aa82b7d403cb3626390997acbaf",
     "documents": [
       {
@@ -61,7 +61,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/4e7591689c2f4791
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "64c936ad985b47c19be999328999d32a",
+        "id": "6dfe87d23954409faa4d9d0702dbc5b9",
         "datePublished": "2027-01-01T00:01:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/a499d50a22e54269a4c49b72eeb1ec6b?Signature=ezIzVFjQ2XwLY0TlkY6KWB36dyNtPZacTbX2mUvU5pBiv%2Bx37I6gsMbRy7g%2BBCTI4MtHA4UvkM6OePIE3N8RCw%3D%3D&KeyID=a8968c46",

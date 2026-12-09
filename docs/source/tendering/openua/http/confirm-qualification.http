@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/81a4035ab3d944e39a8044366f96e622/awards/8b5dc466e4314544983119338dfd2b0d?acc_token=0a7070152a044608bc2bafe9dd5c9c6d HTTP/1.0
+PATCH /api/2.5/tenders/9de74bec10a74b75b6f78f2e0e736a44/awards/f086406acbc84cee8109192f2e48b298?acc_token=0a7070152a044608bc2bafe9dd5c9c6d HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -19,14 +19,14 @@ Content-Type: application/json
   "data": {
     "milestones": [
       {
-        "id": "031bfc9bed984b09939881954870472d",
+        "id": "4e29e488f10e4d6aada56adcf8ba5e31",
         "code": "alp",
         "dueDate": "2026-12-31T00:02:01+02:00",
         "description": "найбільш економічно вигідна пропозиція є меншою на 40 або більше відсотків від середньоарифметичного значення ціни/приведеної ціни тендерних пропозицій інших учасників / найбільш економічно вигідна пропозиція є меншою на 30 або більше відсотків від наступної ціни/приведеної ціни тендерної пропозиції за результатами проведеного електронного аукціону",
         "date": "2027-01-01T00:02:01+02:00"
       }
     ],
-    "id": "8b5dc466e4314544983119338dfd2b0d",
+    "id": "f086406acbc84cee8109192f2e48b298",
     "status": "active",
     "date": "2027-01-01T00:02:01+02:00",
     "value": {
@@ -66,7 +66,7 @@ Content-Type: application/json
         }
       }
     ],
-    "bid_id": "c43145087d344a3b83983c08293b0706",
+    "bid_id": "e9a33d28dfa3473ea9f78e5dc39d586b",
     "lotID": "ac6a3f9689df4f6eba8d8bd3377618e0",
     "documents": [
       {
@@ -75,7 +75,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "fa86596478f74eca8e2e22e769201509",
+        "id": "ce5361b9a2ed46fb8e7629a0013c5c5f",
         "datePublished": "2027-01-01T00:02:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/53ffe675289548d083d392b23761e107?Signature=lYnXMa9lN41KDNCuGL1kOSNt9Ldl%2BuZh4KkT42fOIdVNCtTWIaV4VlBob2lMrA7XYR%2BIojnhqJ7Hx30SSiieDg%3D%3D&KeyID=a8968c46",

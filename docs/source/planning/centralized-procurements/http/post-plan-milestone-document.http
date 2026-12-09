@@ -1,4 +1,4 @@
-POST /api/2.5/plans/9a34005ede3847c5ae9ee30e406f935a/milestones/09a8d24a8ab449edad799a3aa1d05727/documents?acc_token=583e6285b176451ab4f7fd7c9196bd43 HTTP/1.0
+POST /api/2.5/plans/e5ac0aaf6e8341018704532868967d9f/milestones/70e6be572c3c466c99dc514516886c3f/documents?acc_token=583e6285b176451ab4f7fd7c9196bd43 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -15,7 +15,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/plans/9a34005ede3847c5ae9ee30e406f935a/milestones/09a8d24a8ab449edad799a3aa1d05727/documents/28cf0587547340e38b030e68b34f4e2e
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/plans/e5ac0aaf6e8341018704532868967d9f/milestones/70e6be572c3c466c99dc514516886c3f/documents/aba841f31f654c3fb754a35ee6b4278e
 
 {
   "data": {
@@ -24,7 +24,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/plans/9a34005ede3847c5ae
     "language": "uk",
     "hash": "md5:00000000000000000000000000000000",
     "url": "http://public-docs-sandbox.prozorro.gov.ua/get/e02eb47c177f4e078fd10eb781a99616?Signature=rN9%2BwQqp%2FjcIsh194eH4myfxHp7SzO3wXo9uAwzsF8ktudixiljJfdi7VP8qVHaRw4IhD6zi%2BmVMWZpLDOO0AA%3D%3D&KeyID=a8968c46",
-    "id": "28cf0587547340e38b030e68b34f4e2e",
+    "id": "aba841f31f654c3fb754a35ee6b4278e",
     "datePublished": "2027-01-01T00:00:10+02:00",
     "dateModified": "2027-01-01T00:00:10+02:00"
   }

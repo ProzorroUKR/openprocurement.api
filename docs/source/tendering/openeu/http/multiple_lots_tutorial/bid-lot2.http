@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/272120ac6b1841b99b1cd1548dc1d910/bids HTTP/1.0
+POST /api/2.5/tenders/70b037cd682048a288c28717553dc0cb/bids HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -43,19 +43,19 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "value": {
           "amount": 500
         },
-        "relatedLot": "1b50f3b6b2154a6fa4f7bc3f602a746e"
+        "relatedLot": "44ddf4abaee2422caec0ccdebcdec01c"
       },
       {
         "subcontractingDetails": "ДКП «Укр Прінт», Україна",
         "value": {
           "amount": 500
         },
-        "relatedLot": "51ff57a816884f7eb9141ab7eca0e5ca"
+        "relatedLot": "323031f764964e3187d7efc618d3efdc"
       }
     ],
     "items": [
       {
-        "id": "7e858e3ce05a45e08d71047bab55d2f2",
+        "id": "d62c5edd456e4a82a62fa9343886c4e4",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -68,10 +68,10 @@ Host: lb-api-sandbox.prozorro.gov.ua
           }
         },
         "quantity": 1.0,
-        "relatedLot": "1b50f3b6b2154a6fa4f7bc3f602a746e"
+        "relatedLot": "44ddf4abaee2422caec0ccdebcdec01c"
       },
       {
-        "id": "2964a404a3364df79de99792a9a676f1",
+        "id": "a84b87513c7e4c1cb3b33ce175643d7b",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -84,7 +84,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           }
         },
         "quantity": 1.0,
-        "relatedLot": "51ff57a816884f7eb9141ab7eca0e5ca"
+        "relatedLot": "323031f764964e3187d7efc618d3efdc"
       }
     ]
   }
@@ -93,13 +93,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/272120ac6b1841b99b1cd1548dc1d910/bids/cd9194e1ca9844ebadf360a38873b98a
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/70b037cd682048a288c28717553dc0cb/bids/3e67b544300b46aeb67c529a4ce840dd
 
 {
   "data": {
     "items": [
       {
-        "id": "7e858e3ce05a45e08d71047bab55d2f2",
+        "id": "d62c5edd456e4a82a62fa9343886c4e4",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -112,10 +112,10 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/272120ac6b1841b9
           }
         },
         "quantity": 1.0,
-        "relatedLot": "1b50f3b6b2154a6fa4f7bc3f602a746e"
+        "relatedLot": "44ddf4abaee2422caec0ccdebcdec01c"
       },
       {
-        "id": "2964a404a3364df79de99792a9a676f1",
+        "id": "a84b87513c7e4c1cb3b33ce175643d7b",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -128,7 +128,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/272120ac6b1841b9
           }
         },
         "quantity": 1.0,
-        "relatedLot": "51ff57a816884f7eb9141ab7eca0e5ca"
+        "relatedLot": "323031f764964e3187d7efc618d3efdc"
       }
     ],
     "lotValues": [
@@ -139,7 +139,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/272120ac6b1841b9
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
-        "relatedLot": "1b50f3b6b2154a6fa4f7bc3f602a746e",
+        "relatedLot": "44ddf4abaee2422caec0ccdebcdec01c",
         "date": "2027-01-01T00:00:00+02:00"
       },
       {
@@ -149,7 +149,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/272120ac6b1841b9
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
-        "relatedLot": "51ff57a816884f7eb9141ab7eca0e5ca",
+        "relatedLot": "323031f764964e3187d7efc618d3efdc",
         "subcontractingDetails": "ДКП «Укр Прінт», Україна",
         "date": "2027-01-01T00:00:00+02:00"
       }
@@ -187,7 +187,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/272120ac6b1841b9
       }
     ],
     "status": "draft",
-    "id": "cd9194e1ca9844ebadf360a38873b98a",
+    "id": "3e67b544300b46aeb67c529a4ce840dd",
     "date": "2027-01-01T00:00:00+02:00"
   },
   "access": {

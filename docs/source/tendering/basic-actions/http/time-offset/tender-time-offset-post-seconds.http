@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/5d5b4edde6844a969e52f2395368c0d3/time_offset?acc_token=4cc951bc8a774613a00ceb5515ef4bb2 HTTP/1.0
+POST /api/2.5/tenders/123420dd4da246ce8e63801d54ec1e21/time_offset?acc_token=4cc951bc8a774613a00ceb5515ef4bb2 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua

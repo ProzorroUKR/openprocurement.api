@@ -1,4 +1,4 @@
-GET /api/2.5/submissions/0082df6083f048e79f2044fc2bdac86c HTTP/1.0
+GET /api/2.5/submissions/05184f8d98d44c15b62885c82bdff93c HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -32,7 +32,7 @@ Content-Type: application/json
         "scale": "micro"
       }
     ],
-    "frameworkID": "9530d2645fe54108ad6417065dc71e79",
+    "frameworkID": "4795bc2df3f64dc08eab91a1419affb7",
     "status": "draft",
     "submissionType": "dynamicPurchasingSystem",
     "owner": "broker",
@@ -46,7 +46,7 @@ Content-Type: application/json
         "language": "uk",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/46a9cf8cd1034d57b7e550b1c7bb0339?Signature=CV6toqmVNh7aYzT8Sn0JjsdtsYR66FqDDLdqXszr49BvU7fkKFV59qITAmgwNxHwaNZ3mGH6rZH5LtzNFshCAQ%3D%3D&KeyID=a8968c46",
-        "id": "ee225ba16f724821a5ce1cbae097e2d5",
+        "id": "5d712552a4a34335aeb65d42526ae26a",
         "datePublished": "2027-01-17T00:00:00+02:00",
         "dateModified": "2027-01-17T00:00:00+02:00"
       },
@@ -58,12 +58,12 @@ Content-Type: application/json
         "format": "application/msword",
         "language": "uk",
         "hash": "md5:00000000000000000000000000000000",
-        "id": "fe80b911e5764013b1bbfb9c25b563bd",
+        "id": "2758138a7d7c480ca62da8ec64076517",
         "datePublished": "2027-01-17T00:00:00+02:00",
         "dateModified": "2027-01-17T00:00:00+02:00"
       }
     ],
-    "id": "0082df6083f048e79f2044fc2bdac86c"
+    "id": "05184f8d98d44c15b62885c82bdff93c"
   },
   "config": {
     "restricted": false

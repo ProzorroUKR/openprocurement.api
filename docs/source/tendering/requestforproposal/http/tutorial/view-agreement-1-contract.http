@@ -9,7 +9,7 @@ Content-Type: application/json
 {
   "data": {
     "agreementID": "UA-2027-01-01-000001",
-    "frameworkID": "88aeec62cec6437c871d8b33243ba49a",
+    "frameworkID": "55a847a7723b46c6bb45d625f9989fbc",
     "agreementType": "internationalFinancialInstitutions",
     "status": "active",
     "period": {
@@ -53,7 +53,7 @@ Content-Type: application/json
       {
         "id": "0024966553564a8f812f84689d34148c",
         "qualificationID": "da120b087f8c42f18d4c12b374cdf2eb",
-        "submissionID": "b05d78fe461c4e6ba8e367f35180e580",
+        "submissionID": "bee7b048a0a24c2e84ae5fbd9d1ce1b3",
         "status": "active",
         "suppliers": [
           {
@@ -97,7 +97,7 @@ Content-Type: application/json
       {
         "id": "71493e93a3804e8b8c23cfcc21d838cf",
         "qualificationID": "93225b64f2dc409292bfe706bf11b712",
-        "submissionID": "b28c09d3a34840709aeb3feb635905dd",
+        "submissionID": "6aca4c0e6f8b4096a42f53f68bca37f5",
         "status": "active",
         "suppliers": [
           {
@@ -141,7 +141,7 @@ Content-Type: application/json
       {
         "id": "a4ff7ab0a7794f20af93e8f54678b8f6",
         "qualificationID": "1de5a50bb22b483baf5812ade87f8d0a",
-        "submissionID": "1b17358b6ede40ae960f55d2a2cd67ab",
+        "submissionID": "a0c4e8cd31cc4851b4e0d7d91a64cda6",
         "status": "active",
         "suppliers": [
           {

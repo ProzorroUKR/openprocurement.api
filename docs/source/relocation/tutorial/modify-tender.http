@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/86eb4850582047268d8c34efa05d5f48?acc_token=ea357a658e9a472c9f73726b3de03f0b HTTP/1.0
+PATCH /api/2.5/tenders/c68632860ca3456284299e2096cbc7d1?acc_token=ea357a658e9a472c9f73726b3de03f0b HTTP/1.0
 Authorization: Bearer broker1
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -211,7 +211,7 @@ Content-Type: application/json
       "currency": "UAH",
       "valueAddedTaxIncluded": false
     },
-    "id": "86eb4850582047268d8c34efa05d5f48"
+    "id": "c68632860ca3456284299e2096cbc7d1"
   },
   "config": {
     "hasAuction": true,

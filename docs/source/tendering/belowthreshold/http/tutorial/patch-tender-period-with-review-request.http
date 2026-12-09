@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/321cfb028d8b4877b1d445ccc567977b?acc_token=817d29c5555b4faebb97e579705ba8d7 HTTP/1.0
+PATCH /api/2.5/tenders/ba7c104ab4674ae185806ed84007d16a?acc_token=817d29c5555b4faebb97e579705ba8d7 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -28,7 +28,7 @@ Content-Type: application/json
         "title": "name.doc",
         "format": "application/msword",
         "language": "uk",
-        "id": "33dcf451e06b400a89eaac2ac104ae63",
+        "id": "39b1f7ba28b74d51ba9d1ce6c09366c3",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/ea699ebe0b514402b689a7de934b624e?Signature=uMnJB0MSEmilYU2iEtUvagspCXbkoRbAxVo1yrQaWAWFVTe8LyC9pS%2FrgTB22XWPYf8F8lQfjHASwNmxGdWmCA%3D%3D&KeyID=a8968c46",
@@ -42,7 +42,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "10c9737c0ddc4bafbd0c12fa101585b9",
+        "id": "3264a765d0944d9cbdf4725c6de14a43",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/4cc80c85cdf34dafa08dfd8de75e140f?Signature=ddSYTnDGc3txj6YO4fWI%2Fvb2C23vDx0nfS0AytIV%2BlSZZLFa1B6poQS3pUIN2RYpXw6gD0DT1vt5YUcJ4Fk3Cw%3D%3D&KeyID=a8968c46",
@@ -234,7 +234,7 @@ Content-Type: application/json
           "code": "KGM"
         },
         "quantity": 5.0,
-        "relatedLot": "a622a3ff484749a3bdd7d81621a96b82",
+        "relatedLot": "71608123bc98464ca56bc73789c92642",
         "classification": {
           "scheme": "ДК021",
           "id": "44617100-9",
@@ -296,7 +296,7 @@ Content-Type: application/json
     },
     "lots": [
       {
-        "id": "a622a3ff484749a3bdd7d81621a96b82",
+        "id": "71608123bc98464ca56bc73789c92642",
         "date": "2027-01-01T00:00:00+02:00",
         "title": "lot title",
         "description": "lot description",
@@ -317,7 +317,7 @@ Content-Type: application/json
         }
       }
     ],
-    "id": "321cfb028d8b4877b1d445ccc567977b"
+    "id": "ba7c104ab4674ae185806ed84007d16a"
   },
   "config": {
     "hasAuction": true,

@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/c144cefcc0144a2894390cedad2f8d7f HTTP/1.0
+GET /api/2.5/tenders/c2100c97811a41f19aec91eb446111e6 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -58,7 +58,7 @@ Content-Type: application/json
     ],
     "items": [
       {
-        "id": "530355e49fec498890597e1b0af58538",
+        "id": "b3f7262f8c2745fd869d821f5a9c5510",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -164,7 +164,7 @@ Content-Type: application/json
         "title": "Лот №2",
         "description": "Опис Лот №2",
         "status": "complete",
-        "id": "ba78b38c574049c08b98324f173f21d3",
+        "id": "c6f009c8f6714f2ba2240b359f1ef893",
         "value": {
           "amount": 250000.0,
           "currency": "UAH",
@@ -302,7 +302,7 @@ Content-Type: application/json
     "dateModified": "2027-01-01T00:00:00+02:00",
     "awards": [
       {
-        "id": "bade137147f04639af02996f377f4a1b",
+        "id": "d79e878840fc41898559947ff94f2163",
         "status": "active",
         "date": "2027-01-01T00:00:00+02:00",
         "value": {
@@ -350,7 +350,7 @@ Content-Type: application/json
             "title": "sign.p7s",
             "format": "application/pkcs7-signature",
             "language": "uk",
-            "id": "31d1074251f040b78994d0b20ebec7c1",
+            "id": "1fd46b6b9333482681a43ac4e59289d4",
             "datePublished": "2027-01-01T00:00:00+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/9096eddfcdb74fcea367a3d01ad442d0?Signature=dpPOSeSdtFk4IMp4xQk2uRyJzujfoJNtvOto9XHrkoI6wQ6kGCBdxqmCHuVgtoUKAuYwqzjPU61unp5huUfBDw%3D%3D&KeyID=a8968c46",
@@ -371,7 +371,7 @@ Content-Type: application/json
         }
       },
       {
-        "id": "df679140e4c943efb89d5592f8d93180",
+        "id": "557f8ce1e4f541aea87a84d4d0ad31a1",
         "status": "considered",
         "date": "2027-01-01T00:00:00+02:00",
         "value": {
@@ -419,7 +419,7 @@ Content-Type: application/json
             "title": "sign.p7s",
             "format": "application/pkcs7-signature",
             "language": "uk",
-            "id": "212505509c2041c5a59777aa24e1df90",
+            "id": "0ba67288fd444408ab4bd0f479e336b2",
             "datePublished": "2027-01-01T00:00:00+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/f151ce91890648e5b893fef9378e8ad9?Signature=UMtVJpTEoR8eo2zmrYTlAZu5UBXBBe0mCIq06JgvoTt5UFfQ9QHpCiH2g%2Bg%2FCD%2FgfxKbIFiJQlYBp2xdJfn5Dg%3D%3D&KeyID=a8968c46",
@@ -435,7 +435,7 @@ Content-Type: application/json
         "description": "Ціна пропозиції вища"
       },
       {
-        "id": "3d5b2144f1f44ad1a5f78702ebbc4c4c",
+        "id": "49d420def96f4660b6d163eca931d19d",
         "status": "cancelled",
         "date": "2027-01-01T00:00:00+02:00",
         "value": {
@@ -475,7 +475,7 @@ Content-Type: application/json
             }
           }
         ],
-        "lotID": "ba78b38c574049c08b98324f173f21d3",
+        "lotID": "c6f009c8f6714f2ba2240b359f1ef893",
         "complaintPeriod": {
           "startDate": "2027-01-01T00:00:00+02:00",
           "endDate": "2027-01-01T00:00:00+02:00"
@@ -487,7 +487,7 @@ Content-Type: application/json
             "title": "sign.p7s",
             "format": "application/pkcs7-signature",
             "language": "uk",
-            "id": "1c5f112b6a13422cba6c0a7158bf612c",
+            "id": "9c20542475a749dfb4d579a07d53fb13",
             "datePublished": "2027-01-01T00:00:00+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/82e48e3fc9244d50a2b77cd29954ae13?Signature=jV0KshcCuBMSdd7kB2RZDHTxIlTd6GaXHVlUSC3gtUiwBrAegqtXeVp1qGNnHKK08pbi2Dd65DO37jOBY1%2FBCQ%3D%3D&KeyID=a8968c46",
@@ -504,7 +504,7 @@ Content-Type: application/json
         "description": "Найвигідніша пропозиція"
       },
       {
-        "id": "e45e691e894a49c3b4aa2c559000fba2",
+        "id": "d00695eca3fb453594b09441515024b5",
         "status": "active",
         "date": "2027-01-01T00:00:00+02:00",
         "value": {
@@ -544,7 +544,7 @@ Content-Type: application/json
             }
           }
         ],
-        "lotID": "ba78b38c574049c08b98324f173f21d3",
+        "lotID": "c6f009c8f6714f2ba2240b359f1ef893",
         "documents": [
           {
             "confidentiality": "public",
@@ -552,7 +552,7 @@ Content-Type: application/json
             "title": "sign.p7s",
             "format": "application/pkcs7-signature",
             "language": "uk",
-            "id": "4f0908eb487e496098b870512e83bb7e",
+            "id": "6c73212ddd81464cb91c00786af7665d",
             "datePublished": "2027-01-01T00:00:00+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/3222da0e4d6a470ca05abbf681cda9a4?Signature=NsykMCZFLZ3KcZHw8Ys2H5cXJj7qtVXp5M%2BRCNDgkVfSkXJ19mqkHxJg%2BCeqPFq78WMFYPOCInRso%2BQ8olq5DQ%3D%3D&KeyID=a8968c46",
@@ -583,7 +583,7 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/26462eb20d2144e1ad9ce9573329f3ec?Signature=bCZY6zPLJSqUEVpqhj%2FLF7rnvKku9rAmdzJTJMsGopgq2RB%2BIyOPRS56YqOieS5M86n6V2bQOEjpAUmnYi2sCg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "id": "b7e423adca8040a6a732eeeb369b5f2b",
+        "id": "3f5e8c2a765c48fe92d72fb44beca004",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00",
         "author": "tender_owner"
@@ -594,7 +594,7 @@ Content-Type: application/json
       {
         "id": "c5676ef8332249359a12ad35f82b76b6",
         "status": "active",
-        "awardID": "bade137147f04639af02996f377f4a1b",
+        "awardID": "d79e878840fc41898559947ff94f2163",
         "date": "2027-01-01T00:00:00+02:00",
         "contractID": "UA-2027-01-01-000003-a-a1",
         "title": "Лот №1",
@@ -609,7 +609,7 @@ Content-Type: application/json
       {
         "id": "fda53780f1ec42a18dc69cba27216de4",
         "status": "cancelled",
-        "awardID": "3d5b2144f1f44ad1a5f78702ebbc4c4c",
+        "awardID": "49d420def96f4660b6d163eca931d19d",
         "date": "2027-01-01T00:00:00+02:00",
         "contractID": "UA-2027-01-01-000003-a-a2",
         "title": "Лот №2",
@@ -624,7 +624,7 @@ Content-Type: application/json
       {
         "id": "c6019e955e2c465ab6487cce9689c549",
         "status": "active",
-        "awardID": "e45e691e894a49c3b4aa2c559000fba2",
+        "awardID": "d00695eca3fb453594b09441515024b5",
         "date": "2027-01-01T00:00:00+02:00",
         "contractID": "UA-2027-01-01-000003-a-a3",
         "title": "Лот №2",
@@ -637,7 +637,7 @@ Content-Type: application/json
         }
       }
     ],
-    "id": "c144cefcc0144a2894390cedad2f8d7f"
+    "id": "c2100c97811a41f19aec91eb446111e6"
   },
   "config": {
     "hasAuction": false,

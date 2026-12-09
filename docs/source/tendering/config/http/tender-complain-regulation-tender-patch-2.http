@@ -28,7 +28,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
             "description": "папір і картон гофровані, паперова й картонна тара"
           }
         ],
-        "relatedLot": "3194f121981f430d8b33954c50021373"
+        "relatedLot": "0c6dd0bb9f5745938d99d5b0db932073"
       }
     ]
   }
@@ -172,7 +172,7 @@ Content-Type: application/json
           "code": "KGM"
         },
         "quantity": 5.0,
-        "relatedLot": "3194f121981f430d8b33954c50021373",
+        "relatedLot": "0c6dd0bb9f5745938d99d5b0db932073",
         "classification": {
           "scheme": "ДК021",
           "id": "44617100-9",
@@ -234,7 +234,7 @@ Content-Type: application/json
     },
     "lots": [
       {
-        "id": "3194f121981f430d8b33954c50021373",
+        "id": "0c6dd0bb9f5745938d99d5b0db932073",
         "date": "2027-01-01T00:00:00+02:00",
         "title": "Лот №1",
         "description": "Опис Лот №1",

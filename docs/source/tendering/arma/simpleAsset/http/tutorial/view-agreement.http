@@ -9,7 +9,7 @@ Content-Type: application/json
 {
   "data": {
     "agreementID": "UA-2027-01-01-000001",
-    "frameworkID": "69da15e3d6c0413785b8146fb7f06fe1",
+    "frameworkID": "388c79afb1ae40b0b93d845667cae2c2",
     "agreementType": "assetRecoveryManagementAgency",
     "status": "active",
     "period": {
@@ -54,7 +54,7 @@ Content-Type: application/json
       {
         "id": "455ea070c79341fc9167bb9f8481bfef",
         "qualificationID": "c1f18985df4649d1b145665f2207594a",
-        "submissionID": "0eea5fd7d5644143bc1e7783f33b29e5",
+        "submissionID": "384202c446494d85947e043a880f0343",
         "status": "active",
         "suppliers": [
           {
@@ -95,7 +95,7 @@ Content-Type: application/json
       {
         "id": "10872f2dc68c427b965dba4ec18e8cb5",
         "qualificationID": "f6258bc818dc476f8dcd9b5dd7a37655",
-        "submissionID": "56ec2e97e0e445bcb1d9bcf0260c05e7",
+        "submissionID": "72ecd15502ba465b8004cacb525b9218",
         "status": "active",
         "suppliers": [
           {

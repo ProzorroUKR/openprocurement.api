@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/34ea060f737748cb8ae1b341b56e4020/bids?acc_token=bcf435ceb4af483c9d4ad3c1289e1a98 HTTP/1.0
+GET /api/2.5/tenders/adb0924d2a794308a84cf07f4a4f5991/bids?acc_token=bcf435ceb4af483c9d4ad3c1289e1a98 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -57,11 +57,11 @@ Content-Type: application/json
       "requirementResponses": [
         {
           "requirement": {
-            "id": "e7dad8abb64840e3bc5528ccdda8741d",
+            "id": "b1b5b044d5f84a24b0b7468d9a1e62c2",
             "title": "Діагональ екрану"
           },
           "value": 23.8,
-          "id": "353ee7ce386e45648faf87bd287793c4",
+          "id": "f05ca586786842ada131eec9c54b3548",
           "unit": {
             "name": "дюйм",
             "code": "INH"
@@ -73,13 +73,13 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "17c9ce592586499fab7086a600951ace",
+            "id": "2b331f19d1f24edfa6e9bdf3cd28f9fc",
             "title": "Роздільна здатність"
           },
           "values": [
             "1920x1080"
           ],
-          "id": "1ae55b7673b1421b858fe52003d1026f",
+          "id": "5d74108eba1a4df7ab32dca10e23991b",
           "classification": {
             "scheme": "LAW922",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
@@ -87,13 +87,13 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "8c4e9b67d88249acb54b8f11eaea2399",
+            "id": "14e7512426404d42b5ac7f74854d882d",
             "title": "Співвідношення сторін"
           },
           "values": [
             "16:9"
           ],
-          "id": "42ba2ae95bd34da7b86ec9d910f6b34e",
+          "id": "201b0c140bc942bebcc1545b3e617b95",
           "classification": {
             "scheme": "LAW922",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
@@ -101,11 +101,11 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "8afc11d451264563aaf40f9acdc9cd0e",
+            "id": "09a61d1fce2b46549bb957198275602b",
             "title": "Яскравість дисплея"
           },
           "value": 0,
-          "id": "ea3c2b218f7844d3aa3b058b3cf8b55a",
+          "id": "09f0e34b554d4ee0b4a49f6e210ef150",
           "unit": {
             "name": "кд/м²",
             "code": "A24"
@@ -117,13 +117,13 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "86a55339ee714a4b9ce38d5ad4427587",
+            "id": "ac34de73a7e14b35aa6bc14609827977",
             "title": "Контрастність (статична)"
           },
           "values": [
             "1000:1"
           ],
-          "id": "072c296db951492997a7a7179fa0b5fd",
+          "id": "0e904a72a58d4f50bb297535e5be1d03",
           "classification": {
             "scheme": "LAW922",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
@@ -131,11 +131,11 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "0d761db328ec46b7849750842ae406e9",
+            "id": "59d9f949e2a74c009a12f50885ea3664",
             "title": "Кількість портів HDMI"
           },
           "value": 1,
-          "id": "237c4dd7852a42d59d7b4743dcb1fef6",
+          "id": "96e372df330440f8b4098972d7da78e1",
           "unit": {
             "name": "штук",
             "code": "H87"
@@ -147,11 +147,11 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "4439472e5d354221833fb67180fe2b2e",
+            "id": "bda942a9b9c14cf4b09ca63140aaf935",
             "title": "Кількість портів D-sub"
           },
           "value": 1,
-          "id": "93c0a569c3aa48a8a05f6c8733f5c616",
+          "id": "efc6cf21c96946079b883674c7350a89",
           "unit": {
             "name": "штук",
             "code": "H87"
@@ -163,13 +163,13 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "4aa944ace2c041a0977198d89c58ce52",
+            "id": "a5df10a080414b4696be40bf1e7c472b",
             "title": "Кабель для під’єднання"
           },
           "values": [
             "HDMI"
           ],
-          "id": "de9e8b8808c34b2da05e6d35b75ec34d",
+          "id": "270d5008288c44acbba3abc8900c88af",
           "classification": {
             "scheme": "LAW922",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
@@ -177,11 +177,11 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "dfbfb7b746354b488a050d0699a42935",
+            "id": "8be950dd67e84d99908843e3e69232d6",
             "title": "Гарантія"
           },
           "value": 36,
-          "id": "435190a89aed4be8baf487a6b45df7ba",
+          "id": "3f41fafa88db465b816c3e90a41c37bd",
           "unit": {
             "name": "місяців",
             "code": "MON"
@@ -193,11 +193,11 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "302c920d93b9460baf139d687dff79ff",
+            "id": "011f5fd373724fa9a7522e3bc5519387",
             "title": "Учасник процедури закупівлі не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\""
           },
           "value": true,
-          "id": "a5618b34462149baa51f6483cfedecf6",
+          "id": "128e172bae1c4b9dba7a53aa690421d1",
           "classification": {
             "scheme": "LAW922",
             "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
@@ -205,18 +205,18 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "a622201ed83a4d39a8fa92c16a2a286c",
+            "id": "5ba34c84d6f840978cd2f56222bdb187",
             "title": "Учасник процедури закупівлі не мав з цим самим замовником договору про закупівлю, який було достроково розірвано через невиконання учасником своїх зобов’язань із застосуванням санкцій у вигляді штрафів та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору"
           },
           "value": true,
-          "id": "180ed3f0380549ff93790a6f42e57fd5",
+          "id": "d58c228b054647d8aaa7d1388d2ffed7",
           "classification": {
             "scheme": "LAW922",
             "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
           }
         }
       ],
-      "id": "a6eff1105a6042eea24b2ad2f17a5763",
+      "id": "01ce0b2ebb6743fab10285590c7af958",
       "date": "2024-01-01T00:00:01+02:00",
       "submissionDate": "2024-01-01T00:00:01+02:00",
       "documents": [
@@ -226,7 +226,7 @@ Content-Type: application/json
           "title": "Proposal.p7s",
           "format": "sign/p7s",
           "language": "uk",
-          "id": "bf37bc05f4a342e1ac17bb8ee1fdbba1",
+          "id": "5319973528b646b29ea0bc09b99287fe",
           "datePublished": "2024-01-01T00:00:01+02:00",
           "hash": "md5:00000000000000000000000000000000",
           "url": "http://public-docs-sandbox.prozorro.gov.ua/get/d6ebb6c1c3094985962581583a6e9bb6?Signature=E5t5hH%2Fqwooek8WhW8vI5PBNXpOiC8D26zX8qjI4OSyu7kQ7ho%2B7QzajpI2G9%2B4QAE264SpQ9ansqYWhReEDBw%3D%3D&KeyID=a8968c46",
@@ -289,11 +289,11 @@ Content-Type: application/json
       "requirementResponses": [
         {
           "requirement": {
-            "id": "e7dad8abb64840e3bc5528ccdda8741d",
+            "id": "b1b5b044d5f84a24b0b7468d9a1e62c2",
             "title": "Діагональ екрану"
           },
           "value": 23.8,
-          "id": "465e4d583e5b48c3b5fa283286296ec4",
+          "id": "d159e085ad2646acb0e46be32c565516",
           "unit": {
             "name": "дюйм",
             "code": "INH"
@@ -305,13 +305,13 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "17c9ce592586499fab7086a600951ace",
+            "id": "2b331f19d1f24edfa6e9bdf3cd28f9fc",
             "title": "Роздільна здатність"
           },
           "values": [
             "1920x1080"
           ],
-          "id": "4d6e6d9048c3471490cf44558603d852",
+          "id": "2dd47d925ca24156905779d12fa74cb0",
           "classification": {
             "scheme": "LAW922",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
@@ -319,13 +319,13 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "8c4e9b67d88249acb54b8f11eaea2399",
+            "id": "14e7512426404d42b5ac7f74854d882d",
             "title": "Співвідношення сторін"
           },
           "values": [
             "16:9"
           ],
-          "id": "57741abfb5de4d558a6b12eed5b9973b",
+          "id": "7d8e3980f2264faeb094ffe3fd88aa9c",
           "classification": {
             "scheme": "LAW922",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
@@ -333,11 +333,11 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "8afc11d451264563aaf40f9acdc9cd0e",
+            "id": "09a61d1fce2b46549bb957198275602b",
             "title": "Яскравість дисплея"
           },
           "value": 0,
-          "id": "109404978e43457994e9c601cd8c23e8",
+          "id": "96e3729391844290815f2f99307cc20b",
           "unit": {
             "name": "кд/м²",
             "code": "A24"
@@ -349,13 +349,13 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "86a55339ee714a4b9ce38d5ad4427587",
+            "id": "ac34de73a7e14b35aa6bc14609827977",
             "title": "Контрастність (статична)"
           },
           "values": [
             "1000:1"
           ],
-          "id": "d379c1fa807a43ebb7e829b2bcd27297",
+          "id": "b514354f638c4addb615e56b7f2108ae",
           "classification": {
             "scheme": "LAW922",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
@@ -363,11 +363,11 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "0d761db328ec46b7849750842ae406e9",
+            "id": "59d9f949e2a74c009a12f50885ea3664",
             "title": "Кількість портів HDMI"
           },
           "value": 1,
-          "id": "cbda2144f5924bc88abbdc93728b7824",
+          "id": "630fd84904ce40e98b6b58c637418fbf",
           "unit": {
             "name": "штук",
             "code": "H87"
@@ -379,11 +379,11 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "4439472e5d354221833fb67180fe2b2e",
+            "id": "bda942a9b9c14cf4b09ca63140aaf935",
             "title": "Кількість портів D-sub"
           },
           "value": 1,
-          "id": "83f4f573683f416393bd348f5375af43",
+          "id": "9efb8a2615e14da89ef3b940d82fa0af",
           "unit": {
             "name": "штук",
             "code": "H87"
@@ -395,13 +395,13 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "4aa944ace2c041a0977198d89c58ce52",
+            "id": "a5df10a080414b4696be40bf1e7c472b",
             "title": "Кабель для під’єднання"
           },
           "values": [
             "HDMI"
           ],
-          "id": "f7fee33733bd4f74b793802692775d13",
+          "id": "a656ae89174a4e76b534ca94e22f2700",
           "classification": {
             "scheme": "LAW922",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
@@ -409,11 +409,11 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "dfbfb7b746354b488a050d0699a42935",
+            "id": "8be950dd67e84d99908843e3e69232d6",
             "title": "Гарантія"
           },
           "value": 36,
-          "id": "1adec1d073354407bf867f2b945b91d0",
+          "id": "0063e0caa50d4e339f3f5c555f5d3b5f",
           "unit": {
             "name": "місяців",
             "code": "MON"
@@ -425,11 +425,11 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "302c920d93b9460baf139d687dff79ff",
+            "id": "011f5fd373724fa9a7522e3bc5519387",
             "title": "Учасник процедури закупівлі не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\""
           },
           "value": true,
-          "id": "986dd74398c640928b6d59b976b40273",
+          "id": "9d106b22f2be498a86abaa5b978f2119",
           "classification": {
             "scheme": "LAW922",
             "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
@@ -437,18 +437,18 @@ Content-Type: application/json
         },
         {
           "requirement": {
-            "id": "a622201ed83a4d39a8fa92c16a2a286c",
+            "id": "5ba34c84d6f840978cd2f56222bdb187",
             "title": "Учасник процедури закупівлі не мав з цим самим замовником договору про закупівлю, який було достроково розірвано через невиконання учасником своїх зобов’язань із застосуванням санкцій у вигляді штрафів та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору"
           },
           "value": true,
-          "id": "a4b78619051f49e083a8bb3c9dd62691",
+          "id": "2e45c5cfd53c43c6a82b031891370cc7",
           "classification": {
             "scheme": "LAW922",
             "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
           }
         }
       ],
-      "id": "9b7aaa0cb5444f7b975b8503eaf47d3b",
+      "id": "65f026c9e1f54e858fc81c2bfd00928d",
       "date": "2024-01-01T00:00:01+02:00",
       "documents": [
         {
@@ -456,7 +456,7 @@ Content-Type: application/json
           "title": "Proposal_part1.pdf",
           "format": "application/pdf",
           "language": "uk",
-          "id": "231f176eed1a4918b6dd87e16c5854a2",
+          "id": "9658cf3d88f94f6f894908f7e02fc88f",
           "datePublished": "2024-01-01T00:00:01+02:00",
           "hash": "md5:00000000000000000000000000000000",
           "url": "http://public-docs-sandbox.prozorro.gov.ua/get/e60395021f82401794cf794d2d778174?Signature=Wik5JD7p5h%2F%2Bvz%2FUYKxzcE2HWzbwtS%2BpEhmjDVLq2UJREucO5%2BCfcSCPM6B0BHmv7JDRxO3AHotaFGsT5ilCDA%3D%3D&KeyID=a8968c46",
@@ -468,7 +468,7 @@ Content-Type: application/json
           "title": "Proposal_part2.pdf",
           "format": "application/pdf",
           "language": "uk",
-          "id": "26d767464be74791b783ef8ee1001571",
+          "id": "75b3555e36434ff797c65098198670f5",
           "datePublished": "2024-01-01T00:00:01+02:00",
           "hash": "md5:00000000000000000000000000000000",
           "url": "http://public-docs-sandbox.prozorro.gov.ua/get/d4fa24e55e3849dfafde7ba0914a38e6?Signature=8ZgQYUJLFLwp6z8%2FcaUJ3%2F7ODQ5ofPCavIPxk2MHGphlzUoChh68xxyq%2FCEtHLhRYZjOJs2q5aYMAcgcjHRsBw%3D%3D&KeyID=a8968c46",
@@ -485,7 +485,7 @@ Content-Type: application/json
     },
     {
       "status": "invalid",
-      "id": "56475173624849a9be6dbefa0856391a"
+      "id": "6a88429856544da492bd644fcb96dd6a"
     }
   ]
 }

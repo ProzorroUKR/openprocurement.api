@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/378e03dd07374ae1873c8537dbd7d29c/cancellations?acc_token=b9c88c159830478b817a78182b04aad0 HTTP/1.0
+POST /api/2.5/tenders/e5e0a58cc2f94fbe91771cbd5eab0df4/cancellations?acc_token=b9c88c159830478b817a78182b04aad0 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -13,14 +13,14 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/378e03dd07374ae1873c8537dbd7d29c/cancellations/3cf22e5466b840819eb4fdea19eef27d
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/e5e0a58cc2f94fbe91771cbd5eab0df4/cancellations/9dde404ee92e4bf1b99ad38c8aec75b5
 
 {
   "data": {
     "status": "draft",
     "reasonType": "unFixable",
     "reason": "cancellation reason",
-    "id": "3cf22e5466b840819eb4fdea19eef27d",
+    "id": "9dde404ee92e4bf1b99ad38c8aec75b5",
     "date": "2027-01-01T00:06:00+02:00",
     "cancellationOf": "tender"
   }

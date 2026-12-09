@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/34c547447aa64723b92f4f6069cbe9d0/complaints/cc0d30bf371746bf81f15f8f5c2325bb/appeals?acc_token=0d56d9aa032c4600a7fbecd53c86be3f HTTP/1.0
+POST /api/2.5/tenders/94cd0dafcdb2491d90c2100ca82e8fd0/complaints/f677c7d2953f43849553748aed515bb6/appeals?acc_token=0d56d9aa032c4600a7fbecd53c86be3f HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -12,12 +12,12 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/34c547447aa64723b92f4f6069cbe9d0/complaints/cc0d30bf371746bf81f15f8f5c2325bb/appeals/15dcf82ac5094e41a1c7ae1ee4c72145
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/94cd0dafcdb2491d90c2100ca82e8fd0/complaints/f677c7d2953f43849553748aed515bb6/appeals/2f27991fbb184e06954d85c9573be272
 
 {
   "data": {
     "description": "Test appeal",
-    "id": "15dcf82ac5094e41a1c7ae1ee4c72145",
+    "id": "2f27991fbb184e06954d85c9573be272",
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "datePublished": "2027-01-01T00:00:00+02:00",
     "legislation": {

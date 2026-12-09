@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/08312cd6d734432f88d7699c3ea75aa0/qualifications/fa3612c93a984e1ca3a6f2d1f6eea49d/complaints/3c78ceb25285420494fd5a33d3ba3b85?acc_token=f108a57509004e9faf9fb27c3d352dcc HTTP/1.0
+PATCH /api/2.5/tenders/e5fe65951d8043628d6d9ffa4136e1a1/qualifications/c2699ac735fd4e468ee272f2a9339462/complaints/aa9333770a9341838aa70540febf803e?acc_token=f108a57509004e9faf9fb27c3d352dcc HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -15,13 +15,13 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "3c78ceb25285420494fd5a33d3ba3b85",
+    "id": "aa9333770a9341838aa70540febf803e",
     "complaintID": "UA-2027-01-01-000001-a.a10",
     "date": "2027-01-01T00:00:01+02:00",
     "status": "mistaken",
     "type": "complaint",
-    "relatedLot": "43028010689345adbc070ce99067a14d",
-    "bid_id": "e59b196d34244d779ad5f7d2c6f9c32a",
+    "relatedLot": "1e0170a0cadb47dc90175c1ee4125341",
+    "bid_id": "70f3a58f6f984e41a32fbcdc96170082",
     "author": {
       "name": "ДКП «Школяр»",
       "identifier": {
@@ -47,11 +47,11 @@ Content-Type: application/json
     "description": "Умови виставлені замовником не містять достатньо інформації, щоб заявка мала сенс.",
     "objections": [
       {
-        "id": "f4c1f2c2b1a04d2289e6c448799480be",
+        "id": "4e112f6074b048009c75a2aa0c38157b",
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "qualification",
-        "relatedItem": "fa3612c93a984e1ca3a6f2d1f6eea49d",
+        "relatedItem": "c2699ac735fd4e468ee272f2a9339462",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",
@@ -59,14 +59,14 @@ Content-Type: application/json
         },
         "requestedRemedies": [
           {
-            "id": "53f1cabdf2204dd2b72e92d83e68e0be",
+            "id": "ceac33ee255549cda4704108264cdf3c",
             "type": "setAsideAward",
             "description": "test"
           }
         ],
         "arguments": [
           {
-            "id": "80d67a55ca1b4b0ebf67ccd8ef0e59e0",
+            "id": "f2bb9d2f1f004fe38cb4b4905505ebc2",
             "description": "test argument"
           }
         ],

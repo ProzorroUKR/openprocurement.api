@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/390b8a0af38a48188324c8003466a26e/bids HTTP/1.0
+POST /api/2.5/tenders/e2c679ea9d344af09f5ae944e87afd3a/bids HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -48,7 +48,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/390b8a0af38a48188324c8003466a26e/bids/13ade3ab6164490da3fe43e74bdd31a2
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/e2c679ea9d344af09f5ae944e87afd3a/bids/27856b0b8c2f475cb0aae80b3fdd1bab
 
 {
   "data": {
@@ -92,7 +92,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/390b8a0af38a4818
     "status": "draft",
     "subcontractingDetails": "ДКП «Орфей», Україна",
     "selfEligible": true,
-    "id": "13ade3ab6164490da3fe43e74bdd31a2",
+    "id": "27856b0b8c2f475cb0aae80b3fdd1bab",
     "date": "2027-01-01T00:00:01+02:00"
   },
   "access": {

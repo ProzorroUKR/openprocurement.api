@@ -43,7 +43,7 @@ class QualificationState(FrameworkChronographEventsMixing, BaseState):
         self.validate_patch_input_data(self.get_patch_data_model())
         self.validate_qualification_update_allowed()
         self.validate_qualification_framework_status()
-        self.validate_patch_data(self.get_data_model(), item_name="qualification")
+        self.validate_patch_data(self.get_data_model(), item_name="qualification", context={"root": get_framework()})
 
     def validate_qualification_framework_owner(self):
         if not is_framework_owner(self.request, self.request.validated["qualification"]):

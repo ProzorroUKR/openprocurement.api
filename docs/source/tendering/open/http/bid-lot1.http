@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/378e03dd07374ae1873c8537dbd7d29c/bids HTTP/1.0
+POST /api/2.5/tenders/e5e0a58cc2f94fbe91771cbd5eab0df4/bids HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -44,12 +44,12 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "value": {
           "amount": 500
         },
-        "relatedLot": "d1aa5102c7d0487a9585026d214b0853"
+        "relatedLot": "818fc708737841ba82c022377c044500"
       }
     ],
     "items": [
       {
-        "id": "e4a2e0c5c9f24f3892f5420f449794f7",
+        "id": "e52856b3d52b4fc1ba3693a833bc5f4b",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -61,7 +61,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           }
         },
         "quantity": 1.0,
-        "relatedLot": "d1aa5102c7d0487a9585026d214b0853"
+        "relatedLot": "818fc708737841ba82c022377c044500"
       }
     ]
   }
@@ -70,13 +70,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/378e03dd07374ae1873c8537dbd7d29c/bids/0164e68395c34a4aacd4603ad507ea5f
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/e5e0a58cc2f94fbe91771cbd5eab0df4/bids/9ccf61a849b04d45b132b5ef70e66a3a
 
 {
   "data": {
     "items": [
       {
-        "id": "e4a2e0c5c9f24f3892f5420f449794f7",
+        "id": "e52856b3d52b4fc1ba3693a833bc5f4b",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -88,7 +88,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/378e03dd07374ae1
           }
         },
         "quantity": 1.0,
-        "relatedLot": "d1aa5102c7d0487a9585026d214b0853"
+        "relatedLot": "818fc708737841ba82c022377c044500"
       }
     ],
     "lotValues": [
@@ -99,7 +99,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/378e03dd07374ae1
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
-        "relatedLot": "d1aa5102c7d0487a9585026d214b0853",
+        "relatedLot": "818fc708737841ba82c022377c044500",
         "subcontractingDetails": "ДКП «Орфей», Україна",
         "date": "2027-01-01T00:00:00+02:00"
       }
@@ -137,7 +137,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/378e03dd07374ae1
       }
     ],
     "status": "draft",
-    "id": "0164e68395c34a4aacd4603ad507ea5f",
+    "id": "9ccf61a849b04d45b132b5ef70e66a3a",
     "date": "2027-01-01T00:00:00+02:00"
   },
   "access": {

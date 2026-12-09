@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/815a850b23af4fbe956d5c3c52cdef88/bids HTTP/1.0
+POST /api/2.5/tenders/a5ee85a2ede6493dbe5b2cc625da11a4/bids HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -44,22 +44,22 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "amount": 200,
           "currency": "USD"
         },
-        "relatedLot": "25cf713f9c4146978cc9dcdd141d86fb"
+        "relatedLot": "4599ac3a8f6941589ab6778f29d5ac1b"
       },
       {
         "value": {
           "amount": 400,
           "currency": "EUR"
         },
-        "relatedLot": "d89d209f35d544d1a1521bf7fc260955"
+        "relatedLot": "a0bf65e47fdc445b8f4b3c6de420c321"
       }
     ],
     "items": [
       {
         "quantity": 1,
         "description": "папір",
-        "id": "b0f9a0d9571a4e22b5a2832a1381836f",
-        "relatedLot": "25cf713f9c4146978cc9dcdd141d86fb",
+        "id": "1dee9be43fff488a9a0be67a35f40941",
+        "relatedLot": "4599ac3a8f6941589ab6778f29d5ac1b",
         "unit": {
           "name": "папір",
           "code": "KGM",
@@ -73,8 +73,8 @@ Host: lb-api-sandbox.prozorro.gov.ua
       {
         "quantity": 1,
         "description": "степлер",
-        "id": "b7521be9e63c423fa762ef74726b786f",
-        "relatedLot": "d89d209f35d544d1a1521bf7fc260955",
+        "id": "df68b882da154f6784e97d5d216b5439",
+        "relatedLot": "a0bf65e47fdc445b8f4b3c6de420c321",
         "unit": {
           "name": "кілограм",
           "code": "KGM",
@@ -92,13 +92,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/815a850b23af4fbe956d5c3c52cdef88/bids/936b686cd9384084ae0da3ee347f2d63
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/a5ee85a2ede6493dbe5b2cc625da11a4/bids/5a2c515dee42446e9fcf0348a1694e82
 
 {
   "data": {
     "items": [
       {
-        "id": "b0f9a0d9571a4e22b5a2832a1381836f",
+        "id": "1dee9be43fff488a9a0be67a35f40941",
         "description": "папір",
         "unit": {
           "name": "папір",
@@ -110,10 +110,10 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/815a850b23af4fbe
           }
         },
         "quantity": 1.0,
-        "relatedLot": "25cf713f9c4146978cc9dcdd141d86fb"
+        "relatedLot": "4599ac3a8f6941589ab6778f29d5ac1b"
       },
       {
-        "id": "b7521be9e63c423fa762ef74726b786f",
+        "id": "df68b882da154f6784e97d5d216b5439",
         "description": "степлер",
         "unit": {
           "name": "кілограм",
@@ -125,7 +125,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/815a850b23af4fbe
           }
         },
         "quantity": 1.0,
-        "relatedLot": "d89d209f35d544d1a1521bf7fc260955"
+        "relatedLot": "a0bf65e47fdc445b8f4b3c6de420c321"
       }
     ],
     "lotValues": [
@@ -136,7 +136,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/815a850b23af4fbe
           "currency": "USD",
           "valueAddedTaxIncluded": false
         },
-        "relatedLot": "25cf713f9c4146978cc9dcdd141d86fb",
+        "relatedLot": "4599ac3a8f6941589ab6778f29d5ac1b",
         "date": "2027-01-01T00:00:00+02:00"
       },
       {
@@ -146,7 +146,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/815a850b23af4fbe
           "currency": "EUR",
           "valueAddedTaxIncluded": false
         },
-        "relatedLot": "d89d209f35d544d1a1521bf7fc260955",
+        "relatedLot": "a0bf65e47fdc445b8f4b3c6de420c321",
         "date": "2027-01-01T00:00:00+02:00"
       }
     ],
@@ -183,7 +183,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/815a850b23af4fbe
       }
     ],
     "status": "draft",
-    "id": "936b686cd9384084ae0da3ee347f2d63",
+    "id": "5a2c515dee42446e9fcf0348a1694e82",
     "date": "2027-01-01T00:00:00+02:00"
   },
   "access": {

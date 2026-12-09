@@ -1,4 +1,4 @@
-PATCH /api/2.5/plans/1a32964b13b7427986a0f840ab9608e3?acc_token=80859e574f134c2293a68741f9752cb3 HTTP/1.0
+PATCH /api/2.5/plans/9b652e70dddb434cae892a598b21ac1e?acc_token=80859e574f134c2293a68741f9752cb3 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -43,7 +43,7 @@ Content-Type: application/json
   "data": {
     "status": "scheduled",
     "procuringEntity": {
-      "id": "4848be50d5db4d74a389e9766f30a7ef",
+      "id": "b5c35cf3f21a4201b1b63100b5bd38b7",
       "name": "ДУС",
       "identifier": {
         "scheme": "UA-EDR",
@@ -92,7 +92,7 @@ Content-Type: application/json
       },
       "breakdown": [
         {
-          "id": "c06bea5797a34361a7cad26711887514",
+          "id": "276a398dba7e44fea49b7785dc5719aa",
           "title": "other",
           "description": "Breakdown other description.",
           "value": {
@@ -117,7 +117,7 @@ Content-Type: application/json
     "planID": "UA-P-2027-01-01-000001-a",
     "items": [
       {
-        "id": "87dd51c9066944d5b2dbb01128126b75",
+        "id": "14672b26cff241159e528fd09239d8a0",
         "classification": {
           "scheme": "ДК021",
           "id": "03111700-9",
@@ -143,7 +143,7 @@ Content-Type: application/json
     ],
     "buyers": [
       {
-        "id": "034a0d1c38ba4e239f5198a31cf62fb5",
+        "id": "f66750552831405e919d47c9cec68282",
         "name": "ДУС",
         "identifier": {
           "scheme": "UA-EDR",
@@ -180,7 +180,7 @@ Content-Type: application/json
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
     "datePublished": "2027-01-01T00:00:00+02:00",
-    "id": "1a32964b13b7427986a0f840ab9608e3"
+    "id": "9b652e70dddb434cae892a598b21ac1e"
   }
 }
 

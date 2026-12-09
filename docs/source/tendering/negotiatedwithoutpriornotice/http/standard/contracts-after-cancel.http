@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/c144cefcc0144a2894390cedad2f8d7f/contracts HTTP/1.0
+GET /api/2.5/tenders/c2100c97811a41f19aec91eb446111e6/contracts HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -11,7 +11,7 @@ Content-Type: application/json
     {
       "id": "c5676ef8332249359a12ad35f82b76b6",
       "status": "pending",
-      "awardID": "bade137147f04639af02996f377f4a1b",
+      "awardID": "d79e878840fc41898559947ff94f2163",
       "date": "2027-01-01T00:00:00+02:00",
       "contractID": "UA-2027-01-01-000003-a-a1",
       "title": "Лот №1",
@@ -26,7 +26,7 @@ Content-Type: application/json
     {
       "id": "fda53780f1ec42a18dc69cba27216de4",
       "status": "cancelled",
-      "awardID": "3d5b2144f1f44ad1a5f78702ebbc4c4c",
+      "awardID": "49d420def96f4660b6d163eca931d19d",
       "date": "2027-01-01T00:00:00+02:00",
       "contractID": "UA-2027-01-01-000003-a-a2",
       "title": "Лот №2",

@@ -9,7 +9,7 @@ Content-Type: application/json
 {
   "data": {
     "agreementID": "UA-2027-01-01-000001",
-    "frameworkID": "38d4211e6ea74f5fa70c72ba131502b6",
+    "frameworkID": "f0a41fa08dfe49eca807d2c36c45c248",
     "agreementType": "dynamicPurchasingSystem",
     "status": "active",
     "period": {
@@ -53,7 +53,7 @@ Content-Type: application/json
       {
         "id": "e9a70bb65a3e4826a93b8bcd57308ef6",
         "qualificationID": "fe438cdd20114c49a0d43ef1687410f3",
-        "submissionID": "1e13c2af7692497498dcc525a5ecab5c",
+        "submissionID": "5b4fb4a0d813432892108fabe8dc1d46",
         "status": "active",
         "suppliers": [
           {

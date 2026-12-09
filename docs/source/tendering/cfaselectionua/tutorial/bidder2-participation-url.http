@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/4e7591689c2f4791924d9c8ae340523a/bids/0780c303ae4d4eeb8364cb302e57b931?acc_token=4815e1cf57014d228f2809ed47dab58e HTTP/1.0
+GET /api/2.5/tenders/e90fca2f787940af9d1c4c1d3f4343c2/bids/3a490ad14e004db6b4616958a6075fe3?acc_token=4815e1cf57014d228f2809ed47dab58e HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -51,7 +51,7 @@ Content-Type: application/json
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
-        "participationUrl": "http://auction-sandbox.prozorro.gov.ua/tenders/4e7591689c2f4791924d9c8ae340523a_66bd7aa82b7d403cb3626390997acbaf?key_for_bid=0780c303ae4d4eeb8364cb302e57b931"
+        "participationUrl": "http://auction-sandbox.prozorro.gov.ua/tenders/e90fca2f787940af9d1c4c1d3f4343c2_66bd7aa82b7d403cb3626390997acbaf?key_for_bid=3a490ad14e004db6b4616958a6075fe3"
       }
     ],
     "tenderers": [
@@ -77,7 +77,7 @@ Content-Type: application/json
       }
     ],
     "status": "active",
-    "id": "0780c303ae4d4eeb8364cb302e57b931",
+    "id": "3a490ad14e004db6b4616958a6075fe3",
     "date": "2027-01-01T00:01:00+02:00",
     "documents": [
       {
@@ -85,7 +85,7 @@ Content-Type: application/json
         "title": "Proposal_part1.pdf",
         "format": "application/pdf",
         "language": "uk",
-        "id": "ef5b2bc051ae412e88c3ec116809eeb6",
+        "id": "93355fc0cf564f27a51c14bea35856eb",
         "datePublished": "2027-01-01T00:01:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/3fa6d35497f649faafdc2dba7dcdecd5?Signature=wQyre6x8c9J%2BhDgF6s0ErHWpfTvY69rKWh0zTeBuAV%2FRCG3ULxdMVg0A3neC1CYwgROArxgXYK6efVfhOxzqDQ%3D%3D&KeyID=a8968c46",
@@ -97,7 +97,7 @@ Content-Type: application/json
         "title": "Proposal_part2.pdf",
         "format": "application/pdf",
         "language": "uk",
-        "id": "7c4acf58981d49ffb889c3c51c370ceb",
+        "id": "48243652374a40feb380d8aa8d8d05e9",
         "datePublished": "2027-01-01T00:01:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/df847d0a972a47449fdbcfb6d0552db4?Signature=3Eg3y4sxqiCqbOiXdkha%2B6Yi%2BZm4mqrMqTB14pCZ8FRRMuk%2FyL2JMzmSEP3jkVfF%2FWRTTOeUjlfC29X8UShQDg%3D%3D&KeyID=a8968c46",
@@ -110,7 +110,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "8ce68a18d3ee427ea262d53c729c19de",
+        "id": "76101920855c4fcb9f0ebf1bc8d8c9b2",
         "datePublished": "2027-01-01T00:01:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/04dcde65a16a413cbbaad61ad365ed37?Signature=qpHQFzOpnM8y7H60FpnEJJJA9uhiPgI%2FuMzCKEJvxl7EOM9eCts6BufVb8fCe7dGxLmof6jPU2V4zE6YL%2FanBA%3D%3D&KeyID=a8968c46",

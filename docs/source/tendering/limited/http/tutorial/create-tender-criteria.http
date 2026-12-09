@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/227382e2f47f47ed9c32b49097b38e23/criteria?acc_token=e009ef418c6d41b5b724c1c76b7f352b HTTP/1.0
+POST /api/2.5/tenders/ab2532722df44f98a8c0f7a2ebe5d7d0/criteria?acc_token=e009ef418c6d41b5b724c1c76b7f352b HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -122,7 +122,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           ]
         }
       ],
-      "relatedItem": "060ffb4e35f54d2aaf7b2f1031a6d4f3"
+      "relatedItem": "3832f3c34ee64348b70743caca4f0ee3"
     }
   ]
 }
@@ -138,12 +138,12 @@ Content-Type: application/json
       "description": "Товар включений до додаткового переліку, що затверджений Кабінетом Міністрів України, і має ступінь локалізації виробництва, який перевищує або дорівнює ступеню локалізації виробництва, встановленому на відповідний рік. Ці вимоги не застосовуються до закупівель, які підпадають під дію положень Закону України \"Про приєднання України до Угоди про державні закупівлі\", а також положень про державні закупівлі інших міжнародних договорів України, згода на обов’язковість яких надана Верховною Радою України",
       "source": "procuringEntity",
       "relatesTo": "item",
-      "relatedItem": "060ffb4e35f54d2aaf7b2f1031a6d4f3",
+      "relatedItem": "3832f3c34ee64348b70743caca4f0ee3",
       "classification": {
         "scheme": "LAW922",
         "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.LOCAL_ORIGIN_LEVEL"
       },
-      "id": "8e33fb3ca7f34abbb1cada0dc0f922f1",
+      "id": "1e562b206b5a407db4ef610a8400dd94",
       "legislation": [
         {
           "version": "2025-10-31",
@@ -189,11 +189,11 @@ Content-Type: application/json
                 "code": "P1"
               },
               "minValue": 30.0,
-              "id": "4efb420a39b54757b79e54ffa5f06aa8",
+              "id": "9a21cf725b624da3ab35c2f69386a4cf",
               "datePublished": "2027-01-01T00:00:00+02:00"
             }
           ],
-          "id": "04807e477c2046509ab0981e23d858ce"
+          "id": "da8dd3e318c34d08a18238c1c19aeeeb"
         },
         {
           "description": "За відсутності складових вітчизняного виробництва у собівартості товару, підтверджується, що",
@@ -253,11 +253,11 @@ Content-Type: application/json
                 "US"
               ],
               "expectedMinItems": 1,
-              "id": "f8adc7d8b8b7420eaf74aa663985c8bc",
+              "id": "6b5e08f4387d40f28ad7cf4bd67a787f",
               "datePublished": "2027-01-01T00:00:00+02:00"
             }
           ],
-          "id": "b5a77de65eb0473bbbd3e13930852176"
+          "id": "94b9b152f6294735a0b7e5ec246af339"
         }
       ]
     }

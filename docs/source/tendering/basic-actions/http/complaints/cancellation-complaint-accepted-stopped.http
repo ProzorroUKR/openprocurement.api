@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/a2869580364445cbb2d044be16ea20ff/cancellations/fd98d335fb0f4b1fb8d8402b8948a27e/complaints/230490ea1de94b68ad67a31870c95684 HTTP/1.0
+PATCH /api/2.5/tenders/b6825323580f434f9801606d74fb769d/cancellations/06ae24abc3ae42aaa2a55249f1c32b24/complaints/9e82a3b30b474785b9b34854a5eb68f6 HTTP/1.0
 Authorization: Bearer reviewer
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -17,7 +17,7 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "230490ea1de94b68ad67a31870c95684",
+    "id": "9e82a3b30b474785b9b34854a5eb68f6",
     "complaintID": "UA-2027-01-01-000001-a.a5",
     "date": "2027-01-01T00:00:00+02:00",
     "status": "stopped",
@@ -48,11 +48,11 @@ Content-Type: application/json
     "dateSubmitted": "2027-01-01T00:00:00+02:00",
     "objections": [
       {
-        "id": "8f61984bfbb640f5b9121a7fd7a167cf",
+        "id": "4fc6fad6d67f481984467959c1316dee",
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "cancellation",
-        "relatedItem": "fd98d335fb0f4b1fb8d8402b8948a27e",
+        "relatedItem": "06ae24abc3ae42aaa2a55249f1c32b24",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",
@@ -60,14 +60,14 @@ Content-Type: application/json
         },
         "requestedRemedies": [
           {
-            "id": "61adfcfde316452ea0bc97a89492b8bf",
+            "id": "5be11f4762eb4509a4a589d12bffa5d7",
             "type": "setAsideAward",
             "description": "test"
           }
         ],
         "arguments": [
           {
-            "id": "915c4423e7704f5c8bc1b017617cc5ac",
+            "id": "c922572c11814184936e14a8cac3d9cc",
             "description": "test argument"
           }
         ],
@@ -88,8 +88,8 @@ Content-Type: application/json
       {
         "title": "Пояснення до скарги",
         "description": "Була така необхідність",
-        "relatedObjection": "8f61984bfbb640f5b9121a7fd7a167cf",
-        "id": "a4644e16cf3e48b09faa79b82ff2aa4f",
+        "relatedObjection": "4fc6fad6d67f481984467959c1316dee",
+        "id": "b490103a3e544f74a381e11d663c1826",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "author": "complaint_owner"
       }

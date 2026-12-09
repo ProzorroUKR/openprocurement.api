@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/fadfd357d95f414cbb83c333f5446183/complaints HTTP/1.0
+POST /api/2.5/tenders/afc997dddd7a433697e858b268cf188d/complaints HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -35,7 +35,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "tender",
-        "relatedItem": "fadfd357d95f414cbb83c333f5446183",
+        "relatedItem": "afc997dddd7a433697e858b268cf188d",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",
@@ -62,7 +62,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/fadfd357d95f414cbb83c333f5446183/complaints/35045b8983e44b848b923795d60f97e0
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/afc997dddd7a433697e858b268cf188d/complaints/9d297f50e16147c09927b883aaac830e
 
 {
   "data": {
@@ -93,11 +93,11 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/fadfd357d95f414c
     "type": "complaint",
     "objections": [
       {
-        "id": "ffed8005a54147ae946cc53b2086b2bc",
+        "id": "a6b3a49cb44d4bd18bc7055ef8e36654",
         "title": "My objection",
         "description": "Test objection",
         "relatesTo": "tender",
-        "relatedItem": "fadfd357d95f414cbb83c333f5446183",
+        "relatedItem": "afc997dddd7a433697e858b268cf188d",
         "classification": {
           "scheme": "violation_amcu",
           "id": "corruptionDescription",
@@ -105,21 +105,21 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/fadfd357d95f414c
         },
         "requestedRemedies": [
           {
-            "id": "b2886a616ec44205b72eaf2192ad2e7f",
+            "id": "260cbf165ce145318205ba31cbd04b8d",
             "type": "setAsideAward",
             "description": "test"
           }
         ],
         "arguments": [
           {
-            "id": "7d1b091a2eaa4546b99dca855f432a57",
+            "id": "d5ee61a0ed314815a158a13d4b3518ef",
             "description": "test argument"
           }
         ],
         "sequenceNumber": 1
       }
     ],
-    "id": "35045b8983e44b848b923795d60f97e0",
+    "id": "9d297f50e16147c09927b883aaac830e",
     "date": "2027-01-01T00:00:00+02:00",
     "complaintID": "UA-2027-01-01-000001-a.a2",
     "value": {

@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/81a4035ab3d944e39a8044366f96e622/bids/56628fe62f4b4d39b0ddc29d5ac2927e/documents HTTP/1.0
+GET /api/2.5/tenders/9de74bec10a74b75b6f78f2e0e736a44/bids/aaa6ef6eee2c45f5857bda66a6c9d092/documents HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -16,7 +16,7 @@ Content-Type: application/json
       "language": "uk",
       "hash": "md5:00000000000000000000000000000000",
       "documentOf": "tender",
-      "id": "c6bc8f38c6db4c5694ba29b006a243d2",
+      "id": "31daf2aa5bb543efb3cdab73357589de",
       "datePublished": "2027-01-01T00:00:00+02:00",
       "dateModified": "2027-01-01T00:00:00+02:00"
     },
@@ -26,7 +26,7 @@ Content-Type: application/json
       "title": "public-to-private.doc",
       "format": "application/msword",
       "language": "uk",
-      "id": "5eab6552355742ccb5fe54d134edc1e2",
+      "id": "b8db62da7a63405995792047b1f3b9c3",
       "datePublished": "2027-01-01T00:00:00+02:00",
       "hash": "md5:00000000000000000000000000000000",
       "documentOf": "tender",
@@ -40,7 +40,7 @@ Content-Type: application/json
       "hash": "md5:00000000000000000000000000000000",
       "url": "http://public-docs-sandbox.prozorro.gov.ua/get/6b685322d12b4938a1485f15d7b8055c?Signature=Gqk57hUOrPwtwykDL1i7JDzVqpuQJOvTiHQ3vw9152GolAqDD10cXonoHkNGN%2Byv054UsWYfd33%2Bgze1Mo3EDg%3D%3D&KeyID=a8968c46",
       "documentOf": "tender",
-      "id": "73eafb1fed104e278a88c32cc4e8b9e9",
+      "id": "25a3ba5bf86b45178e8f11c6171ad61d",
       "datePublished": "2027-01-01T00:00:00+02:00",
       "dateModified": "2027-01-01T00:00:00+02:00"
     }

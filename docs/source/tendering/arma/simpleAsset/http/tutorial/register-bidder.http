@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/c3d8d95364384682aa7b64bf8b90b743/bids HTTP/1.0
+POST /api/2.5/tenders/313df00d45504a3b98ac7916b96545b6/bids HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -41,7 +41,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
     ],
     "items": [
       {
-        "id": "5485e03ef061455f91002df53d56c3e4",
+        "id": "2e5d442f0693400699be0bb99713b733",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -52,7 +52,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "relatedLot": "e213c834ada84d04a1da0e74dd81125d"
       },
       {
-        "id": "20712f87973b4abd9359caa862cb5142",
+        "id": "a287cc5e8c7844b9bd299cf30c5b876a",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -69,13 +69,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/c3d8d95364384682aa7b64bf8b90b743/bids/ac382537a8e4467a85e6ed134b320469
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/313df00d45504a3b98ac7916b96545b6/bids/b1416e9526f0497a948a102f82c16e40
 
 {
   "data": {
     "items": [
       {
-        "id": "5485e03ef061455f91002df53d56c3e4",
+        "id": "2e5d442f0693400699be0bb99713b733",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -86,7 +86,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/c3d8d95364384682
         "relatedLot": "e213c834ada84d04a1da0e74dd81125d"
       },
       {
-        "id": "20712f87973b4abd9359caa862cb5142",
+        "id": "a287cc5e8c7844b9bd299cf30c5b876a",
         "description": "Послуги шкільних їдалень",
         "description_en": "Services in school canteens",
         "unit": {
@@ -133,7 +133,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/c3d8d95364384682
     ],
     "status": "draft",
     "subcontractingDetails": "ДКП «Орфей», Україна",
-    "id": "ac382537a8e4467a85e6ed134b320469",
+    "id": "b1416e9526f0497a948a102f82c16e40",
     "date": "2027-01-01T00:00:00+02:00"
   },
   "access": {

@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/990c86e9189644b5bea7113617ac0f53?acc_token=53d810c6184e45e08c250a247d4300eb HTTP/1.0
+PATCH /api/2.5/tenders/bcde40c7f964408ba9b03d819623e9cd?acc_token=53d810c6184e45e08c250a247d4300eb HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -7,7 +7,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
   "data": {
     "milestones": [
       {
-        "id": "d9660e0fa0e34bd0826b8ed7221ef118",
+        "id": "87e965a4e1844addb307a07eaa9e17b6",
         "title": "signingTheContract",
         "type": "financing",
         "code": "prepayment",
@@ -17,10 +17,10 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "type": "calendar"
         },
         "sequenceNumber": 1,
-        "relatedLot": "ee147b8334d647bdbd596c07b1ced866"
+        "relatedLot": "3c4cf9de8889498799622153bf0946ea"
       },
       {
-        "id": "d8ab6947545141fa958085b32544fd28",
+        "id": "0e703fc2b2b24f929116d705828711fa",
         "title": "anotherEvent",
         "type": "financing",
         "code": "postpayment",
@@ -31,10 +31,10 @@ Host: lb-api-sandbox.prozorro.gov.ua
         },
         "sequenceNumber": 2,
         "description": "Підозрілий опис",
-        "relatedLot": "ee147b8334d647bdbd596c07b1ced866"
+        "relatedLot": "3c4cf9de8889498799622153bf0946ea"
       },
       {
-        "id": "196be549e9764f1e998f072755aa8650",
+        "id": "5c714bade17c4e3687f61f834af9f2d2",
         "title": "signingTheContract",
         "type": "delivery",
         "code": "standard",

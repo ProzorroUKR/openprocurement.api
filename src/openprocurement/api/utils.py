@@ -373,6 +373,13 @@ def request_fetch_root_tender_for_tender(request, tender_id, raise_error=True, f
     request_fetch_root_tender(request, root_tender_id, raise_error=raise_error, force=force)
 
 
+def get_root_tender(request=None, raise_error=False, force=False) -> dict:
+    request = request or get_request()
+    tender = request.validated["tender"]
+    request_fetch_root_tender_for_tender(request, tender["_id"], raise_error=raise_error, force=force)
+    return request.validated.get("root_tender") or tender
+
+
 def should_fetch_object(request, obj_name, force=False):
     if obj_name not in request.validated or force is True:
         return True

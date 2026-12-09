@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/a2869580364445cbb2d044be16ea20ff/cancellations/fd98d335fb0f4b1fb8d8402b8948a27e?opt_context=true HTTP/1.0
+GET /api/2.5/tenders/b6825323580f434f9801606d74fb769d/cancellations/06ae24abc3ae42aaa2a55249f1c32b24?opt_context=true HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -11,7 +11,7 @@ Content-Type: application/json
     "status": "draft",
     "reasonType": "noDemand",
     "reason": "cancellation reason",
-    "id": "fd98d335fb0f4b1fb8d8402b8948a27e",
+    "id": "06ae24abc3ae42aaa2a55249f1c32b24",
     "date": "2027-01-01T00:00:00+02:00",
     "cancellationOf": "tender"
   },
@@ -149,7 +149,7 @@ Content-Type: application/json
       ],
       "items": [
         {
-          "id": "8cd395bdc46b4fd3b785334ad71ff3ff",
+          "id": "a50d0bb0e4b24b61b46f8719edfa6dd7",
           "description": "Послуги шкільних їдалень",
           "description_en": "Services in school canteens",
           "unit": {
@@ -157,7 +157,7 @@ Content-Type: application/json
             "code": "KGM"
           },
           "quantity": 1.0,
-          "relatedLot": "dd01d73821474b7a867ea48b99315453",
+          "relatedLot": "b4a24dc60c804c35b7718e7e9739ae88",
           "classification": {
             "scheme": "ДК021",
             "id": "37810000-9",
@@ -183,7 +183,7 @@ Content-Type: application/json
           }
         },
         {
-          "id": "8f0f08a2d4ee4b26a42d04dead510506",
+          "id": "bdbac15f9e0e47948381bc28cd3b638b",
           "description": "Послуги шкільних їдалень",
           "description_en": "Services in school canteens",
           "unit": {
@@ -191,7 +191,7 @@ Content-Type: application/json
             "code": "PK"
           },
           "quantity": 1.0,
-          "relatedLot": "dd01d73821474b7a867ea48b99315453",
+          "relatedLot": "b4a24dc60c804c35b7718e7e9739ae88",
           "classification": {
             "scheme": "ДК021",
             "id": "37810000-9",
@@ -269,7 +269,7 @@ Content-Type: application/json
       },
       "lots": [
         {
-          "id": "dd01d73821474b7a867ea48b99315453",
+          "id": "b4a24dc60c804c35b7718e7e9739ae88",
           "date": "2027-01-01T00:00:00+02:00",
           "title": "Лот №1",
           "description": "Опис Лот №1",
@@ -295,13 +295,13 @@ Content-Type: application/json
           "status": "draft",
           "reasonType": "noDemand",
           "reason": "cancellation reason",
-          "id": "fd98d335fb0f4b1fb8d8402b8948a27e",
+          "id": "06ae24abc3ae42aaa2a55249f1c32b24",
           "date": "2027-01-01T00:00:00+02:00",
           "cancellationOf": "tender"
         }
       ],
       "next_check": "2027-02-01T00:00:00+02:00",
-      "id": "a2869580364445cbb2d044be16ea20ff"
+      "id": "b6825323580f434f9801606d74fb769d"
     }
   }
 }

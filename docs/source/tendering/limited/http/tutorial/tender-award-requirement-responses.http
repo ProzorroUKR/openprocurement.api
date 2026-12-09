@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/227382e2f47f47ed9c32b49097b38e23/awards/1fd04507afcf4809afa88cdb29669452/requirement_responses?acc_token=e009ef418c6d41b5b724c1c76b7f352b HTTP/1.0
+POST /api/2.5/tenders/ab2532722df44f98a8c0f7a2ebe5d7d0/awards/b043797e589c45eda8bcd24a859d159c/requirement_responses?acc_token=e009ef418c6d41b5b724c1c76b7f352b HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -7,7 +7,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
   "data": [
     {
       "requirement": {
-        "id": "4efb420a39b54757b79e54ffa5f06aa8"
+        "id": "9a21cf725b624da3ab35c2f69386a4cf"
       },
       "value": 35
     }
@@ -22,11 +22,11 @@ Content-Type: application/json
   "data": [
     {
       "requirement": {
-        "id": "4efb420a39b54757b79e54ffa5f06aa8",
+        "id": "9a21cf725b624da3ab35c2f69386a4cf",
         "title": "Ступінь локалізації виробництва товару, що є предметом закупівлі, перевищує або дорівнює ступеню локалізації виробництва, встановленому на відповідний рік"
       },
       "value": 35,
-      "id": "c475e82b814d4b82bdb033b769a05364",
+      "id": "8787e5ec459a4e83af122393f62bee13",
       "unit": {
         "name": "відсоток",
         "code": "P1"

@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/d284c7cc7c9f462e875b773bd7061bbf/awards/27e7db41dfe740b4bed1811ce9316df0/complaints/89354f45cfba4806aeadc025d42fa521/documents?acc_token=5aa2f8da0ab14a84bd8ce0d2f0b312c6 HTTP/1.0
+POST /api/2.5/tenders/edf727f6342f4783b000429a0d907d2a/awards/2b1388cd30294b51845bb4e0fc36305b/complaints/b8899629f5ce4124b5adb9e622d8a251/documents?acc_token=5aa2f8da0ab14a84bd8ce0d2f0b312c6 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -10,7 +10,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
     "hash": "md5:00000000000000000000000000000000",
     "format": "application/pdf",
     "documentOf": "post",
-    "relatedItem": "16cacd776c2543dba1dfd82a1bbde6a9"
+    "relatedItem": "57de0397e0d84885981bfa595af7373a"
   }
 }
 

@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/09f40c1edf214c948ac5fcf3dadb62d4?acc_token=dda5133c46f348d58e3c1c395dc20e37 HTTP/1.0
+PATCH /api/2.5/tenders/9f5edcb5eec443df9d8b3a77ae451c75?acc_token=dda5133c46f348d58e3c1c395dc20e37 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -25,7 +25,7 @@ Content-Type: application/json
         "title": "name.doc",
         "format": "application/msword",
         "language": "uk",
-        "id": "bc3a842208bc42878fe6ae81355b908a",
+        "id": "88a0b5456f7a40669cf16acf6caa736d",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/03a139af718d4f44a208c07ac60d32c8?Signature=IE09GTizTTvK%2BR6AGPOIRBPtrjRNA5UrUnRhM5kz9Yia%2FcTwnsojgrKgkFSZPk4zA%2FVXpqGExUX%2FahUOdmWgAA%3D%3D&KeyID=a8968c46",
@@ -39,7 +39,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "fe55e26a13f74c3d97d402ed3837457a",
+        "id": "b08ab39cd326445ba919babc18c2fdd6",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/28ead5b46c074f4faf2188518029eeda?Signature=yz3QviIT0rhmN2R%2FoW%2FuouBXwElCrPboBXdHQFBjPrl77FrI1u1zRIUG3NwxoIPM9OjspxObxfANznaO5nkACA%3D%3D&KeyID=a8968c46",
@@ -177,7 +177,7 @@ Content-Type: application/json
           "code": "KGM"
         },
         "quantity": 5.0,
-        "relatedLot": "5227f13a086749289688875271b008a3",
+        "relatedLot": "268d45caf9664d078edc858b4259086b",
         "classification": {
           "scheme": "ДК021",
           "id": "44617100-9",
@@ -239,7 +239,7 @@ Content-Type: application/json
     },
     "lots": [
       {
-        "id": "5227f13a086749289688875271b008a3",
+        "id": "268d45caf9664d078edc858b4259086b",
         "date": "2027-01-01T00:00:00+02:00",
         "title": "lot title",
         "description": "lot description",
@@ -262,7 +262,7 @@ Content-Type: application/json
     ],
     "noticePublicationDate": "2027-01-01T00:00:00+02:00",
     "next_check": "2027-01-08T00:00:00+02:00",
-    "id": "09f40c1edf214c948ac5fcf3dadb62d4"
+    "id": "9f5edcb5eec443df9d8b3a77ae451c75"
   },
   "config": {
     "hasAuction": true,
