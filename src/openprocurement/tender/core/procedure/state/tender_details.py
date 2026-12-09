@@ -76,6 +76,7 @@ from openprocurement.api.utils import (
     error_handler,
     get_agreement_by_id,
     get_first_revision_date,
+    get_root_tender,
     get_tender_category,
     get_tender_profile,
     raise_operation_error,
@@ -344,7 +345,9 @@ class TenderDetailsRequestMixin(TimeOffsetStateMixin):
         if role != "Administrator":
             self.validate_tender_patch_allowed()
         self.validate_patch_input_data(self.get_tender_patch_data_model())
-        self.validate_patch_data_simple(self.get_data_model(), "tender")
+        self.validate_patch_data_simple(
+            self.get_data_model(), "tender", context={"root": get_root_tender(self.request)}
+        )
 
     def validate_tender_agreement_time_offset(self, json_data):
         """

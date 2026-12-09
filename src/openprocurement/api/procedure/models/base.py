@@ -11,6 +11,7 @@ What the base class does on top of pydantic:
 """
 
 import functools
+import inspect
 from collections.abc import Callable
 from typing import Annotated, Any, ClassVar, get_args, get_origin
 
@@ -37,7 +38,7 @@ from openprocurement.api.procedure.errors import (
 from openprocurement.api.procedure.types import MD5
 
 
-def model_field_validator(field: str, with_context: bool = False) -> Callable[[Callable[..., None]], Any]:
+def model_field_validator(field: str) -> Callable[[Callable[..., None]], Any]:
     """
     A validation of a field that needs the other fields of the model: it runs after the whole model is validated
     (`model_validator(mode="after")`), gets the model and the value of the field, its errors are attached
@@ -48,16 +49,18 @@ def model_field_validator(field: str, with_context: bool = False) -> Callable[[C
             if self.scheme == KATOTTG_SCHEME and value not in KATOTTG:
                 raise ValueError(f"{KATOTTG_SCHEME} id not found in standards")
 
-    :param with_context: the method also gets pydantic's `ValidationInfo` (its `.context` is what the caller
-        passed to `Model.validate_data(data, context=...)`):
+    If the method also takes a third argument, it gets pydantic's `ValidationInfo` (its `.context` is what the
+    caller passed to `Model.validate_data(data, context=...)`):
 
-        @model_field_validator("id", with_context=True)
+        @model_field_validator("id")
         def validate_id(self, value, info):
             root = (info.context or {}).get("root")
             ...
     """
 
     def decorator(method: Callable[..., None]) -> Any:
+        with_context = len(inspect.signature(method).parameters) > 2
+
         @functools.wraps(method)
         def validate(self, info):
             with field_error(field):

@@ -25,7 +25,7 @@ class Identifier(Model):
     legalName_ru: str | None = None
     uri: Url | None = None
 
-    @model_field_validator("id", with_context=True)
+    @model_field_validator("id")
     def validate_format(self, value, info):
         """
         `info.context["root"]` is the root object being validated (tender, contract, ...), passed by the

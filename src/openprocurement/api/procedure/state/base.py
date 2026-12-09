@@ -83,13 +83,11 @@ class BaseState:
         return validate_patch_input_data(model, allow_bulk=allow_bulk)(self.request)
 
     def validate_patch_data(self, model, item_name, context=None):
-        if context is None:
-            context = {"root": self.request.validated.get(item_name)}
+        context = {**{"root": self.request.validated.get(item_name)}, **(context or {})}
         return validate_patch_data(model, item_name, context=context)(self.request)
 
     def validate_patch_data_simple(self, model, item_name, context=None):
-        if context is None:
-            context = {"root": self.request.validated.get(item_name)}
+        context = {**{"root": self.request.validated.get(item_name)}, **(context or {})}
         return validate_patch_data_simple(model, item_name, context=context)(self.request)
 
     def validate_data_model(self, model, context=None):
