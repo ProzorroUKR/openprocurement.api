@@ -3,8 +3,10 @@ import unittest
 from openprocurement.api.constants import KIND_PROCUREMENT_METHOD_TYPE_MAPPING
 from openprocurement.api.tests.base import snitch
 from openprocurement.tender.limited.tests.base import (
+    BaseNegotiatedWithoutPriorNoticeWebTest,
     BaseTenderWebTest,
     test_lots,
+    test_tender_negotiated_without_prior_notice_multilot_data,
     test_tender_negotiation_config,
     test_tender_negotiation_data,
     test_tender_negotiation_quick_config,
@@ -12,12 +14,21 @@ from openprocurement.tender.limited.tests.base import (
     test_tender_reporting_data,
 )
 from openprocurement.tender.limited.tests.tender_blanks import (
+    activate_tender,
+    activate_tender_lots_required,
+    cause_details_fields,
     changing_tender_after_award,
+    create_negotiated_without_prior_notice_tender,
+    create_negotiated_without_prior_notice_tender_invalid_config,
     create_tender,
+    create_tender_accelerated,
     create_tender_accreditation,
+    create_tender_before_law_4888,
     create_tender_generated,
     create_tender_invalid,
+    create_tender_invalid_cause,
     create_tender_invalid_config,
+    create_tender_invalid_procedure,
     field_relatedLot,
     field_relatedLot_negotiation,
     initial_lot_date,
@@ -25,6 +36,8 @@ from openprocurement.tender.limited.tests.tender_blanks import (
     listing_changes,
     multiple_awards_tender,
     patch_tender,
+    patch_tender_with_active_award,
+    patch_tender_with_pending_awards,
     reporting_contract_template_name_forbid,
     single_award_tender,
     tender_award_create,
@@ -175,11 +188,46 @@ class TenderNegotiationQuickProcessTest(TenderNegotiationProcessTest):
     test_tender_milestones_required = snitch(tender_milestones_required)
 
 
+class NegotiatedWithoutPriorNoticeTenderTest(BaseNegotiatedWithoutPriorNoticeWebTest):
+    allowed_proc_entity_kinds = ("authority", "general", "special", "defense")
+
+    test_validate_procurement_entity_kind = snitch(validate_procurement_entity_kind)
+    test_create_tender = snitch(create_negotiated_without_prior_notice_tender)
+    test_create_tender_invalid_procedure = snitch(create_tender_invalid_procedure)
+    test_create_tender_accelerated = snitch(create_tender_accelerated)
+    test_cause_details_fields = snitch(cause_details_fields)
+    test_create_tender_before_law_4888 = snitch(create_tender_before_law_4888)
+    test_create_tender_invalid_config = snitch(create_negotiated_without_prior_notice_tender_invalid_config)
+    test_create_tender_invalid_cause = snitch(create_tender_invalid_cause)
+
+
+class NegotiatedWithoutPriorNoticeTenderActivationTest(BaseNegotiatedWithoutPriorNoticeWebTest):
+    test_activate_tender_lots_required = snitch(activate_tender_lots_required)
+    test_activate_tender = snitch(activate_tender)
+
+
+class NegotiatedWithoutPriorNoticeTenderDraftEditingTest(BaseNegotiatedWithoutPriorNoticeWebTest):
+    initial_data = test_tender_negotiated_without_prior_notice_multilot_data
+
+    test_patch_tender_with_pending_awards = snitch(patch_tender_with_pending_awards)
+    test_patch_tender_with_active_award = snitch(patch_tender_with_active_award)
+
+
+class NegotiatedWithoutPriorNoticeItemsMarketObjectsTest(BaseNegotiatedWithoutPriorNoticeWebTest):
+    items_related_product_mixed_cpv_error = "CPV class of items (0913, 3319) should be identical"
+
+    test_tender_items_related_product = snitch(tender_items_related_product)
+
+
 def suite():
     suite = unittest.TestSuite()
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderProcessTest))
+    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(NegotiatedWithoutPriorNoticeTenderTest))
+    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(NegotiatedWithoutPriorNoticeTenderActivationTest))
+    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(NegotiatedWithoutPriorNoticeTenderDraftEditingTest))
+    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(NegotiatedWithoutPriorNoticeItemsMarketObjectsTest))
     return suite
 
 

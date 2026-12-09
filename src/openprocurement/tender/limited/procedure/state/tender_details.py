@@ -13,6 +13,7 @@ from openprocurement.api.procedure.state.base import BaseState
 from openprocurement.api.procedure.validation import validate_items_classifications_prefixes
 from openprocurement.api.utils import get_tender_category, raise_operation_error
 from openprocurement.tender.core.procedure.context import get_request
+from openprocurement.tender.core.procedure.state.tender import TenderState
 from openprocurement.tender.core.procedure.state.tender_details import (
     TenderDetailsMixin,
     TenderDetailsState,
@@ -41,7 +42,6 @@ from openprocurement.tender.limited.procedure.serializers.cause import (
     enrich_cause_details,
     get_cause_details_reference,
 )
-from openprocurement.tender.limited.procedure.state.tender import NegotiationTenderState
 
 
 class LimitedCauseDetailsMixin(BaseState):
@@ -173,7 +173,7 @@ class LimitedCauseDetailsMixin(BaseState):
             )
 
 
-class ReportingTenderDetailsState(LimitedCauseDetailsMixin, TenderDetailsMixin, NegotiationTenderState):
+class ReportingTenderDetailsState(LimitedCauseDetailsMixin, TenderDetailsMixin, TenderState):
     post_data_model = ReportingPostTender
     patch_data_model = ReportingPatchTender
     data_model = ReportingTender
@@ -216,7 +216,7 @@ class ReportingTenderDetailsState(LimitedCauseDetailsMixin, TenderDetailsMixin, 
         super().on_patch(before, after)
 
 
-class NegotiationTenderDetailsState(LimitedCauseDetailsMixin, TenderDetailsMixin, NegotiationTenderState):
+class NegotiationTenderDetailsState(LimitedCauseDetailsMixin, TenderDetailsMixin, TenderState):
     post_data_model = NegotiationPostTender
     patch_data_model = NegotiationPatchTender
     data_model = NegotiationTender
@@ -272,9 +272,8 @@ class NegotiatedWithoutPriorNoticeTenderDetailsState(TenderDetailsState):
     patch_data_model = NegotiatedWithoutPriorNoticePatchTender
     data_model = NegotiatedWithoutPriorNoticeTender
 
-    patch_status_choices = ("draft",)
+    patch_status_choices = ("draft", "active.awarded")
     items_zero_quantity_check = False
-    lot_operations_forbidden_with_awards = True
     lot_updates_tender_values = False
     vat_not_included_validation_from = NEGOTIATION_VAT_NOT_INCLUDED_VALIDATION_FROM
     award_criteria_choices = None
@@ -284,6 +283,7 @@ class NegotiatedWithoutPriorNoticeTenderDetailsState(TenderDetailsState):
     criterion_source_choices = ("procuringEntity",)
     items_product_category_check = True
     notice_doc_required_check = False
+    notice_publication_date_on_activation = True
 
     def on_post(self, tender):
         self.set_cause_details(tender)
@@ -291,9 +291,23 @@ class NegotiatedWithoutPriorNoticeTenderDetailsState(TenderDetailsState):
 
     def on_patch(self, before, after):
         self.set_cause_details(after, before)
-        if before.get("awards"):
-            raise_operation_error(self.request, "Can't update tender when there is at least one award.")
+        if any(award["status"] == "active" for award in before.get("awards", [])) and (
+            {**before, "status": after["status"]} != after
+        ):
+            raise_operation_error(self.request, "Can't update tender when there is an active award.")
         super().on_patch(before, after)
+
+    def on_activation(self, before, after):
+        super().on_activation(before, after)
+        if before["status"] != "draft" or after["status"] == "draft":
+            return
+        active_award_lot_ids = {award.get("lotID") for award in after.get("awards", []) if award["status"] == "active"}
+        for lot in after.get("lots", []):
+            if lot["status"] == "active" and lot["id"] not in active_award_lot_ids:
+                raise_operation_error(
+                    self.request,
+                    f"Can't update tender to active.awarded status: lot {lot['id']} has no active award",
+                )
 
     def set_cause_details(self, after, before=None):
         cause_details = after.get("causeDetails")

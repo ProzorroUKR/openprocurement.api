@@ -3,8 +3,9 @@ from openprocurement.api.procedure.context import get_tender
 from openprocurement.api.utils import get_tender_product, raise_operation_error
 from openprocurement.tender.core.constants import CRITERION_LOCALIZATION
 from openprocurement.tender.core.procedure.state.award import AwardStateMixin
+from openprocurement.tender.core.procedure.state.tender import TenderState
 from openprocurement.tender.core.procedure.utils import tender_created_after_2020_rules
-from openprocurement.tender.core.procedure.validation import OPERATIONS, validate_doc_type_required
+from openprocurement.tender.core.procedure.validation import OPERATIONS
 from openprocurement.tender.limited.constants import LOCALIZATION_LEVEL_REQUIREMENT_TITLE
 from openprocurement.tender.limited.procedure.models.award import (
     LimitedAward,
@@ -17,13 +18,9 @@ from openprocurement.tender.limited.procedure.models.award import (
     ReportingPatchAward,
     ReportingPostAward,
 )
-from openprocurement.tender.limited.procedure.state.tender import NegotiationTenderState
-from openprocurement.tender.limited.procedure.state.tender_details import (
-    NegotiatedWithoutPriorNoticeTenderDetailsState,
-)
 
 
-class ReportingAwardState(AwardStateMixin, NegotiationTenderState):
+class ReportingAwardState(AwardStateMixin, TenderState):
     post_data_model = ReportingPostAward
     patch_data_model = ReportingPatchAward
     data_model = ReportingAward
@@ -162,7 +159,7 @@ class NegotiationQuickAwardState(NegotiationAwardState):
     pass
 
 
-class NegotiatedWithoutPriorNoticeAwardState(AwardStateMixin, NegotiatedWithoutPriorNoticeTenderDetailsState):
+class NegotiatedWithoutPriorNoticeAwardState(AwardStateMixin, TenderState):
     post_data_model = NegotiatedWithoutPriorNoticePostAward
     patch_data_model = NegotiatedWithoutPriorNoticePatchAward
     data_model = NegotiatedWithoutPriorNoticeAward
@@ -171,29 +168,8 @@ class NegotiatedWithoutPriorNoticeAwardState(AwardStateMixin, NegotiatedWithoutP
     award_patch_allowed_tender_statuses = ("draft", "active.awarded")
     req_response_allowed_tender_statuses = ("draft", "active.awarded")
     award_items_allowed = False
+    award_has_period = False
     award_eligible_required_for_activation = False
     award_next_award_on_status_change = False
     award_cancel_lot_awards_on_satisfied_complaint = False
-    award_considered_status_allowed = True
-
-    def validate_award_post_allowed(self, award):
-        super().validate_award_post_allowed(award)
-        tender = get_tender()
-        if not tender.get("awards"):
-            self.on_activation(tender, tender, check_status=False)
-            self.after_activation(tender, check_status=False)
-
-    def award_status_up(self, before, after, award):
-        tender = get_tender()
-        if before == "pending" and after == "active" and tender["status"] == "draft":
-            self.publish_tender(tender)
-        super().award_status_up(before, after, award)
-
-    def publish_tender(self, tender):
-        validate_doc_type_required(tender.get("documents", []), document_of="tender")
-        tender["noticePublicationDate"] = min(
-            doc["datePublished"]
-            for doc in tender["documents"]
-            if doc.get("documentType") == "notice" and doc["title"][-4:] == ".p7s" and doc.get("documentOf") == "tender"
-        )
-        self.get_change_tender_status_handler("active.awarded")(tender)
+    award_sign_after_tender_modified = True

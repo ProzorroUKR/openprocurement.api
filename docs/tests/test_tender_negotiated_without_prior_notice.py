@@ -173,12 +173,9 @@ class TenderNegotiatedWithoutPriorNoticeStandardResourceTest(TenderNegotiatedWit
             self.assertEqual(response.status, "201 Created")
         lot_2 = response.json["data"]["id"]
 
+        tender_url = f"/tenders/{self.tender_id}?acc_token={owner_token}"
         with open(STANDARD_TARGET_DIR + "tender-activating.http", "w") as self.app.file_obj:
-            self.app.patch_json(
-                f"/tenders/{self.tender_id}?acc_token={owner_token}",
-                {"data": {"status": "active.awarded"}},
-                status=422,
-            )
+            self.app.patch_json(tender_url, {"data": {"status": "active.awarded"}}, status=403)
 
         awards = {}
         for name, supplier, amount, lot_id in (
@@ -198,30 +195,65 @@ class TenderNegotiatedWithoutPriorNoticeStandardResourceTest(TenderNegotiatedWit
         with open(STANDARD_TARGET_DIR + "awards-listing.http", "w") as self.app.file_obj:
             self.app.get(f"/tenders/{self.tender_id}/awards")
 
-        with open(STANDARD_TARGET_DIR + "award-considered-in-draft.http", "w") as self.app.file_obj:
-            self.app.patch_json(
-                f"/tenders/{self.tender_id}/awards/{awards['lot-1-other']}?acc_token={owner_token}",
-                {"data": {"status": "considered", "description": "Ціна пропозиції вища"}},
-                status=403,
+        response = self.app.post_json(
+            f"/tenders/{self.tender_id}/awards?acc_token={owner_token}",
+            {"data": self.award_data(test_tenderer3, 236000, lot_1)},
+        )
+        with open(STANDARD_TARGET_DIR + "delete-award.http", "w") as self.app.file_obj:
+            response = self.app.delete(
+                f"/tenders/{self.tender_id}/awards/{response.json['data']['id']}?acc_token={owner_token}"
             )
+            self.assertEqual(response.status, "200 OK")
+
+        with open(STANDARD_TARGET_DIR + "tender-patch-with-pending-awards.http", "w") as self.app.file_obj:
+            response = self.app.patch_json(tender_url, {"data": {"description": "Закупівля шкільного харчування"}})
+            self.assertEqual(response.status, "200 OK")
 
         award_url = f"/tenders/{self.tender_id}/awards/{awards['lot-1-winner']}?acc_token={owner_token}"
+        award_docs_url = f"/awards/{awards['lot-1-winner']}/documents"
 
         winner_data = {"status": "active", "qualified": True, "description": "Найвигідніша пропозиція"}
         with open(STANDARD_TARGET_DIR + "award-notice-document-required.http", "w") as self.app.file_obj:
             self.app.patch_json(award_url, {"data": winner_data}, status=422)
 
+        self.tick()
         with open(STANDARD_TARGET_DIR + "award-add-notice-document.http", "w") as self.app.file_obj:
-            self.add_sign_doc(self.tender_id, owner_token, docs_url=f"/awards/{awards['lot-1-winner']}/documents")
+            response = self.add_sign_doc(self.tender_id, owner_token, docs_url=award_docs_url)
+        notice_id = response.json["data"]["id"]
 
-        with open(STANDARD_TARGET_DIR + "notice-document-required.http", "w") as self.app.file_obj:
+        self.tick()
+        with open(STANDARD_TARGET_DIR + "tender-patch-after-award-sign.http", "w") as self.app.file_obj:
+            response = self.app.patch_json(tender_url, {"data": {"description": "Закупівля гарячого харчування"}})
+            self.assertEqual(response.status, "200 OK")
+
+        with open(STANDARD_TARGET_DIR + "award-notice-signed-before-changes.http", "w") as self.app.file_obj:
             self.app.patch_json(award_url, {"data": winner_data}, status=422)
 
-        with open(STANDARD_TARGET_DIR + "add-notice-document.http", "w") as self.app.file_obj:
-            self.add_sign_doc(self.tender_id, owner_token)
+        self.tick()
+        with open(STANDARD_TARGET_DIR + "award-sign-again.http", "w") as self.app.file_obj:
+            self.add_sign_doc(self.tender_id, owner_token, docs_url=award_docs_url, doc_id=notice_id)
 
         with open(STANDARD_TARGET_DIR + "confirm-winner.http", "w") as self.app.file_obj:
             response = self.app.patch_json(award_url, {"data": winner_data})
+            self.assertEqual(response.status, "200 OK")
+
+        with open(STANDARD_TARGET_DIR + "tender-patch-with-active-award.http", "w") as self.app.file_obj:
+            self.app.patch_json(tender_url, {"data": {"description": "Закупівля харчування"}}, status=403)
+
+        with open(STANDARD_TARGET_DIR + "tender-activating-lot-without-winner.http", "w") as self.app.file_obj:
+            self.app.patch_json(tender_url, {"data": {"status": "active.awarded"}}, status=403)
+
+        self.tick()
+        self.add_sign_doc(self.tender_id, owner_token, docs_url=f"/awards/{awards['lot-2-winner']}/documents")
+        with open(STANDARD_TARGET_DIR + "confirm-winner-lot-2.http", "w") as self.app.file_obj:
+            response = self.app.patch_json(
+                f"/tenders/{self.tender_id}/awards/{awards['lot-2-winner']}?acc_token={owner_token}",
+                {"data": winner_data},
+            )
+            self.assertEqual(response.status, "200 OK")
+
+        with open(STANDARD_TARGET_DIR + "tender-activate.http", "w") as self.app.file_obj:
+            response = self.app.patch_json(tender_url, {"data": {"status": "active.awarded"}})
             self.assertEqual(response.status, "200 OK")
 
         with open(STANDARD_TARGET_DIR + "tender-active-awarded.http", "w") as self.app.file_obj:
@@ -242,34 +274,13 @@ class TenderNegotiatedWithoutPriorNoticeStandardResourceTest(TenderNegotiatedWit
                 status=403,
             )
 
-        self.add_sign_doc(self.tender_id, owner_token, docs_url=f"/awards/{awards['lot-2-winner']}/documents")
-        with open(STANDARD_TARGET_DIR + "confirm-winner-lot-2.http", "w") as self.app.file_obj:
-            response = self.app.patch_json(
-                f"/tenders/{self.tender_id}/awards/{awards['lot-2-winner']}?acc_token={owner_token}",
-                {"data": winner_data},
-            )
-            self.assertEqual(response.status, "200 OK")
-
+        self.tick()
         self.add_sign_doc(self.tender_id, owner_token, docs_url=f"/awards/{awards['lot-1-other']}/documents")
         with open(STANDARD_TARGET_DIR + "confirm-second-winner.http", "w") as self.app.file_obj:
             self.app.patch_json(
                 f"/tenders/{self.tender_id}/awards/{awards['lot-1-other']}?acc_token={owner_token}",
                 {"data": winner_data},
                 status=422,
-            )
-
-        with open(STANDARD_TARGET_DIR + "award-considered.http", "w") as self.app.file_obj:
-            response = self.app.patch_json(
-                f"/tenders/{self.tender_id}/awards/{awards['lot-1-other']}?acc_token={owner_token}",
-                {"data": {"status": "considered", "description": "Ціна пропозиції вища"}},
-            )
-            self.assertEqual(response.status, "200 OK")
-
-        with open(STANDARD_TARGET_DIR + "award-considered-patch.http", "w") as self.app.file_obj:
-            self.app.patch_json(
-                f"/tenders/{self.tender_id}/awards/{awards['lot-1-other']}?acc_token={owner_token}",
-                {"data": {"status": "cancelled"}},
-                status=403,
             )
 
         with open(STANDARD_TARGET_DIR + "award-cancel-winner.http", "w") as self.app.file_obj:
@@ -282,6 +293,7 @@ class TenderNegotiatedWithoutPriorNoticeStandardResourceTest(TenderNegotiatedWit
         with open(STANDARD_TARGET_DIR + "contracts-after-cancel.http", "w") as self.app.file_obj:
             self.app.get(f"/tenders/{self.tender_id}/contracts")
 
+        self.tick()
         self.add_sign_doc(self.tender_id, owner_token, docs_url=f"/awards/{awards['lot-2-other']}/documents")
         with open(STANDARD_TARGET_DIR + "confirm-new-winner.http", "w") as self.app.file_obj:
             response = self.app.patch_json(
@@ -305,11 +317,9 @@ class TenderNegotiatedWithoutPriorNoticeStandardResourceTest(TenderNegotiatedWit
             del item["relatedLot"]
         response = self.app.post_json("/tenders", {"data": data, "config": test_tender_standard_config})
         tender_id, token = response.json["data"]["id"], response.json["access"]["token"]
-        with open(STANDARD_TARGET_DIR + "create-award-without-lots.http", "w") as self.app.file_obj:
-            self.app.post_json(
-                f"/tenders/{tender_id}/awards?acc_token={token}",
-                {"data": self.award_data(test_docs_tenderer, 240000)},
-                status=422,
+        with open(STANDARD_TARGET_DIR + "tender-activating-without-lots.http", "w") as self.app.file_obj:
+            self.app.patch_json(
+                f"/tenders/{tender_id}?acc_token={token}", {"data": {"status": "active.awarded"}}, status=422
             )
 
     def test_docs_cancellation(self):
@@ -325,11 +335,14 @@ class TenderNegotiatedWithoutPriorNoticeStandardResourceTest(TenderNegotiatedWit
             {"data": self.award_data(test_docs_tenderer, 240000, LOT_1_ID)},
         )
         award_id = response.json["data"]["id"]
-        self.add_sign_doc(self.tender_id, owner_token)
+        self.tick()
         self.add_sign_doc(self.tender_id, owner_token, docs_url=f"/awards/{award_id}/documents")
         self.app.patch_json(
             f"/tenders/{self.tender_id}/awards/{award_id}?acc_token={owner_token}",
             {"data": {"status": "active", "qualified": True, "description": "Найвигідніша пропозиція"}},
+        )
+        self.app.patch_json(
+            f"/tenders/{self.tender_id}?acc_token={owner_token}", {"data": {"status": "active.awarded"}}
         )
 
         with open(STANDARD_TARGET_DIR + "prepare-cancellation-invalid-reason.http", "w") as self.app.file_obj:
@@ -453,11 +466,9 @@ class TenderNegotiatedWithoutPriorNoticeAcceleratedResourceTest(TenderNegotiated
             self.assertEqual(response.status, "201 Created")
         other_id = response.json["data"]["id"]
 
+        self.tick()
         with open(ACCELERATED_TARGET_DIR + "award-add-notice-document.http", "w") as self.app.file_obj:
             self.add_sign_doc(self.tender_id, owner_token, docs_url=f"/awards/{winner_id}/documents")
-
-        with open(ACCELERATED_TARGET_DIR + "add-notice-document.http", "w") as self.app.file_obj:
-            self.add_sign_doc(self.tender_id, owner_token)
 
         with open(ACCELERATED_TARGET_DIR + "confirm-winner.http", "w") as self.app.file_obj:
             response = self.app.patch_json(
@@ -466,16 +477,16 @@ class TenderNegotiatedWithoutPriorNoticeAcceleratedResourceTest(TenderNegotiated
             )
             self.assertEqual(response.status, "200 OK")
 
-        with open(ACCELERATED_TARGET_DIR + "tender-active-awarded.http", "w") as self.app.file_obj:
-            response = self.app.get(f"/tenders/{self.tender_id}")
+        with open(ACCELERATED_TARGET_DIR + "tender-activate.http", "w") as self.app.file_obj:
+            response = self.app.patch_json(
+                f"/tenders/{self.tender_id}?acc_token={owner_token}", {"data": {"status": "active.awarded"}}
+            )
             self.assertEqual(response.json["data"]["status"], "active.awarded")
 
-        with open(ACCELERATED_TARGET_DIR + "award-considered.http", "w") as self.app.file_obj:
-            response = self.app.patch_json(
-                f"/tenders/{self.tender_id}/awards/{other_id}?acc_token={owner_token}",
-                {"data": {"status": "considered", "description": "Ціна пропозиції вища"}},
-            )
-            self.assertEqual(response.status, "200 OK")
+        with open(ACCELERATED_TARGET_DIR + "awards-listing.http", "w") as self.app.file_obj:
+            response = self.app.get(f"/tenders/{self.tender_id}/awards")
+            self.assertEqual([award["status"] for award in response.json["data"]], ["active", "pending"])
+            self.assertEqual(response.json["data"][1]["id"], other_id)
 
         self.end_award_complaint_periods()
         contract_id = self.app.get(f"/tenders/{self.tender_id}/contracts").json["data"][0]["id"]

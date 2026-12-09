@@ -64,6 +64,8 @@ class AwardStateMixin(RejectionReasonsMixin, AwardRequirementResponsesRulesMixin
     award_has_period: bool = True
     # activation/rejection requires a signed award notice (unless the procuring entity kind is excluded)
     sign_award_required: bool = True
+    # negotiatedWithoutPriorNotice: the award notice should be signed after the last tender change (dateModified)
+    award_sign_after_tender_modified: bool = False
     procurement_kinds_not_required_sign: tuple = ()
     # procedures whose awards use `eligible` next to `qualified` (open family, cfaua, esco, arma, limited)
     award_has_eligible: bool = True
@@ -93,7 +95,7 @@ class AwardStateMixin(RejectionReasonsMixin, AwardRequirementResponsesRulesMixin
     award_complaint_period_on_unsuccessful: bool = True
     # openuadefense: tenders created in NEW_DEFENSE_COMPLAINTS_FROM..TO use the new complaints rules (complaintPeriod handling)
     award_new_defense_complaints_rules: bool = False
-    # negotiatedWithoutPriorNotice: pending -> considered, allowed after the tender is published
+    # pending -> considered, allowed after the tender is published (not used by any procedure yet)
     award_considered_status_allowed: bool = False
 
     def validate_award_post_request(self):
@@ -108,6 +110,14 @@ class AwardStateMixin(RejectionReasonsMixin, AwardRequirementResponsesRulesMixin
         self.validate_rejection_reasons_allowed()
         self.validate_patch_data_simple(self.get_data_model(), "award")
         self.set_rejection_reasons_details()
+
+    def validate_award_delete_request(self):
+        self.validate_item_owner("tender")
+
+    def validate_award_delete_allowed(self, award):
+        self.validate_award_patch_allowed(award)
+        if award["status"] != "pending":
+            raise_operation_error(self.request, f"Can't delete award in current ({award['status']}) status")
 
     def validate_award_lot_id(self, award):
         """an award of a multilot tender is related to one of its lots"""
@@ -164,7 +174,12 @@ class AwardStateMixin(RejectionReasonsMixin, AwardRequirementResponsesRulesMixin
                 and tender_created_after(AWARD_NOTICE_DOC_REQUIRED_FROM)
                 and tender.get("procuringEntity", {}).get("kind") not in self.procurement_kinds_not_required_sign
             ):
-                validate_doc_type_required(award.get("documents", []), document_of="tender")
+                validate_doc_type_required(
+                    award.get("documents", []),
+                    document_of="tender",
+                    after_date=tender["dateModified"] if self.award_sign_after_tender_modified else None,
+                    after_date_strict=False,
+                )
             self.award_status_up_from_pending_to_active(award, tender)
 
         elif before == "pending" and after == "considered" and self.award_considered_status_allowed:
@@ -179,7 +194,12 @@ class AwardStateMixin(RejectionReasonsMixin, AwardRequirementResponsesRulesMixin
                 and tender_created_after(AWARD_NOTICE_DOC_REQUIRED_FROM)
                 and tender.get("procuringEntity", {}).get("kind") not in self.procurement_kinds_not_required_sign
             ):
-                validate_doc_type_required(award.get("documents", []), document_of="tender")
+                validate_doc_type_required(
+                    award.get("documents", []),
+                    document_of="tender",
+                    after_date=tender["dateModified"] if self.award_sign_after_tender_modified else None,
+                    after_date_strict=False,
+                )
             self.award_status_up_from_pending_to_unsuccessful(award, tender)
 
         elif before == "unsuccessful" and after == "cancelled":

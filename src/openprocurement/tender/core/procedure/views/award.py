@@ -148,3 +148,26 @@ class TenderAwardResource(TenderBaseResource):
                     extra=context_unpack(self.request, {"MESSAGE_ID": "tender_award_patch"}),
                 )
                 return {"data": self.serializer_class(updated, tender=tender).data}
+
+    @json_view(
+        permission="delete_award",
+    )
+    def delete(self):
+        self.state.validate_award_delete_request()
+        tender = self.request.validated["tender"]
+        award = self.request.validated["award"]
+        self.state.validate_award_delete_allowed(award)
+
+        tender["awards"].remove(award)
+        if not tender["awards"]:
+            del tender["awards"]
+        self.state.always(tender)
+
+        saved = save_tender(self.request)
+
+        if saved:
+            self.LOGGER.info(
+                f"Deleted tender award {award['id']}",
+                extra=context_unpack(self.request, {"MESSAGE_ID": "tender_award_delete"}),
+            )
+            return {"data": self.serializer_class(award, tender=tender).data}

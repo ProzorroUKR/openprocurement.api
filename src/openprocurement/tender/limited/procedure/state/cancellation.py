@@ -2,14 +2,13 @@ from openprocurement.tender.core.procedure.state.cancellation import (
     CancellationStateMixin,
 )
 from openprocurement.tender.core.procedure.state.tender import TenderState
-from openprocurement.tender.limited.procedure.state.tender import NegotiationTenderState
 
 
 class ReportingCancellationStateMixin(CancellationStateMixin):
     cancellation_complaint_period_check = False
 
 
-class ReportingCancellationState(ReportingCancellationStateMixin, NegotiationTenderState):
+class ReportingCancellationState(ReportingCancellationStateMixin, TenderState):
     pass
 
 
@@ -25,7 +24,7 @@ class NegotiationCancellationStateMixin(CancellationStateMixin):
     cancellation_deprecated_activation_without_active_award = True
 
 
-class NegotiationCancellationState(NegotiationCancellationStateMixin, NegotiationTenderState):
+class NegotiationCancellationState(NegotiationCancellationStateMixin, TenderState):
     pass
 
 

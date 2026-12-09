@@ -72,28 +72,19 @@
 .. http:example:: http/accelerated/award-add-notice-document.http
    :code:
 
-Та файл підпису повідомлення до закупівлі:
-
-.. http:example:: http/accelerated/add-notice-document.http
-   :code:
-
 Замовник визначає переможця. Період оскарження ``complaintPeriod`` для скороченої процедури - 5 календарних днів:
 
 .. http:example:: http/accelerated/confirm-winner.http
    :code:
 
-Закупівля оприлюднена:
+Замовник оприлюднює закупівлю:
 
-.. http:example:: http/accelerated/tender-active-awarded.http
+.. http:example:: http/accelerated/tender-activate.http
    :code:
 
+Учасник, який не став переможцем, залишається в статусі ``pending``:
 
-Розгляд інших учасників
------------------------
-
-Учасник, який не став переможцем, переводиться в статус ``considered``:
-
-.. http:example:: http/accelerated/award-considered.http
+.. http:example:: http/accelerated/awards-listing.http
    :code:
 
 

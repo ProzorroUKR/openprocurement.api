@@ -18,10 +18,18 @@ from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_supplier,
 )
 from openprocurement.tender.limited.tests.award_blanks import (  # TenderAwardDocumentResourceTest; TenderNegotiationAwardComplaintDocumentResourceTest; Tender2LotNegotiationAwardComplaintResourceTest; TenderLotNegotiationAwardComplaintResourceTest; TenderNegotiationAwardComplaintResourceTest; TenderNegotiationLotAwardResourceTest; TenderNegotiationAwardResourceTest; TenderAwardComplaintResourceTest; TenderAwardResourceTest
+    delete_award_forbidden,
+    delete_award,
+    delete_award_after_publication,
+    delete_lot_after_award_deletion,
     activate_contract_with_cancelled_award,
+    award_activation_requires_product_for_localization_level_answer,
+    award_milestones_not_allowed,
+    awards_flow,
     bot_patch_tender_award_complaint,
     bot_patch_tender_award_complaint_forbidden,
     cancel_award,
+    cancel_winner,
     canceling_created_award_and_create_new_one,
     canceling_created_lot_award_and_create_new_one,
     cancelled_2lot_award_with_complaint,
@@ -33,7 +41,9 @@ from openprocurement.tender.limited.tests.award_blanks import (  # TenderAwardDo
     change_lotID_from_cancelled_award,
     change_lotID_from_unsuccessful_award,
     check_tender_award_complaint_period_dates,
+    complete_tender,
     create_award_on_cancel_lot,
+    create_award_requirement_response,
     create_award_with_lot,
     create_tender_award,
     create_tender_award_complaint_invalid,
@@ -44,12 +54,15 @@ from openprocurement.tender.limited.tests.award_blanks import (  # TenderAwardDo
     create_tender_lot_award_complaints,
     create_tender_negotiation_award_complaints,
     create_two_awards_on_one_lot,
+    get_award_requirement_response,
     get_tender_award,
     get_tender_award_complaint,
     get_tender_award_complaints,
     get_tender_lot_award,
+    lot_awards_flow,
     patch_active_not_qualified,
     patch_award_on_cancel_lot,
+    patch_award_requirement_response,
     patch_tender_award,
     patch_tender_award_complaint,
     patch_tender_award_complaint_document,
@@ -59,16 +72,16 @@ from openprocurement.tender.limited.tests.award_blanks import (  # TenderAwardDo
     prolongation_award_is_forbidden,
     review_tender_award_complaint,
     review_tender_award_stopping_complaint,
+    sign_award_after_lot_changes,
+    sign_award_after_tender_changes,
     two_awards_on_one_lot,
     two_lot_two_awards,
-    create_award_requirement_response,
-    patch_award_requirement_response,
-    get_award_requirement_response,
-    award_activation_requires_product_for_localization_level_answer,
 )
 from openprocurement.tender.limited.tests.base import (
+    BaseNegotiatedWithoutPriorNoticeWebTest,
     BaseTenderContentWebTest,
     test_lots,
+    test_tender_negotiated_without_prior_notice_multilot_data,
     test_tender_negotiation_config,
     test_tender_negotiation_data,
     test_tender_negotiation_data_2items,
@@ -93,6 +106,7 @@ class TenderAwardResourceTest(TenderCriteriaBaseTestMixin, BaseTenderContentWebT
 
     test_create_tender_award_invalid = snitch(create_tender_award_invalid)
     test_create_tender_award = snitch(create_tender_award)
+    test_delete_award_forbidden = snitch(delete_award_forbidden)
     test_canceling_created_award_and_create_new_one = snitch(canceling_created_award_and_create_new_one)
     test_patch_tender_award = snitch(patch_tender_award)
     test_patch_tender_award_unsuccessful = snitch(patch_tender_award_unsuccessful)
@@ -566,10 +580,30 @@ class TenderLotAwardNegotiationQuickDocumentResourceTest(TenderLotAwardNegotiati
     initial_config = test_tender_negotiation_quick_config
 
 
+class NegotiatedWithoutPriorNoticeAwardResourceTest(BaseNegotiatedWithoutPriorNoticeWebTest):
+    test_awards_flow = snitch(awards_flow)
+    test_cancel_winner = snitch(cancel_winner)
+    test_award_milestones_not_allowed = snitch(award_milestones_not_allowed)
+    test_complete_tender = snitch(complete_tender)
+    test_delete_award = snitch(delete_award)
+    test_delete_award_after_publication = snitch(delete_award_after_publication)
+
+
+class NegotiatedWithoutPriorNoticeLotAwardResourceTest(BaseNegotiatedWithoutPriorNoticeWebTest):
+    initial_data = test_tender_negotiated_without_prior_notice_multilot_data
+
+    test_awards_flow = snitch(lot_awards_flow)
+    test_sign_award_after_tender_changes = snitch(sign_award_after_tender_changes)
+    test_sign_award_after_lot_changes = snitch(sign_award_after_lot_changes)
+    test_delete_lot_after_award_deletion = snitch(delete_lot_after_award_deletion)
+
+
 def suite():
     suite = unittest.TestSuite()
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardDocumentResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardResourceTest))
+    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(NegotiatedWithoutPriorNoticeAwardResourceTest))
+    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(NegotiatedWithoutPriorNoticeLotAwardResourceTest))
     return suite
 
 

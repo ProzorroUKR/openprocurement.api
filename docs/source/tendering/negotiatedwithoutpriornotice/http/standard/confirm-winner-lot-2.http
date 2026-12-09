@@ -19,7 +19,7 @@ Content-Type: application/json
   "data": {
     "id": "49d420def96f4660b6d163eca931d19d",
     "status": "active",
-    "date": "2027-01-01T00:00:00+02:00",
+    "date": "2027-01-01T00:00:10+02:00",
     "value": {
       "amount": 230000.0,
       "currency": "UAH",
@@ -66,23 +66,19 @@ Content-Type: application/json
         "format": "application/pkcs7-signature",
         "language": "uk",
         "id": "9c20542475a749dfb4d579a07d53fb13",
-        "datePublished": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-01-01T00:00:10+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/82e48e3fc9244d50a2b77cd29954ae13?Signature=jV0KshcCuBMSdd7kB2RZDHTxIlTd6GaXHVlUSC3gtUiwBrAegqtXeVp1qGNnHKK08pbi2Dd65DO37jOBY1%2FBCQ%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "dateModified": "2027-01-01T00:00:10+02:00",
         "author": "tender_owner"
       }
     ],
-    "period": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-08T00:00:00+02:00"
-    },
     "qualified": true,
     "description": "Найвигідніша пропозиція",
     "complaintPeriod": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-11T00:00:00+02:00"
+      "startDate": "2027-01-01T00:00:10+02:00",
+      "endDate": "2027-01-12T00:00:00+02:00"
     }
   }
 }

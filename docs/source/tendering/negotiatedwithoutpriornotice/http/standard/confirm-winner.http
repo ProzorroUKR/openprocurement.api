@@ -19,7 +19,7 @@ Content-Type: application/json
   "data": {
     "id": "d79e878840fc41898559947ff94f2163",
     "status": "active",
-    "date": "2027-01-01T00:00:00+02:00",
+    "date": "2027-01-01T00:00:06+02:00",
     "value": {
       "amount": 240000.0,
       "currency": "UAH",
@@ -65,24 +65,34 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "1fd46b6b9333482681a43ac4e59289d4",
-        "datePublished": "2027-01-01T00:00:00+02:00",
+        "id": "c0dc07e559fa4b8e83ea11e58a2c56c6",
+        "datePublished": "2027-01-01T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/9096eddfcdb74fcea367a3d01ad442d0?Signature=dpPOSeSdtFk4IMp4xQk2uRyJzujfoJNtvOto9XHrkoI6wQ6kGCBdxqmCHuVgtoUKAuYwqzjPU61unp5huUfBDw%3D%3D&KeyID=a8968c46",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/921ee3fb60c04e07ac721f650185c841?Signature=0weHvs4Kca9KxZCbYtabotkNsgC8cpEcfrEkoMjo0AeFHLCi%2FoW9kKoRk9%2Bt%2BMgDUAamIj9OjfA7nwRaVtM2CQ%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "dateModified": "2027-01-01T00:00:01+02:00",
+        "author": "tender_owner"
+      },
+      {
+        "confidentiality": "public",
+        "documentType": "notice",
+        "title": "sign.p7s",
+        "format": "application/pkcs7-signature",
+        "language": "uk",
+        "id": "c0dc07e559fa4b8e83ea11e58a2c56c6",
+        "datePublished": "2027-01-01T00:00:06+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/4e559eb8cee44633a4f5705615fd0174?Signature=R0SMm4lrS6Zbm3slZfDAPhXSOIbXsyIDwC9S%2FJWjpXoGa0nvOanGgXXz0RbCtsNLB8DXP2k40TE%2Fkh%2BuEGsXAg%3D%3D&KeyID=a8968c46",
+        "documentOf": "tender",
+        "dateModified": "2027-01-01T00:00:06+02:00",
         "author": "tender_owner"
       }
     ],
-    "period": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-08T00:00:00+02:00"
-    },
     "qualified": true,
     "description": "Найвигідніша пропозиція",
     "complaintPeriod": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-11T00:00:00+02:00"
+      "startDate": "2027-01-01T00:00:06+02:00",
+      "endDate": "2027-01-12T00:00:00+02:00"
     }
   }
 }

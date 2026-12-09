@@ -1,14 +1,6 @@
-PATCH /api/2.5/tenders/c2100c97811a41f19aec91eb446111e6/awards/557f8ce1e4f541aea87a84d4d0ad31a1?acc_token=c96a213879cb4629ab9d93ad395fabf8 HTTP/1.0
+DELETE /api/2.5/tenders/c2100c97811a41f19aec91eb446111e6/awards/01216629dd1e430d8e95c7d84c048597?acc_token=c96a213879cb4629ab9d93ad395fabf8 HTTP/1.0
 Authorization: Bearer broker
-Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
-
-{
-  "data": {
-    "status": "considered",
-    "description": "Ціна пропозиції вища"
-  }
-}
 
 
 HTTP/1.0 200 OK
@@ -16,21 +8,19 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "557f8ce1e4f541aea87a84d4d0ad31a1",
-    "status": "considered",
-    "date": "2027-01-01T00:00:00+02:00",
+    "status": "pending",
     "value": {
-      "amount": 245000.0,
+      "amount": 236000.0,
       "currency": "UAH",
       "valueAddedTaxIncluded": false
     },
     "suppliers": [
       {
-        "name": "ТОВ «Шкільне харчування»",
+        "name": "ФОП Петренко",
         "identifier": {
           "scheme": "UA-EDR",
-          "id": "00137257",
-          "legalName": "Товариство з обмеженою відповідальністю «Шкільне харчування»",
+          "id": "00137258",
+          "legalName": "Фізична особа - підприємець Петренко Петро Петрович",
           "uri": "http://www.sc.gov.ua/"
         },
         "address": {
@@ -57,11 +47,8 @@ Content-Type: application/json
       }
     ],
     "lotID": "11111111111111111111111111111111",
-    "period": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-08T00:00:00+02:00"
-    },
-    "description": "Ціна пропозиції вища"
+    "id": "01216629dd1e430d8e95c7d84c048597",
+    "date": "2027-01-01T00:00:00+02:00"
   }
 }
 

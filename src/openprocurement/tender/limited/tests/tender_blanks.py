@@ -34,6 +34,7 @@ from openprocurement.tender.limited.constants import (
     cause_choices_quick,
     cause_choices_quick_new,
 )
+from openprocurement.tender.limited.tests.base import test_lots, test_other_supplier
 
 
 def create_tender_accreditation(self):
@@ -2294,3 +2295,284 @@ def tender_items_unit_value_with_lots(self):
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["items"][0]["unit"]["value"]["amount"], 100)
+
+
+def create_negotiated_without_prior_notice_tender(self):
+    tender = self.get_tender()
+    self.assertEqual(tender["status"], "draft")
+    self.assertEqual(tender["procurementMethodType"], "negotiatedWithoutPriorNotice")
+    self.assertEqual(tender["procurementMethod"], "limited")
+    self.assertEqual(
+        tender["causeDetails"],
+        {
+            "code": "twiceUnsuccessful",
+            "title": "chupacabra",
+            "title_en": "Open bidding or bidding with limited participation was cancelled, including partially "
+            "(by lot), due to failure to submit any tender offer",
+            "scheme": "LAW4888",
+            "legislation": [
+                {
+                    "version": "2026-05-27",
+                    "scheme": "LAW4888",
+                    "identifier": {
+                        "id": "4888-IX",
+                        "legalName": 'Закон України "Про публічні закупівлі"',
+                        "legalName_en": 'Law of Ukraine "On Public Procurement"',
+                        "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n1499",
+                    },
+                    "type": "NATIONAL_LEGISLATION",
+                    "article": "Пункт 1 частини 1 статті 51",
+                    "article_en": "Clause 1 part 1 article 51",
+                }
+            ],
+        },
+    )
+    self.assertEqual(tender["procedure"], {"accelerated": False})
+
+
+def create_tender_invalid_procedure(self):
+    data = deepcopy(self.initial_data)
+    del data["procedure"]
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config}, status=422)
+    self.assertEqual(
+        response.json["errors"],
+        [{"location": "body", "name": "procedure", "description": ["This field is required."]}],
+    )
+
+    for procedure, name, description in (
+        ("yes", "procedure", "'yes' is not of type 'object'"),
+        ({}, "procedure", "'accelerated' is a required property"),
+        ({"accelerated": "yes"}, "procedure.accelerated", "'yes' is not of type 'boolean'"),
+    ):
+        data["procedure"] = procedure
+        response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config}, status=422)
+        self.assertEqual(response.json["errors"], [{"location": "body", "name": name, "description": description}])
+
+    response = self.app.patch_json(self.tender_url(), {"data": {"procedure": {"accelerated": True}}}, status=422)
+    self.assertEqual(response.json["errors"], [{"location": "body", "name": "procedure", "description": "Rogue field"}])
+
+
+def create_tender_accelerated(self):
+    data = deepcopy(self.initial_data)
+    data["procedure"] = {"accelerated": True}
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config}, status=422)
+    self.assertEqual(
+        response.json["errors"],
+        [
+            {
+                "location": "body",
+                "name": "config.awardComplainDuration",
+                "description": "10 is not one of [5]",
+            }
+        ],
+    )
+
+    config = deepcopy(self.initial_config)
+    config["awardComplainDuration"] = 5
+    response = self.app.post_json("/tenders", {"data": self.initial_data, "config": config}, status=422)
+    self.assertEqual(response.json["errors"][0]["description"], "5 is not one of [10]")
+
+    data["causeDetails"]["code"] = "urgentNecessity"
+    response = self.app.post_json("/tenders", {"data": data, "config": config})
+    self.assertEqual(response.json["data"]["procedure"], {"accelerated": True})
+    self.assertEqual(response.json["config"]["awardComplainDuration"], 5)
+
+    response = self.app.post_json(
+        "/tenders",
+        {"data": {**data, "procedure": {"accelerated": False}}, "config": self.initial_config},
+        status=422,
+    )
+    self.assertEqual(
+        response.json["errors"],
+        [
+            {
+                "location": "body",
+                "name": "causeDetails",
+                "description": {"code": ["Value is not allowed for procedure.accelerated False."]},
+            }
+        ],
+    )
+
+    response = self.app.patch_json(
+        self.tender_url(),
+        {"data": {"causeDetails": {"code": "urgentNecessity", "title": "chupacabra"}}},
+        status=422,
+    )
+    self.assertEqual(response.json["errors"][0]["name"], "causeDetails")
+
+
+def cause_details_fields(self):
+    data = deepcopy(self.initial_data)
+    del data["causeDetails"]["title"]
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config}, status=422)
+    self.assertEqual(
+        response.json["errors"],
+        [{"location": "body", "name": "causeDetails", "description": {"title": ["This field is required."]}}],
+    )
+
+    data = deepcopy(self.initial_data)
+    data["causeDetails"]["description"] = "chupacabra"
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config}, status=422)
+    self.assertEqual(
+        response.json["errors"],
+        [{"location": "body", "name": "causeDetails", "description": {"description": "Rogue field"}}],
+    )
+
+    data = deepcopy(self.initial_data)
+    data["causeDetails"]["scheme"] = "LAW922"
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config}, status=422)
+    self.assertEqual(response.json["errors"][0]["name"], "causeDetails")
+
+
+def create_tender_before_law_4888(self):
+    module = "openprocurement.tender.core.procedure.validation"
+    with (
+        mock.patch(f"{module}.LAW_4888_PROCUREMENT_METHOD_TYPES_ENABLED", ["negotiatedWithoutPriorNotice"]),
+        mock.patch(f"{module}.LAW_4888_TENDERS_FROM", get_now() + timedelta(days=1)),
+        mock.patch(f"{module}.SANDBOX_MODE", False),
+    ):
+        response = self.app.post_json(
+            "/tenders", {"data": self.initial_data, "config": self.initial_config}, status=403
+        )
+    self.assertEqual(
+        response.json["errors"][0]["description"],
+        "Forbidden to create tender with procurementMethodType negotiatedWithoutPriorNotice",
+    )
+
+
+def create_negotiated_without_prior_notice_tender_invalid_config(self):
+    config = deepcopy(self.initial_config)
+    config["hasAwardingOrder"] = True
+    response = self.app.post_json("/tenders", {"data": self.initial_data, "config": config}, status=422)
+    self.assertEqual(response.json["errors"][0]["name"], "config.hasAwardingOrder")
+
+    config = deepcopy(self.initial_config)
+    config["awardComplainDuration"] = 3
+    response = self.app.post_json("/tenders", {"data": self.initial_data, "config": config}, status=422)
+    self.assertEqual(response.json["errors"][0]["name"], "config.awardComplainDuration")
+
+
+def create_tender_invalid_cause(self):
+    data = deepcopy(self.initial_data)
+    data["causeDetails"]["code"] = "tenderDecisionAppeal"
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config}, status=422)
+    self.assertEqual(response.json["errors"][0]["name"], "causeDetails")
+
+    data = deepcopy(self.initial_data)
+    data["cause"] = "twiceUnsuccessful"
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config}, status=422)
+    self.assertEqual(response.json["errors"], [{"location": "body", "name": "cause", "description": "Rogue field"}])
+
+
+def activate_tender_lots_required(self):
+    data = deepcopy(self.initial_data)
+    items = data.pop("items")
+    del data["lots"]
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
+    self.tender_id, self.tender_token = response.json["data"]["id"], response.json["access"]["token"]
+
+    activation = {"data": {"status": "active.awarded"}}
+    response = self.app.patch_json(self.tender_url(), activation, status=422)
+    self.assertEqual(
+        response.json["errors"], [{"location": "body", "name": "items", "description": ["This field is required."]}]
+    )
+
+    lot_id = self.app.post_json(self.tender_url("/lots"), {"data": deepcopy(test_lots[0])}).json["data"]["id"]
+    for item in items:
+        del item["relatedLot"]
+    self.app.patch_json(self.tender_url(), {"data": {"items": items}})
+    response = self.app.patch_json(self.tender_url(), activation, status=422)
+    self.assertEqual(
+        response.json["errors"],
+        [{"location": "body", "name": "item.relatedLot", "description": "This field is required"}],
+    )
+
+    for item in items:
+        item["relatedLot"] = lot_id
+    self.app.patch_json(self.tender_url(), {"data": {"items": items}})
+    response = self.app.patch_json(self.tender_url(), activation, status=403)
+    self.assertEqual(
+        response.json["errors"][0]["description"],
+        f"Can't update tender to active.awarded status: lot {lot_id} has no active award",
+    )
+
+    self.publish(self.create_award(lot_id=lot_id)["id"])
+    self.assertEqual(self.get_tender()["status"], "active.awarded")
+
+
+def activate_tender(self):
+    response = self.app.patch_json(self.tender_url(), {"data": {"status": "active"}}, status=422)
+    self.assertEqual(response.json["errors"][0]["name"], "status")
+
+    response = self.app.patch_json(self.tender_url(), {"data": {"status": "active.awarded"}}, status=403)
+    self.assertEqual(
+        response.json["errors"][0]["description"],
+        f"Can't update tender to active.awarded status: lot {self.initial_data['lots'][0]['id']} has no active award",
+    )
+
+    winner = self.create_award()
+    pending = self.create_award(supplier=test_other_supplier)
+    self.activate_award(winner["id"])
+    tender = self.get_tender()
+    self.assertEqual(tender["status"], "draft")
+    self.assertNotIn("noticePublicationDate", tender)
+    self.assertEqual(len(tender["contracts"]), 1)
+
+    response = self.app.patch_json(self.tender_url(), {"data": {"status": "active.awarded"}})
+    tender = response.json["data"]
+    self.assertEqual(tender["status"], "active.awarded")
+    self.assertEqual(tender["noticePublicationDate"], tender["date"])
+    self.assertNotIn("notice", [doc.get("documentType") for doc in tender.get("documents", [])])
+    self.assertEqual([a["status"] for a in tender["awards"]], ["active", "pending"])
+
+    response = self.app.patch_json(self.tender_url(), {"data": {"title": "new title"}}, status=403)
+    self.assertEqual(
+        response.json["errors"][0]["description"], "Can't update tender in current (active.awarded) status"
+    )
+    response = self.create_award(supplier=deepcopy(test_other_supplier) | {"name": "Третій"}, status=403)
+    self.assertEqual(
+        response.json["errors"][0]["description"],
+        "Can't create award in current (active.awarded) tender status",
+    )
+    self.assertEqual(self.get_tender()["awards"][1]["id"], pending["id"])
+
+
+def patch_tender_with_pending_awards(self):
+    lot_1, lot_2 = (lot["id"] for lot in self.get_tender()["lots"])
+    self.create_award(lot_id=lot_2)
+
+    tender = self.app.patch_json(self.tender_url(), {"data": {"title": "new title"}}).json["data"]
+    self.assertEqual(tender["title"], "new title")
+
+    lot_3 = self.app.post_json(self.tender_url("/lots"), {"data": deepcopy(test_lots[0])}).json["data"]["id"]
+    self.app.patch_json(self.tender_url(f"/lots/{lot_3}"), {"data": {"title": "new lot title"}})
+    self.app.delete(self.tender_url(f"/lots/{lot_3}"))
+
+    response = self.app.delete(self.tender_url(f"/lots/{lot_2}"), status=422)
+    self.assertEqual(response.json["errors"][0]["description"], "Cannot delete lot with related awards")
+    response = self.app.patch_json(
+        self.tender_url(), {"data": {"lots": [lot for lot in tender["lots"] if lot["id"] != lot_2]}}, status=422
+    )
+    self.assertEqual(response.json["errors"][0]["description"], "Cannot delete lot with related awards")
+
+
+def patch_tender_with_active_award(self):
+    lot_1, lot_2 = (lot["id"] for lot in self.get_tender()["lots"])
+    winner = self.create_award(lot_id=lot_1)
+    self.create_award(lot_id=lot_2)
+    self.activate_award(winner["id"])
+
+    error = "Can't update tender when there is an active award."
+    response = self.app.patch_json(self.tender_url(), {"data": {"title": "new title"}}, status=403)
+    self.assertEqual(response.json["errors"][0]["description"], error)
+    response = self.app.post_json(self.tender_url("/lots"), {"data": deepcopy(test_lots[0])}, status=403)
+    self.assertEqual(response.json["errors"][0]["description"], error)
+    response = self.app.patch_json(self.tender_url(f"/lots/{lot_2}"), {"data": {"title": "new"}}, status=403)
+    self.assertEqual(response.json["errors"][0]["description"], error)
+    response = self.app.patch_json(
+        self.tender_url(), {"data": {"status": "active.awarded", "title": "new title"}}, status=403
+    )
+    self.assertEqual(response.json["errors"][0]["description"], error)
+
+    self.patch_award(winner["id"], {"status": "cancelled"})
+    self.app.patch_json(self.tender_url(), {"data": {"title": "new title"}})

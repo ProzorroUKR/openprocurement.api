@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openprocurement.api 2.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:51+0200\n"
+"POT-Creation-Date: 2026-12-09 12:27+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -184,8 +184,8 @@ msgstr "We don't see internal `id` of tender, because tenders appear in the list
 msgid "Закупівля може складатись із декількох лотів. Додаткові лоти можна створити таким чином:"
 msgstr "A tender can contain several lots. You can create additional lots this way:"
 
-msgid "Закупівлю не можна оприлюднити вручну, вона оприлюднюється автоматично при визначенні переможця:"
-msgstr "The tender can't be published manually, it is published automatically when the winner is chosen:"
+msgid "Закупівля оприлюднюється замовником (``PATCH`` зі статусом ``active.awarded``) лише після визначення переможців у всіх лотах, тому активувати закупівлю без переможців не вдасться:"
+msgstr "The tender is published by the procuring entity (``PATCH`` with the ``active.awarded`` status) only after the winners of all lots are chosen, so a tender without winners can't be activated:"
 
 msgid "Додавання учасників переговорів"
 msgstr "Adding negotiation participants"
@@ -193,20 +193,17 @@ msgstr "Adding negotiation participants"
 msgid "Поки закупівля в статусі ``draft``, замовник додає всіх учасників, з якими проводились переговори. Учасник додається до лоту (``lotID``):"
 msgstr "While the tender is in the ``draft`` status, the procuring entity adds all participants the negotiations were held with. A participant is added to a lot (``lotID``):"
 
-msgid "При створенні першого учасника закупівля перевіряється так, як вона буде оприлюднена: вона має містити лоти (``lots``) та предмети закупівлі, пов'язані з лотами (``relatedLot``). Наприклад, для закупівлі без лотів учасника створити не вдасться:"
-msgstr "When the first participant is created, the tender is validated as it will be published: it must contain lots (``lots``) and items linked to the lots (``relatedLot``). For example, a participant can't be created for a tender without lots:"
-
-msgid "Після створення першого учасника закупівлю, її лоти та критерії змінити не можна."
-msgstr "After the first participant is created, the tender, its lots and criteria can't be changed."
-
 msgid "Можна переглянути всіх учасників:"
 msgstr "All participants can be viewed:"
 
-msgid "Рішення ``considered`` можна прийняти лише після оприлюднення закупівлі:"
-msgstr "The ``considered`` decision can be made only after the tender is published:"
+msgid "Помилково доданого учасника (авард у статусі ``pending``) можна видалити:"
+msgstr "A mistakenly added participant (an award in the ``pending`` status) can be deleted:"
 
-msgid "Визначення переможця та оприлюднення"
-msgstr "Choosing the winner and publication"
+msgid "Поки жоден учасник не визначений переможцем, закупівлю, її лоти та критерії можна змінювати. Не можна лише видалити лот, до якого додані учасники (спочатку потрібно видалити їх аварди):"
+msgstr "Until a participant is chosen as a winner, the tender, its lots and criteria can be changed. Only a lot with participants can't be deleted (their awards should be deleted first):"
+
+msgid "Визначення переможців"
+msgstr "Choosing the winners"
 
 msgid "Перед прийняттям рішення по переможцю необхідно обов'язково додати файл підпису до аварду. Якщо такого документу нема, під час активації буде помилка:"
 msgstr "Before making decision it is required to add sign document to award. If there is no sign document during activation, we will see an error:"
@@ -214,14 +211,32 @@ msgstr "Before making decision it is required to add sign document to award. If 
 msgid "Файл підпису повинен мати `documentType: notice` та `title: *.p7s`. Додамо такий документ:"
 msgstr "Sign document should have `documentType: notice` and `title: *.p7s`. Let's add such document:"
 
-msgid "Визначення першого переможця оприлюднює закупівлю, тому до закупівлі також необхідно додати файл підпису повідомлення. Якщо такого документу нема, буде помилка:"
-msgstr "Choosing the first winner publishes the tender, so the notice signature file must also be added to the tender. If there is no such document, there will be an error:"
+msgid "Підпис має бути накладений після останньої зміни закупівлі (``dateModified``), тобто будь-яка зміна закупівлі, її лотів, критеріїв, авардів чи документів після підпису вимагає повторного підпису. Тому підпис аварду накладається безпосередньо перед визначенням переможця. Наприклад, змінимо закупівлю після підпису:"
+msgstr "The signature must be made after the last change of the tender (``dateModified``), so any change of the tender, its lots, criteria, awards or documents after the signature requires to sign again. That's why the award is signed right before choosing the winner. For example, let's change the tender after the signature:"
 
-msgid "Замовник визначає переможця лоту №1:"
-msgstr "The procuring entity chooses the winner of lot #1:"
+msgid "Тепер визначити переможця з цим підписом не вдасться:"
+msgstr "Now the winner can't be chosen with this signature:"
 
-msgid "Для переможця розпочався період оскарження ``complaintPeriod`` (10 календарних днів). Закупівля оприлюднена: статус ``active.awarded``, ``noticePublicationDate`` - дата публікації повідомлення, створено договір:"
-msgstr "The winner's ``complaintPeriod`` (10 calendar days) has started. The tender is published: the status is ``active.awarded``, ``noticePublicationDate`` is the notice publication date, the contract is created:"
+msgid "Аварду дозволений лише один файл підпису, тому повторний підпис завантажується новою версією документа:"
+msgstr "An award can have only one signature file, so the new signature is uploaded as a new version of the document:"
+
+msgid "Замовник визначає переможця лоту №1. Для переможця розпочався період оскарження ``complaintPeriod`` (10 календарних днів) та створено договір:"
+msgstr "The procuring entity chooses the winner of lot #1. The winner's ``complaintPeriod`` (10 calendar days) has started and the contract is created:"
+
+msgid "Після визначення переможця змінювати закупівлю, її лоти та критерії не можна (поки рішення про переможця не скасоване):"
+msgstr "After the winner is chosen, the tender, its lots and criteria can't be changed (until the winner decision is cancelled):"
+
+msgid "Закупівлю не можна оприлюднити, поки не визначені переможці всіх лотів:"
+msgstr "The tender can't be published until the winners of all lots are chosen:"
+
+msgid "Визначимо переможця лоту №2:"
+msgstr "Let's choose the winner of lot #2:"
+
+msgid "Оприлюднення закупівлі"
+msgstr "Tender publication"
+
+msgid "Закупівля оприлюднюється замовником. Файл підпису до закупівлі не потрібен, ``noticePublicationDate`` - дата оприлюднення:"
+msgstr "The tender is published by the procuring entity. A signature file of the tender is not required, ``noticePublicationDate`` is the publication date:"
 
 msgid "Подивимось, що показує список закупівель. Вид процедури доступний у списку через ``opt_fields=procedure``:"
 msgstr "Let's see what the listing of tenders reveals us. The procedure kind is available in the listing via ``opt_fields=procedure``:"
@@ -229,20 +244,14 @@ msgstr "Let's see what the listing of tenders reveals us. The procedure kind is 
 msgid "Після оприлюднення нових учасників додати не можна:"
 msgstr "No new participants can be added after the publication:"
 
-msgid "Переможець лоту №2 визначається вже після оприлюднення:"
-msgstr "The winner of lot #2 is chosen after the publication:"
-
 msgid "У лоті може бути лише один переможець:"
 msgstr "A lot can have only one winner:"
 
-msgid "Розгляд інших учасників"
-msgstr "Other participants"
+msgid "Учасники, які не стали переможцями, залишаються в статусі ``pending``."
+msgstr "The participants that did not win stay in the ``pending`` status."
 
-msgid "Учасник, який не став переможцем, переводиться в статус ``considered`` з описом результатів переговорів:"
-msgstr "A participant that did not win is moved to the ``considered`` status with a description of the negotiation results:"
-
-msgid "Статус ``considered`` кінцевий:"
-msgstr "The ``considered`` status is final:"
+msgid "При оприлюдненні закупівля перевіряється за загальними правилами: вона має містити лоти (``lots``) та предмети закупівлі, пов'язані з лотами (``relatedLot``). Наприклад, закупівлю без лотів оприлюднити не вдасться:"
+msgstr "On publication the tender is validated according to the general rules: it must contain lots (``lots``) and items linked to the lots (``relatedLot``). For example, a tender without lots can't be published:"
 
 msgid "Скасування рішення про переможця"
 msgstr "Cancelling the winner decision"

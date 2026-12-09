@@ -9,10 +9,10 @@ Content-Type: application/json
 {
   "data": [
     {
-      "id": "c5676ef8332249359a12ad35f82b76b6",
+      "id": "dd47ee0316844392951ec2878de31afe",
       "status": "pending",
       "awardID": "d79e878840fc41898559947ff94f2163",
-      "date": "2027-01-01T00:00:00+02:00",
+      "date": "2027-01-01T00:00:06+02:00",
       "contractID": "UA-2027-01-01-000003-a-a1",
       "title": "Лот №1",
       "description": "Опис Лот №1",
@@ -24,10 +24,10 @@ Content-Type: application/json
       }
     },
     {
-      "id": "fda53780f1ec42a18dc69cba27216de4",
+      "id": "88323dd2b21d4c46a552a75473bb7013",
       "status": "cancelled",
       "awardID": "49d420def96f4660b6d163eca931d19d",
-      "date": "2027-01-01T00:00:00+02:00",
+      "date": "2027-01-01T00:00:15+02:00",
       "contractID": "UA-2027-01-01-000003-a-a2",
       "title": "Лот №2",
       "description": "Опис Лот №2",

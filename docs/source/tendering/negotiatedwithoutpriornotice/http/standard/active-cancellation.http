@@ -10,7 +10,7 @@ Content-Type: application/json
   "data": {
     "id": "8cfde6f6df2045ee9d85879e1c43b0f3",
     "status": "active",
-    "date": "2027-01-12T00:00:00+02:00",
+    "date": "2027-01-12T00:00:02+02:00",
     "reasonType": "dateViolation",
     "reason": "cancellation reason",
     "cancellationOf": "tender",
@@ -24,8 +24,8 @@ Content-Type: application/json
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/6e2ebc1d50c543eeb845e30e66d0e70c?Signature=6s6s0CBlE8aYedHDTqjFBqEX2xo%2FrqmKruc9CVRpMgr4WPlPHRz%2BuwO0ZM6DJF1QfrHIa59Nn6ceTHqGS9cECQ%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
         "id": "d5b682d1691045e7b6da3ac5a1771e4c",
-        "datePublished": "2027-01-01T00:00:00+02:00",
-        "dateModified": "2027-01-01T00:00:00+02:00"
+        "datePublished": "2027-01-01T00:00:01+02:00",
+        "dateModified": "2027-01-01T00:00:01+02:00"
       },
       {
         "confidentiality": "public",
@@ -37,13 +37,13 @@ Content-Type: application/json
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/30b8b8ff49b34a05a76d09937f81c4c6?Signature=PaHvHxJfXaX2P0xoIcULPLHPtvK2NTgKuxmSaUWqzM6sIcri3ODkeNkB9aiiVCfk8a27H8cq5baJubKyCVDeDQ%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
         "id": "fef2d47e2f2d4df6aed1e496e12dda42",
-        "datePublished": "2027-01-01T00:00:00+02:00",
-        "dateModified": "2027-01-01T00:00:00+02:00"
+        "datePublished": "2027-01-01T00:00:01+02:00",
+        "dateModified": "2027-01-01T00:00:01+02:00"
       }
     ],
     "complaintPeriod": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-11T00:00:00+02:00"
+      "startDate": "2027-01-01T00:00:01+02:00",
+      "endDate": "2027-01-12T00:00:00+02:00"
     }
   }
 }

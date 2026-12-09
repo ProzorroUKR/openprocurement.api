@@ -1,10 +1,10 @@
 from cornice.resource import resource
 
 from openprocurement.api.constants import ProcurementMethodType
+from openprocurement.tender.core.procedure.state.tender import TenderState
 from openprocurement.tender.core.procedure.views.chronograph import (
     TenderChronographResource,
 )
-from openprocurement.tender.limited.procedure.state.tender import NegotiationTenderState
 
 
 @resource(
@@ -14,7 +14,7 @@ from openprocurement.tender.limited.procedure.state.tender import NegotiationTen
     description="Tender chronograph",
 )
 class NegotiationChronographResource(TenderChronographResource):
-    state_class = NegotiationTenderState
+    state_class = TenderState
 
 
 @resource(
@@ -24,7 +24,7 @@ class NegotiationChronographResource(TenderChronographResource):
     description="Tender chronograph",
 )
 class NegotiationQuickChronographResource(TenderChronographResource):
-    state_class = NegotiationTenderState
+    state_class = TenderState
 
 
 @resource(

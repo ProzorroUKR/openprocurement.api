@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openprocurement.api 2.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:15+0200\n"
+"POT-Creation-Date: 2026-12-08 16:27+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -178,20 +178,14 @@ msgstr "Choosing the winner and publication"
 msgid "Додамо файл підпису до аварду переможця:"
 msgstr "Let's add a signature file to the winner award:"
 
-msgid "Та файл підпису повідомлення до закупівлі:"
-msgstr "And the notice signature file to the tender:"
-
 msgid "Замовник визначає переможця. Період оскарження ``complaintPeriod`` для скороченої процедури - 5 календарних днів:"
 msgstr "The procuring entity chooses the winner. The ``complaintPeriod`` of the accelerated procedure is 5 calendar days:"
 
-msgid "Закупівля оприлюднена:"
-msgstr "The tender is published:"
+msgid "Замовник оприлюднює закупівлю:"
+msgstr "The procuring entity publishes the tender:"
 
-msgid "Розгляд інших учасників"
-msgstr "Other participants"
-
-msgid "Учасник, який не став переможцем, переводиться в статус ``considered``:"
-msgstr "A participant that did not win is moved to the ``considered`` status:"
+msgid "Учасник, який не став переможцем, залишається в статусі ``pending``:"
+msgstr "A participant that did not win stays in the ``pending`` status:"
 
 msgid "Налаштування угоди"
 msgstr "Setting Contract"
