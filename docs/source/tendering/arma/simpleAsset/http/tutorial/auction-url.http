@@ -68,13 +68,13 @@ Content-Type: application/json
     ],
     "description": "new description",
     "procurementMethod": "selective",
-    "date": "2027-01-01T00:03:00+02:00",
-    "dateModified": "2027-01-01T00:03:00+02:00",
+    "date": "2027-02-06T00:00:02+02:00",
+    "dateModified": "2027-02-06T00:00:02+02:00",
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "tenderID": "UA-2027-01-01-000002-a",
     "owner": "broker",
     "noticePublicationDate": "2027-01-01T00:00:00+02:00",
-    "next_check": "2027-01-04T12:29:40.230000+02:00",
+    "next_check": "2027-02-08T12:22:15.236000+02:00",
     "contractChangeRationaleTypes": {
       "durationExtension": {
         "description_en": "Extension of the period of the procurement contract duration and the term of obligations fulfilment regarding the transfer of goods, implementation of works and provision of services in case of documented objective circumstances that led to such extension, including circumstances of force majeure, delays in funding of procuring entitys expenditures, provided that such changes will not increase the sum of money specified in the procurement contract",
@@ -220,8 +220,8 @@ Content-Type: application/json
       }
     ],
     "tenderPeriod": {
-      "startDate": "2026-12-14T00:03:00+02:00",
-      "endDate": "2027-01-01T00:03:00+02:00"
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-02-06T00:00:01+02:00"
     },
     "submissionMethod": "electronicAuction",
     "awardCriteria": "ratedCriteria",
@@ -269,8 +269,8 @@ Content-Type: application/json
           "valueAddedTaxIncluded": true
         },
         "auctionPeriod": {
-          "startDate": "2027-01-04T12:29:40.230000+02:00",
-          "shouldStartAfter": "2027-01-02T00:00:00+02:00"
+          "startDate": "2027-02-08T12:22:15.236000+02:00",
+          "shouldStartAfter": "2027-02-07T00:00:00+02:00"
         },
         "auctionUrl": "http://auction-sandbox.prozorro.gov.ua/tenders/313df00d45504a3b98ac7916b96545b6_e213c834ada84d04a1da0e74dd81125d"
       }
@@ -279,7 +279,6 @@ Content-Type: application/json
     "agreement": {
       "id": "0bb343f347124a3dbe08e138e0629852"
     },
-    "auctionPeriod": {},
     "id": "313df00d45504a3b98ac7916b96545b6"
   },
   "config": {

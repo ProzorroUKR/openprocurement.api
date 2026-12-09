@@ -140,7 +140,8 @@ Content-Type: application/json
           "days": 2,
           "type": "calendar"
         },
-        "sequenceNumber": 1
+        "sequenceNumber": 1,
+        "relatedLot": "b8576ae878f64f03a1a79e8f49676d16"
       },
       {
         "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -152,7 +153,8 @@ Content-Type: application/json
           "days": 2,
           "type": "calendar"
         },
-        "sequenceNumber": 2
+        "sequenceNumber": 2,
+        "relatedLot": "b8576ae878f64f03a1a79e8f49676d16"
       },
       {
         "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -164,7 +166,8 @@ Content-Type: application/json
           "days": 900,
           "type": "calendar"
         },
-        "sequenceNumber": 3
+        "sequenceNumber": 3,
+        "relatedLot": "b8576ae878f64f03a1a79e8f49676d16"
       }
     ],
     "items": [
@@ -178,6 +181,7 @@ Content-Type: application/json
           "code": "KGM"
         },
         "quantity": 5.0,
+        "relatedLot": "b8576ae878f64f03a1a79e8f49676d16",
         "classification": {
           "scheme": "ДК021",
           "id": "44617100-9",
@@ -200,10 +204,6 @@ Content-Type: application/json
     "tenderPeriod": {
       "startDate": "2027-01-10T00:00:00+02:00",
       "endDate": "2027-01-20T00:00:00+02:00"
-    },
-    "auctionPeriod": {
-      "startDate": "2027-01-20T13:09:55.701000+02:00",
-      "shouldStartAfter": "2027-01-20T00:00:00+02:00"
     },
     "submissionMethod": "electronicAuction",
     "procurementMethodType": "belowThreshold",
@@ -241,10 +241,33 @@ Content-Type: application/json
       }
     },
     "value": {
-      "amount": 500.0,
       "currency": "UAH",
-      "valueAddedTaxIncluded": false
+      "valueAddedTaxIncluded": false,
+      "amount": 500.0
     },
+    "lots": [
+      {
+        "id": "b8576ae878f64f03a1a79e8f49676d16",
+        "date": "2027-01-01T00:00:00+02:00",
+        "title": "lot title",
+        "description": "lot description",
+        "status": "active",
+        "value": {
+          "amount": 500.0,
+          "currency": "UAH",
+          "valueAddedTaxIncluded": false
+        },
+        "minimalStep": {
+          "amount": 15.0,
+          "currency": "UAH",
+          "valueAddedTaxIncluded": false
+        },
+        "auctionPeriod": {
+          "startDate": "2027-01-20T13:09:55.701000+02:00",
+          "shouldStartAfter": "2027-01-20T00:00:00+02:00"
+        }
+      }
+    ],
     "id": "c71b672137d644009407725c0c1405c0"
   },
   "config": {

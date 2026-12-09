@@ -11,7 +11,7 @@ Content-Type: application/json
     {
       "id": "dd47ee0316844392951ec2878de31afe",
       "status": "pending",
-      "awardID": "d79e878840fc41898559947ff94f2163",
+      "awardID": "4e20885912c64417b4209892fc64c984",
       "date": "2027-01-01T00:00:06+02:00",
       "contractID": "UA-2027-01-01-000003-a-a1",
       "title": "Лот №1",
@@ -26,7 +26,7 @@ Content-Type: application/json
     {
       "id": "88323dd2b21d4c46a552a75473bb7013",
       "status": "cancelled",
-      "awardID": "49d420def96f4660b6d163eca931d19d",
+      "awardID": "6d2c6389af8846a695239fd13a689a8a",
       "date": "2027-01-01T00:00:15+02:00",
       "contractID": "UA-2027-01-01-000003-a-a2",
       "title": "Лот №2",

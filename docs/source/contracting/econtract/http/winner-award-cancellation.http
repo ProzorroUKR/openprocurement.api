@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/a06dd76a2d8240c09ec16ee75906290e/awards/f10947246ab44416ab8f1f75df484ded?acc_token=ba7ad50d20704549912fcc84528f439e HTTP/1.0
+PATCH /api/2.5/tenders/a06dd76a2d8240c09ec16ee75906290e/awards/d91bd7cef7ea42e998e260e9490300ef?acc_token=ba7ad50d20704549912fcc84528f439e HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -16,9 +16,9 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/a06dd76a2d8240c0
 
 {
   "data": {
-    "id": "f10947246ab44416ab8f1f75df484ded",
+    "id": "d91bd7cef7ea42e998e260e9490300ef",
     "status": "cancelled",
-    "date": "2027-01-01T00:00:00+02:00",
+    "date": "2027-01-15T00:00:01+02:00",
     "value": {
       "amount": 500.0,
       "currency": "UAH",
@@ -64,14 +64,18 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/a06dd76a2d8240c0
         "format": "application/pkcs7-signature",
         "language": "uk",
         "id": "c6351ec89c5447e4b489e1b3a340436d",
-        "datePublished": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-01-15T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/86bc318502e343a59c58137933cd1af0?Signature=hsltR%2BvlMEkWC%2FYGw3BxRGC2fe9YODIu8lrnHVBW1hH6OIcxnEy6JCOCxu9p62rOUREo7qYfN8t2LtrPDngpDg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "dateModified": "2027-01-15T00:00:01+02:00",
         "author": "tender_owner"
       }
     ],
+    "period": {
+      "startDate": "2027-01-15T00:00:01+02:00",
+      "endDate": "2027-01-20T00:00:00+02:00"
+    },
     "qualified": true
   }
 }

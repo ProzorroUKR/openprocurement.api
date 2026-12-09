@@ -21,23 +21,222 @@ Content-Type: application/json
             "id": "b2689de3c25741149e19c837e7a2be90",
             "title": "name.doc"
           },
-          "id": "a48846f8b80042739f62c16624f4c813"
+          "id": "19557161e0f84b2cb114d381758d0d39"
         },
         {
-          "title": "Update evidence title",
+          "title": "Requirement response",
           "type": "document",
           "relatedDocument": {
             "id": "b2689de3c25741149e19c837e7a2be90",
             "title": "name.doc"
           },
-          "id": "4f1541026f414fd2b66c2f5305189418"
+          "id": "3184c8ba585744a5a4bba15998ddb3c8"
         }
       ],
-      "value": false,
-      "id": "08cddc758aa84832bc77e5f9e5a9d9ff",
+      "value": true,
+      "id": "fe041f772bc74a1da91156fa1eedf557",
       "classification": {
         "scheme": "LAW922",
         "id": "CRITERION.EXCLUSION.CONVICTIONS.FRAUD"
+      }
+    },
+    {
+      "requirement": {
+        "id": "af5a4927c47d465992751976de230ad6",
+        "title": "Учасник процедури закупівлі має антикорупційну програму чи уповноваженого з реалізації антикорупційної програми"
+      },
+      "value": true,
+      "id": "8d9f51aacf3d4f0db0523aa06b00c335",
+      "classification": {
+        "scheme": "LAW922",
+        "id": "CRITERION.EXCLUSION.NATIONAL.ANTI-CORRUPTION"
+      }
+    },
+    {
+      "requirement": {
+        "id": "e11af8d1266741d392d8fd9d5cc6a7a1",
+        "title": "Additional requirement"
+      },
+      "value": true,
+      "id": "6b22925d29e14c5387668281fd158e3f",
+      "classification": {
+        "scheme": "LAW922",
+        "id": "CRITERION.EXCLUSION.NATIONAL.ANTI-CORRUPTION"
+      }
+    },
+    {
+      "requirement": {
+        "id": "f59b61d1636548c9848a6f2fbf38e7de",
+        "title": "Учасник процедури закупівлі не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\""
+      },
+      "value": true,
+      "id": "266aa40c69824a07905d7f0be8be7d26",
+      "classification": {
+        "scheme": "LAW922",
+        "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
+      }
+    },
+    {
+      "requirement": {
+        "id": "5536ea3039624d8dbb60e52db5fa48b6",
+        "title": "У Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань присутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\""
+      },
+      "value": true,
+      "id": "2e7155378e884541a10d93378a240026",
+      "classification": {
+        "scheme": "LAW922",
+        "id": "CRITERION.EXCLUSION.NATIONAL.OTHER"
+      }
+    },
+    {
+      "requirement": {
+        "id": "f2e06d3a8944438191c59bfaac3fe721",
+        "title": "Строк дії тендерної пропозиції із дати кінцевого строку подання тендерних пропозицій"
+      },
+      "value": 90,
+      "id": "4428145d3fff4e3aa1c95128ddc4103d",
+      "unit": {
+        "name": "день",
+        "code": "DAY"
+      },
+      "classification": {
+        "scheme": "LAW922",
+        "id": "CRITERION.OTHER.BID.VALIDITY_PERIOD"
+      }
+    },
+    {
+      "requirement": {
+        "id": "f7f5561545204726a669a05f0b61fe98",
+        "title": "Мова тендерної пропозиції"
+      },
+      "values": [
+        "ukr"
+      ],
+      "id": "0af5a32e041d44c4bef8c3ef2a196f4b",
+      "classification": {
+        "scheme": "LAW922",
+        "id": "CRITERION.OTHER.BID.LANGUAGE"
+      },
+      "dataSchema": "ISO 639-3"
+    },
+    {
+      "requirement": {
+        "id": "90b93b8aa9d4480fa07d581f71e3cafa",
+        "title": "Відомості про учасника процедури закупівлі не внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов'язані з корупцією правопорушення"
+      },
+      "value": true,
+      "id": "a707d63ca44a4e4e97da8a68cd3aecbc",
+      "classification": {
+        "scheme": "LAW922",
+        "id": "CRITERION.EXCLUSION.CONVICTIONS.CORRUPTION"
+      }
+    },
+    {
+      "requirement": {
+        "id": "b7857f20e5ad4e6eb1e272545fde2eac",
+        "title": "Службову (посадову) особу учасника процедури закупівлі, яку уповноважено учасником представляти його інтереси під час проведення процедури закупівлі, не було притягнуто згідно із законом до відповідальності за вчинення корупційного правопорушення або правопорушення, пов'язаного з корупцією"
+      },
+      "value": true,
+      "id": "6f4eedeeec86496ca7e8c72b6afb5d1f",
+      "classification": {
+        "scheme": "LAW922",
+        "id": "CRITERION.EXCLUSION.CONVICTIONS.CORRUPTION"
+      }
+    },
+    {
+      "requirement": {
+        "id": "d72575c7447448a69e72c6dcfb9c9138",
+        "title": "Учасник процедури закупівлі не був засуджений за кримінальне правопорушення, вчинене з корисливих мотивів (зокрема, пов’язане з хабарництвом та відмиванням коштів), судимість з якої знято або погашено у встановленому законом порядку"
+      },
+      "value": true,
+      "id": "76621dd8430b4d8daa34eb6e6847da16",
+      "classification": {
+        "scheme": "LAW922",
+        "id": "CRITERION.EXCLUSION.CONVICTIONS.PARTICIPATION_IN_CRIMINAL_ORGANISATION"
+      }
+    },
+    {
+      "requirement": {
+        "id": "fe261d5e5ad449c689293a6e6e349077",
+        "title": "Учасник процедури закупівлі не визнаний у встановленому законом порядку банкрутом та стосовно нього не відкрита ліквідаційна процедура"
+      },
+      "value": true,
+      "id": "a27b67aaeb1441f39b8224b50f6f1bfd",
+      "classification": {
+        "scheme": "LAW922",
+        "id": "CRITERION.EXCLUSION.BUSINESS.BANKRUPTCY"
+      }
+    },
+    {
+      "requirement": {
+        "id": "58a4f0a390ec4349ab1531cf8c03d4eb",
+        "title": "Учасника процедури закупівлі не було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов'язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми"
+      },
+      "value": true,
+      "id": "a94942034f0b4a8398afe7be5626738d",
+      "classification": {
+        "scheme": "LAW922",
+        "id": "CRITERION.EXCLUSION.CONVICTIONS.CHILD_LABOUR-HUMAN_TRAFFICKING"
+      }
+    },
+    {
+      "requirement": {
+        "id": "80c5f6b23b704ed4aedd62d3cfd3945c",
+        "title": "Учасник процедури закупівлі не має заборгованості зі сплати податків і зборів (обов'язкових платежів)"
+      },
+      "value": true,
+      "id": "df539327a6c749bf979b390d9d717ee8",
+      "classification": {
+        "scheme": "LAW922",
+        "id": "CRITERION.EXCLUSION.CONTRIBUTIONS.PAYMENT_OF_TAXES"
+      }
+    },
+    {
+      "requirement": {
+        "id": "0723f0e0a3a446ce9bd87f48931888e6",
+        "title": "Учасник процедури закупівлі не мав з цим самим замовником договору про закупівлю, який було достроково розірвано через невиконання учасником своїх зобов’язань із застосуванням санкцій у вигляді штрафів та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору"
+      },
+      "value": true,
+      "id": "97a42e9e549a4afa959237ee1e192d2a",
+      "classification": {
+        "scheme": "LAW922",
+        "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
+      }
+    },
+    {
+      "requirement": {
+        "id": "f549ac36e06a4f958c72127d4d522a49",
+        "title": "Текст заповнений користувачем"
+      },
+      "value": true,
+      "id": "36b1b0e2bdf74c81853bdec1945e2bfb",
+      "classification": {
+        "scheme": "LAW922",
+        "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES"
+      }
+    },
+    {
+      "requirement": {
+        "id": "124b7e9eef284c8f91eebc4bcd547bda",
+        "title": "Учасник закупівлі, разом із залученими спроможностями субпідрядника/співвиконавця (за наявності), відповідає кваліфікаційним критеріям відповідно до частини третьої статті 16 Закону України від 25.12.2015 № 922-VIII \"Про публічні закупівлі\""
+      },
+      "value": true,
+      "id": "bbdae3660e1f45e6b2c9538caa4f6385",
+      "classification": {
+        "scheme": "LAW922",
+        "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.MANAGEMENT.SUBCONTRACTING_PROPORTION"
+      }
+    },
+    {
+      "requirement": {
+        "id": "34c0c7a86e4b441f80a1f6ba3a22b759",
+        "title": "Текст заповнений користувачем"
+      },
+      "value": true,
+      "id": "741e43bf8b544b85b11a4bc77e1ecb9d",
+      "classification": {
+        "scheme": "LAW922",
+        "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.EQUIPMENT"
       }
     }
   ]

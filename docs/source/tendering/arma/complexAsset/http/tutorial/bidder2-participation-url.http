@@ -39,7 +39,7 @@ Content-Type: application/json
           "amountPercentage": 50.0
         },
         "relatedLot": "d9c1c86a51294d9f9e128b780416b344",
-        "date": "2027-01-01T00:03:00+02:00",
+        "date": "2027-02-06T00:00:02+02:00",
         "initialValue": {
           "amountPercentage": 50.0
         },
@@ -72,7 +72,7 @@ Content-Type: application/json
     ],
     "status": "active",
     "id": "4ab942a8adb54f8888472702c8602cd2",
-    "date": "2027-01-01T00:03:00+02:00",
+    "date": "2027-01-29T00:03:01+02:00",
     "documents": [
       {
         "confidentiality": "public",
@@ -81,14 +81,14 @@ Content-Type: application/json
         "format": "application/pkcs7-signature",
         "language": "uk",
         "id": "0e4433057f334acc8c6eb757a72f56bd",
-        "datePublished": "2027-01-01T00:03:00+02:00",
+        "datePublished": "2027-01-29T00:03:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/73669a2c620c45d9912b60e02682b356?Signature=G1IfJGmwE2PH7pvnTcgNxDWGXWwqTOwQ0Uk9JdR3CoiSC%2FKVQiwMpqzCaWnIHPY%2FIYIqUpslikqaGQx98KgwAA%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:03:00+02:00"
+        "dateModified": "2027-01-29T00:03:01+02:00"
       }
     ],
-    "submissionDate": "2027-01-01T00:03:00+02:00"
+    "submissionDate": "2027-01-29T00:03:01+02:00"
   }
 }
 

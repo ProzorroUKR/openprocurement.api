@@ -11,8 +11,8 @@ Content-Type: application/json
     {
       "id": "140c1549722f49e2a2ddabb3bf59a8e0",
       "status": "cancelled",
-      "awardID": "f10947246ab44416ab8f1f75df484ded",
-      "date": "2027-01-01T00:00:00+02:00",
+      "awardID": "d91bd7cef7ea42e998e260e9490300ef",
+      "date": "2027-01-15T00:00:01+02:00",
       "contractID": "UA-2027-01-01-000002-a-a1",
       "title": "Комп’ютерне обладнання",
       "value": {
@@ -25,8 +25,8 @@ Content-Type: application/json
     {
       "id": "d71a69be5f1a437abf5134881f4c4b98",
       "status": "pending",
-      "awardID": "f10947246ab44416ab8f1f75df484ded",
-      "date": "2027-01-01T00:00:00+02:00",
+      "awardID": "d91bd7cef7ea42e998e260e9490300ef",
+      "date": "2027-01-15T00:00:01+02:00",
       "contractID": "UA-2027-01-01-000002-a-a2",
       "value": {
         "amount": 500.0,

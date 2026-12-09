@@ -40,31 +40,6 @@ Host: lb-api-sandbox.prozorro.gov.ua
     "value": {
       "amount": 500
     },
-    "requirementResponses": [
-      {
-        "requirement": {
-          "id": "30349f3f418e455f87d9e6a745fe6ad4"
-        },
-        "values": [
-          "Розчин для інфузій"
-        ]
-      },
-      {
-        "requirement": {
-          "id": "7cc3bf8282ff4ddf8027524b400c2821"
-        },
-        "value": 5
-      },
-      {
-        "requirement": {
-          "id": "4a99463ae3c642fe943922b83e7426f3"
-        },
-        "values": [
-          "Відповідь1",
-          "Відповідь2"
-        ]
-      }
-    ],
     "items": [
       {
         "id": "b7fa8976d57c48e9842ede4ef92ccbf3",
@@ -174,53 +149,6 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/af3af7a9e5b84079
       }
     ],
     "status": "draft",
-    "requirementResponses": [
-      {
-        "requirement": {
-          "id": "30349f3f418e455f87d9e6a745fe6ad4",
-          "title": "Форма випуску"
-        },
-        "values": [
-          "Розчин для інфузій"
-        ],
-        "id": "4c141c7479824cfdad3c2beea0de5f14",
-        "classification": {
-          "scheme": "ESPD211",
-          "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
-        }
-      },
-      {
-        "requirement": {
-          "id": "7cc3bf8282ff4ddf8027524b400c2821",
-          "title": "Доза діючої речовини"
-        },
-        "value": 5,
-        "id": "67c7d212ea7744619d6702f630babab6",
-        "unit": {
-          "name": "кілограми",
-          "code": "KGM"
-        },
-        "classification": {
-          "scheme": "ESPD211",
-          "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
-        }
-      },
-      {
-        "requirement": {
-          "id": "4a99463ae3c642fe943922b83e7426f3",
-          "title": "Форма випуску 1"
-        },
-        "values": [
-          "Відповідь1",
-          "Відповідь2"
-        ],
-        "id": "e3e28712a3f44a30b1113032da4a37eb",
-        "classification": {
-          "scheme": "ESPD211",
-          "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
-        }
-      }
-    ],
     "id": "f07231002e4e4fdbb7447232302a7acc",
     "date": "2027-01-01T00:00:00+02:00"
   },

@@ -91,7 +91,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/e2c679ea9d344af0
     "status": "draft",
     "selfEligible": true,
     "id": "bb31e985b64242ebad0ee3036ecfedee",
-    "date": "2027-01-01T00:00:01+02:00"
+    "date": "2027-01-16T00:00:01+02:00"
   },
   "access": {
     "token": "2bde452258844f4abe4a3ed4a5cde44c",

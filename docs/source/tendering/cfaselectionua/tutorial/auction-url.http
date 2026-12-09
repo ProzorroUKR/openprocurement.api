@@ -11,8 +11,8 @@ Content-Type: application/json
     "status": "active.auction",
     "title": "футляри до державних нагород",
     "procurementMethod": "selective",
-    "date": "2027-01-01T00:00:00+02:00",
-    "dateModified": "2027-01-01T00:01:00+02:00",
+    "date": "2027-01-16T00:00:11+02:00",
+    "dateModified": "2027-01-16T00:00:11+02:00",
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "tenderID": "UA-2027-01-01-000004-a",
     "owner": "broker",
@@ -356,7 +356,7 @@ Content-Type: application/json
         }
       }
     ],
-    "next_check": "2027-01-04T15:28:52.219000+02:00",
+    "next_check": "2027-01-18T12:29:40.230000+02:00",
     "contractChangeRationaleTypes": {
       "durationExtension": {
         "description_en": "Extension of the period of the procurement contract duration and the term of obligations fulfilment regarding the transfer of goods, implementation of works and provision of services in case of documented objective circumstances that led to such extension, including circumstances of force majeure, delays in funding of procuring entitys expenditures, provided that such changes will not increase the sum of money specified in the procurement contract",
@@ -552,7 +552,7 @@ Content-Type: application/json
           "valueAddedTaxIncluded": false
         },
         "minimalStep": {
-          "amount": 5.00555,
+          "amount": 2.5,
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
@@ -561,19 +561,19 @@ Content-Type: application/json
           "currency": "USD"
         },
         "auctionPeriod": {
-          "startDate": "2027-01-04T15:28:52.219000+02:00",
-          "shouldStartAfter": "2027-01-02T00:00:00+02:00"
+          "startDate": "2027-01-18T12:29:40.230000+02:00",
+          "shouldStartAfter": "2027-01-17T00:00:00+02:00"
         },
         "auctionUrl": "http://auction-sandbox.prozorro.gov.ua/tenders/e90fca2f787940af9d1c4c1d3f4343c2_66bd7aa82b7d403cb3626390997acbaf"
       }
     ],
     "tenderPeriod": {
-      "startDate": "2026-12-28T00:01:00+02:00",
-      "endDate": "2027-01-01T00:01:00+02:00"
+      "startDate": "2027-01-02T00:00:00+02:00",
+      "endDate": "2027-01-16T00:00:10+02:00"
     },
     "enquiryPeriod": {
-      "startDate": "2026-12-26T00:01:00+02:00",
-      "endDate": "2026-12-28T00:01:00+02:00"
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-01-02T00:00:00+02:00"
     },
     "value": {
       "amount": 1001.11,
@@ -627,7 +627,6 @@ Content-Type: application/json
         "author": "tender_owner"
       }
     ],
-    "auctionPeriod": {},
     "id": "e90fca2f787940af9d1c4c1d3f4343c2"
   },
   "config": {

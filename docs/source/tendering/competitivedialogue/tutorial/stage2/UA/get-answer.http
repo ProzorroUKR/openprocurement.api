@@ -14,10 +14,10 @@ Content-Type: application/json
     },
     "title": "Калорійність",
     "description": "Просимо додати таблицю потрібної калорійності харчування",
-    "date": "2027-01-01T00:00:00+02:00",
+    "date": "2027-02-07T00:00:01+02:00",
     "answer": "Таблицю додано в файлі \"Kalorijnist.xslx\"",
     "questionOf": "tender",
-    "dateAnswered": "2027-01-01T00:00:00+02:00"
+    "dateAnswered": "2027-02-07T00:00:01+02:00"
   }
 }
 

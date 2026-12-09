@@ -21,7 +21,7 @@ Content-Type: application/json
         "id": "ff05f7224005443b854a8e5259c2303e",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/4334e629929748428879b88ec6da0bab?Signature=stnMVw0LCVaifPnurvcwcOjpb8BN1IXo0JCOGSKTYMxK1ljMAfkdOaQwTjqNG1GR6IIg7GYR1Bc1b5RaYqIeAw%3D%3D&KeyID=a8968c46",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/3d0090690f474213b61cd8c7deaeb977?Signature=g6Xrk6IeImz5R3pj2w3C2tU0c2%2BXM2VEOTzZfV0IckvrohZ28NGM2vyBhnvdL2p%2FUCndPz7IhjMlXEslVDrKDQ%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
         "dateModified": "2027-01-01T00:00:00+02:00",
         "author": "tender_owner"
@@ -1032,8 +1032,8 @@ Content-Type: application/json
         ]
       }
     ],
-    "date": "2027-01-31T00:00:00+02:00",
-    "dateModified": "2027-01-31T00:00:00+02:00",
+    "date": "2027-02-10T00:00:01+02:00",
+    "dateModified": "2027-02-10T00:00:01+02:00",
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "tenderID": "UA-2027-01-01-000001-a",
     "owner": "broker",
@@ -1123,7 +1123,7 @@ Content-Type: application/json
           "type": "calendar"
         },
         "sequenceNumber": 1,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       },
       {
         "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -1136,7 +1136,7 @@ Content-Type: application/json
           "type": "calendar"
         },
         "sequenceNumber": 2,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       },
       {
         "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -1149,7 +1149,7 @@ Content-Type: application/json
           "type": "calendar"
         },
         "sequenceNumber": 3,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       }
     ],
     "items": [
@@ -1161,7 +1161,7 @@ Content-Type: application/json
           "code": "KGM"
         },
         "quantity": 1.0,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6",
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d",
         "classification": {
           "scheme": "ДК021",
           "id": "55523100-3",
@@ -1195,7 +1195,7 @@ Content-Type: application/json
           "code": "KGM"
         },
         "quantity": 1.0,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6",
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d",
         "classification": {
           "scheme": "ДК021",
           "id": "55523100-3",
@@ -1223,12 +1223,12 @@ Content-Type: application/json
     ],
     "enquiryPeriod": {
       "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-06T00:00:00+02:00",
+      "endDate": "2027-01-08T00:00:00+02:00",
       "clarificationsUntil": "2027-01-12T00:00:00+02:00"
     },
     "tenderPeriod": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-17T00:00:00+02:00"
+      "startDate": "2027-01-08T00:00:00+02:00",
+      "endDate": "2027-01-15T00:00:00+02:00"
     },
     "procurementMethodType": "requestForProposal",
     "awardCriteria": "lowestCost",
@@ -1267,8 +1267,8 @@ Content-Type: application/json
     },
     "lots": [
       {
-        "id": "d7afc0eb4f6d42549557d7b3226417e6",
-        "date": "2027-01-31T00:00:00+02:00",
+        "id": "6670a4933d854a00afa53a2979728a6d",
+        "date": "2027-02-10T00:00:01+02:00",
         "title": "Лот №1",
         "description": "Опис Лот №1",
         "status": "complete",
@@ -1279,8 +1279,8 @@ Content-Type: application/json
         }
       },
       {
-        "id": "6670a4933d854a00afa53a2979728a6d",
-        "date": "2027-01-31T00:00:00+02:00",
+        "id": "2672dd6712284300b2af487b1f9d0ac1",
+        "date": "2027-02-10T00:00:01+02:00",
         "title": "Лот №2",
         "description": "Опис Лот №2",
         "status": "complete",
@@ -1296,7 +1296,7 @@ Content-Type: application/json
       {
         "id": "9c18a5e5e08d44bd936028a67881acdc",
         "author": {
-          "hash": "e26122351be2c0e4bbca37a1391e043c"
+          "hash": "355d8d95d91781492031e5ca8b6bb312"
         },
         "title": "Калорійність",
         "description": "Просимо додати таблицю потрібної калорійності харчування",
@@ -1322,7 +1322,7 @@ Content-Type: application/json
               }
             },
             "quantity": 1.0,
-            "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+            "relatedLot": "6670a4933d854a00afa53a2979728a6d"
           },
           {
             "id": "96d16e5b58294cd78cba4e2aca0f1a20",
@@ -1338,7 +1338,7 @@ Content-Type: application/json
               }
             },
             "quantity": 1.0,
-            "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+            "relatedLot": "6670a4933d854a00afa53a2979728a6d"
           }
         ],
         "lotValues": [
@@ -1349,8 +1349,8 @@ Content-Type: application/json
               "currency": "USD",
               "valueAddedTaxIncluded": false
             },
-            "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6",
-            "date": "2027-01-01T00:00:00+02:00",
+            "relatedLot": "6670a4933d854a00afa53a2979728a6d",
+            "date": "2027-01-08T00:00:01+02:00",
             "initialValue": {
               "amount": 600.0,
               "currency": "USD",
@@ -1364,8 +1364,8 @@ Content-Type: application/json
               "currency": "EUR",
               "valueAddedTaxIncluded": false
             },
-            "relatedLot": "6670a4933d854a00afa53a2979728a6d",
-            "date": "2027-01-01T00:00:00+02:00",
+            "relatedLot": "2672dd6712284300b2af487b1f9d0ac1",
+            "date": "2027-01-08T00:00:01+02:00",
             "initialValue": {
               "amount": 700.0,
               "currency": "EUR",
@@ -1608,7 +1608,7 @@ Content-Type: application/json
           }
         ],
         "id": "c64866c45b5d4d19955fcb8cae558a15",
-        "date": "2027-01-01T00:00:00+02:00",
+        "date": "2027-01-08T00:00:01+02:00",
         "documents": [
           {
             "confidentiality": "public",
@@ -1617,97 +1617,28 @@ Content-Type: application/json
             "format": "application/pkcs7-signature",
             "language": "uk",
             "id": "15a809e272f24fa298cf2a8004301b09",
-            "datePublished": "2027-01-01T00:00:00+02:00",
+            "datePublished": "2027-01-08T00:00:01+02:00",
             "hash": "md5:00000000000000000000000000000000",
-            "url": "http://public-docs-sandbox.prozorro.gov.ua/get/f18b8a8f5e9f49ab86d0c8257ad0d0b3?Signature=gUD9CArsLkdJKjU433j1O0Ivaanfvu6P1joV8W%2FOPLbZZoWPn8pshAplt7MOC0qep2s2iv47JmKaK6lcVuGxAA%3D%3D&KeyID=a8968c46",
+            "url": "http://public-docs-sandbox.prozorro.gov.ua/get/af1f946d1ab8441f9ec7d0324162df65?Signature=F6YBi36cIk2uuT0anhLNTkoCV0S2T3BFeuIsCr%2FjG6JMKyc%2BNUmTgPGxEvjT7N0nh71SyY0FvkUCHQs2mmLsAg%3D%3D&KeyID=a8968c46",
             "documentOf": "tender",
-            "dateModified": "2027-01-01T00:00:00+02:00"
+            "dateModified": "2027-01-08T00:00:01+02:00"
           }
         ],
-        "submissionDate": "2027-01-01T00:00:00+02:00"
+        "submissionDate": "2027-01-08T00:00:01+02:00"
       }
     ],
     "awardPeriod": {
-      "startDate": "2027-01-31T00:00:00+02:00",
-      "endDate": "2027-01-31T00:00:00+02:00"
+      "startDate": "2027-02-07T00:00:01+02:00",
+      "endDate": "2027-02-07T00:00:01+02:00"
     },
     "awards": [
       {
         "id": "3aad9e80eff0489b92bdda3c9485c517",
         "status": "active",
-        "date": "2027-01-31T00:00:00+02:00",
+        "date": "2027-02-07T00:00:01+02:00",
         "value": {
           "amount": 600.0,
           "currency": "USD",
-          "valueAddedTaxIncluded": false
-        },
-        "suppliers": [
-          {
-            "name": "ДКП «Школяр»",
-            "identifier": {
-              "scheme": "UA-EDR",
-              "id": "00137256",
-              "legalName": "Державне комунальне підприємство громадського харчування «Школяр»",
-              "uri": "http://www.sc.gov.ua/"
-            },
-            "address": {
-              "streetAddress": "вул. Островського, 33",
-              "locality": "м. Вінниця",
-              "region": "Вінницька область",
-              "postalCode": "21100",
-              "countryName": "Україна"
-            },
-            "contactPoint": {
-              "name": "Сергій Олексюк",
-              "email": "soleksuk@gmail.com",
-              "telephone": "+380432216930"
-            },
-            "scale": "micro",
-            "signerInfo": {
-              "name": "Test Testovich",
-              "email": "example@email.com",
-              "telephone": "+380950000000",
-              "iban": "111111111111111",
-              "position": "Генеральний директор",
-              "authorizedBy": "Статут компанії"
-            }
-          }
-        ],
-        "bid_id": "c64866c45b5d4d19955fcb8cae558a15",
-        "lotID": "d7afc0eb4f6d42549557d7b3226417e6",
-        "documents": [
-          {
-            "confidentiality": "public",
-            "documentType": "notice",
-            "title": "sign.p7s",
-            "format": "application/pkcs7-signature",
-            "language": "uk",
-            "id": "227c13bba7c0472e87d951163a7c205c",
-            "datePublished": "2027-01-31T00:00:00+02:00",
-            "hash": "md5:00000000000000000000000000000000",
-            "url": "http://public-docs-sandbox.prozorro.gov.ua/get/8f885561c4cd4ae5b45bd3e40a1f9828?Signature=nSdAIxrZ%2BnGpB9T5BOTW%2FyDAgGbHPfP75zRNjBGiwsj%2BPFRkutzgJbtqLCXEO53I65UowzBR4GzCcUhJ8oGHCQ%3D%3D&KeyID=a8968c46",
-            "documentOf": "tender",
-            "dateModified": "2027-01-31T00:00:00+02:00",
-            "author": "tender_owner"
-          }
-        ],
-        "period": {
-          "startDate": "2027-01-31T00:00:00+02:00",
-          "endDate": "2027-02-06T00:00:00+02:00"
-        },
-        "qualified": true,
-        "complaintPeriod": {
-          "startDate": "2027-01-31T00:00:00+02:00",
-          "endDate": "2027-01-31T00:00:00+02:00"
-        }
-      },
-      {
-        "id": "cde48b62267647bbaf2e7ca5048da788",
-        "status": "active",
-        "date": "2027-01-31T00:00:00+02:00",
-        "value": {
-          "amount": 700.0,
-          "currency": "EUR",
           "valueAddedTaxIncluded": false
         },
         "suppliers": [
@@ -1751,32 +1682,101 @@ Content-Type: application/json
             "title": "sign.p7s",
             "format": "application/pkcs7-signature",
             "language": "uk",
-            "id": "0f7dff0545f6444a97ce9cec717a9c58",
-            "datePublished": "2027-01-31T00:00:00+02:00",
+            "id": "227c13bba7c0472e87d951163a7c205c",
+            "datePublished": "2027-02-07T00:00:01+02:00",
             "hash": "md5:00000000000000000000000000000000",
-            "url": "http://public-docs-sandbox.prozorro.gov.ua/get/044479574d254f76835790f4fc469e92?Signature=MbK6IILsE3Z3d2WmKFapmc9IPPWc4KkqyTrE4JuRMubMsT8CyQau%2FXYwntcZyGTbzIdgYfcpxMGGA6nNCrLUDA%3D%3D&KeyID=a8968c46",
+            "url": "http://public-docs-sandbox.prozorro.gov.ua/get/20f6a8bbb9584d18b4d670513e8db9f8?Signature=N%2FdcrTYHiYpyJtRclTHseFUVJD%2BbEMkcGXbUYHLRsDVNiyC4Mx3M3oA1KdRnANZo3dGxoxacps%2Fox%2FFnNVWVDw%3D%3D&KeyID=a8968c46",
             "documentOf": "tender",
-            "dateModified": "2027-01-31T00:00:00+02:00",
+            "dateModified": "2027-02-07T00:00:01+02:00",
             "author": "tender_owner"
           }
         ],
         "period": {
-          "startDate": "2027-01-31T00:00:00+02:00",
-          "endDate": "2027-02-06T00:00:00+02:00"
+          "startDate": "2027-02-07T00:00:01+02:00",
+          "endDate": "2027-02-13T00:00:00+02:00"
         },
         "qualified": true,
         "complaintPeriod": {
-          "startDate": "2027-01-31T00:00:00+02:00",
-          "endDate": "2027-01-31T00:00:00+02:00"
+          "startDate": "2027-02-07T00:00:01+02:00",
+          "endDate": "2027-02-10T00:00:00+02:00"
+        }
+      },
+      {
+        "id": "cde48b62267647bbaf2e7ca5048da788",
+        "status": "active",
+        "date": "2027-02-07T00:00:01+02:00",
+        "value": {
+          "amount": 700.0,
+          "currency": "EUR",
+          "valueAddedTaxIncluded": false
+        },
+        "suppliers": [
+          {
+            "name": "ДКП «Школяр»",
+            "identifier": {
+              "scheme": "UA-EDR",
+              "id": "00137256",
+              "legalName": "Державне комунальне підприємство громадського харчування «Школяр»",
+              "uri": "http://www.sc.gov.ua/"
+            },
+            "address": {
+              "streetAddress": "вул. Островського, 33",
+              "locality": "м. Вінниця",
+              "region": "Вінницька область",
+              "postalCode": "21100",
+              "countryName": "Україна"
+            },
+            "contactPoint": {
+              "name": "Сергій Олексюк",
+              "email": "soleksuk@gmail.com",
+              "telephone": "+380432216930"
+            },
+            "scale": "micro",
+            "signerInfo": {
+              "name": "Test Testovich",
+              "email": "example@email.com",
+              "telephone": "+380950000000",
+              "iban": "111111111111111",
+              "position": "Генеральний директор",
+              "authorizedBy": "Статут компанії"
+            }
+          }
+        ],
+        "bid_id": "c64866c45b5d4d19955fcb8cae558a15",
+        "lotID": "2672dd6712284300b2af487b1f9d0ac1",
+        "documents": [
+          {
+            "confidentiality": "public",
+            "documentType": "notice",
+            "title": "sign.p7s",
+            "format": "application/pkcs7-signature",
+            "language": "uk",
+            "id": "0f7dff0545f6444a97ce9cec717a9c58",
+            "datePublished": "2027-02-07T00:00:01+02:00",
+            "hash": "md5:00000000000000000000000000000000",
+            "url": "http://public-docs-sandbox.prozorro.gov.ua/get/64b83c125be44df0abe9a95cfcaff393?Signature=%2B4vsjdJsqXq7y%2FbF3mNoFvb3Dtf1gfKG8ahY287SuA48nqhtGy7ZioRjpGUNQcAHVTqOu2Ev%2FNk5Af8O5Fo6Ag%3D%3D&KeyID=a8968c46",
+            "documentOf": "tender",
+            "dateModified": "2027-02-07T00:00:01+02:00",
+            "author": "tender_owner"
+          }
+        ],
+        "period": {
+          "startDate": "2027-02-07T00:00:01+02:00",
+          "endDate": "2027-02-13T00:00:00+02:00"
+        },
+        "qualified": true,
+        "complaintPeriod": {
+          "startDate": "2027-02-07T00:00:01+02:00",
+          "endDate": "2027-02-10T00:00:00+02:00"
         }
       }
     ],
     "contracts": [
       {
-        "id": "fb01413f75834ce39e130e160c2a5a11",
+        "id": "57dc148c5b0e4e43ae80adf112301648",
         "status": "active",
         "awardID": "3aad9e80eff0489b92bdda3c9485c517",
-        "date": "2027-01-31T00:00:00+02:00",
+        "date": "2027-02-10T00:00:01+02:00",
         "contractID": "UA-2027-01-01-000001-a-a1",
         "title": "Лот №1",
         "description": "Опис Лот №1",
@@ -1788,10 +1788,10 @@ Content-Type: application/json
         }
       },
       {
-        "id": "7b24533c27bf4163a4b3ec5be9e8abeb",
+        "id": "217589d85f0240fc8e9077c7a6efed17",
         "status": "active",
         "awardID": "cde48b62267647bbaf2e7ca5048da788",
-        "date": "2027-01-31T00:00:00+02:00",
+        "date": "2027-02-10T00:00:01+02:00",
         "contractID": "UA-2027-01-01-000001-a-a2",
         "title": "Лот №2",
         "description": "Опис Лот №2",

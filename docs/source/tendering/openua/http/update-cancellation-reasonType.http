@@ -17,7 +17,7 @@ Content-Type: application/json
   "data": {
     "id": "d65282baaef746e09328785dc2836d5b",
     "status": "draft",
-    "date": "2027-01-01T00:02:01+02:00",
+    "date": "2027-01-26T00:00:01+02:00",
     "reasonType": "forceMajeure",
     "reason": "cancellation reason",
     "cancellationOf": "tender"

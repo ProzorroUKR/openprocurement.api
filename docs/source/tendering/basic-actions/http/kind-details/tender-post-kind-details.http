@@ -65,7 +65,8 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "name": "кілограм",
           "code": "KGM"
         },
-        "quantity": 5
+        "quantity": 5,
+        "relatedLot": "b8576ae878f64f03a1a79e8f49676d16"
       }
     ],
     "enquiryPeriod": {
@@ -86,7 +87,8 @@ Host: lb-api-sandbox.prozorro.gov.ua
         },
         "sequenceNumber": 1,
         "code": "standard",
-        "percentage": 100
+        "percentage": 100,
+        "relatedLot": "b8576ae878f64f03a1a79e8f49676d16"
       },
       {
         "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -98,7 +100,8 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "type": "calendar"
         },
         "sequenceNumber": 2,
-        "percentage": 45.55
+        "percentage": 45.55,
+        "relatedLot": "b8576ae878f64f03a1a79e8f49676d16"
       },
       {
         "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -110,7 +113,23 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "type": "calendar"
         },
         "sequenceNumber": 3,
-        "percentage": 54.45
+        "percentage": 54.45,
+        "relatedLot": "b8576ae878f64f03a1a79e8f49676d16"
+      }
+    ],
+    "lots": [
+      {
+        "title": "lot title",
+        "description": "lot description",
+        "value": {
+          "amount": 500,
+          "currency": "UAH"
+        },
+        "minimalStep": {
+          "amount": 15,
+          "currency": "UAH"
+        },
+        "id": "b8576ae878f64f03a1a79e8f49676d16"
       }
     ]
   },
@@ -162,7 +181,8 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/c71b672137d64400
           "days": 2,
           "type": "calendar"
         },
-        "sequenceNumber": 1
+        "sequenceNumber": 1,
+        "relatedLot": "b8576ae878f64f03a1a79e8f49676d16"
       },
       {
         "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -174,7 +194,8 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/c71b672137d64400
           "days": 2,
           "type": "calendar"
         },
-        "sequenceNumber": 2
+        "sequenceNumber": 2,
+        "relatedLot": "b8576ae878f64f03a1a79e8f49676d16"
       },
       {
         "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -186,7 +207,8 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/c71b672137d64400
           "days": 900,
           "type": "calendar"
         },
-        "sequenceNumber": 3
+        "sequenceNumber": 3,
+        "relatedLot": "b8576ae878f64f03a1a79e8f49676d16"
       }
     ],
     "items": [
@@ -200,6 +222,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/c71b672137d64400
           "code": "KGM"
         },
         "quantity": 5.0,
+        "relatedLot": "b8576ae878f64f03a1a79e8f49676d16",
         "classification": {
           "scheme": "ДК021",
           "id": "44617100-9",
@@ -257,10 +280,33 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/c71b672137d64400
       }
     },
     "value": {
-      "amount": 500.0,
       "currency": "UAH",
-      "valueAddedTaxIncluded": false
+      "valueAddedTaxIncluded": false,
+      "amount": 500.0
     },
+    "lots": [
+      {
+        "id": "b8576ae878f64f03a1a79e8f49676d16",
+        "title": "lot title",
+        "description": "lot description",
+        "status": "active",
+        "value": {
+          "amount": 500.0,
+          "currency": "UAH",
+          "valueAddedTaxIncluded": false
+        },
+        "minimalStep": {
+          "amount": 15.0,
+          "currency": "UAH",
+          "valueAddedTaxIncluded": false
+        },
+        "auctionPeriod": {
+          "shouldStartAfter": "2027-01-20T00:00:00+02:00",
+          "startDate": "2027-01-20T13:09:55.701000+02:00"
+        },
+        "date": "2027-01-01T00:00:00+02:00"
+      }
+    ],
     "tenderID": "UA-2027-01-01-000003-a",
     "owner": "broker",
     "awardCriteria": "lowestCost",
@@ -340,10 +386,6 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/c71b672137d64400
         "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
         "scheme": "LAW922"
       }
-    },
-    "auctionPeriod": {
-      "shouldStartAfter": "2027-01-20T00:00:00+02:00",
-      "startDate": "2027-01-20T13:09:55.701000+02:00"
     },
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",

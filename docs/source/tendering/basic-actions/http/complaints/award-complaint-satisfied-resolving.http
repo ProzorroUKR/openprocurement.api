@@ -18,7 +18,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
   "data": {
     "id": "2b1388cd30294b51845bb4e0fc36305b",
     "status": "cancelled",
-    "date": "2027-01-01T00:00:03+02:00",
+    "date": "2027-02-07T00:00:04+02:00",
     "value": {
       "amount": 500.0,
       "currency": "UAH",
@@ -56,17 +56,17 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         }
       }
     ],
-    "bid_id": "42c547954af24f6489d37fb74c980873",
-    "lotID": "787e6d22991746dab84ea4e9658f38ff",
+    "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
+    "lotID": "081106a172f74cf894b7251137ea101f",
     "complaintPeriod": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-01T00:00:03+02:00"
+      "startDate": "2027-02-07T00:00:01+02:00",
+      "endDate": "2027-02-07T00:00:04+02:00"
     },
     "complaints": [
       {
         "id": "aa0280db5ad3442a8860d0986efd392a",
         "complaintID": "UA-2027-01-01-000001-a.a2",
-        "date": "2027-01-01T00:00:03+02:00",
+        "date": "2027-02-07T00:00:04+02:00",
         "status": "resolved",
         "documents": [
           {
@@ -75,11 +75,11 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
             "format": "application/pdf",
             "language": "uk",
             "id": "17784a2d441b419180baf416da3dd7e9",
-            "datePublished": "2027-01-01T00:00:03+02:00",
+            "datePublished": "2027-02-07T00:00:04+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/387779db79c3467fa8b929a750b5dbc6?Signature=%2B61%2FzHlwM2Do1rNjoS4OBZ2LnROIdHfx8JQuqiiwO%2FJNdUgC7MihOoc4rOQr7yJi7Ik%2BME2t4mPeEsuBYZRKCg%3D%3D&KeyID=a8968c46",
             "documentOf": "tender",
-            "dateModified": "2027-01-01T00:00:03+02:00",
+            "dateModified": "2027-02-07T00:00:04+02:00",
             "author": "complaint_owner"
           },
           {
@@ -88,17 +88,17 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
             "format": "application/pdf",
             "language": "uk",
             "id": "a9b059487d0549b099bda980f5a95a00",
-            "datePublished": "2027-01-01T00:00:03+02:00",
+            "datePublished": "2027-02-07T00:00:04+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/0907c76b4dbe46c79c1f0b9e752f1e49?Signature=7npSXwqz4bLWUO4uIv6FF2Tob%2FAPHc82WdB0mbzSOxF0RSKTA7cgmMqqNJ%2FAzR2CQmxeQnyRU4cKw2WbZ6XBBQ%3D%3D&KeyID=a8968c46",
             "documentOf": "tender",
-            "dateModified": "2027-01-01T00:00:03+02:00",
+            "dateModified": "2027-02-07T00:00:04+02:00",
             "author": "aboveThresholdReviewers"
           }
         ],
         "type": "complaint",
-        "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-        "bid_id": "42c547954af24f6489d37fb74c980873",
+        "relatedLot": "081106a172f74cf894b7251137ea101f",
+        "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
         "author": {
           "name": "ДКП «Школяр»",
           "identifier": {
@@ -122,7 +122,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         },
         "title": "Недостатньо інформації",
         "description": "Умови виставлені замовником не містять достатньо інформації, щоб заявка мала сенс.",
-        "dateSubmitted": "2027-01-01T00:00:03+02:00",
+        "dateSubmitted": "2027-02-07T00:00:04+02:00",
         "objections": [
           {
             "id": "e362f7ff680a4d5bacabf69d692a3ec6",
@@ -152,25 +152,25 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
           }
         ],
         "tendererAction": "Умови виправлено, вибір переможня буде розгянуто повторно",
-        "dateDecision": "2027-01-01T00:00:03+02:00",
+        "dateDecision": "2027-02-07T00:00:04+02:00",
         "acceptance": true,
-        "dateAccepted": "2027-01-01T00:00:03+02:00",
-        "reviewDate": "2027-01-01T00:00:03+02:00",
+        "dateAccepted": "2027-02-07T00:00:04+02:00",
+        "reviewDate": "2027-02-07T00:00:04+02:00",
         "reviewPlace": "Place of review",
         "value": {
           "amount": 3000.0,
           "currency": "UAH"
         },
-        "tendererActionDate": "2027-01-01T00:00:03+02:00"
+        "tendererActionDate": "2027-02-07T00:00:04+02:00"
       },
       {
         "id": "f916ca314a3d4b0aa20669f559342000",
         "complaintID": "UA-2027-01-01-000001-a.a3",
-        "date": "2027-01-01T00:00:03+02:00",
+        "date": "2027-02-07T00:00:04+02:00",
         "status": "invalid",
         "type": "complaint",
-        "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-        "bid_id": "42c547954af24f6489d37fb74c980873",
+        "relatedLot": "081106a172f74cf894b7251137ea101f",
+        "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
         "author": {
           "name": "ДКП «Школяр»",
           "identifier": {
@@ -194,7 +194,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         },
         "title": "Недостатньо інформації",
         "description": "Умови виставлені замовником не містять достатньо інформації, щоб заявка мала сенс.",
-        "dateSubmitted": "2027-01-01T00:00:03+02:00",
+        "dateSubmitted": "2027-02-07T00:00:04+02:00",
         "objections": [
           {
             "id": "87428a6f3df14a05a423cee3e8fa36e8",
@@ -228,17 +228,17 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
           "currency": "UAH"
         },
         "rejectReason": "alreadyExists",
-        "dateDecision": "2027-01-01T00:00:03+02:00",
+        "dateDecision": "2027-02-07T00:00:04+02:00",
         "acceptance": false
       },
       {
         "id": "c75d938f549242d1b5c2f62f16da9eb6",
         "complaintID": "UA-2027-01-01-000001-a.a4",
-        "date": "2027-01-01T00:00:03+02:00",
+        "date": "2027-02-07T00:00:04+02:00",
         "status": "declined",
         "type": "complaint",
-        "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-        "bid_id": "42c547954af24f6489d37fb74c980873",
+        "relatedLot": "081106a172f74cf894b7251137ea101f",
+        "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
         "author": {
           "name": "ДКП «Школяр»",
           "identifier": {
@@ -262,7 +262,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         },
         "title": "Недостатньо інформації",
         "description": "Умови виставлені замовником не містять достатньо інформації, щоб заявка мала сенс.",
-        "dateSubmitted": "2027-01-01T00:00:03+02:00",
+        "dateSubmitted": "2027-02-07T00:00:04+02:00",
         "objections": [
           {
             "id": "0f74bb03e74f4cb1a9be9d44d206d278",
@@ -292,23 +292,23 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
           }
         ],
         "acceptance": true,
-        "dateAccepted": "2027-01-01T00:00:03+02:00",
-        "reviewDate": "2027-01-01T00:00:03+02:00",
+        "dateAccepted": "2027-02-07T00:00:04+02:00",
+        "reviewDate": "2027-02-07T00:00:04+02:00",
         "reviewPlace": "Place of review",
         "value": {
           "amount": 3000.0,
           "currency": "UAH"
         },
-        "dateDecision": "2027-01-01T00:00:03+02:00"
+        "dateDecision": "2027-02-07T00:00:04+02:00"
       },
       {
         "id": "9d85b86605a645248ae13bce3d927bcf",
         "complaintID": "UA-2027-01-01-000001-a.a5",
-        "date": "2027-01-01T00:00:03+02:00",
+        "date": "2027-02-07T00:00:04+02:00",
         "status": "declined",
         "type": "complaint",
-        "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-        "bid_id": "42c547954af24f6489d37fb74c980873",
+        "relatedLot": "081106a172f74cf894b7251137ea101f",
+        "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
         "author": {
           "name": "ДКП «Школяр»",
           "identifier": {
@@ -332,7 +332,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         },
         "title": "Недостатньо інформації",
         "description": "Умови виставлені замовником не містять достатньо інформації, щоб заявка мала сенс.",
-        "dateSubmitted": "2027-01-01T00:00:03+02:00",
+        "dateSubmitted": "2027-02-07T00:00:04+02:00",
         "objections": [
           {
             "id": "04b2f230f22e458b9de5cc6acb1d1940",
@@ -362,24 +362,24 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
           }
         ],
         "acceptance": true,
-        "dateAccepted": "2027-01-01T00:00:03+02:00",
-        "reviewDate": "2027-01-01T00:00:03+02:00",
+        "dateAccepted": "2027-02-07T00:00:04+02:00",
+        "reviewDate": "2027-02-07T00:00:04+02:00",
         "reviewPlace": "Place of review",
         "value": {
           "amount": 3000.0,
           "currency": "UAH"
         },
         "rejectReason": "tenderCancelled",
-        "dateDecision": "2027-01-01T00:00:03+02:00"
+        "dateDecision": "2027-02-07T00:00:04+02:00"
       },
       {
         "id": "195653d3bccc4357bc27e91b3fb2323e",
         "complaintID": "UA-2027-01-01-000001-a.a6",
-        "date": "2027-01-01T00:00:03+02:00",
+        "date": "2027-02-07T00:00:04+02:00",
         "status": "stopped",
         "type": "complaint",
-        "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-        "bid_id": "42c547954af24f6489d37fb74c980873",
+        "relatedLot": "081106a172f74cf894b7251137ea101f",
+        "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
         "author": {
           "name": "ДКП «Школяр»",
           "identifier": {
@@ -403,7 +403,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         },
         "title": "Недостатньо інформації",
         "description": "Умови виставлені замовником не містять достатньо інформації, щоб заявка мала сенс.",
-        "dateSubmitted": "2027-01-01T00:00:03+02:00",
+        "dateSubmitted": "2027-02-07T00:00:04+02:00",
         "objections": [
           {
             "id": "03d598c02c4c440c888999802b134afe",
@@ -434,21 +434,21 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         ],
         "decision": "Тендер скасовується замовником",
         "acceptance": true,
-        "dateAccepted": "2027-01-01T00:00:03+02:00",
-        "reviewDate": "2027-01-01T00:00:03+02:00",
+        "dateAccepted": "2027-02-07T00:00:04+02:00",
+        "reviewDate": "2027-02-07T00:00:04+02:00",
         "reviewPlace": "Place of review",
         "value": {
           "amount": 3000.0,
           "currency": "UAH"
         },
         "rejectReason": "tenderCancelled",
-        "dateDecision": "2027-01-01T00:00:03+02:00",
-        "dateCanceled": "2027-01-01T00:00:03+02:00"
+        "dateDecision": "2027-02-07T00:00:04+02:00",
+        "dateCanceled": "2027-02-07T00:00:04+02:00"
       },
       {
         "id": "0be363e0eceb412889a04f3cd634abbc",
         "complaintID": "UA-2027-01-01-000001-a.a7",
-        "date": "2027-01-01T00:00:03+02:00",
+        "date": "2027-02-07T00:00:04+02:00",
         "author": {
           "name": "ДКП «Школяр»",
           "identifier": {
@@ -475,17 +475,17 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         "status": "answered",
         "resolution": "Умови виправлено, вибір переможня буде розгянуто повторно",
         "resolutionType": "resolved",
-        "dateAnswered": "2027-01-01T00:00:03+02:00",
-        "dateSubmitted": "2027-01-01T00:00:03+02:00",
+        "dateAnswered": "2027-02-07T00:00:04+02:00",
+        "dateSubmitted": "2027-02-07T00:00:04+02:00",
         "satisfied": true,
         "type": "claim",
-        "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-        "bid_id": "42c547954af24f6489d37fb74c980873"
+        "relatedLot": "081106a172f74cf894b7251137ea101f",
+        "bid_id": "33f2614ec8f0483bbb68e929582fe4da"
       },
       {
         "id": "03619acaa9a34d0fa6f1d538b2513ef0",
         "complaintID": "UA-2027-01-01-000001-a.a8",
-        "date": "2027-01-01T00:00:03+02:00",
+        "date": "2027-02-07T00:00:04+02:00",
         "author": {
           "name": "ДКП «Школяр»",
           "identifier": {
@@ -512,21 +512,21 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         "status": "answered",
         "resolution": "Вимога не відповідає предмету закупівлі",
         "resolutionType": "invalid",
-        "dateAnswered": "2027-01-01T00:00:03+02:00",
-        "dateSubmitted": "2027-01-01T00:00:03+02:00",
+        "dateAnswered": "2027-02-07T00:00:04+02:00",
+        "dateSubmitted": "2027-02-07T00:00:04+02:00",
         "satisfied": false,
         "type": "claim",
-        "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-        "bid_id": "42c547954af24f6489d37fb74c980873"
+        "relatedLot": "081106a172f74cf894b7251137ea101f",
+        "bid_id": "33f2614ec8f0483bbb68e929582fe4da"
       },
       {
         "id": "b8899629f5ce4124b5adb9e622d8a251",
         "complaintID": "UA-2027-01-01-000001-a.a9",
-        "date": "2027-01-01T00:00:03+02:00",
+        "date": "2027-02-07T00:00:04+02:00",
         "status": "pending",
         "type": "complaint",
-        "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-        "bid_id": "42c547954af24f6489d37fb74c980873",
+        "relatedLot": "081106a172f74cf894b7251137ea101f",
+        "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
         "author": {
           "name": "ДКП «Школяр»",
           "identifier": {
@@ -582,7 +582,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
           "amount": 3000.0,
           "currency": "UAH"
         },
-        "dateSubmitted": "2027-01-01T00:00:03+02:00",
+        "dateSubmitted": "2027-02-07T00:00:04+02:00",
         "posts": [
           {
             "title": "Уточнення по вимозі",
@@ -590,7 +590,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
             "recipient": "complaint_owner",
             "relatedObjection": "1b1671357c5a45de8e8fb2246e8d748c",
             "id": "b6c140ea204d4659957048163ff44fa5",
-            "datePublished": "2027-01-01T00:00:03+02:00",
+            "datePublished": "2027-02-07T00:00:04+02:00",
             "author": "aboveThresholdReviewers"
           },
           {
@@ -600,7 +600,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
             "relatedPost": "b6c140ea204d4659957048163ff44fa5",
             "relatedObjection": "1b1671357c5a45de8e8fb2246e8d748c",
             "id": "e63f2a1bbdac4ff296a9270ad2428833",
-            "datePublished": "2027-01-01T00:00:03+02:00",
+            "datePublished": "2027-02-07T00:00:04+02:00",
             "author": "complaint_owner"
           },
           {
@@ -609,7 +609,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
             "recipient": "tender_owner",
             "relatedObjection": "1b1671357c5a45de8e8fb2246e8d748c",
             "id": "8d261d19d1c14704a5bdfd2e9a9f0719",
-            "datePublished": "2027-01-01T00:00:03+02:00",
+            "datePublished": "2027-02-07T00:00:04+02:00",
             "author": "aboveThresholdReviewers"
           },
           {
@@ -619,7 +619,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
             "relatedPost": "8d261d19d1c14704a5bdfd2e9a9f0719",
             "relatedObjection": "1b1671357c5a45de8e8fb2246e8d748c",
             "id": "57de0397e0d84885981bfa595af7373a",
-            "datePublished": "2027-01-01T00:00:03+02:00",
+            "datePublished": "2027-02-07T00:00:04+02:00",
             "author": "tender_owner"
           },
           {
@@ -627,7 +627,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
             "description": "Була така необхідність",
             "relatedObjection": "1b1671357c5a45de8e8fb2246e8d748c",
             "id": "68d39c9141ed41f6a919072e82ea36a2",
-            "datePublished": "2027-01-01T00:00:03+02:00",
+            "datePublished": "2027-02-07T00:00:04+02:00",
             "author": "tender_owner"
           }
         ],
@@ -642,8 +642,8 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/7bceb3dcd0654ff78f3e340dcf560acd?Signature=ZXdIawKdRrq527SGraC6tfZnTHzMZJXce0DpWtcC0QrM8NpOiry9pITDrxvYGoUtgPn93228qwZcC9qy3O06Bg%3D%3D&KeyID=a8968c46",
             "documentOf": "post",
             "id": "dc7f18dc25b244bf91c9646a61e83c1f",
-            "datePublished": "2027-01-01T00:00:03+02:00",
-            "dateModified": "2027-01-01T00:00:03+02:00",
+            "datePublished": "2027-02-07T00:00:04+02:00",
+            "dateModified": "2027-02-07T00:00:04+02:00",
             "author": "tender_owner"
           }
         ]
@@ -651,7 +651,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
       {
         "id": "75b6ee9433944f41929a33b7d2676edf",
         "complaintID": "UA-2027-01-01-000001-a.a10",
-        "date": "2027-01-01T00:00:03+02:00",
+        "date": "2027-02-07T00:00:04+02:00",
         "documents": [
           {
             "confidentiality": "public",
@@ -659,11 +659,11 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
             "format": "application/pdf",
             "language": "uk",
             "id": "23cf9daba23b42168c1ee7a923b481b6",
-            "datePublished": "2027-01-01T00:00:03+02:00",
+            "datePublished": "2027-02-07T00:00:04+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/63b4b2815fe645caa2df84462953d6c6?Signature=xLuRNc84UZJp3AGfGhgufLwoOawxeAAJ%2FXRIM1blUyCYvFxEbd%2Bv8EIEyg9FniPs6JkHb1FIEYs%2BrSUqEd%2FQDg%3D%3D&KeyID=a8968c46",
             "documentOf": "tender",
-            "dateModified": "2027-01-01T00:00:03+02:00",
+            "dateModified": "2027-02-07T00:00:04+02:00",
             "author": "complaint_owner"
           }
         ],
@@ -692,9 +692,9 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         "description": "Умови виставлені замовником не містять достатньо інформації, щоб заявка мала сенс.",
         "status": "claim",
         "type": "claim",
-        "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-        "bid_id": "42c547954af24f6489d37fb74c980873",
-        "dateSubmitted": "2027-01-01T00:00:03+02:00"
+        "relatedLot": "081106a172f74cf894b7251137ea101f",
+        "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
+        "dateSubmitted": "2027-02-07T00:00:04+02:00"
       }
     ],
     "documents": [
@@ -705,17 +705,17 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         "format": "application/pkcs7-signature",
         "language": "uk",
         "id": "62db8eca5a6d49718d721e5ce2c825d6",
-        "datePublished": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-02-07T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/47e460a9bd464a1d9c3f4145b7d055c7?Signature=G6TNHFcKK%2FgpgxkX%2FgaAiFWQ9DTj%2B%2ByIEMWx8n4VkRV7o0YOIUvcC7KooLwYlnNrS6eW3WR0Ictfg3COKwBbCQ%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "dateModified": "2027-02-07T00:00:01+02:00",
         "author": "tender_owner"
       }
     ],
     "period": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-08T00:00:00+02:00"
+      "startDate": "2027-02-07T00:00:01+02:00",
+      "endDate": "2027-02-13T00:00:00+02:00"
     },
     "qualified": true,
     "eligible": true

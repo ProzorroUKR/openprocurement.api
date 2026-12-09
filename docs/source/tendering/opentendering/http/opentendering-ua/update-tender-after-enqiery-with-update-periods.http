@@ -10,8 +10,8 @@ Host: lb-api-sandbox.prozorro.gov.ua
       "currency": "UAH"
     },
     "tenderPeriod": {
-      "startDate": "2026-12-17T00:00:00+02:00",
-      "endDate": "2027-01-06T00:00:00+02:00"
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-01-18T00:00:01+02:00"
     }
   }
 }
@@ -1298,7 +1298,7 @@ Content-Type: application/json
       }
     ],
     "date": "2027-01-01T00:00:00+02:00",
-    "dateModified": "2027-01-01T00:00:00+02:00",
+    "dateModified": "2027-01-13T00:00:01+02:00",
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "tenderID": "UA-2027-01-01-000003-a",
     "questions": [
@@ -1321,10 +1321,10 @@ Content-Type: application/json
       "euPublished": false
     },
     "complaintPeriod": {
-      "startDate": "2026-12-17T00:00:00+02:00",
-      "endDate": "2027-01-02T00:00:00+02:00"
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-01-14T00:00:00+02:00"
     },
-    "next_check": "2027-01-06T00:00:00+02:00",
+    "next_check": "2027-01-18T00:00:01+02:00",
     "contractChangeRationaleTypes": {
       "durationExtension": {
         "description_en": "Extension of the period of the procurement contract duration and the term of obligations fulfilment regarding the transfer of goods, implementation of works and provision of services in case of documented objective circumstances that led to such extension, including circumstances of force majeure, delays in funding of procuring entitys expenditures, provided that such changes will not increase the sum of money specified in the procurement contract",
@@ -1473,14 +1473,14 @@ Content-Type: application/json
       }
     ],
     "enquiryPeriod": {
-      "startDate": "2026-12-17T00:00:00+02:00",
-      "endDate": "2027-01-02T00:00:00+02:00",
-      "clarificationsUntil": "2027-01-05T00:00:00+02:00",
-      "invalidationDate": "2027-01-01T00:00:00+02:00"
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-01-14T00:00:00+02:00",
+      "clarificationsUntil": "2027-01-17T00:00:00+02:00",
+      "invalidationDate": "2027-01-13T00:00:01+02:00"
     },
     "tenderPeriod": {
-      "startDate": "2026-12-17T00:00:00+02:00",
-      "endDate": "2027-01-06T00:00:00+02:00"
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-01-18T00:00:01+02:00"
     },
     "guarantee": {
       "amount": 8.0,
@@ -1541,8 +1541,8 @@ Content-Type: application/json
           "valueAddedTaxIncluded": false
         },
         "auctionPeriod": {
-          "startDate": "2027-01-06T12:04:26.072000+02:00",
-          "shouldStartAfter": "2027-01-06T00:00:00+02:00"
+          "startDate": "2027-01-19T12:04:26.072000+02:00",
+          "shouldStartAfter": "2027-01-19T00:00:00+02:00"
         }
       }
     ],

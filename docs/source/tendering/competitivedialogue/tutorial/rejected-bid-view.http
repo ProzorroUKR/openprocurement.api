@@ -232,11 +232,11 @@ Content-Type: application/json
         "format": "application/pkcs7-signature",
         "language": "uk",
         "id": "449a25e178db45acbeb23ec191568b7f",
-        "datePublished": "2027-01-01T00:03:00+02:00",
+        "datePublished": "2027-01-31T00:03:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/a8aa39601c1f48d6b0ff33dc99981c45?Signature=R%2BZLHd2fSgUDe9tpzi2pexnaGXpSbRQBMXX6tvAltgkwMkxgcPiOQEnZMNvrTLU1WNejkoLcltptb73XAENlCw%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:03:00+02:00",
+        "dateModified": "2027-01-31T00:03:00+02:00",
         "isDescriptionDecision": false
       }
     ]

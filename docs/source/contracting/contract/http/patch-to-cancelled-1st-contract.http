@@ -16,11 +16,12 @@ Content-Type: application/json
 {
   "data": {
     "buyerID": "11111111111111111111111111111111",
-    "awardID": "be9d12b0804e4aefb98417de773b0a7e",
+    "awardID": "0914c5d6d6304e2381055e788d8d26cd",
     "contractID": "UA-2027-01-01-000001-a-a1",
-    "title": "футляри до державних нагород",
-    "dateModified": "2027-01-01T00:00:01+02:00",
-    "dateCreated": "2027-01-01T00:00:00+02:00",
+    "title": "lot title",
+    "description": "lot description",
+    "dateModified": "2027-01-20T00:00:02+02:00",
+    "dateCreated": "2027-01-15T00:00:01+02:00",
     "items": [
       {
         "id": "21f135e0876541518d244d8ed7059fe6",
@@ -58,6 +59,7 @@ Content-Type: application/json
           "startDate": "2027-01-03T00:00:00+02:00",
           "endDate": "2027-01-06T00:00:00+02:00"
         },
+        "relatedLot": "6d5bf6f625834fccaa33d5b9e869f27a",
         "relatedBuyer": "11111111111111111111111111111111"
       }
     ],
@@ -223,7 +225,7 @@ Content-Type: application/json
         "status": "scheduled"
       }
     ],
-    "date": "2027-01-01T00:00:01+02:00",
+    "date": "2027-01-20T00:00:02+02:00",
     "id": "a196178e7b2f43b2a25551a6fd5123ca"
   },
   "config": {

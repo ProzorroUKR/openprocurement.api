@@ -9,14 +9,14 @@ Content-Type: application/json
 {
   "data": [
     {
-      "dateModified": "2027-01-01T00:00:00+02:00",
-      "id": "8887db77f71c4a0496b39ac2c4eea78c"
+      "dateModified": "2027-02-25T00:00:01+02:00",
+      "id": "04bc8dbdefbe427d915a75a15e7d5879"
     }
   ],
   "next_page": {
-    "offset": "1798754400.0.1.aaab20edd6bc6c99278f3591e7bacf53",
-    "path": "/api/2.5/agreements?offset=1798754400.0.1.aaab20edd6bc6c99278f3591e7bacf53",
-    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/agreements?offset=1798754400.0.1.aaab20edd6bc6c99278f3591e7bacf53"
+    "offset": "1803506401.0.1.b8f7ef56e0f4e2d09406f56e9d5d270c",
+    "path": "/api/2.5/agreements?offset=1803506401.0.1.b8f7ef56e0f4e2d09406f56e9d5d270c",
+    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/agreements?offset=1803506401.0.1.b8f7ef56e0f4e2d09406f56e9d5d270c"
   }
 }
 

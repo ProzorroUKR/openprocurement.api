@@ -21,14 +21,14 @@ Content-Type: application/json
       {
         "id": "878d1d5a4c004654a22d784f4d91e554",
         "code": "alp",
-        "dueDate": "2026-12-31T00:06:00+02:00",
+        "dueDate": "2027-01-26T00:00:00+02:00",
         "description": "найбільш економічно вигідна пропозиція є меншою на 40 або більше відсотків від середньоарифметичного значення ціни/приведеної ціни тендерних пропозицій інших учасників / найбільш економічно вигідна пропозиція є меншою на 30 або більше відсотків від наступної ціни/приведеної ціни тендерної пропозиції за результатами проведеного електронного аукціону",
-        "date": "2027-01-01T00:06:00+02:00"
+        "date": "2027-01-22T00:00:02+02:00"
       }
     ],
     "id": "2aed91b5dda7472f999697c5b5df5b1d",
     "status": "active",
-    "date": "2027-01-01T00:06:00+02:00",
+    "date": "2027-01-26T00:00:01+02:00",
     "value": {
       "amount": 250.0,
       "currency": "UAH",
@@ -76,23 +76,23 @@ Content-Type: application/json
         "format": "application/pkcs7-signature",
         "language": "uk",
         "id": "6bc333c19dd946b6a7ad4504498975a5",
-        "datePublished": "2027-01-01T00:06:00+02:00",
+        "datePublished": "2027-01-26T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/ebc2849caddf44afb2332de41f267fb7?Signature=h16iJ5N%2Bmql7TOmjuydsVdlVKMpPDn4M%2BOGornqVOUSTCSJ5ePNSDvXZOUumb11MMh9no3t4B5%2F9jzIb4z5tCQ%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:06:00+02:00",
+        "dateModified": "2027-01-26T00:00:01+02:00",
         "author": "tender_owner"
       }
     ],
     "period": {
-      "startDate": "2027-01-01T00:06:00+02:00",
-      "endDate": "2027-01-09T00:00:00+02:00"
+      "startDate": "2027-01-22T00:00:02+02:00",
+      "endDate": "2027-01-30T00:00:00+02:00"
     },
     "qualified": true,
     "eligible": true,
     "complaintPeriod": {
-      "startDate": "2027-01-01T00:06:00+02:00",
-      "endDate": "2027-01-07T00:00:00+02:00"
+      "startDate": "2027-01-26T00:00:01+02:00",
+      "endDate": "2027-02-01T00:00:00+02:00"
     }
   }
 }

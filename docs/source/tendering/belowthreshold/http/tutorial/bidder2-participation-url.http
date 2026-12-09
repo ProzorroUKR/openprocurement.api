@@ -27,14 +27,19 @@ Content-Type: application/json
     ],
     "lotValues": [
       {
-        "status": "pending",
+        "status": "active",
         "value": {
           "amount": 499.0,
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
         "relatedLot": "268d45caf9664d078edc858b4259086b",
-        "date": "2027-01-07T00:15:06+02:00",
+        "date": "2027-01-14T00:05:02+02:00",
+        "initialValue": {
+          "amount": 499.0,
+          "currency": "UAH",
+          "valueAddedTaxIncluded": false
+        },
         "participationUrl": "http://auction-sandbox.prozorro.gov.ua/tenders/9f5edcb5eec443df9d8b3a77ae451c75_268d45caf9664d078edc858b4259086b?key_for_bid=648ad296a9744b50afaa745360dc5cf4"
       }
     ],
@@ -70,35 +75,49 @@ Content-Type: application/json
         }
       }
     ],
-    "status": "draft",
+    "status": "active",
+    "id": "648ad296a9744b50afaa745360dc5cf4",
+    "date": "2027-01-14T00:05:02+02:00",
     "documents": [
       {
         "confidentiality": "public",
         "title": "Proposal_part1.pdf",
         "format": "application/pdf",
         "language": "uk",
+        "id": "8a0533e75f93447baf42e35854f74420",
+        "datePublished": "2027-01-14T00:05:02+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/e688ac21d30544acae2a608abd62c6db?Signature=ZT%2B9Wm821WQxxWkE09sAtThpAyjtL8vuDKWsrHN97OLWrqw5y3ph4sKc6dOPOEv77Wud5vEzVtnCU4CwkKSFDg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "id": "8a0533e75f93447baf42e35854f74420",
-        "datePublished": "2027-01-07T00:15:06+02:00",
-        "dateModified": "2027-01-07T00:15:06+02:00"
+        "dateModified": "2027-01-14T00:05:02+02:00"
       },
       {
         "confidentiality": "public",
         "title": "Proposal_part2.pdf",
         "format": "application/pdf",
         "language": "uk",
+        "id": "134547fce02d4f88bcdc5c48e95a0b7f",
+        "datePublished": "2027-01-14T00:05:02+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/0501acceab444f6eae776cd24fd87ef3?Signature=q3zXnwJt170cWDOoG%2F%2BjKYRp0GyK%2F6kBbZ6goCASzWU4VQAU9eRaNhfotScxKpKulW7g1yVpVLbWF2A7otUKDw%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "id": "134547fce02d4f88bcdc5c48e95a0b7f",
-        "datePublished": "2027-01-07T00:15:06+02:00",
-        "dateModified": "2027-01-07T00:15:06+02:00"
+        "dateModified": "2027-01-14T00:05:02+02:00"
+      },
+      {
+        "confidentiality": "public",
+        "documentType": "proposal",
+        "title": "sign.p7s",
+        "format": "application/pkcs7-signature",
+        "language": "uk",
+        "id": "4416dd4715c74ce39b36f9badb5d0ee3",
+        "datePublished": "2027-01-14T00:05:02+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/420c8ba7674242afb66dc1a4c6e73a54?Signature=A6Y08swGjvOmLP0et2dMvt4N%2Bc0UC4tr8vDEOlOdIf%2FhLSK41tFAVVdx2ipmG%2Bpmnbj5Ko3iTBDEReSbYLz2Cg%3D%3D&KeyID=a8968c46",
+        "documentOf": "tender",
+        "dateModified": "2027-01-14T00:05:02+02:00"
       }
     ],
-    "id": "648ad296a9744b50afaa745360dc5cf4",
-    "date": "2027-01-07T00:15:06+02:00"
+    "submissionDate": "2027-01-14T00:05:02+02:00"
   }
 }
 

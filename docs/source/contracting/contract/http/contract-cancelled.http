@@ -8,12 +8,12 @@ Content-Type: application/json
 
 {
   "data": {
-    "awardID": "765d1e83c038413ab7717ec5e820fdfd",
+    "awardID": "59820d4edd744c6bb817b9236250eb15",
     "contractID": "UA-2027-01-01-000001-a-a1",
     "title": "Комп’ютерне обладнання",
-    "dateSigned": "2027-01-01T00:00:00+02:00",
-    "dateModified": "2027-01-01T00:00:00+02:00",
-    "dateCreated": "2027-01-01T00:00:00+02:00",
+    "dateSigned": "2027-01-15T00:00:01+02:00",
+    "dateModified": "2027-01-15T00:00:01+02:00",
+    "dateCreated": "2027-01-15T00:00:01+02:00",
     "items": [
       {
         "id": "5b122642e8964f00a1535be1d2b2270a",
@@ -69,8 +69,7 @@ Content-Type: application/json
           {
             "name": "Форма випуску 1",
             "values": [
-              "Відповідь1",
-              "Відповідь2"
+              "Відповідь1"
             ]
           }
         ],
@@ -113,6 +112,28 @@ Content-Type: application/json
           "startDate": "2027-01-03T00:00:00+02:00",
           "endDate": "2027-01-06T00:00:00+02:00"
         },
+        "attributes": [
+          {
+            "name": "Форма випуску",
+            "values": [
+              "Розчин для інфузій"
+            ]
+          },
+          {
+            "name": "Доза діючої речовини",
+            "unit": {
+              "name": "кілограми",
+              "code": "KGM"
+            },
+            "value": 5
+          },
+          {
+            "name": "Форма випуску 1",
+            "values": [
+              "Відповідь1"
+            ]
+          }
+        ],
         "product": "7df6b178a3554ca5884a0d1d2405f53e",
         "category": "655360-30230000-889652"
       }
@@ -123,8 +144,8 @@ Content-Type: application/json
     "owner": "broker",
     "status": "cancelled",
     "period": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2028-01-01T00:00:00+02:00"
+      "startDate": "2027-01-15T00:00:01+02:00",
+      "endDate": "2028-01-15T00:00:01+02:00"
     },
     "buyer": {
       "name": "Державне управління справами",
@@ -338,8 +359,8 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/ecd25be608804fc085fc7377b63a88f4/documents/df7f17b86537401fb94ec304ac21ab53?download=3ef4769b01194c3fb9b85667d21a1307",
         "id": "df7f17b86537401fb94ec304ac21ab53",
-        "datePublished": "2027-01-01T00:00:00+02:00",
-        "dateModified": "2027-01-01T00:00:00+02:00"
+        "datePublished": "2027-01-15T00:00:01+02:00",
+        "dateModified": "2027-01-15T00:00:01+02:00"
       },
       {
         "confidentiality": "public",
@@ -349,11 +370,11 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/ecd25be608804fc085fc7377b63a88f4/documents/2167ad6f72334b1cab64b98d755da989?download=fc53e793a7ae423e9d0b454a353d6e3e",
         "id": "2167ad6f72334b1cab64b98d755da989",
-        "datePublished": "2027-01-01T00:00:00+02:00",
-        "dateModified": "2027-01-01T00:00:00+02:00"
+        "datePublished": "2027-01-15T00:00:01+02:00",
+        "dateModified": "2027-01-15T00:00:01+02:00"
       }
     ],
-    "date": "2027-01-01T00:00:00+02:00",
+    "date": "2027-01-15T00:00:01+02:00",
     "id": "ecd25be608804fc085fc7377b63a88f4"
   },
   "config": {

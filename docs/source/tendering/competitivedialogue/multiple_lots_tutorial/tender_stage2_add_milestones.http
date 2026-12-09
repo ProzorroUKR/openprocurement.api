@@ -57,18 +57,18 @@ Content-Type: application/json
     "title": "Послуги шкільних їдалень",
     "title_en": "Services in school canteens",
     "procurementMethod": "selective",
-    "date": "2027-01-01T00:01:00+02:00",
-    "dateModified": "2027-01-01T00:01:00+02:00",
-    "dateCreated": "2027-01-01T00:01:00+02:00",
+    "date": "2027-02-07T00:00:01+02:00",
+    "dateModified": "2027-02-07T00:00:01+02:00",
+    "dateCreated": "2027-02-07T00:00:01+02:00",
     "tenderID": "UA-2027-01-01-000001-a.2",
     "owner": "broker",
     "qualificationPeriod": {
-      "startDate": "2027-02-01T00:00:00+02:00",
-      "endDate": "2027-02-27T00:00:00+02:00"
+      "startDate": "2027-03-10T00:00:00+02:00",
+      "endDate": "2027-04-07T00:00:00+03:00"
     },
     "complaintPeriod": {
-      "startDate": "2027-01-01T00:01:00+02:00",
-      "endDate": "2027-01-28T00:00:00+02:00"
+      "startDate": "2027-02-07T00:00:01+02:00",
+      "endDate": "2027-03-06T00:00:00+02:00"
     },
     "contractChangeRationaleTypes": {
       "durationExtension": {
@@ -253,13 +253,13 @@ Content-Type: application/json
       }
     ],
     "enquiryPeriod": {
-      "startDate": "2027-01-01T00:01:00+02:00",
-      "endDate": "2027-01-22T00:00:00+02:00",
-      "clarificationsUntil": "2027-01-27T00:00:00+02:00"
+      "startDate": "2027-02-07T00:00:01+02:00",
+      "endDate": "2027-02-28T00:00:00+02:00",
+      "clarificationsUntil": "2027-03-04T00:00:00+02:00"
     },
     "tenderPeriod": {
-      "startDate": "2027-01-01T00:01:00+02:00",
-      "endDate": "2027-02-01T00:00:00+02:00"
+      "startDate": "2027-02-07T00:00:01+02:00",
+      "endDate": "2027-03-10T00:00:00+02:00"
     },
     "submissionMethod": "electronicAuction",
     "procurementMethodType": "competitiveDialogueEU.stage2",
@@ -305,7 +305,7 @@ Content-Type: application/json
     "lots": [
       {
         "id": "d73b42fe5f1d474b991c7edaf6a76268",
-        "date": "2027-01-01T00:01:00+02:00",
+        "date": "2027-02-07T00:00:01+02:00",
         "title": "Лот №1",
         "description": "Опис Лот №1",
         "status": "active",
@@ -320,13 +320,13 @@ Content-Type: application/json
           "valueAddedTaxIncluded": false
         },
         "auctionPeriod": {
-          "startDate": "2027-03-01T13:09:55.701000+02:00",
-          "shouldStartAfter": "2027-02-27T00:00:00+02:00"
+          "startDate": "2027-04-07T13:09:55.701000+03:00",
+          "shouldStartAfter": "2027-04-07T00:00:00+03:00"
         }
       },
       {
         "id": "06402d1ec468456aa885fd8a2f7e7767",
-        "date": "2027-01-01T00:01:00+02:00",
+        "date": "2027-02-07T00:00:01+02:00",
         "title": "Лот №2",
         "description": "Опис Лот №2",
         "status": "active",
@@ -341,8 +341,8 @@ Content-Type: application/json
           "valueAddedTaxIncluded": false
         },
         "auctionPeriod": {
-          "startDate": "2027-03-01T12:22:15.236000+02:00",
-          "shouldStartAfter": "2027-02-27T00:00:00+02:00"
+          "startDate": "2027-04-07T12:22:15.236000+03:00",
+          "shouldStartAfter": "2027-04-07T00:00:00+03:00"
         }
       }
     ],

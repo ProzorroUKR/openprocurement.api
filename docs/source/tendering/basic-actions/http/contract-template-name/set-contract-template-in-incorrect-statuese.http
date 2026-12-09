@@ -10,7 +10,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 }
 
 
-HTTP/1.0 422 Unprocessable Entity
+HTTP/1.0 403 Forbidden
 Content-Type: application/json
 
 {
@@ -18,8 +18,8 @@ Content-Type: application/json
   "errors": [
     {
       "location": "body",
-      "name": "contractTemplateName",
-      "description": "Can't change contract template name in current tender 'active.pre-qualification' status"
+      "name": "data",
+      "description": "Can't update tender in current (active.tendering) status"
     }
   ]
 }

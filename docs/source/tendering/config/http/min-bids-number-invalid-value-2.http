@@ -61,7 +61,8 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "name": "кілограм",
           "code": "KGM"
         },
-        "quantity": 5
+        "quantity": 5,
+        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
       }
     ],
     "enquiryPeriod": {
@@ -82,7 +83,8 @@ Host: lb-api-sandbox.prozorro.gov.ua
         },
         "sequenceNumber": 1,
         "code": "standard",
-        "percentage": 100
+        "percentage": 100,
+        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
       },
       {
         "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -94,7 +96,8 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "type": "calendar"
         },
         "sequenceNumber": 2,
-        "percentage": 45.55
+        "percentage": 45.55,
+        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
       },
       {
         "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -106,7 +109,23 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "type": "calendar"
         },
         "sequenceNumber": 3,
-        "percentage": 54.45
+        "percentage": 54.45,
+        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+      }
+    ],
+    "lots": [
+      {
+        "title": "lot title",
+        "description": "lot description",
+        "value": {
+          "amount": 500,
+          "currency": "UAH"
+        },
+        "minimalStep": {
+          "amount": 15,
+          "currency": "UAH"
+        },
+        "id": "d7afc0eb4f6d42549557d7b3226417e6"
       }
     ]
   },

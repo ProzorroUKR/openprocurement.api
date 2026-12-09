@@ -164,7 +164,7 @@ Content-Type: application/json
           }
         },
         "relatedLot": "79dac9e70d9b4e33a6a22ac6d8c28ae3",
-        "date": "2027-01-01T00:00:00+02:00"
+        "date": "2027-01-31T00:00:01+02:00"
       }
     ],
     "tenderers": [
@@ -379,7 +379,7 @@ Content-Type: application/json
       }
     ],
     "id": "f8c6a28f74d541d4907bf78869546730",
-    "date": "2027-01-01T00:00:00+02:00"
+    "date": "2027-01-31T00:00:01+02:00"
   }
 }
 

@@ -12,7 +12,7 @@ Content-Type: application/json
     "contractID": "UA-2027-01-01-000002-a-a3",
     "title": "Комп’ютерне обладнання",
     "period": {
-      "startDate": "2027-01-06T00:00:00+02:00",
+      "startDate": "2027-01-20T00:00:00+02:00",
       "endDate": "2027-12-31T23:59:59+02:00"
     },
     "value": {
@@ -76,8 +76,7 @@ Content-Type: application/json
           {
             "name": "Форма випуску 1",
             "values": [
-              "Відповідь1",
-              "Відповідь2"
+              "Відповідь1"
             ]
           }
         ],
@@ -120,6 +119,28 @@ Content-Type: application/json
           "startDate": "2027-01-03T00:00:00+02:00",
           "endDate": "2027-01-06T00:00:00+02:00"
         },
+        "attributes": [
+          {
+            "name": "Форма випуску",
+            "values": [
+              "Розчин для інфузій"
+            ]
+          },
+          {
+            "name": "Доза діючої речовини",
+            "unit": {
+              "name": "кілограми",
+              "code": "KGM"
+            },
+            "value": 5
+          },
+          {
+            "name": "Форма випуску 1",
+            "values": [
+              "Відповідь1"
+            ]
+          }
+        ],
         "product": "11111111111111111111111111111111",
         "category": "655360-30230000-889652"
       }
@@ -354,8 +375,8 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/documents/ade5aa5239d34180b345d5f2e2c0ff89?download=acdee3c5fbb14da0b63000963dea8a81",
         "id": "ade5aa5239d34180b345d5f2e2c0ff89",
-        "datePublished": "2027-01-01T00:00:00+02:00",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-01-15T00:00:01+02:00",
+        "dateModified": "2027-01-15T00:00:01+02:00",
         "documentType": "contractNotice"
       },
       {
@@ -367,8 +388,8 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/documents/bcb723bada64453ab96a539de51f566f?download=9dc6bfe4683b4e63a799bbe366ba9376",
         "id": "bcb723bada64453ab96a539de51f566f",
-        "datePublished": "2027-01-01T00:00:00+02:00",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-01-15T00:00:01+02:00",
+        "dateModified": "2027-01-15T00:00:01+02:00",
         "author": "supplier"
       },
       {
@@ -380,8 +401,8 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/documents/39eedb49da2540db845961d7527ab692?download=9dc6bfe4683b4e63a799bbe366ba9376",
         "id": "39eedb49da2540db845961d7527ab692",
-        "datePublished": "2027-01-01T00:00:00+02:00",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-01-15T00:00:01+02:00",
+        "dateModified": "2027-01-15T00:00:01+02:00",
         "author": "supplier"
       },
       {
@@ -393,25 +414,25 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/documents/5e96390daab4496bacab547c2bc7d4ea?download=9dc6bfe4683b4e63a799bbe366ba9376",
         "id": "5e96390daab4496bacab547c2bc7d4ea",
-        "datePublished": "2027-01-01T00:00:00+02:00",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-01-15T00:00:01+02:00",
+        "dateModified": "2027-01-15T00:00:01+02:00",
         "author": "buyer"
       }
     ],
-    "dateCreated": "2027-01-01T00:00:00+02:00",
-    "dateModified": "2027-01-01T00:00:00+02:00",
+    "dateCreated": "2027-01-15T00:00:01+02:00",
+    "dateModified": "2027-01-15T00:00:01+02:00",
     "signatories": [
       {
         "role": "supplier",
-        "date": "2027-01-01T00:00:00+02:00"
+        "date": "2027-01-15T00:00:01+02:00"
       },
       {
         "role": "buyer",
-        "date": "2027-01-01T00:00:00+02:00"
+        "date": "2027-01-15T00:00:01+02:00"
       }
     ],
-    "date": "2027-01-01T00:00:00+02:00",
-    "dateSigned": "2027-01-01T00:00:00+02:00",
+    "date": "2027-01-15T00:00:01+02:00",
+    "dateSigned": "2027-01-15T00:00:01+02:00",
     "changes": [
       {
         "rationale": "причина зміни укр",
@@ -481,8 +502,7 @@ Content-Type: application/json
                 {
                   "name": "Форма випуску 1",
                   "values": [
-                    "Відповідь1",
-                    "Відповідь2"
+                    "Відповідь1"
                   ]
                 }
               ],
@@ -525,6 +545,28 @@ Content-Type: application/json
                 "startDate": "2027-01-03T00:00:00+02:00",
                 "endDate": "2027-01-06T00:00:00+02:00"
               },
+              "attributes": [
+                {
+                  "name": "Форма випуску",
+                  "values": [
+                    "Розчин для інфузій"
+                  ]
+                },
+                {
+                  "name": "Доза діючої речовини",
+                  "unit": {
+                    "name": "кілограми",
+                    "code": "KGM"
+                  },
+                  "value": 5
+                },
+                {
+                  "name": "Форма випуску 1",
+                  "values": [
+                    "Відповідь1"
+                  ]
+                }
+              ],
               "product": "11111111111111111111111111111111",
               "category": "655360-30230000-889652"
             }
@@ -532,7 +574,7 @@ Content-Type: application/json
         },
         "id": "40c5b4ea9f0744eeb250396bedf42540",
         "status": "active",
-        "date": "2027-01-01T00:00:00+02:00",
+        "date": "2027-01-15T00:00:01+02:00",
         "author": "supplier",
         "documents": [
           {
@@ -543,8 +585,8 @@ Content-Type: application/json
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/40c5b4ea9f0744eeb250396bedf42540/documents/8c2217f581ac49e7b8f58f4a20dbd376?download=33830e473a1348d6a5a7e4eb3379672d",
             "id": "8c2217f581ac49e7b8f58f4a20dbd376",
-            "datePublished": "2027-01-01T00:00:00+02:00",
-            "dateModified": "2027-01-01T00:00:00+02:00",
+            "datePublished": "2027-01-15T00:00:01+02:00",
+            "dateModified": "2027-01-15T00:00:01+02:00",
             "documentType": "contractNotice"
           },
           {
@@ -556,8 +598,8 @@ Content-Type: application/json
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/40c5b4ea9f0744eeb250396bedf42540/documents/6fee9963418e41f98ad8b596e3520781?download=9dc6bfe4683b4e63a799bbe366ba9376",
             "id": "6fee9963418e41f98ad8b596e3520781",
-            "datePublished": "2027-01-01T00:00:00+02:00",
-            "dateModified": "2027-01-01T00:00:00+02:00",
+            "datePublished": "2027-01-15T00:00:01+02:00",
+            "dateModified": "2027-01-15T00:00:01+02:00",
             "author": "supplier"
           },
           {
@@ -569,8 +611,8 @@ Content-Type: application/json
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/40c5b4ea9f0744eeb250396bedf42540/documents/cd003ec6ea704d7491c8bc7d53ff6353?download=9dc6bfe4683b4e63a799bbe366ba9376",
             "id": "cd003ec6ea704d7491c8bc7d53ff6353",
-            "datePublished": "2027-01-01T00:00:00+02:00",
-            "dateModified": "2027-01-01T00:00:00+02:00",
+            "datePublished": "2027-01-15T00:00:01+02:00",
+            "dateModified": "2027-01-15T00:00:01+02:00",
             "author": "supplier"
           },
           {
@@ -582,22 +624,22 @@ Content-Type: application/json
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/40c5b4ea9f0744eeb250396bedf42540/documents/ad785b41d9f14cf2b3792d7a2df8bed5?download=9dc6bfe4683b4e63a799bbe366ba9376",
             "id": "ad785b41d9f14cf2b3792d7a2df8bed5",
-            "datePublished": "2027-01-01T00:00:00+02:00",
-            "dateModified": "2027-01-01T00:00:00+02:00",
+            "datePublished": "2027-01-15T00:00:01+02:00",
+            "dateModified": "2027-01-15T00:00:01+02:00",
             "author": "buyer"
           }
         ],
         "signatories": [
           {
             "role": "supplier",
-            "date": "2027-01-01T00:00:00+02:00"
+            "date": "2027-01-15T00:00:01+02:00"
           },
           {
             "role": "buyer",
-            "date": "2027-01-01T00:00:00+02:00"
+            "date": "2027-01-15T00:00:01+02:00"
           }
         ],
-        "dateSigned": "2027-01-01T00:00:00+02:00"
+        "dateSigned": "2027-01-15T00:00:01+02:00"
       },
       {
         "rationale": "причина зміни укр",
@@ -607,13 +649,13 @@ Content-Type: application/json
         ],
         "modifications": {
           "period": {
-            "endDate": "2028-01-01T00:00:00+02:00",
-            "startDate": "2027-01-06T00:00:00+02:00"
+            "endDate": "2028-01-15T00:00:01+02:00",
+            "startDate": "2027-01-20T00:00:00+02:00"
           }
         },
         "id": "99fc04aa489147f3bbd1cc8cc7998d66",
         "status": "cancelled",
-        "date": "2027-01-01T00:00:00+02:00",
+        "date": "2027-01-15T00:00:01+02:00",
         "author": "supplier",
         "documents": [
           {
@@ -624,8 +666,8 @@ Content-Type: application/json
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/99fc04aa489147f3bbd1cc8cc7998d66/documents/510e389b93e94dd29caa3a8eb2afa4e2?download=33830e473a1348d6a5a7e4eb3379672d",
             "id": "510e389b93e94dd29caa3a8eb2afa4e2",
-            "datePublished": "2027-01-01T00:00:00+02:00",
-            "dateModified": "2027-01-01T00:00:00+02:00",
+            "datePublished": "2027-01-15T00:00:01+02:00",
+            "dateModified": "2027-01-15T00:00:01+02:00",
             "documentType": "contractNotice"
           }
         ],
@@ -634,7 +676,7 @@ Content-Type: application/json
             "reason": "not actual change",
             "reasonType": "requiresChanges",
             "id": "65c39c66bfe742c2a8ab664a6e958892",
-            "dateCreated": "2027-01-01T00:00:00+02:00",
+            "dateCreated": "2027-01-15T00:00:01+02:00",
             "status": "active",
             "author": "supplier"
           }

@@ -43,13 +43,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "value": {
           "amount": 600
         },
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       },
       {
         "value": {
           "amount": 700
         },
-        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
+        "relatedLot": "2672dd6712284300b2af487b1f9d0ac1"
       }
     ],
     "items": [
@@ -66,7 +66,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           }
         },
         "quantity": 1.0,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       },
       {
         "id": "96d16e5b58294cd78cba4e2aca0f1a20",
@@ -82,7 +82,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           }
         },
         "quantity": 1.0,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       }
     ]
   }
@@ -109,7 +109,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
           }
         },
         "quantity": 1.0,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       },
       {
         "id": "96d16e5b58294cd78cba4e2aca0f1a20",
@@ -125,7 +125,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
           }
         },
         "quantity": 1.0,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       }
     ],
     "lotValues": [
@@ -136,8 +136,8 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6",
-        "date": "2027-01-01T00:00:00+02:00"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d",
+        "date": "2027-01-08T00:00:01+02:00"
       },
       {
         "status": "pending",
@@ -146,8 +146,8 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
-        "relatedLot": "6670a4933d854a00afa53a2979728a6d",
-        "date": "2027-01-01T00:00:00+02:00"
+        "relatedLot": "2672dd6712284300b2af487b1f9d0ac1",
+        "date": "2027-01-08T00:00:01+02:00"
       }
     ],
     "tenderers": [
@@ -184,11 +184,11 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
     ],
     "status": "draft",
     "id": "c64866c45b5d4d19955fcb8cae558a15",
-    "date": "2027-01-01T00:00:00+02:00"
+    "date": "2027-01-08T00:00:01+02:00"
   },
   "access": {
-    "token": "46869872f67449aabbe1a2bfe87200fb",
-    "transfer": "87879070e6fc47e98110621d6eed0956"
+    "token": "5f83267d6cf04d448ecb9716d7f443a4",
+    "transfer": "f18b8a8f5e9f49ab86d0c8257ad0d0b3"
   }
 }
 

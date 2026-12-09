@@ -46,7 +46,7 @@ Content-Type: application/json
           "amountPercentage": 50.0
         },
         "relatedLot": "e213c834ada84d04a1da0e74dd81125d",
-        "date": "2027-01-01T00:00:00+02:00"
+        "date": "2027-01-29T00:00:01+02:00"
       }
     ],
     "tenderers": [
@@ -76,7 +76,7 @@ Content-Type: application/json
     "status": "pending",
     "subcontractingDetails": "ДКП «Орфей», Україна",
     "id": "b1416e9526f0497a948a102f82c16e40",
-    "date": "2027-01-01T00:00:00+02:00",
+    "date": "2027-01-29T00:00:01+02:00",
     "documents": [
       {
         "confidentiality": "public",
@@ -85,14 +85,14 @@ Content-Type: application/json
         "format": "sign/p7s",
         "language": "uk",
         "id": "cdda287a9f7b4499be6e48543a0d8073",
-        "datePublished": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-01-29T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/b22f0448a3574fe49db6d32f567ce4bf?Signature=FvPsOJeq5KAHbjEcT4IZy2smKARDoCtiwSmvyhkqkqQBlvszWt%2FmUWPLYzYPjKxFtnvh3fITq2I92fv7T6Y2Ag%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:00+02:00"
+        "dateModified": "2027-01-29T00:00:01+02:00"
       }
     ],
-    "submissionDate": "2027-01-01T00:00:00+02:00"
+    "submissionDate": "2027-01-29T00:00:01+02:00"
   }
 }
 

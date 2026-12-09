@@ -10,7 +10,7 @@ Content-Type: application/json
   "data": {
     "id": "949fc27b31214287b05b9c03ec314eee",
     "status": "pending",
-    "date": "2027-01-01T00:00:00+02:00",
+    "date": "2027-02-07T00:00:01+02:00",
     "value": {
       "amount": 499.0,
       "currency": "UAH",
@@ -49,18 +49,18 @@ Content-Type: application/json
       }
     ],
     "bid_id": "08abd5abc6c841388b5740f60931c799",
-    "lotID": "787e6d22991746dab84ea4e9658f38ff",
+    "lotID": "081106a172f74cf894b7251137ea101f",
     "period": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-29T00:00:00+02:00"
+      "startDate": "2027-02-07T00:00:01+02:00",
+      "endDate": "2027-03-06T00:00:00+02:00"
     },
     "milestones": [
       {
         "code": "extensionPeriod",
         "description": "Обгрунтування продовження строків розгляду",
         "id": "587df902b0354605bdaa851d4ea9824a",
-        "date": "2027-01-01T00:00:00+02:00",
-        "dueDate": "2027-01-29T00:00:00+02:00"
+        "date": "2027-02-07T00:00:01+02:00",
+        "dueDate": "2027-03-06T00:00:00+02:00"
       }
     ],
     "documents": [
@@ -74,8 +74,8 @@ Content-Type: application/json
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/9e73f25e6c244dedb63b178e39850910?Signature=BgUR7Gc5BoDndGmHyDa8gtnPb9KrDGv5MHpcJJWgl5wLcMbCUXLpoWVBt%2B%2FZSCiSD7y6YyiwBhz46%2ByzW1QKDA%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
         "id": "95602b1a6835485aa50e2e8eb6a3a14b",
-        "datePublished": "2027-01-01T00:00:00+02:00",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-02-07T00:00:01+02:00",
+        "dateModified": "2027-02-07T00:00:01+02:00",
         "author": "tender_owner"
       }
     ]

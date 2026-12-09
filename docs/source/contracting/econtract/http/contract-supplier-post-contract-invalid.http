@@ -5,11 +5,11 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 {
   "data": {
-    "awardID": "f10947246ab44416ab8f1f75df484ded",
+    "awardID": "d91bd7cef7ea42e998e260e9490300ef",
     "contractID": "UA-2027-01-01-000002-a-a1",
     "title": "Комп’ютерне обладнання",
     "period": {
-      "startDate": "2027-01-06T00:00:00+02:00",
+      "startDate": "2027-01-20T00:00:00+02:00",
       "endDate": "2027-12-31T23:59:59+02:00"
     },
     "value": {
@@ -73,8 +73,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           {
             "name": "Форма випуску 1",
             "values": [
-              "Відповідь1",
-              "Відповідь2"
+              "Відповідь1"
             ]
           }
         ],
@@ -117,6 +116,28 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "startDate": "2027-01-03T00:00:00+02:00",
           "endDate": "2027-01-06T00:00:00+02:00"
         },
+        "attributes": [
+          {
+            "name": "Форма випуску",
+            "values": [
+              "Розчин для інфузій"
+            ]
+          },
+          {
+            "name": "Доза діючої речовини",
+            "unit": {
+              "name": "кілограми",
+              "code": "KGM"
+            },
+            "value": 5
+          },
+          {
+            "name": "Форма випуску 1",
+            "values": [
+              "Відповідь1"
+            ]
+          }
+        ],
         "product": "11111111111111111111111111111111",
         "category": "655360-30230000-889652"
       }

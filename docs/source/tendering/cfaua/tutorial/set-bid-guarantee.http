@@ -38,8 +38,8 @@ Content-Type: application/json
       "currency": "USD"
     },
     "auctionPeriod": {
-      "startDate": "2027-03-01T13:09:55.701000+02:00",
-      "shouldStartAfter": "2027-02-27T00:00:00+02:00"
+      "startDate": "2027-03-22T12:22:15.236000+02:00",
+      "shouldStartAfter": "2027-03-20T00:00:00+02:00"
     }
   }
 }

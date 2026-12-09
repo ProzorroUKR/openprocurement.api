@@ -214,6 +214,64 @@ Host: lb-api-sandbox.prozorro.gov.ua
         ],
         "title": "Форма випуску",
         "relatedItem": "29cbde01600848de837efe5448e726fb"
+      },
+      {
+        "description": "Форма випуску",
+        "source": "tenderer",
+        "relatesTo": "item",
+        "classification": {
+          "scheme": "ESPD211",
+          "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+        },
+        "legislation": [
+          {
+            "version": "2020-04-19",
+            "identifier": {
+              "id": "922-VIII",
+              "legalName": "Закон України \"Про публічні закупівлі\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/922-19"
+            },
+            "type": "NATIONAL_LEGISLATION"
+          }
+        ],
+        "requirementGroups": [
+          {
+            "description": "Форма випуску",
+            "requirements": [
+              {
+                "dataType": "string",
+                "expectedValues": [
+                  "Розчин для інфузій"
+                ],
+                "title": "Форма випуску",
+                "expectedMinItems": 1
+              },
+              {
+                "dataType": "integer",
+                "minValue": 5,
+                "title": "Доза діючої речовини",
+                "unit": {
+                  "code": "KGM",
+                  "name": "кілограми"
+                }
+              },
+              {
+                "dataType": "string",
+                "expectedValues": [
+                  "Відповідь1",
+                  "Відповідь2",
+                  "Відповідь3",
+                  "Відповідь4"
+                ],
+                "expectedMinItems": 1,
+                "expectedMaxItems": 3,
+                "title": "Форма випуску 1"
+              }
+            ]
+          }
+        ],
+        "title": "Форма випуску",
+        "relatedItem": "24726f3002834ed287ec1c07b91606cf"
       }
     ],
     "contractTemplateName": "GENERAL.0001.01"

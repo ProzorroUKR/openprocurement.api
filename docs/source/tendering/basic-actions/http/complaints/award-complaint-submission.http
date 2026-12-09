@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/edf727f6342f4783b000429a0d907d2a/awards/2b1388cd30294b51845bb4e0fc36305b/complaints?acc_token=d7e7090b347b47dcb3fe96a8ffd23c79 HTTP/1.0
+POST /api/2.5/tenders/edf727f6342f4783b000429a0d907d2a/awards/2b1388cd30294b51845bb4e0fc36305b/complaints?acc_token=6ba62ca784d34d7e8e7a0656d0dd7bed HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -119,10 +119,10 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
       }
     ],
     "id": "aa0280db5ad3442a8860d0986efd392a",
-    "date": "2027-01-01T00:00:01+02:00",
-    "bid_id": "42c547954af24f6489d37fb74c980873",
+    "date": "2027-02-07T00:00:02+02:00",
+    "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
     "complaintID": "UA-2027-01-01-000001-a.a2",
-    "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
+    "relatedLot": "081106a172f74cf894b7251137ea101f",
     "value": {
       "amount": 3000,
       "currency": "UAH"

@@ -20,8 +20,8 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
     "code": "extensionPeriod",
     "description": "Обгрунтування продовження строків розгляду",
     "id": "587df902b0354605bdaa851d4ea9824a",
-    "date": "2027-01-01T00:00:00+02:00",
-    "dueDate": "2027-01-29T00:00:00+02:00"
+    "date": "2027-02-07T00:00:01+02:00",
+    "dueDate": "2027-03-06T00:00:00+02:00"
   }
 }
 

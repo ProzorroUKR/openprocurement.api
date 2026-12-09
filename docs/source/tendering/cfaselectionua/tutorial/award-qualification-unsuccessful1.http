@@ -19,7 +19,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/e90fca2f787940af
   "data": {
     "id": "28ee665c3792459497635d705d16f7ad",
     "status": "unsuccessful",
-    "date": "2027-01-01T00:01:00+02:00",
+    "date": "2027-01-16T00:00:11+02:00",
     "value": {
       "amount": 499.0,
       "currency": "UAH",
@@ -62,17 +62,17 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/e90fca2f787940af
         "format": "application/pkcs7-signature",
         "language": "uk",
         "id": "6dfe87d23954409faa4d9d0702dbc5b9",
-        "datePublished": "2027-01-01T00:01:00+02:00",
+        "datePublished": "2027-01-16T00:00:11+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/a499d50a22e54269a4c49b72eeb1ec6b?Signature=ezIzVFjQ2XwLY0TlkY6KWB36dyNtPZacTbX2mUvU5pBiv%2Bx37I6gsMbRy7g%2BBCTI4MtHA4UvkM6OePIE3N8RCw%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:01:00+02:00",
+        "dateModified": "2027-01-16T00:00:11+02:00",
         "author": "tender_owner"
       }
     ],
     "period": {
-      "startDate": "2027-01-01T00:01:00+02:00",
-      "endDate": "2027-01-09T00:00:00+02:00"
+      "startDate": "2027-01-16T00:00:11+02:00",
+      "endDate": "2027-01-23T00:00:00+02:00"
     },
     "qualified": false
   }

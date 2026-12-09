@@ -20,7 +20,7 @@ Content-Type: application/json
 
 {
   "data": {
-    "awardID": "b043797e589c45eda8bcd24a859d159c",
+    "awardID": "b48aaabfdfd345bc814c4853a59c657e",
     "contractID": "UA-2027-01-01-000002-a-a1",
     "title": "Лот №1",
     "description": "Опис Лот №1",

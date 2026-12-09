@@ -51,7 +51,12 @@ Content-Type: application/json
           "valueAddedTaxIncluded": false
         },
         "relatedLot": "1045105100a341998426114b17a5c1ff",
-        "date": "2027-01-01T00:02:01+02:00",
+        "date": "2027-02-19T00:00:02+02:00",
+        "initialValue": {
+          "amount": 499.0,
+          "currency": "UAH",
+          "valueAddedTaxIncluded": false
+        },
         "participationUrl": "http://auction-sandbox.prozorro.gov.ua/tenders/330fa259f07b4806a57c8f07c5c61fd0_1045105100a341998426114b17a5c1ff?key_for_bid=06bbd4da25d045e589be3ff4a01112c2"
       }
     ],
@@ -254,7 +259,7 @@ Content-Type: application/json
       }
     ],
     "id": "06bbd4da25d045e589be3ff4a01112c2",
-    "date": "2027-01-01T00:02:01+02:00",
+    "date": "2027-02-11T00:02:02+02:00",
     "documents": [
       {
         "confidentiality": "public",
@@ -263,14 +268,14 @@ Content-Type: application/json
         "format": "application/pkcs7-signature",
         "language": "uk",
         "id": "45730ccc991f426eac234e5ec78b1c9c",
-        "datePublished": "2027-01-01T00:02:01+02:00",
+        "datePublished": "2027-02-11T00:02:02+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/f94fda23042345ca957b305cd0c20330?Signature=H%2F3rDW3YWqAWDlWuuNR9DiQ1nMXn%2F8NQ8bbVKVysNH9vtQVyN3g7%2FLwnG8xu26g9Y%2Bb0STlPAQtikCblq7eiDA%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:02:01+02:00"
+        "dateModified": "2027-02-11T00:02:02+02:00"
       }
     ],
-    "submissionDate": "2027-01-01T00:02:01+02:00"
+    "submissionDate": "2027-02-11T00:02:02+02:00"
   }
 }
 

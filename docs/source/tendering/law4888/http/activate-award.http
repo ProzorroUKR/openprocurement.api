@@ -1,5 +1,5 @@
-PATCH /api/2.5/tenders/a9760ac0e96647db99907427f85f5642/awards/bfa3d79556a14214a0797595ac67bb21?acc_token=2f006e70c15246d18319f9a791c3e1ff HTTP/1.0
-Authorization: Bearer token
+PATCH /api/2.5/tenders/a9760ac0e96647db99907427f85f5642/awards/be3aed5343154b1ba0838b717ef2e2c0?acc_token=2f006e70c15246d18319f9a791c3e1ff HTTP/1.0
+Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
 
@@ -43,9 +43,14 @@ Content-Type: application/json
         }
       }
     ],
-    "id": "bfa3d79556a14214a0797595ac67bb21",
+    "id": "be3aed5343154b1ba0838b717ef2e2c0",
     "status": "active",
-    "date": "2027-01-01T00:00:00+02:00",
+    "date": "2027-02-01T00:00:01+02:00",
+    "value": {
+      "amount": 500.0,
+      "currency": "UAH",
+      "valueAddedTaxIncluded": false
+    },
     "suppliers": [
       {
         "name": "ДКП «Школяр»",
@@ -88,23 +93,23 @@ Content-Type: application/json
         "format": "application/pkcs7-signature",
         "language": "uk",
         "id": "5ba669c3a050407fa672d972e7a753dc",
-        "datePublished": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-02-01T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/6db468e426044a5ca36d85ece3b52e94?Signature=VitpfsOpAXEjsCoB8%2BBm2Ch8xsYIuWxGx9bpuOpHxy4A5YmdP6WRmtgW93febsuhjaTq9YX1GRBAlnUleSrNAg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "dateModified": "2027-02-01T00:00:01+02:00",
         "author": "tender_owner"
       }
     ],
     "period": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-08T00:00:00+02:00"
+      "startDate": "2027-02-01T00:00:01+02:00",
+      "endDate": "2027-02-09T00:00:00+02:00"
     },
     "qualified": true,
     "eligible": true,
     "complaintPeriod": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-11T00:00:00+02:00"
+      "startDate": "2027-02-01T00:00:01+02:00",
+      "endDate": "2027-02-12T00:00:00+02:00"
     }
   }
 }

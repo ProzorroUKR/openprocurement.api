@@ -21,8 +21,8 @@ Content-Type: application/json
     "contractID": "UA-2027-01-01-000002-a-a1",
     "title": "Лот №1",
     "description": "Опис Лот №1",
-    "dateModified": "2027-01-01T00:03:00+02:00",
-    "dateCreated": "2027-01-01T00:03:00+02:00",
+    "dateModified": "2027-02-06T00:00:02+02:00",
+    "dateCreated": "2027-02-06T00:00:02+02:00",
     "items": [
       {
         "id": "2e5d442f0693400699be0bb99713b733",

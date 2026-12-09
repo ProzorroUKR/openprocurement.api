@@ -9,40 +9,40 @@ Content-Type: application/json
 {
   "data": [
     {
-      "id": "94b658eb87b04f0cad16554d0fbcc11a",
+      "status": "pending",
+      "qualified": false,
+      "eligible": false,
+      "id": "907f2218232b40d48360d8532aa0eab8",
       "bidID": "4d89f440e15842aeb2c590148ac57730",
-      "status": "pending",
       "lotID": "1045105100a341998426114b17a5c1ff",
-      "date": "2027-01-01T00:02:01+02:00",
-      "qualified": false,
-      "eligible": false
+      "date": "2027-02-19T00:00:02+02:00"
     },
     {
-      "id": "a23f7992d1f6432f900483528b748a47",
+      "status": "pending",
+      "qualified": false,
+      "eligible": false,
+      "id": "1a50f1adf72b452e8ad13dbd5c1025ea",
       "bidID": "06bbd4da25d045e589be3ff4a01112c2",
-      "status": "pending",
       "lotID": "1045105100a341998426114b17a5c1ff",
-      "date": "2027-01-01T00:02:01+02:00",
-      "qualified": false,
-      "eligible": false
+      "date": "2027-02-19T00:00:02+02:00"
     },
     {
-      "id": "3c314cb490a34293961ff666e4c278dc",
+      "status": "pending",
+      "qualified": false,
+      "eligible": false,
+      "id": "23925a10d70f4d30a409bf7a491e01dc",
       "bidID": "7a1d802d71c04e76803ab240af5f52e8",
-      "status": "pending",
       "lotID": "1045105100a341998426114b17a5c1ff",
-      "date": "2027-01-01T00:02:01+02:00",
-      "qualified": false,
-      "eligible": false
+      "date": "2027-02-19T00:00:02+02:00"
     },
     {
-      "id": "ce73001044a743bf8deb2f239bcfbb04",
-      "bidID": "7611a165c6024797afde1fbac883b81b",
       "status": "pending",
-      "lotID": "1045105100a341998426114b17a5c1ff",
-      "date": "2027-01-01T00:02:01+02:00",
       "qualified": false,
-      "eligible": false
+      "eligible": false,
+      "id": "975b370316b24d6ca968a6f51eb394be",
+      "bidID": "7611a165c6024797afde1fbac883b81b",
+      "lotID": "1045105100a341998426114b17a5c1ff",
+      "date": "2027-02-19T00:00:02+02:00"
     }
   ]
 }

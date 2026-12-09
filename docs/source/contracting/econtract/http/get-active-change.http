@@ -75,8 +75,7 @@ Content-Type: application/json
             {
               "name": "Форма випуску 1",
               "values": [
-                "Відповідь1",
-                "Відповідь2"
+                "Відповідь1"
               ]
             }
           ],
@@ -119,6 +118,28 @@ Content-Type: application/json
             "startDate": "2027-01-03T00:00:00+02:00",
             "endDate": "2027-01-06T00:00:00+02:00"
           },
+          "attributes": [
+            {
+              "name": "Форма випуску",
+              "values": [
+                "Розчин для інфузій"
+              ]
+            },
+            {
+              "name": "Доза діючої речовини",
+              "unit": {
+                "name": "кілограми",
+                "code": "KGM"
+              },
+              "value": 5
+            },
+            {
+              "name": "Форма випуску 1",
+              "values": [
+                "Відповідь1"
+              ]
+            }
+          ],
           "product": "11111111111111111111111111111111",
           "category": "655360-30230000-889652"
         }
@@ -126,7 +147,7 @@ Content-Type: application/json
     },
     "id": "40c5b4ea9f0744eeb250396bedf42540",
     "status": "active",
-    "date": "2027-01-01T00:00:00+02:00",
+    "date": "2027-01-15T00:00:01+02:00",
     "author": "supplier",
     "documents": [
       {
@@ -137,8 +158,8 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/40c5b4ea9f0744eeb250396bedf42540/documents/8c2217f581ac49e7b8f58f4a20dbd376?download=33830e473a1348d6a5a7e4eb3379672d",
         "id": "8c2217f581ac49e7b8f58f4a20dbd376",
-        "datePublished": "2027-01-01T00:00:00+02:00",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-01-15T00:00:01+02:00",
+        "dateModified": "2027-01-15T00:00:01+02:00",
         "documentType": "contractNotice"
       },
       {
@@ -150,8 +171,8 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/40c5b4ea9f0744eeb250396bedf42540/documents/6fee9963418e41f98ad8b596e3520781?download=9dc6bfe4683b4e63a799bbe366ba9376",
         "id": "6fee9963418e41f98ad8b596e3520781",
-        "datePublished": "2027-01-01T00:00:00+02:00",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-01-15T00:00:01+02:00",
+        "dateModified": "2027-01-15T00:00:01+02:00",
         "author": "supplier"
       },
       {
@@ -163,8 +184,8 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/40c5b4ea9f0744eeb250396bedf42540/documents/cd003ec6ea704d7491c8bc7d53ff6353?download=9dc6bfe4683b4e63a799bbe366ba9376",
         "id": "cd003ec6ea704d7491c8bc7d53ff6353",
-        "datePublished": "2027-01-01T00:00:00+02:00",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-01-15T00:00:01+02:00",
+        "dateModified": "2027-01-15T00:00:01+02:00",
         "author": "supplier"
       },
       {
@@ -176,22 +197,22 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/40c5b4ea9f0744eeb250396bedf42540/documents/ad785b41d9f14cf2b3792d7a2df8bed5?download=9dc6bfe4683b4e63a799bbe366ba9376",
         "id": "ad785b41d9f14cf2b3792d7a2df8bed5",
-        "datePublished": "2027-01-01T00:00:00+02:00",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-01-15T00:00:01+02:00",
+        "dateModified": "2027-01-15T00:00:01+02:00",
         "author": "buyer"
       }
     ],
     "signatories": [
       {
         "role": "supplier",
-        "date": "2027-01-01T00:00:00+02:00"
+        "date": "2027-01-15T00:00:01+02:00"
       },
       {
         "role": "buyer",
-        "date": "2027-01-01T00:00:00+02:00"
+        "date": "2027-01-15T00:00:01+02:00"
       }
     ],
-    "dateSigned": "2027-01-01T00:00:00+02:00"
+    "dateSigned": "2027-01-15T00:00:01+02:00"
   }
 }
 

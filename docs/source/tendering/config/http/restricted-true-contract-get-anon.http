@@ -1,4 +1,4 @@
-GET /api/2.5/contracts/0f2baa72dae04e6da560dfcaf6c2bd69 HTTP/1.0
+GET /api/2.5/contracts/7cb4c453b2f84199ae55b68331dff69a HTTP/1.0
 Host: public-api-sandbox.prozorro.gov.ua
 
 
@@ -166,7 +166,7 @@ Content-Type: application/json
         "scheme": "LAW922"
       }
     },
-    "id": "0f2baa72dae04e6da560dfcaf6c2bd69"
+    "id": "7cb4c453b2f84199ae55b68331dff69a"
   },
   "config": {
     "restricted": true

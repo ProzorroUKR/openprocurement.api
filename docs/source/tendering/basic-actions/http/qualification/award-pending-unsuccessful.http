@@ -22,14 +22,14 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
       {
         "id": "587df902b0354605bdaa851d4ea9824a",
         "code": "extensionPeriod",
-        "dueDate": "2027-01-29T00:00:00+02:00",
+        "dueDate": "2027-03-06T00:00:00+02:00",
         "description": "Обгрунтування продовження строків розгляду",
-        "date": "2027-01-01T00:00:00+02:00"
+        "date": "2027-02-07T00:00:01+02:00"
       }
     ],
     "id": "949fc27b31214287b05b9c03ec314eee",
     "status": "unsuccessful",
-    "date": "2027-01-01T00:00:00+02:00",
+    "date": "2027-02-07T00:00:01+02:00",
     "value": {
       "amount": 499.0,
       "currency": "UAH",
@@ -68,7 +68,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
       }
     ],
     "bid_id": "08abd5abc6c841388b5740f60931c799",
-    "lotID": "787e6d22991746dab84ea4e9658f38ff",
+    "lotID": "081106a172f74cf894b7251137ea101f",
     "documents": [
       {
         "confidentiality": "public",
@@ -77,11 +77,11 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         "format": "application/pkcs7-signature",
         "language": "uk",
         "id": "95602b1a6835485aa50e2e8eb6a3a14b",
-        "datePublished": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-02-07T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/9e73f25e6c244dedb63b178e39850910?Signature=BgUR7Gc5BoDndGmHyDa8gtnPb9KrDGv5MHpcJJWgl5wLcMbCUXLpoWVBt%2B%2FZSCiSD7y6YyiwBhz46%2ByzW1QKDA%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "dateModified": "2027-02-07T00:00:01+02:00",
         "author": "tender_owner"
       },
       {
@@ -90,11 +90,11 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         "format": "application/pdf",
         "language": "uk",
         "id": "423d304053344ef18453063aefe2a92b",
-        "datePublished": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-02-07T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/4a2c835c20234675996acdb75895c85d?Signature=iHxmOhpjYq6HoLfeXXW9NG0%2Bj8YcKzwiehIwB6tN80u9XbtRgHkyE0rU82W0sRHgSnMD%2BE1lqCGU%2F%2BdGqAHlAA%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "dateModified": "2027-02-07T00:00:01+02:00",
         "author": "tender_owner"
       },
       {
@@ -104,23 +104,23 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         "format": "application/pkcs7-signature",
         "language": "uk",
         "id": "b714881116d4415fb0836bd6bccf69f5",
-        "datePublished": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-02-07T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/b2a756363fa944d0a1f114ad61596941?Signature=8cPgccCsJm9usNSCzp3G3yLxIDRxzosP%2F0%2FvDRibTxJqlosOS4hYfXzGUP6CYl7yLbNABiFw9HaA4fv4HnOeDA%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "dateModified": "2027-02-07T00:00:01+02:00",
         "author": "tender_owner"
       }
     ],
     "period": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-29T00:00:00+02:00"
+      "startDate": "2027-02-07T00:00:01+02:00",
+      "endDate": "2027-03-06T00:00:00+02:00"
     },
     "qualified": false,
     "eligible": false,
     "complaintPeriod": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-11T00:00:00+02:00"
+      "startDate": "2027-02-07T00:00:01+02:00",
+      "endDate": "2027-02-18T00:00:00+02:00"
     }
   }
 }

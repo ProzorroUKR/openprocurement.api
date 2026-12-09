@@ -23,7 +23,7 @@ Content-Type: application/json
     "id": "bc775127c32a49258a60cb9c6e514018",
     "bidID": "a6224e6d969c4bf1ba5ab272c2b5dd21",
     "lotID": "d73b42fe5f1d474b991c7edaf6a76268",
-    "date": "2027-01-01T00:01:00+02:00"
+    "date": "2027-02-01T00:00:01+02:00"
   }
 }
 

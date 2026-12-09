@@ -17,7 +17,7 @@ Content-Type: application/json
   "data": {
     "id": "7d1225e5ae5346c38fac76d4a9901463",
     "status": "active",
-    "date": "2027-01-07T00:15:06+02:00",
+    "date": "2027-01-20T00:00:12+02:00",
     "reasonType": "noDemand",
     "reason": "cancellation reason",
     "cancellationOf": "tender",
@@ -29,11 +29,11 @@ Content-Type: application/json
         "format": "application/pdf",
         "language": "uk",
         "id": "c631bac4912446f88179242be2816076",
-        "datePublished": "2027-01-07T00:15:06+02:00",
+        "datePublished": "2027-01-20T00:00:12+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/e780ae1b4e944ee3ba187462bde36ac1?Signature=iDGo9mqwlwS3KeihPGKhcMHLRtcjaQ7S094plBKJDJYrWzmq5sIP6o9SV%2BxPGvBjaMKe0PwbNN46O74aYJTuBw%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-07T00:15:06+02:00"
+        "dateModified": "2027-01-20T00:00:12+02:00"
       },
       {
         "confidentiality": "public",
@@ -42,11 +42,11 @@ Content-Type: application/json
         "format": "application/pdf",
         "language": "uk",
         "id": "c631bac4912446f88179242be2816076",
-        "datePublished": "2027-01-07T00:15:06+02:00",
+        "datePublished": "2027-01-20T00:00:12+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/131fc5fbb3274c828bc09bb658eecf9e?Signature=Yx0XqCvNvnHjGogOTV7pGmAqQPdSqNPUo1tkRf1NE2OOa3qkVZJjdX%2F35SWvm1lc5HIylKpJkeZi7Xpj58gLBw%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-07T00:15:06+02:00"
+        "dateModified": "2027-01-20T00:00:12+02:00"
       }
     ]
   }

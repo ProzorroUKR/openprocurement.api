@@ -47,11 +47,11 @@ Content-Type: application/json
         "format": "application/pdf",
         "language": "uk",
         "id": "9e7c525da1cc4795afd47c53dcd1eb42",
-        "datePublished": "2027-01-01T00:03:00+02:00",
+        "datePublished": "2027-01-29T00:03:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/3da35c056a0b4b43952d0ecbf914fc15?Signature=NKWI4ugkCjb%2Bc8Nf233WH3Hatz9zb9iOtkbydQsMRybg8aup%2FVFNjZl3OKADkSYqH4qBKXOPWwpEl1LrXPNICA%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:03:00+02:00"
+        "dateModified": "2027-01-29T00:03:01+02:00"
       },
       {
         "confidentiality": "public",
@@ -59,11 +59,11 @@ Content-Type: application/json
         "format": "application/pdf",
         "language": "uk",
         "id": "7ef63e53d26b4eeab52fab77d826f060",
-        "datePublished": "2027-01-01T00:03:00+02:00",
+        "datePublished": "2027-01-29T00:03:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/5ea295d5d35b423fa4348824a0a8422f?Signature=bgYRIF2Gvsw2FE2ElxUz%2FQcoQhbNYODuPnGryDEtfiCTzERejibJ0c%2BoYw%2BdirQDWVUYHpLqUcTC1aIvQGYODQ%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:03:00+02:00"
+        "dateModified": "2027-01-29T00:03:01+02:00"
       },
       {
         "confidentiality": "public",
@@ -72,11 +72,11 @@ Content-Type: application/json
         "format": "application/pkcs7-signature",
         "language": "uk",
         "id": "9ad160947a9d401cbb1f6dce0b16c0ab",
-        "datePublished": "2027-01-01T00:03:00+02:00",
+        "datePublished": "2027-01-29T00:03:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/aad3c0f56ceb4a8eb64a1293c64ffbb2?Signature=jjZM8RpEHFPgaeixb0p7%2Bx5oZBXJun4HVISigzBVzLep3xNOEWU2NWxCDifRj5VTwm1AqaKnYvvH9GS3hdebAw%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:03:00+02:00"
+        "dateModified": "2027-01-29T00:03:01+02:00"
       }
     ],
     "eligibilityDocuments": [
@@ -86,11 +86,11 @@ Content-Type: application/json
         "format": "application/pdf",
         "language": "uk",
         "id": "9ccc5c2e54dd4cb68c67f820ffb9be70",
-        "datePublished": "2027-01-01T00:03:00+02:00",
+        "datePublished": "2027-01-29T00:03:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/de26f3bd29214a70b4dadeb8861e79e2?Signature=z79UHn9n%2FD1jVJ40V1mKr31XMTE1wSyPKvLppaDO0DpyIWUiNfpLxE2ctSeKtX2N3s3xZJ7k13yy21sEbqEzBQ%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:03:00+02:00"
+        "dateModified": "2027-01-29T00:03:01+02:00"
       }
     ]
   }

@@ -47,7 +47,7 @@ Content-Type: application/json
           }
         },
         "quantity": 1.0,
-        "relatedLot": "f6b4b5a3ff114890b223edfe92e5a1a8"
+        "relatedLot": "081106a172f74cf894b7251137ea101f"
       },
       {
         "id": "9f7e6fe7df6145e09307d8f59973ae82",
@@ -63,7 +63,7 @@ Content-Type: application/json
           }
         },
         "quantity": 1.0,
-        "relatedLot": "f6b4b5a3ff114890b223edfe92e5a1a8"
+        "relatedLot": "081106a172f74cf894b7251137ea101f"
       }
     ],
     "lotValues": [
@@ -74,7 +74,7 @@ Content-Type: application/json
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
-        "relatedLot": "f6b4b5a3ff114890b223edfe92e5a1a8",
+        "relatedLot": "081106a172f74cf894b7251137ea101f",
         "date": "2027-01-01T00:00:00+02:00"
       }
     ],

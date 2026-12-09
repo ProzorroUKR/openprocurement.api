@@ -44,14 +44,14 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "amount": 600,
           "currency": "USD"
         },
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       },
       {
         "value": {
           "amount": 500,
           "currency": "UAH"
         },
-        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
+        "relatedLot": "2672dd6712284300b2af487b1f9d0ac1"
       }
     ],
     "items": [
@@ -70,7 +70,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           }
         },
         "quantity": 5.0,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       }
     ]
   }

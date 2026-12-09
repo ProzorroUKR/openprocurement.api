@@ -43,13 +43,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "value": {
           "amount": 600
         },
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       },
       {
         "value": {
           "amount": 500
         },
-        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
+        "relatedLot": "2672dd6712284300b2af487b1f9d0ac1"
       }
     ],
     "items": [
@@ -66,7 +66,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           }
         },
         "quantity": 1.0,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       },
       {
         "id": "96d16e5b58294cd78cba4e2aca0f1a20",
@@ -82,7 +82,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           }
         },
         "quantity": 1.0,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       }
     ]
   }

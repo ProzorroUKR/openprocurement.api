@@ -70,7 +70,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "name": "папір"
         },
         "quantity": 1,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       },
       {
         "additionalClassifications": [
@@ -103,7 +103,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "name": "кілограм"
         },
         "quantity": 1,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       }
     ],
     "enquiryPeriod": {
@@ -125,7 +125,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "sequenceNumber": 1,
         "code": "standard",
         "percentage": 100,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       },
       {
         "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -138,7 +138,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         },
         "sequenceNumber": 2,
         "percentage": 45.55,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       },
       {
         "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -151,7 +151,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         },
         "sequenceNumber": 3,
         "percentage": 54.45,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       }
     ],
     "lots": [
@@ -162,7 +162,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "amount": 500,
           "currency": "UAH"
         },
-        "id": "d7afc0eb4f6d42549557d7b3226417e6"
+        "id": "6670a4933d854a00afa53a2979728a6d"
       },
       {
         "title": "Лот №2",
@@ -171,7 +171,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "amount": 500,
           "currency": "UAH"
         },
-        "id": "6670a4933d854a00afa53a2979728a6d"
+        "id": "2672dd6712284300b2af487b1f9d0ac1"
       }
     ]
   },
@@ -225,7 +225,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
           "type": "calendar"
         },
         "sequenceNumber": 1,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       },
       {
         "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -238,7 +238,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
           "type": "calendar"
         },
         "sequenceNumber": 2,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       },
       {
         "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -251,7 +251,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
           "type": "calendar"
         },
         "sequenceNumber": 3,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       }
     ],
     "items": [
@@ -263,7 +263,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
           "code": "KGM"
         },
         "quantity": 1.0,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6",
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d",
         "classification": {
           "scheme": "ДК021",
           "id": "55523100-3",
@@ -297,7 +297,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
           "code": "KGM"
         },
         "quantity": 1.0,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6",
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d",
         "classification": {
           "scheme": "ДК021",
           "id": "55523100-3",
@@ -368,7 +368,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
     },
     "lots": [
       {
-        "id": "d7afc0eb4f6d42549557d7b3226417e6",
+        "id": "6670a4933d854a00afa53a2979728a6d",
         "title": "Лот №1",
         "description": "Опис Лот №1",
         "status": "active",
@@ -380,7 +380,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
         "date": "2027-01-01T00:00:00+02:00"
       },
       {
-        "id": "6670a4933d854a00afa53a2979728a6d",
+        "id": "2672dd6712284300b2af487b1f9d0ac1",
         "title": "Лот №2",
         "description": "Опис Лот №2",
         "status": "active",
@@ -502,8 +502,8 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
     "hasMultiSourcing": false
   },
   "access": {
-    "token": "339cb54465f04f18918ea43e3d45e961",
-    "transfer": "5039a828dd514605a834f8325460d027"
+    "token": "5039a828dd514605a834f8325460d027",
+    "transfer": "d3680e3264f5498e9a910bc89f60a004"
   }
 }
 

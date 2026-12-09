@@ -87,8 +87,8 @@ Content-Type: application/json
       }
     ],
     "tenderPeriod": {
-      "startDate": "2027-01-01T00:03:00+02:00",
-      "endDate": "2027-02-01T00:00:00+02:00"
+      "startDate": "2027-02-14T00:00:01+02:00",
+      "endDate": "2027-03-17T00:00:00+02:00"
     },
     "procurementMethodType": "competitiveDialogueEU.stage2",
     "procuringEntity": {
@@ -132,7 +132,7 @@ Content-Type: application/json
     "lots": [
       {
         "id": "40c91430f85c437aa76e4e13b7ab7fa7",
-        "date": "2027-01-01T00:03:00+02:00",
+        "date": "2027-02-14T00:00:01+02:00",
         "title": "Лот №1",
         "description": "Опис Лот №1",
         "status": "active",
@@ -147,8 +147,8 @@ Content-Type: application/json
           "valueAddedTaxIncluded": false
         },
         "auctionPeriod": {
-          "shouldStartAfter": "2027-02-27T00:00:00+02:00",
-          "startDate": "2027-03-01T13:09:55.701000+02:00"
+          "shouldStartAfter": "2027-04-14T00:00:00+03:00",
+          "startDate": "2027-04-14T13:09:55.701000+03:00"
         }
       }
     ],
@@ -201,18 +201,18 @@ Content-Type: application/json
     "awardCriteria": "lowestCost",
     "submissionMethod": "electronicAuction",
     "enquiryPeriod": {
-      "startDate": "2027-01-01T00:03:00+02:00",
-      "endDate": "2027-01-22T00:00:00+02:00",
-      "clarificationsUntil": "2027-01-27T00:00:00+02:00"
+      "startDate": "2027-02-14T00:00:01+02:00",
+      "endDate": "2027-03-07T00:00:00+02:00",
+      "clarificationsUntil": "2027-03-11T00:00:00+02:00"
     },
     "complaintPeriod": {
-      "startDate": "2027-01-01T00:03:00+02:00",
-      "endDate": "2027-01-28T00:00:00+02:00"
+      "startDate": "2027-02-14T00:00:01+02:00",
+      "endDate": "2027-03-13T00:00:00+02:00"
     },
-    "date": "2027-01-01T00:03:00+02:00",
+    "date": "2027-02-14T00:00:01+02:00",
     "qualificationPeriod": {
-      "startDate": "2027-02-01T00:00:00+02:00",
-      "endDate": "2027-02-27T00:00:00+02:00"
+      "startDate": "2027-03-17T00:00:00+02:00",
+      "endDate": "2027-04-14T00:00:00+03:00"
     },
     "contractChangeRationaleTypes": {
       "durationExtension": {
@@ -288,8 +288,8 @@ Content-Type: application/json
         "scheme": "LAW922"
       }
     },
-    "dateCreated": "2027-01-01T00:03:00+02:00",
-    "dateModified": "2027-01-01T00:03:00+02:00",
+    "dateCreated": "2027-02-14T00:00:01+02:00",
+    "dateModified": "2027-02-14T00:00:01+02:00",
     "id": "dfacb7d3db464359927669ace8a4300d"
   },
   "access": {
