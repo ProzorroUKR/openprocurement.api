@@ -13,7 +13,6 @@ from openprocurement.tender.core.tests.base import (
     test_criteria_all,
 )
 from openprocurement.tender.core.tests.utils import set_tender_multi_buyers, set_tender_periods
-from openprocurement.tender.open.tests.above_threshold.periods import PERIODS
 from openprocurement.tender.open.tests.below_threshold.base import (
     BaseTenderWebTest,
     test_tender_below_bids,
@@ -158,9 +157,12 @@ class BaseTenderUAWebTest(BaseTenderWebTest):
     initial_config = test_tender_open_config
     initial_status = "active.tendering"
     initial_bids = None
+    default_bids = test_tender_open_bids
     initial_lots = None
     initial_criteria = None
     primary_tender_status = "active.tendering"  # status, to which tender should be switched from 'draft'
+    # (the tendering ends when the questions are answered)
+    answer_questions_before_tendering_end = True
     question_claim_block_status = (
         "active.auction"  # status, tender cannot be switched to while it has questions/complaints related to its lot
     )
@@ -181,14 +183,6 @@ class BaseTenderUAWebTest(BaseTenderWebTest):
     forbidden_auction_document_create_actions_status = (
         "active.tendering"  # status, in which adding document to tender auction is forbidden
     )
-
-    periods = PERIODS
-
-    def set_enquiry_period_end(self):
-        self.set_status("active.tendering", startend="enquiry_end")
-
-    def set_complaint_period_end(self):
-        self.set_status("active.tendering", startend="complaint_end")
 
     def set_all_awards_complaint_period_end(self):
         now = get_now()

@@ -9,6 +9,8 @@ from openprocurement.tender.open.tests.open_tendering.eu.base import BaseTenderC
 class TenderDocumentResourceTest(BaseTenderContentWebTest, TenderDocumentResourceTestMixin):
     initial_auth = ("Basic", ("broker", ""))
     should_add_contract_proforma_doc = False
+    # the documents of the draft tender (the active one has the notice document already)
+    initial_status = "draft"
 
 
 def suite():

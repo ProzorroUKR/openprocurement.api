@@ -1,27 +1,34 @@
+from datetime import timedelta
+
+from openprocurement.api.procedure.utils import parse_date
+
+
 def next_check_field_in_active_qualification(self):
-    response = self.set_status("active.pre-qualification", "end")
+    # the qualifications are pending: the tender stays in the pre-qualification
+    response = self.set_status("active.pre-qualification")
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
-    response = self.set_status("active.pre-qualification.stand-still", "end")
+    response = self.set_status("active.pre-qualification.stand-still", startend="end")
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
     self.assertIn("next_check", list(response.json["data"].keys()))
 
-    response = self.set_status("active.auction", "end")
-    self.assertEqual(response.status, "200 OK")
-    self.assertEqual(response.content_type, "application/json")
+    # the auctions have started, the results aren't reported: the chronograph checks the replanning of them
+    tender = self.mongodb.tenders.get(self.tender_id)
+    starts = [parse_date(lot["auctionPeriod"]["startDate"]) for lot in tender["lots"]]
+    self.travel_to_tender_date(tender, max(starts) + timedelta(seconds=1))
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
-    self.assertNotIn("next_check", list(response.json["data"].keys()))
+    self.assertGreater(parse_date(response.json["data"]["next_check"]), max(starts))
 
 
 def active_tendering_to_pre_qual(self):
-    response = self.set_status("active.tendering", "end")
+    response = self.set_status("active.tendering", startend="end")
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
     self.assertEqual(response.json["data"]["status"], "active.tendering")
@@ -30,7 +37,8 @@ def active_tendering_to_pre_qual(self):
 
 
 def pre_qual_switch_to_stand_still(self):
-    self.set_status("active.pre-qualification", "end")
+    # the owner switches the tender to the stand-still, not the chronograph
+    self.set_status("active.pre-qualification")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
@@ -39,14 +47,14 @@ def pre_qual_switch_to_stand_still(self):
 
 
 def switch_to_auction(self):
-    response = self.set_status("active.pre-qualification.stand-still", "end")
+    response = self.set_status("active.pre-qualification.stand-still", startend="end")
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
 
 
 def switch_to_unsuccessful(self):
-    self.set_status(self.initial_status, "end")
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
     if self.initial_lots:
@@ -69,7 +77,7 @@ def switch_to_unsuccessful_from_qualification_stand_still(self):
     self.assertEqual((response.status, response.content_type), ("200 OK", "application/json"))
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
 
-    self.set_status("active.qualification.stand-still", "end")
+    self.set_status("active.qualification.stand-still", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
 
@@ -78,7 +86,7 @@ def switch_to_unsuccessful_from_qualification_stand_still(self):
 
 
 def switch_to_awarded(self):
-    self.set_status(self.initial_status, "end")
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.awarded")
 

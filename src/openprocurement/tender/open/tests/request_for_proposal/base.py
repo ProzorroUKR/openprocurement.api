@@ -2,7 +2,6 @@ import os
 from copy import deepcopy
 from datetime import timedelta
 
-from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.tests.base import BaseWebTest
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.tests.base import (
@@ -18,7 +17,6 @@ from openprocurement.tender.core.tests.utils import (
     set_tender_periods,
 )
 from openprocurement.tender.open.constants import REQUEST_FOR_PROPOSAL_MIN_BIDS_NUMBER
-from openprocurement.tender.open.tests.request_for_proposal.periods import PERIODS
 
 now = get_now()
 
@@ -245,26 +243,28 @@ test_tender_rfp_bids = [
         "value": {"amount": 479.0, "currency": "UAH", "valueAddedTaxIncluded": False},
     },
 ]
+test_tender_rfp_lot_base = {
+    "title": "lot title",
+    "description": "lot description",
+}
 test_tender_rfp_lots = [
     {
-        "title": "lot title",
-        "description": "lot description",
+        **test_tender_rfp_lot_base,
         "value": test_tender_rfp_data["value"],
         "minimalStep": {"amount": 15, "currency": "UAH"},
     }
 ]
 test_tender_rfp_lots_no_min_step = [
     {
-        "title": "lot title",
-        "description": "lot description",
+        **test_tender_rfp_lot_base,
         "value": test_tender_rfp_data["value"],
     }
 ]
+# the cancellation of the current rules (the tenders before RELEASE_2020_04_19 are tested separately)
 test_tender_rfp_cancellation = {
     "reason": "cancellation reason",
+    "reasonType": "noDemand",
 }
-if RELEASE_2020_04_19 < get_now():
-    test_tender_rfp_cancellation.update({"reasonType": "noDemand"})
 
 test_tender_rfp_draft_claim = {
     "title": "complaint title",
@@ -362,13 +362,17 @@ class BaseTenderWebTest(BaseCoreWebTest):
     initial_config = test_tender_rfp_config
     initial_status = "active.enquiries"
     initial_bids = None
+    default_bids = test_tender_rfp_bids
     initial_lots = None
+    default_lots = test_tender_rfp_lots
     initial_criteria = None
     tender_for_funders = True
     initial_auth = ("Basic", ("broker", ""))
     min_bids_number = REQUEST_FOR_PROPOSAL_MIN_BIDS_NUMBER
     # Statuses for test, that will be imported from others procedures
     primary_tender_status = "active.enquiries"  # status, to which tender should be switched from 'draft'
+    # the tendering ends without the answers to the questions
+    answer_questions_before_tendering_end = False
     forbidden_question_add_actions_status = "active.tendering"  # status, in which adding tender questions is forbidden
     forbidden_question_update_actions_status = (
         "active.auction"  # status, in which updating tender questions is forbidden
@@ -385,11 +389,7 @@ class BaseTenderWebTest(BaseCoreWebTest):
         "active.tendering"  # status, in which adding document to tender auction is forbidden
     )
 
-    periods = PERIODS
     guarantee_criterion = None
-
-    def set_enquiry_period_end(self):
-        self.set_status("active.tendering", extra={"status": "active.enquires"})
 
     def setUp(self):
         super().setUp()

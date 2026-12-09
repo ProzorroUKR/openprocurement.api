@@ -1,3 +1,4 @@
+import json
 import unittest
 from contextlib import contextmanager
 from copy import deepcopy
@@ -526,6 +527,23 @@ def set_criteria_evidences_document(data, document_id):
     return data
 
 
+def set_bid_requirement_responses(self, bid, tender_doc):
+    if (
+        "requirementResponses" not in bid
+        and bid.get("status") != "draft"
+        and tender_doc.get("criteria")
+        # (the tender tests: the real status flow)
+        and hasattr(self, "status_flow")
+    ):
+        # the responses of the submitted bid to the criteria of the tender (e.g. the ones required to activate it),
+        # a draft bid responds later
+        # (from the db: no extra request is recorded in docs; the db decimals are the json numbers)
+        criteria = json.loads(json.dumps(tender_doc["criteria"], default=float))
+        responses = set_bid_responses(criteria)
+        if responses:
+            bid["requirementResponses"] = responses
+
+
 def set_bid_items(self, bid, items=None, tender_id=None):
     if not tender_id:
         tender_id = self.tender_id
@@ -543,6 +561,14 @@ def set_bid_items(self, bid, items=None, tender_id=None):
             tender_item = tender_items_by_id.get(item.get("id"))
             if not item.get("unit") and tender_item and tender_item.get("unit"):
                 item["unit"] = deepcopy(tender_item["unit"])
+
+    tender_doc = self.mongodb.tenders.get(tender_id)
+    if "lotValues" not in bid and getattr(self, "lots_required", False):
+        # the bid of a tender with lots: its value is the value of every lot
+        lots = [lot for lot in tender_doc.get("lots", []) if lot.get("status") == "active"]
+        if lots:
+            set_bid_lotvalues(bid, lots)
+    set_bid_requirement_responses(self, bid, tender_doc)
 
     value = bid.get("value")
     lot_values = bid.get("lotValues") or []

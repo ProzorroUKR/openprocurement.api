@@ -16,9 +16,6 @@ from openprocurement.tender.open.tests.above_threshold_eu.chronograph_blanks imp
     switch_to_auction,
 )
 from openprocurement.tender.open.tests.above_threshold_ua.chronograph_blanks import (
-    set_auction_period_0bid as set_auction_period,
-)
-from openprocurement.tender.open.tests.above_threshold_ua.chronograph_blanks import (
     set_auction_period_lot_0bid as set_auction_period_lot,
 )
 
@@ -59,12 +56,6 @@ class TenderLotSwitchUnsuccessfulResourceTest(TenderSwitchUnsuccessfulResourceTe
     initial_lots = test_tender_esco_lots
 
 
-class TenderAuctionPeriodResourceTest(BaseESCOContentWebTest):
-    initial_status = "active.tendering"
-
-    test_set_auction_period = snitch(set_auction_period)
-
-
 class TenderLotAuctionPeriodResourceTest(BaseESCOContentWebTest):
     initial_status = "active.tendering"
     initial_lots = test_tender_esco_lots
@@ -80,7 +71,6 @@ def suite():
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchAuctionResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderSwitchUnsuccessfulResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchUnsuccessfulResourceTest))
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAuctionPeriodResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotAuctionPeriodResourceTest))
     return suite
 

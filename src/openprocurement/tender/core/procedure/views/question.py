@@ -1,4 +1,4 @@
-from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
+from pyramid.security import Allow, Everyone
 
 from openprocurement.api.procedure.utils import get_items, set_item
 from openprocurement.api.utils import context_unpack, json_view, update_logging_context
@@ -29,7 +29,6 @@ class TenderQuestionResource(TenderBaseResource):
             (Allow, Everyone, "view_tender"),
             (Allow, "g:brokers", "create_question"),
             (Allow, "g:brokers", "edit_question"),
-            (Allow, "g:admins", ALL_PERMISSIONS),
         ]
         return acl
 

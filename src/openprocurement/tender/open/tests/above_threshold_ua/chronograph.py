@@ -16,7 +16,6 @@ from openprocurement.tender.open.tests.above_threshold_ua.base import (
     test_tender_openua_bids,
 )
 from openprocurement.tender.open.tests.above_threshold_ua.chronograph_blanks import (
-    set_auction_period_0bid,
     set_auction_period_lot,
     set_auction_period_lot_0bid,
     switch_to_auction_lot,
@@ -41,7 +40,7 @@ class TenderLotSwitchAuctionResourceTestMixin:
 class TenderSwitch0BidResourceTest(BaseTenderUAContentWebTest):
     initial_status = "active.tendering"
     test_switch_to_unsuccessful_0bid = snitch(switch_to_unsuccessful_0bid)
-    test_set_auction_period_0bid = snitch(set_auction_period_0bid)
+    # (the auction period of the lots: TenderLotSwitch0BidResourceTest)
 
 
 class TenderSwitch1BidResourceTest(BaseTenderUAContentWebTest):

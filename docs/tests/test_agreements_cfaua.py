@@ -51,16 +51,15 @@ class CFAUAAgreementResourceTest(BaseTenderWebTest, MockWebTestMixin):
             },
         )
         tender_id = self.tender_id = response.json["data"]["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
-        # switch to complete - dirty hack
+        # the tender is complete
         self.set_status("complete")
 
         # check status
         with open(TARGET_DIR + "example_tender.http", "wb") as self.app.file_obj:
             response = self.app.get("/tenders/{}".format(tender_id))
             self.assertEqual(response.json["data"]["status"], "complete")
-            tender = response.json["data"]
 
         with open(TARGET_DIR + "example_agreement.http", "wb") as self.app.file_obj:
             response = self.app.get(
@@ -77,20 +76,7 @@ class CFAUAAgreementResourceTest(BaseTenderWebTest, MockWebTestMixin):
             response = self.app.get(request_path)
             self.assertEqual(response.status, "200 OK")
 
-        #### Sync agreement (i.e. simulate agreement databridge sync actions)
-
-        self.app.authorization = ("Basic", ("contracting", ""))
-
-        response = self.app.get("/tenders/{}/extract_credentials".format(tender_id))
-        test_agreement_data["owner"] = response.json["data"]["owner"]
-        test_agreement_data["tender_token"] = response.json["data"]["tender_token"]
-        test_agreement_data["tender_id"] = tender_id
-        test_agreement_data["procuringEntity"] = tender["procuringEntity"]
-
-        self.app.authorization = ("Basic", ("agreements", ""))
-        response = self.app.post_json(request_path, {"data": test_agreement_data})
-        self.assertEqual(response.status, "201 Created")
-        self.assertEqual(response.json["data"]["status"], "active")
+        # (the agreement of the completed tender is in the agreements already)
 
         # Getting agreement
         self.app.authorization = None

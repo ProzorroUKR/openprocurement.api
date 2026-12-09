@@ -1,7 +1,7 @@
 from logging import getLogger
 
 from pyramid.request import Request
-from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
+from pyramid.security import Allow, Everyone
 
 from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.utils import get_items, set_item
@@ -44,7 +44,6 @@ class BaseRequirementResource(TenderBaseResource):
             (Allow, "g:brokers", "create_requirement"),
             (Allow, "g:brokers", "edit_requirement"),
             (Allow, "g:Administrator", "edit_requirement"),
-            (Allow, "g:admins", ALL_PERMISSIONS),
         ]
 
     serializer_class = RequirementSerializer

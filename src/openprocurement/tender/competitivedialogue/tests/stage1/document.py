@@ -25,6 +25,8 @@ class DialogEUDocumentResourceTest(BaseCompetitiveDialogEUContentWebTest):
 class DialogUADocumentResourceTest(BaseCompetitiveDialogUAContentWebTest, TenderDocumentResourceTestMixin):
     initial_auth = ("Basic", ("broker", ""))
     should_add_contract_proforma_doc = False
+    # the documents of the draft tender (the active one has the notice document already)
+    initial_status = "draft"
 
     test_put_tender_document = snitch(put_tender_document)
     test_patch_tender_document = snitch(patch_tender_document)

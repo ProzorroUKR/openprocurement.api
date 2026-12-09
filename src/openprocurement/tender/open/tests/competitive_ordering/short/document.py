@@ -12,6 +12,8 @@ from openprocurement.tender.open.tests.competitive_ordering.short.base import (
 class TenderDocumentResourceTest(BaseTenderCOShortContentWebTest, TenderDocumentResourceTestMixin):
     initial_lots = test_tender_below_lots
     should_add_contract_proforma_doc = False
+    # the documents of the draft tender (the active one has the notice document already)
+    initial_status = "draft"
 
 
 def suite():

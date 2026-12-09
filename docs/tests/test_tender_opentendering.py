@@ -2,6 +2,7 @@ import os
 from copy import deepcopy
 from datetime import timedelta
 
+from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.tests.criteria_utils import generate_responses
 from openprocurement.tender.core.tests.utils import (
@@ -131,7 +132,7 @@ class TenderOpenTenderingUAResourceTest(BaseTenderOpenTenderingUAWebTest, MockWe
             self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
         with open(UA_TARGET_DIR + "blank-tender-view.http", "w") as self.app.file_obj:
@@ -612,9 +613,10 @@ class TenderOpenTenderingUAResourceTest(BaseTenderOpenTenderingUAWebTest, MockWe
                 status=201,
             )
 
+        # the due date of the milestone of the award comes
         tender = self.mongodb.tenders.get(self.tender_id)
-        tender["awards"][0]["milestones"][0]["dueDate"] = (get_now() - timedelta(days=1)).isoformat()
-        self.mongodb.tenders.save(tender)
+        due_date = parse_date(tender["awards"][0]["milestones"][0]["dueDate"])
+        self.travel_to_tender_date(tender, due_date + timedelta(seconds=1))
 
         with open(UA_TARGET_DIR + "unsuccessful-qualified-award.http", "w") as self.app.file_obj:
             self.app.patch_json(
@@ -774,7 +776,7 @@ class TenderOpenTenderingUAResourceTest(BaseTenderOpenTenderingUAWebTest, MockWe
         response = self.app.post_json("/tenders", {"data": test_tender_ua_data, "config": self.initial_config})
         self.assertEqual(response.status, "201 Created")
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
         response = self.app.post_json(
@@ -815,7 +817,7 @@ class TenderOpenTenderingUAResourceTest(BaseTenderOpenTenderingUAWebTest, MockWe
         self.set_responses(self.tender_id, response.json)
 
         # the tender period ends with a single bid: no auction, the award is created
-        self.set_status("active.auction", {"auctionPeriod": {"startDate": None}, "status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         with open(UA_TARGET_DIR + "one-bid-switch-to-qualification.http", "w") as self.app.file_obj:
             response = self.check_chronograph()
             self.assertEqual(response.json["data"]["status"], "active.qualification")
@@ -889,7 +891,7 @@ class TenderOpenTenderingEUResourceTest(BaseTenderOpenTenderingEUWebTest, MockWe
             self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
         with open(EU_TARGET_DIR + "blank-tender-view.http", "w") as self.app.file_obj:
@@ -1394,7 +1396,7 @@ class TenderOpenTenderingEUResourceTest(BaseTenderOpenTenderingEUWebTest, MockWe
 
         # Pre-qualification
 
-        self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         self.check_chronograph()
 
         with open(EU_TARGET_DIR + "qualifications-listing.http", "w") as self.app.file_obj:

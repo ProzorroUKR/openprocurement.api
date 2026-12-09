@@ -7,7 +7,6 @@ from openprocurement.api.utils import calculate_date, get_now, parse_datetime
 from openprocurement.contracting.core.tests.data import test_signer_info
 from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_author,
-    test_tender_below_supplier,
 )
 
 
@@ -17,22 +16,14 @@ def create_review_request(self):
 
     if tender_status == "active.qualification":
         auth = self.app.authorization
-        self.app.authorization = ("Basic", ("token", ""))
 
-        response = self.app.post_json(
-            f"/tenders/{self.tender_id}/awards?acc_token={self.tender_token}",
-            {
-                "data": {
-                    "suppliers": [test_tender_below_supplier],
-                    "status": "pending",
-                    "bid_id": self.initial_bids[0]["id"],
-                    "value": {"amount": 500},
-                    "lotID": self.initial_lots[0]["id"],
-                }
-            },
+        # the award of the qualification (the API generates it for the best bid of the lot)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(
+            a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == self.initial_lots[0]["id"]
         )
-        award_id = response.json["data"]["id"]
-        self.assertEqual(response.status, "201 Created")
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
 
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award_id}/documents")
         response = self.app.patch_json(
@@ -349,22 +340,14 @@ def activate_contract_with_without_approve(self):
     self.mongodb.tenders.save(tender_data)
 
     auth = self.app.authorization
-    self.app.authorization = ("Basic", ("token", ""))
 
-    response = self.app.post_json(
-        f"/tenders/{self.tender_id}/awards?acc_token={self.tender_token}",
-        {
-            "data": {
-                "suppliers": [test_tender_below_supplier],
-                "status": "pending",
-                "bid_id": self.initial_bids[0]["id"],
-                "value": {"amount": self.initial_bids[0]["lotValues"][0]["value"]["amount"]},
-                "lotID": self.initial_lots[0]["id"],
-            }
-        },
+    # the award of the qualification (the API generates it for the best bid of the lot)
+    response = self.app.get(f"/tenders/{self.tender_id}/awards")
+    awards = response.json["data"]
+    award_id = next(
+        a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == self.initial_lots[0]["id"]
     )
-    award_id = response.json["data"]["id"]
-    self.assertEqual(response.status, "201 Created")
+    response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
 
     self.app.authorization = ("Basic", ("broker", ""))
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award_id}/documents")
@@ -675,20 +658,12 @@ def review_request_for_multilot(self):
     )
 
     auth = self.app.authorization
-    self.app.authorization = ("Basic", ("token", ""))
-    response = self.app.post_json(
-        f"/tenders/{self.tender_id}/awards?acc_token={self.tender_token}",
-        {
-            "data": {
-                "suppliers": [test_tender_below_supplier],
-                "status": "pending",
-                "bid_id": self.initial_bids[0]["id"],
-                "lotID": lots[0]["id"],
-            }
-        },
-    )
+    # the award of the qualification (the API generates it for the best bid of the lot)
+    response = self.app.get(f"/tenders/{self.tender_id}/awards")
+    awards = response.json["data"]
+    award_id = next(a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == lots[0]["id"])
+    response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
     award_1_id = response.json["data"]["id"]
-    self.assertEqual(response.status, "201 Created")
 
     self.app.authorization = ("Basic", ("broker", ""))
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award_1_id}/documents")
@@ -725,20 +700,12 @@ def review_request_for_multilot(self):
     )
 
     auth = self.app.authorization
-    self.app.authorization = ("Basic", ("token", ""))
-    response = self.app.post_json(
-        f"/tenders/{self.tender_id}/awards?acc_token={self.tender_token}",
-        {
-            "data": {
-                "suppliers": [test_tender_below_supplier],
-                "status": "pending",
-                "bid_id": self.initial_bids[1]["id"],
-                "lotID": lots[1]["id"],
-            }
-        },
-    )
+    # the award of the qualification (the API generates it for the best bid of the lot)
+    response = self.app.get(f"/tenders/{self.tender_id}/awards")
+    awards = response.json["data"]
+    award_id = next(a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == lots[1]["id"])
+    response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
     award_2_id = response.json["data"]["id"]
-    self.assertEqual(response.status, "201 Created")
 
     self.app.authorization = ("Basic", ("broker", ""))
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award_2_id}/documents")
@@ -843,34 +810,19 @@ def review_request_multilot_unsuccessful(self):
     lots = tender["lots"]
 
     auth = self.app.authorization
-    self.app.authorization = ("Basic", ("token", ""))
-    response = self.app.post_json(
-        f"/tenders/{self.tender_id}/awards?acc_token={self.tender_token}",
-        {
-            "data": {
-                "suppliers": [test_tender_below_supplier],
-                "status": "pending",
-                "bid_id": self.initial_bids[0]["id"],
-                "lotID": lots[0]["id"],
-            }
-        },
-    )
+    # the award of the qualification (the API generates it for the best bid of the lot)
+    response = self.app.get(f"/tenders/{self.tender_id}/awards")
+    awards = response.json["data"]
+    award_id = next(a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == lots[0]["id"])
+    response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
     award_1_id = response.json["data"]["id"]
-    self.assertEqual(response.status, "201 Created")
 
-    response = self.app.post_json(
-        f"/tenders/{self.tender_id}/awards?acc_token={self.tender_token}",
-        {
-            "data": {
-                "suppliers": [test_tender_below_supplier],
-                "status": "pending",
-                "bid_id": self.initial_bids[1]["id"],
-                "lotID": lots[1]["id"],
-            }
-        },
-    )
+    # the award of the qualification (the API generates it for the best bid of the lot)
+    response = self.app.get(f"/tenders/{self.tender_id}/awards")
+    awards = response.json["data"]
+    award_id = next(a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == lots[1]["id"])
+    response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
     award_2_id = response.json["data"]["id"]
-    self.assertEqual(response.status, "201 Created")
 
     self.app.authorization = ("Basic", ("broker", ""))
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award_1_id}/documents")
@@ -907,8 +859,7 @@ def review_request_multilot_unsuccessful(self):
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
 
-    self.time_shift("active.awarded", shift=timedelta(days=3))
-
-    with freeze_time(calculate_date(get_now(), timedelta(days=5))):
-        response = self.check_chronograph()
+    # the complaint periods of the awards end
+    self.set_status("active.awarded", startend="end")
+    response = self.check_chronograph()
     self.assertEqual(response.json["data"]["lots"][0]["status"], "unsuccessful")

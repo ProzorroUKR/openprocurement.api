@@ -255,9 +255,12 @@ def activate_tender_with_invalid_criterion_requirement_groups(self):
 
     self.add_sign_doc(self.tender_id, self.tender_token)
 
-    doc = self.mongodb.tenders.get(self.tender_id)
-    doc["mainProcurementCategory"] = "services"
-    self.mongodb.tenders.save(doc)
+    # the services tender
+    response = self.app.patch_json(
+        f"/tenders/{self.tender_id}?acc_token={self.tender_token}",
+        {"data": {"mainProcurementCategory": "services"}},
+    )
+    self.assertEqual(response.status, "200 OK")
 
     criteria_path = "/tenders/{}/criteria?acc_token={}".format(self.tender_id, self.tender_token)
     request_path = "/tenders/{}?acc_token={}".format(self.tender_id, self.tender_token)
@@ -358,9 +361,12 @@ def activate_tender_with_empty_requirement_group(self):
 
     self.add_sign_doc(self.tender_id, self.tender_token)
 
-    doc = self.mongodb.tenders.get(self.tender_id)
-    doc["mainProcurementCategory"] = "services"
-    self.mongodb.tenders.save(doc)
+    # the services tender
+    response = self.app.patch_json(
+        f"/tenders/{self.tender_id}?acc_token={self.tender_token}",
+        {"data": {"mainProcurementCategory": "services"}},
+    )
+    self.assertEqual(response.status, "200 OK")
 
     criteria_path = "/tenders/{}/criteria?acc_token={}".format(self.tender_id, self.tender_token)
     request_path = "/tenders/{}?acc_token={}".format(self.tender_id, self.tender_token)
@@ -426,9 +432,12 @@ def activate_tender_with_cancelled_selection_criterion_requirements(self):
 
     self.add_sign_doc(self.tender_id, self.tender_token)
 
-    doc = self.mongodb.tenders.get(self.tender_id)
-    doc["mainProcurementCategory"] = "services"
-    self.mongodb.tenders.save(doc)
+    # the services tender
+    response = self.app.patch_json(
+        f"/tenders/{self.tender_id}?acc_token={self.tender_token}",
+        {"data": {"mainProcurementCategory": "services"}},
+    )
+    self.assertEqual(response.status, "200 OK")
 
     add_required_criteria(self, tender)
 
@@ -484,9 +493,12 @@ def activate_tender_with_selection_criteria_per_lot(self):
 
     self.add_sign_doc(self.tender_id, self.tender_token)
 
-    doc = self.mongodb.tenders.get(self.tender_id)
-    doc["mainProcurementCategory"] = "services"
-    self.mongodb.tenders.save(doc)
+    # the services tender
+    response = self.app.patch_json(
+        f"/tenders/{self.tender_id}?acc_token={self.tender_token}",
+        {"data": {"mainProcurementCategory": "services"}},
+    )
+    self.assertEqual(response.status, "200 OK")
 
     add_required_criteria(self, tender)
 

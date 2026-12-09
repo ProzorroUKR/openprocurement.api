@@ -1,6 +1,7 @@
 from copy import deepcopy
 from datetime import timedelta
 from unittest import mock
+from urllib.parse import parse_qs, urlparse
 
 from freezegun import freeze_time
 
@@ -1829,7 +1830,7 @@ def put_submission_document(self):
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
 
-    self.set_submission_status("complete")
+    self.complete_submission()
     response = self.app.put_json(
         "/submissions/{}/documents/{}?acc_token={}".format(self.submission_id, doc_id, self.submission_token),
         {
@@ -1890,7 +1891,7 @@ def put_submission_document_fast(self):
                 }
             },
         )
-    self.set_submission_status("complete")
+    self.complete_submission()
 
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
@@ -2052,6 +2053,8 @@ def confidential_submission_document(self):
     # get directly as tender owner
     response = self.app.get(f"/submissions/{self.submission_id}/documents/{doc_id_2}?acc_token={self.submission_token}")
     self.assertIn("url", response.json["data"])
+    # the key of the file to download (the download parameter of the url of the document)
+    download_key = parse_qs(urlparse(response.json["data"]["url"]).query)["download"][-1]
 
     # get directly as public
     response = self.app.get(f"/submissions/{self.submission_id}/documents/{doc_id_2}")
@@ -2059,7 +2062,7 @@ def confidential_submission_document(self):
 
     # download as submission owner
     response = self.app.get(
-        f"/submissions/{self.submission_id}/documents/{doc_id_2}?acc_token={self.submission_token}&download=1",
+        f"/submissions/{self.submission_id}/documents/{doc_id_2}?acc_token={self.submission_token}&download={download_key}",
     )
     self.assertEqual(response.status_code, 302)
     self.assertIn("http://localhost/get/", response.location)
@@ -2069,13 +2072,13 @@ def confidential_submission_document(self):
 
     # download as framework owner
     response = self.app.get(
-        f"/submissions/{self.submission_id}/documents/{doc_id_2}?acc_token={self.framework_token}&download=1",
+        f"/submissions/{self.submission_id}/documents/{doc_id_2}?acc_token={self.framework_token}&download={download_key}",
     )
     self.assertEqual(response.status_code, 302)
 
     # download as public
     response = self.app.get(
-        f"/submissions/{self.submission_id}/documents/{doc_id_2}?download=1",
+        f"/submissions/{self.submission_id}/documents/{doc_id_2}?download={download_key}",
         status=403,
     )
     self.assertEqual(

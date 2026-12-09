@@ -407,11 +407,8 @@ def winner_evidence_forbidden_after_contract_signed(self):
     contract = next(c for c in response.json["data"]["contracts"] if c["awardID"] == self.award_id)
     self.assertEqual(contract["status"], "pending")
 
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for award in tender.get("awards", []):
-        if award.get("complaintPeriod"):
-            award["complaintPeriod"]["endDate"] = award["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    # the complaint periods of the awards end
+    self.end_awards_complaint_periods()
 
     activate_contract(self, self.tender_id, contract["id"], self.tender_token, self.bid_token)
 

@@ -152,6 +152,8 @@ class TenderLotFeatureBidderResourceTest(BaseTenderContentWebTest):
 class TenderLotProcessTest(BaseTenderContentWebTest):
     setUp = BaseTenderContentWebTest.setUp
     initial_data = test_tender_cfaua_data
+    # the bidders bid for the lots of the active tender of setUp
+    initial_status = "active.tendering"
     initial_criteria = test_tender_cfaua_criteria
 
     test_lots_data = test_tender_cfaua_lots  # TODO: change attribute identifier

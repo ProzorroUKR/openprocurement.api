@@ -1,7 +1,7 @@
 from copy import deepcopy
 
 from cornice.resource import resource
-from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
+from pyramid.security import Allow, Everyone
 
 from openprocurement.api.procedure.utils import get_items, set_item
 from openprocurement.api.utils import context_unpack, json_view
@@ -50,7 +50,6 @@ class TenderQualificationResource(TenderBaseResource):
             # (Allow, "g:bots", "create_qualification"),
             # (Allow, "g:framework_owner", "edit_qualification"),
             (Allow, "g:Administrator", "edit_qualification"),
-            (Allow, "g:admins", ALL_PERMISSIONS),
         ]
         return acl
 

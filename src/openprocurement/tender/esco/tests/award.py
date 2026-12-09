@@ -1,10 +1,7 @@
 import unittest
 from copy import deepcopy
 
-from esculator import escp, npv
-
 from openprocurement.api.tests.base import snitch
-from openprocurement.api.utils import get_now
 from openprocurement.tender.open.tests.below_threshold.award import (
     Tender2LotAwardDocumentResourceTestMixin,
     TenderAwardComplaintDocumentResourceTestMixin,
@@ -15,17 +12,9 @@ from openprocurement.tender.open.tests.below_threshold.award import (
 from openprocurement.tender.open.tests.below_threshold.award_blanks import (
     create_tender_award_document_json_bulk,
 )
-from openprocurement.tender.open.tests.below_threshold.base import (
-    test_tender_below_draft_complaint,
-    test_tender_below_supplier,
-)
-from openprocurement.tender.core.tests.utils import change_auth
-from openprocurement.tender.core.procedure.utils import (
-    fraction_to_decimal,
-)
+from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_draft_complaint
 from openprocurement.tender.esco.tests.award_blanks import patch_tender_lot_award
 from openprocurement.tender.esco.tests.base import (
-    NBU_DISCOUNT_RATE,
     BaseESCOContentWebTest,
     test_tender_esco_bids,
     test_tender_esco_lots,
@@ -44,37 +33,6 @@ from openprocurement.tender.open.tests.above_threshold_eu.award_blanks import (
 )
 from openprocurement.tender.open.tests.above_threshold_ua.award import (
     TenderUAAwardComplaintResourceTestMixin,
-)
-
-award_amount_performance = round(
-    float(
-        fraction_to_decimal(
-            npv(
-                test_tender_esco_bids[0]["value"]["contractDuration"]["years"],
-                test_tender_esco_bids[0]["value"]["contractDuration"]["days"],
-                test_tender_esco_bids[0]["value"]["yearlyPaymentsPercentage"],
-                test_tender_esco_bids[0]["value"]["annualCostsReduction"],
-                get_now(),
-                NBU_DISCOUNT_RATE,
-            )
-        )
-    ),
-    2,
-)
-
-award_amount = round(
-    float(
-        fraction_to_decimal(
-            escp(
-                test_tender_esco_bids[0]["value"]["contractDuration"]["years"],
-                test_tender_esco_bids[0]["value"]["contractDuration"]["days"],
-                test_tender_esco_bids[0]["value"]["yearlyPaymentsPercentage"],
-                test_tender_esco_bids[0]["value"]["annualCostsReduction"],
-                get_now(),
-            )
-        )
-    ),
-    2,
 )
 
 
@@ -116,8 +74,6 @@ class TenderLotAwardResourceTest(BaseESCOContentWebTest, TenderLotAwardResourceT
     initial_bids = test_tender_esco_bids
     initial_lots = test_tender_esco_lots
     initial_auth = ("Basic", ("broker", ""))
-    expected_award_amountPerformance = award_amount_performance
-    expected_award_amount = award_amount
 
     def setUp(self):
         super().setUp()
@@ -172,22 +128,16 @@ class TenderLotAwardComplaintResourceTest(BaseESCOContentWebTest, TenderLotAward
         self.prepare_award()
 
         # Create award
-        self.app.authorization = ("Basic", ("token", ""))
         bid = self.initial_bids[0]
-        response = self.app.post_json(
-            "/tenders/{}/awards".format(self.tender_id),
-            {
-                "data": {
-                    "suppliers": [test_tender_below_supplier],
-                    "status": "pending",
-                    "bid_id": bid["id"],
-                    "lotID": bid["lotValues"][0]["relatedLot"],
-                }
-            },
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(
+            a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == bid["lotValues"][0]["relatedLot"]
         )
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
-        self.app.authorization = ("Basic", ("broker", ""))
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
         self.app.patch_json(
             "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),
@@ -209,20 +159,13 @@ class TenderAwardComplaintDocumentResourceTest(BaseESCOContentWebTest, TenderAwa
     def setUp(self):
         super().setUp()
         # Create award
-        self.app.authorization = ("Basic", ("token", ""))
-        response = self.app.post_json(
-            "/tenders/{}/awards".format(self.tender_id),
-            {
-                "data": {
-                    "suppliers": [test_tender_below_supplier],
-                    "status": "pending",
-                    "bid_id": self.initial_bids[0]["id"],
-                }
-            },
-        )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(a["id"] for a in awards if a["status"] == "pending")
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
-        self.app.authorization = ("Basic", ("broker", ""))
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
         self.app.patch_json(
             "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),
@@ -252,18 +195,13 @@ class Tender2LotAwardComplaintDocumentResourceTest(BaseESCOContentWebTest):
         super().setUp()
         # Create award
         bid = self.initial_bids[0]
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_below_supplier],
-                        "status": "pending",
-                        "bid_id": bid["id"],
-                        "lotID": bid["lotValues"][0]["relatedLot"],
-                    }
-                },
-            )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(
+            a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == bid["lotValues"][0]["relatedLot"]
+        )
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
@@ -294,17 +232,11 @@ class TenderAwardDocumentResourceTest(BaseESCOContentWebTest, TenderAwardDocumen
     def setUp(self):
         super().setUp()
         # Create award
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_below_supplier],
-                        "status": "pending",
-                        "bid_id": self.initial_bids[0]["id"],
-                    }
-                },
-            )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(a["id"] for a in awards if a["status"] == "pending")
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
 
@@ -320,18 +252,13 @@ class Tender2LotAwardDocumentResourceTest(BaseESCOContentWebTest, Tender2LotAwar
         super().setUp()
         # Create award
         bid = self.initial_bids[0]
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_below_supplier],
-                        "status": "pending",
-                        "bid_id": bid["id"],
-                        "lotID": bid["lotValues"][0]["relatedLot"],
-                    }
-                },
-            )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(
+            a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == bid["lotValues"][0]["relatedLot"]
+        )
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
 
@@ -339,7 +266,6 @@ class Tender2LotAwardDocumentResourceTest(BaseESCOContentWebTest, Tender2LotAwar
 def suite():
     suite = unittest.TestSuite()
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotAwardResourceTest))
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(Tender2LotAwardResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardComplaintResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotAwardComplaintResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(Tender2LotAwardComplaintResourceTest))

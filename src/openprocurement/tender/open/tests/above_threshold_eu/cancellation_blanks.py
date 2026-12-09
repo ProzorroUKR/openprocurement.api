@@ -5,20 +5,19 @@ from unittest import mock
 from freezegun import freeze_time
 
 from openprocurement.api.constants_env import (
-    RELEASE_2020_04_19,
     RELEASE_ECRITERIA_ARTICLE_17,
 )
 from openprocurement.api.utils import get_now
-
-# TenderCancellationBidsAvailabilityTest
-from openprocurement.tender.open.tests.below_threshold.base import (
-    test_tender_below_cancellation,
-)
 from openprocurement.tender.core.procedure.utils import dt_from_iso
 from openprocurement.tender.core.tests.cancellation import (
     activate_cancellation_with_complaints_after_2020_04_19,
 )
 from openprocurement.tender.core.tests.utils import change_auth
+
+# TenderCancellationBidsAvailabilityTest
+from openprocurement.tender.open.tests.below_threshold.base import (
+    test_tender_below_cancellation,
+)
 
 
 def bids_on_tender_cancellation_in_tendering(self):
@@ -39,11 +38,8 @@ def bids_on_tender_cancellation_in_tendering(self):
     self.assertEqual(response.status, "201 Created")
     cancellation = response.json["data"]
     cancellation_id = cancellation["id"]
-    if get_now() < RELEASE_2020_04_19:
-        self.assertEqual(cancellation["status"], "active")
-    else:
-        self.assertEqual(cancellation["status"], "draft")
-        activate_cancellation_with_complaints_after_2020_04_19(self, cancellation_id)
+    self.assertEqual(cancellation["status"], "draft")
+    activate_cancellation_with_complaints_after_2020_04_19(self, cancellation_id)
 
     response = self.app.get("/tenders/{}".format(self.tender_id))
     tender = response.json["data"]
@@ -81,7 +77,7 @@ def bids_on_tender_cancellation_in_pre_qualification(self):
             {"data": {"status": "pending"}},
         )
 
-    self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
@@ -101,55 +97,25 @@ def bids_on_tender_cancellation_in_pre_qualification(self):
 def bids_on_tender_cancellation_in_pre_qualification_stand_still(self):
     self._mark_one_bid_deleted()
 
-    self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
     self._qualify_bids_and_switch_to_pre_qualification_stand_still()
-    if RELEASE_2020_04_19 > get_now():
-        # Test for old rules
-        # In new rules there will be 403 error
-        tender = self._cancel_tender()
-
-        self.app.authorization = ("Basic", ("broker", ""))
-
-        for bid in tender["bids"]:
-            if bid["id"] in self.valid_bids:
-                self.assertEqual(bid["status"], "invalid.pre-qualification")
-                self.assertEqual(set(bid.keys()), set(self.bid_visible_fields))
-            else:
-                self.assertEqual(bid["status"], "deleted")
-                self.assertEqual(set(bid.keys()), {"id", "status"})
-
-        self._check_visible_fields_for_invalidated_bids()
 
 
 def bids_on_tender_cancellation_in_auction(self):
     self._mark_one_bid_deleted()
 
-    self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
     self._qualify_bids_and_switch_to_pre_qualification_stand_still()
 
-    self.set_status("active.auction", {"id": self.tender_id, "status": "active.pre-qualification.stand-still"})
+    self.set_status("active.pre-qualification.stand-still", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
-
-    if RELEASE_2020_04_19 > get_now():
-        tender = self._cancel_tender()
-
-        self.app.authorization = ("Basic", ("broker", ""))
-        for bid in tender["bids"]:
-            if bid["id"] in self.valid_bids:
-                self.assertEqual(bid["status"], "invalid.pre-qualification")
-                self.assertEqual(set(bid.keys()), set(self.bid_visible_fields))
-            else:
-                self.assertEqual(bid["status"], "deleted")
-                self.assertEqual(set(bid.keys()), {"id", "status"})
-                self._all_documents_are_not_accessible(bid["id"])
-        self._check_visible_fields_for_invalidated_bids()
 
 
 def bids_on_tender_cancellation_in_qualification(self):
@@ -165,19 +131,20 @@ def bids_on_tender_cancellation_in_qualification(self):
         "qualificationDocuments",
         "submissionDate",
         "items",
+        "requirementResponses",
     ]
     if get_now() < RELEASE_ECRITERIA_ARTICLE_17:
         self.bid_visible_fields.append("selfEligible")
 
     deleted_bid_id = self._mark_one_bid_deleted()
 
-    self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
     self._qualify_bids_and_switch_to_pre_qualification_stand_still(qualify_all=False)
 
-    self.set_status("active.auction", {"id": self.tender_id, "status": "active.pre-qualification.stand-still"})
+    self.set_status("active.pre-qualification.stand-still", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
 
@@ -193,6 +160,7 @@ def bids_on_tender_cancellation_in_qualification(self):
         "status",
         "tenderers",
         "lotValues",
+        "requirementResponses",
     }
     if get_now() < RELEASE_ECRITERIA_ARTICLE_17:
         visible_fields.add("selfEligible")
@@ -254,19 +222,20 @@ def bids_on_tender_cancellation_in_awarded(self):
         "qualificationDocuments",
         "submissionDate",
         "items",
+        "requirementResponses",
     ]
 
     if get_now() < RELEASE_ECRITERIA_ARTICLE_17:
         self.bid_visible_fields.append("selfEligible")
     self._mark_one_bid_deleted()
 
-    self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
     self._qualify_bids_and_switch_to_pre_qualification_stand_still()
 
-    self.set_status("active.auction", {"id": self.tender_id, "status": "active.pre-qualification.stand-still"})
+    self.set_status("active.pre-qualification.stand-still", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
 
@@ -294,8 +263,7 @@ def bids_on_tender_cancellation_in_awarded(self):
     response = self.app.get("/tenders/{}".format(self.tender_id), {"data": {"id": self.tender_id}})
     self.assertEqual(response.json["data"]["status"], "active.awarded")
 
-    if RELEASE_2020_04_19 < get_now():
-        self.set_all_awards_complaint_period_end()
+    self.set_all_awards_complaint_period_end()
 
     tender = self._cancel_tender()
 
@@ -330,16 +298,12 @@ def cancellation_active_tendering_j708(self):
     del bid_data["date"]  # TODO  should ignore extra fields ?
     del bid_data["lotValues"][0]["date"]
     del bid_data["submissionDate"]
-    response = self.app.post_json("/tenders/{}/bids".format(self.tender_id), {"data": bid_data})
-    self.assertEqual(response.status, "201 Created")
-    self.initial_bids_tokens[response.json["data"]["id"]] = response.json["access"]["token"]
-    self.initial_bids.append(response.json["data"])
+    del bid_data["requirementResponses"]  # (the responses with the criteria fields, the new ones are added)
+    bid, bid_token = self.create_bid(self.tender_id, bid_data)
+    self.initial_bids_tokens[bid["id"]] = bid_token
+    self.initial_bids.append(bid)
 
-    response = self.app.delete(
-        "/tenders/{}/bids/{}?acc_token={}".format(
-            self.tender_id, response.json["data"]["id"], response.json["access"]["token"]
-        )
-    )
+    response = self.app.delete("/tenders/{}/bids/{}?acc_token={}".format(self.tender_id, bid["id"], bid_token))
     self.assertEqual(response.status, "200 OK")
 
     cancellation = deepcopy(test_tender_below_cancellation)
@@ -358,24 +322,14 @@ def cancellation_active_tendering_j708(self):
     self.assertEqual(response.content_type, "application/json")
     cancellation_id = response.json["data"]["id"]
 
-    if RELEASE_2020_04_19 > get_now():
-        response = self.app.patch_json(
-            "/tenders/{}/cancellations/{}?acc_token={}".format(
-                self.tender_id, response.json["data"]["id"], self.tender_token
-            ),
-            {"data": {"status": "active"}},
-        )
-        self.assertEqual(response.status, "200 OK")
-        self.assertEqual(response.content_type, "application/json")
-    else:
-        activate_cancellation_with_complaints_after_2020_04_19(self, cancellation_id)
+    activate_cancellation_with_complaints_after_2020_04_19(self, cancellation_id)
 
     response = self.app.post_json("/tenders/{}/bids".format(self.tender_id), {"data": bid_data})
     self.assertEqual(response.status, "201 Created")
     self.initial_bids_tokens[response.json["data"]["id"]] = response.json["access"]["token"]
     self.initial_bids.append(response.json["data"])
 
-    self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
@@ -389,13 +343,14 @@ def cancellation_active_qualification_j1427(self):
     del bid_data["date"]  # TODO  should ignore extra fields ?
     del bid_data["lotValues"][0]["date"]
     del bid_data["submissionDate"]
+    del bid_data["requirementResponses"]  # (the responses with the criteria fields, the new ones are added)
     for i in range(3):
         bid, bid_token = self.create_bid(self.tender_id, bid_data)
         self.initial_bids_tokens[bid["id"]] = bid_token
         self.initial_bids.append(bid)
         bid_ids.append(bid["id"])
 
-    self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
@@ -429,8 +384,7 @@ def cancellation_active_qualification_j1427(self):
     self.assertEqual(response.content_type, "application/json")
     cancellation_id = response.json["data"]["id"]
 
-    if RELEASE_2020_04_19 < get_now():
-        activate_cancellation_with_complaints_after_2020_04_19(self, cancellation_id)
+    activate_cancellation_with_complaints_after_2020_04_19(self, cancellation_id)
 
     response = self.app.get("/tenders/{}/bids/{}".format(self.tender_id, bid_ids[0]))
     self.assertEqual(response.status, "200 OK")
@@ -446,11 +400,11 @@ def cancellation_active_qualification_j1427(self):
 
 
 def cancellation_active_qualification(self):
-    self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
-    with change_auth(self.app, ("Basic", ("token", ""))):
+    with change_auth(self.app, ("Basic", ("broker", ""))):
         response = self.app.get("/tenders/{}/qualifications".format(self.tender_id))
         qualification_id = [
             i["id"]
@@ -481,10 +435,7 @@ def cancellation_active_qualification(self):
     self.assertIn("id", cancellation)
     self.assertIn(cancellation["id"], response.headers["Location"])
 
-    if RELEASE_2020_04_19 > get_now():
-        self.assertEqual(cancellation["status"], "active")
-    else:
-        activate_cancellation_with_complaints_after_2020_04_19(self, cancellation["id"])
+    activate_cancellation_with_complaints_after_2020_04_19(self, cancellation["id"])
 
     cancellation = deepcopy(test_tender_below_cancellation)
     cancellation.update(
@@ -501,21 +452,16 @@ def cancellation_active_qualification(self):
     cancellation = response.json["data"]
     cancellation_id = cancellation["id"]
     self.assertEqual(cancellation["reason"], "cancellation reason")
-    if get_now() < RELEASE_2020_04_19:
-        self.assertEqual(cancellation["status"], "active")
-        self.assertIn("id", cancellation)
-        self.assertIn(cancellation["id"], response.headers["Location"])
-    else:
-        self.assertEqual(cancellation["status"], "draft")
-        activate_cancellation_with_complaints_after_2020_04_19(self, cancellation_id)
+    self.assertEqual(cancellation["status"], "draft")
+    activate_cancellation_with_complaints_after_2020_04_19(self, cancellation_id)
 
 
 def cancellation_unsuccessful_qualification(self):
-    self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
-    with change_auth(self.app, ("Basic", ("token", ""))):
+    with change_auth(self.app, ("Basic", ("broker", ""))):
         for i in range(self.min_bids_number):
             response = self.app.get("/tenders/{}/qualifications".format(self.tender_id))
             qualification_id = [
@@ -586,19 +532,16 @@ def cancellation_unsuccessful_qualification(self):
     self.assertEqual(cancellation["reason"], "cancellation reason")
     self.assertIn("id", cancellation)
     self.assertIn(cancellation["id"], response.headers["Location"])
-    if RELEASE_2020_04_19 > get_now():
-        self.assertEqual(cancellation["status"], "active")
-    else:
-        activate_cancellation_with_complaints_after_2020_04_19(self, cancellation["id"])
+    activate_cancellation_with_complaints_after_2020_04_19(self, cancellation["id"])
 
 
 def cancellation_active_award(self):
-    self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
     response = self.app.get("/tenders/{}/qualifications".format(self.tender_id))
-    with change_auth(self.app, ("Basic", ("token", ""))):
+    with change_auth(self.app, ("Basic", ("broker", ""))):
         for qualification in response.json["data"]:
             response = self.app.patch_json(
                 "/tenders/{}/qualifications/{}?acc_token={}".format(
@@ -615,7 +558,7 @@ def cancellation_active_award(self):
     )
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
 
-    self.set_status("active.auction", {"id": self.tender_id, "status": "active.pre-qualification.stand-still"})
+    self.set_status("active.pre-qualification.stand-still", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
 
@@ -650,8 +593,7 @@ def cancellation_active_award(self):
         {"data": {"status": "active", "qualified": True, "eligible": True}},
     )
 
-    if RELEASE_2020_04_19 < get_now():
-        self.set_all_awards_complaint_period_end()
+    self.set_all_awards_complaint_period_end()
 
     cancellation = deepcopy(test_tender_below_cancellation)
     cancellation.update(
@@ -672,10 +614,7 @@ def cancellation_active_award(self):
     self.assertIn("id", cancellation)
     self.assertIn(cancellation["id"], response.headers["Location"])
 
-    if RELEASE_2020_04_19 > get_now():
-        self.assertEqual(cancellation["status"], "active")
-    else:
-        activate_cancellation_with_complaints_after_2020_04_19(self, cancellation["id"])
+    activate_cancellation_with_complaints_after_2020_04_19(self, cancellation["id"])
 
     cancellation = deepcopy(test_tender_below_cancellation)
     cancellation.update(
@@ -692,22 +631,17 @@ def cancellation_active_award(self):
     cancellation = response.json["data"]
     cancellation_id = cancellation["id"]
     self.assertEqual(cancellation["reason"], "cancellation reason")
-    if get_now() < RELEASE_2020_04_19:
-        self.assertEqual(cancellation["status"], "active")
-        self.assertIn("id", cancellation)
-        self.assertIn(cancellation["id"], response.headers["Location"])
-    else:
-        self.assertEqual(cancellation["status"], "draft")
-        activate_cancellation_with_complaints_after_2020_04_19(self, cancellation_id)
+    self.assertEqual(cancellation["status"], "draft")
+    activate_cancellation_with_complaints_after_2020_04_19(self, cancellation_id)
 
 
 def cancellation_unsuccessful_award(self):
-    self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
     response = self.app.get("/tenders/{}/qualifications".format(self.tender_id))
-    with change_auth(self.app, ("Basic", ("token", ""))):
+    with change_auth(self.app, ("Basic", ("broker", ""))):
         for qualification in response.json["data"]:
             response = self.app.patch_json(
                 "/tenders/{}/qualifications/{}?acc_token={}".format(
@@ -724,7 +658,7 @@ def cancellation_unsuccessful_award(self):
     )
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
 
-    self.set_status("active.auction", {"id": self.tender_id, "status": "active.pre-qualification.stand-still"})
+    self.set_status("active.pre-qualification.stand-still", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
 
@@ -768,8 +702,7 @@ def cancellation_unsuccessful_award(self):
             )
             self.assertEqual(response.status, "200 OK")
 
-    if RELEASE_2020_04_19 < get_now():
-        self.set_all_awards_complaint_period_end()
+    self.set_all_awards_complaint_period_end()
 
     cancellation = deepcopy(test_tender_below_cancellation)
     cancellation.update(
@@ -826,10 +759,7 @@ def cancellation_unsuccessful_award(self):
     self.assertIn("id", cancellation)
     self.assertIn(cancellation["id"], response.headers["Location"])
 
-    if RELEASE_2020_04_19 > get_now():
-        self.assertEqual(cancellation["status"], "active")
-    else:
-        activate_cancellation_with_complaints_after_2020_04_19(self, cancellation["id"])
+    activate_cancellation_with_complaints_after_2020_04_19(self, cancellation["id"])
 
 
 @mock.patch(

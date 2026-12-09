@@ -109,7 +109,7 @@ def switch_tender_cancellation_complaints_draft(self):
 @patch("openprocurement.tender.core.procedure.utils.RELEASE_2020_04_19", get_now() - timedelta(days=1))
 def switch_qualification_complaints_draft(self):
     # generate qualifications
-    self.set_status("active.pre-qualification", extra={"status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     qualifications = response.json["data"]["qualifications"]
     self.assertEqual(len(qualifications), 2)

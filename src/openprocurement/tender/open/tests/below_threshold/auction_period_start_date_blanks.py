@@ -10,8 +10,7 @@ def tender_collection_put_auction_period_in_active_tendering(self):
     response = self.app.get(f"/tenders/{self.tender_id}")
     tender_period_end_date = response.json["data"]["tenderPeriod"]["endDate"]
     new_start = (dt_from_iso(tender_period_end_date) + timedelta(days=self.days_till_auction_starts + 1)).isoformat()
-    start_date = (dt_from_iso(tender_period_end_date) + timedelta(days=self.days_till_auction_starts)).isoformat()
-    self.set_status("active.tendering", {"auctionPeriod": {"startDate": start_date}})
+    self.set_status("active.tendering")
     response = self.app.put_json(
         f"/tenders/{self.tender_id}/auctionPeriod", {"data": {"startDate": new_start}}, status=200
     )
@@ -63,10 +62,7 @@ def tender_lot_put_auction_period_in_active_tendering(self):
     self.app.authorization = ("Basic", ("administrator", ""))
     lot_id = self.initial_lots[0]["id"]
     new_start = calculate_date(get_now(), timedelta(days=self.days_till_auction_starts + 1)).isoformat()
-    start_date = calculate_date(get_now(), timedelta(days=self.days_till_auction_starts)).isoformat()
-    self.set_status(
-        "active.tendering", {"lots": [{"auctionPeriod": {"startDate": start_date}} for i in self.initial_lots]}
-    )
+    self.set_status("active.tendering")
     response = self.app.put_json(
         f"/tenders/{self.tender_id}/lots/{lot_id}/auctionPeriod", {"data": {"startDate": new_start}}, status=200
     )

@@ -1,7 +1,6 @@
 import unittest
 
 from openprocurement.api.tests.base import snitch
-from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_supplier
 from openprocurement.tender.open.tests.below_threshold.contract_blanks import (
     patch_contract_multi_items_unit_value,
     patch_contract_single_item_unit_value,
@@ -25,25 +24,13 @@ class TenderContractResourceTest(BaseSimpleDefContentWebTest):
     initial_status = "active.qualification"
     initial_bids = test_tender_simpledefense_bids
 
-    def create_award(self, value_vat_included=True):
+    def create_award(self):
         authorization = self.app.authorization
-        self.app.authorization = ("Basic", ("token", ""))
-        value = self.initial_bids[0].get("value") or self.initial_bids[0].get("lotValues")[0].get("value")
-        response = self.app.post_json(
-            "/tenders/{}/awards".format(self.tender_id),
-            {
-                "data": {
-                    "suppliers": [test_tender_below_supplier],
-                    "status": "pending",
-                    "bid_id": self.initial_bids[0]["id"],
-                    "value": {
-                        "amount": value["amount"],
-                        "currency": value["currency"],
-                        "valueAddedTaxIncluded": value_vat_included,
-                    },
-                }
-            },
-        )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(a["id"] for a in awards if a["status"] == "pending")
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
         self.award_value = award["value"]
@@ -75,7 +62,7 @@ class TenderContractVATNotIncludedResourceTest(BaseSimpleDefContentWebTest):
 
     def setUp(self):
         super().setUp()
-        TenderContractResourceTest.create_award(self, value_vat_included=False)
+        TenderContractResourceTest.create_award(self)
 
     test_patch_tender_contract_value_vat_not_included = snitch(patch_tender_contract_value_vat_not_included)
 
@@ -87,7 +74,7 @@ class TenderContractMultiBuyersResourceTest(BaseSimpleDefContentWebTest):
 
     def setUp(self):
         super().setUp()
-        TenderContractResourceTest.create_award(self, value_vat_included=True)
+        TenderContractResourceTest.create_award(self)
 
     test_patch_tender_multi_contracts = snitch(patch_tender_multi_contracts)
     test_patch_tender_multi_contracts_cancelled = snitch(patch_tender_multi_contracts_cancelled)

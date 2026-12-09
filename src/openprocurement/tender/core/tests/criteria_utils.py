@@ -70,13 +70,12 @@ def add_criteria(self, tender_id=None, tender_token=None, criteria=None):
     if not criteria:
         criteria = getattr(self, "default_criteria", None) or test_default_criteria
 
+    # (a copy: the criteria of the test data are shared)
     criteria = set_tender_criteria(
-        criteria,
+        deepcopy(criteria),
         tender.get("lots", []),
         tender.get("items", []),
     )
-
-    criteria = deepcopy(criteria)
 
     def should_keep_criterion(criterion):
         for item in tender["items"]:
@@ -98,8 +97,18 @@ def add_criteria(self, tender_id=None, tender_token=None, criteria=None):
     # Filter the criteria
     criteria = list(filter(should_keep_criterion, criteria))
 
-    if is_law_4888_tender(tender) and not tender.get("criteria"):
+    if is_law_4888_tender(tender):
+        # every lot has a selection criterion (the ones the tender has already are filtered out below)
         criteria.extend(build_missing_lot_selection_criteria(criteria, tender.get("lots") or []))
+
+    # the criteria the tender already has (e.g. the ones required to activate it) aren't added again
+    def criterion_key(criterion):
+        return criterion["classification"]["id"], criterion.get("relatesTo"), criterion.get("relatedItem")
+
+    existing = {criterion_key(criterion) for criterion in tender.get("criteria", [])}
+    criteria = [criterion for criterion in criteria if criterion_key(criterion) not in existing]
+    if not criteria:
+        return
 
     if getattr(self, "should_add_criteria_doc", False):
         self.set_criteria_evidences_doc(criteria, tender_id, tender_token)

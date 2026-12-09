@@ -2,7 +2,7 @@ from datetime import timedelta
 
 from freezegun import freeze_time
 
-from openprocurement.api.constants_env import RELEASE_2020_04_19, RELEASE_ECRITERIA_ARTICLE_17
+from openprocurement.api.constants_env import RELEASE_ECRITERIA_ARTICLE_17
 from openprocurement.api.utils import get_now
 from openprocurement.tender.core.procedure.utils import dt_from_iso
 
@@ -18,6 +18,7 @@ ACTIVE_BID_VISIBLE_FIELDS = [
     "qualificationDocuments",
     "submissionDate",
     "items",
+    "requirementResponses",
 ]
 
 
@@ -28,7 +29,7 @@ def bids_on_tender_cancellation_in_qualification(self):
 
     deleted_bid_id = self._mark_one_bid_deleted()
 
-    self.set_status("active.auction", {"id": self.tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
 
@@ -66,7 +67,7 @@ def bids_on_tender_cancellation_in_awarded(self):
 
     self._mark_one_bid_deleted()
 
-    self.set_status("active.auction", {"id": self.tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
 
@@ -92,8 +93,7 @@ def bids_on_tender_cancellation_in_awarded(self):
     response = self.app.get("/tenders/{}".format(self.tender_id))
     self.assertEqual(response.json["data"]["status"], "active.awarded")
 
-    if RELEASE_2020_04_19 < get_now():
-        self.set_all_awards_complaint_period_end()
+    self.set_all_awards_complaint_period_end()
 
     tender = self._cancel_tender()
 

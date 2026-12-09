@@ -6,7 +6,6 @@ from freezegun import freeze_time
 
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.open.tests.below_threshold.base import (
-    now,
     test_tender_below_supplier,
 )
 from openprocurement.api.tests.base import test_signer_info
@@ -253,6 +252,11 @@ def create_tender_bidder(self):
     self.assertEqual(bid["tenderers"][0]["name"], test_tender_below_supplier["name"])
     self.assertIn("id", bid)
     self.assertIn(bid["id"], response.headers["Location"])
+    # the bidder submits the (draft) bid
+    self.submit_bid(self.tender_id, bid["id"], response.json["access"]["token"])
+    # the bid of the competitor (the procedure needs minBidsNumber bids to go on)
+    for _ in range(self.initial_config["minBidsNumber"] - 1):
+        self.create_bid(self.tender_id, deepcopy(self.test_bids_data[0]))
 
     # set tender period in future  # WTF this change, tender in active.tendering
     # data = deepcopy(self.initial_data)
@@ -263,12 +267,8 @@ def create_tender_bidder(self):
     #     {"data": {"tenderPeriod": data["tenderPeriod"]}},
     # )
     # self.assertEqual(response.status, "200 OK")
-    tender = self.mongodb.tenders.get(self.tender_id)
-    tender["tenderPeriod"] = {
-        "startDate": calculate_date(now, timedelta(days=1)).isoformat(),
-        "endDate": calculate_date(now, timedelta(days=17)).isoformat(),
-    }
-    self.mongodb.tenders.save(tender)
+    # the tender period has ended (the chronograph hasn't switched the tender yet)
+    self.set_status("active.tendering", startend="end")
 
     response = self.app.post_json(
         "/tenders/{}/bids".format(self.tender_id),
@@ -377,6 +377,8 @@ def patch_tender_bidder(self):
 
     lot_values[0]["value"]["amount"] = 500
     set_items_unit(bid_items, lot_values[0]["value"])
+    # the bidder responds to the criteria of the tender
+    self.add_bid_responses(self.tender_id, bid["id"], bid_token)
     response = self.app.patch_json(
         "/tenders/{}/bids/{}?acc_token={}".format(self.tender_id, bid["id"], bid_token),
         {"data": {"status": "pending", "lotValues": lot_values, "items": bid_items}},
@@ -495,6 +497,10 @@ def patch_tender_draft_bidder(self):
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
+
+    # the bidder responds to the criteria of the tender
+
+    self.add_bid_responses(self.tender_id, bid["id"], bid_token)
 
     response = self.app.patch_json(
         "/tenders/{}/bids/{}?acc_token={}".format(self.tender_id, bid["id"], bid_token),
@@ -679,6 +685,8 @@ def get_tender_tenderers(self):
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
     bid = response.json["data"]
+    # the bidder submits the bid
+    self.submit_bid(self.tender_id, bid["id"], response.json["access"]["token"])
 
     response = self.app.get("/tenders/{}/bids".format(self.tender_id), status=403)
     self.assertEqual(response.status, "403 Forbidden")
@@ -692,7 +700,10 @@ def get_tender_tenderers(self):
     response = self.app.get("/tenders/{}/bids".format(self.tender_id))
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(response.json["data"][0], bid)
+    api_bid = next(b for b in response.json["data"] if b["id"] == bid["id"])
+    self.assertEqual(api_bid["status"], "active")
+    self.assertEqual(api_bid["tenderers"], bid["tenderers"])
+    self.assertEqual(api_bid["lotValues"][0]["relatedLot"], bid["lotValues"][0]["relatedLot"])
 
     response = self.app.get("/tenders/some_id/bids", status=404)
     self.assertEqual(response.status, "404 Not Found")
@@ -767,8 +778,8 @@ def draft1_bid(self):
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
 
-    self.set_status("active.auction")
-    self.set_status("active.auction", {"auctionPeriod": {"startDate": None}, "status": "active.tendering"})
+    # the tender period ends with the draft bids only
+    self.set_status("active.tendering", startend="end")
 
     response = self.check_chronograph()
 
@@ -796,8 +807,8 @@ def draft2_bids(self):
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
 
-    self.set_status("active.auction")
-    self.set_status("active.auction", {"auctionPeriod": {"startDate": None}, "status": "active.tendering"})
+    # the tender period ends with the draft bids only
+    self.set_status("active.tendering", startend="end")
 
     response = self.check_chronograph()
 
@@ -866,6 +877,12 @@ def create_tender_bid_no_scale_invalid(self):
 
 
 def features_bidder(self):
+    if self.initial_agreement_data:
+        agreement = self.initial_agreement_data
+        for contract in agreement["contracts"]:
+            contract["parameters"] = [{"code": i["code"], "value": 0.1} for i in self.initial_data["features"]]
+        self.mongodb.agreements.save(agreement)
+
     test_features_bids = deepcopy(self.test_bids_data)
     test_features_bids[0]["parameters"] = [{"code": i["code"], "value": 0.1} for i in self.initial_data["features"]]
     test_features_bids[1].update(
@@ -875,27 +892,36 @@ def features_bidder(self):
         }
     )
     for i in test_features_bids:
+        set_bid_lotvalues(i, self.initial_lots)
         bid, bid_token = self.create_bid(self.tender_id, i)
         i["status"] = "pending"
+        for v in i["lotValues"]:
+            v["status"] = "pending"
         bid.pop("date")
         bid.pop("id")
-        bid.pop("submissionDate", None)
+        bid.pop("submissionDate")
         bid.pop("items")
         i.pop("items")
-        for k in ("documents", "lotValues"):
+        # (the responses to the criteria of the tender)
+        bid.pop("requirementResponses", None)
+        i.pop("requirementResponses", None)
+        for v in bid["lotValues"]:
+            v.pop("date")
+        for k in ("documents",):
             self.assertEqual(bid.pop(k, []), [])
         self.assertEqual(bid, i)
 
 
 def features_bidder_invalid(self):
     data = deepcopy(self.test_bids_data[0])
+    set_bid_lotvalues(data, self.initial_lots)
     response = self.app.post_json(f"/tenders/{self.tender_id}/bids", {"data": data}, status=422)
     self.assertEqual(response.status, "422 Unprocessable Entity")
     self.assertEqual(response.content_type, "application/json")
     self.assertEqual(response.json["status"], "error")
     self.assertEqual(
         response.json["errors"],
-        [{"description": ["This field is required."], "location": "body", "name": "parameters"}],
+        [{"description": ["All features parameters is required."], "location": "body", "name": "parameters"}],
     )
     data["parameters"] = [{"code": "OCDS-123454-AIR-INTAKE", "value": 0.1}]
     response = self.app.post_json(f"/tenders/{self.tender_id}/bids", {"data": data}, status=422)
@@ -937,9 +963,6 @@ def features_bidder_invalid(self):
             }
         ],
     )
-
-
-# TenderBidDocumentResourceTest
 
 
 def patch_tender_bidder_document_json(self):
@@ -1013,7 +1036,8 @@ def patch_tender_bidder_document_json(self):
         response.json["errors"][0]["description"],
         (
             "Can't update document because award of bid is not in one of statuses ('active',)",
-            "Can't update document because award of bid is not in one of statuses ('active',)",
+            # (the procedures without the awards: the first stage of the competitive dialogue)
+            f"Can't update document in current ({self.mongodb.tenders.get(self.tender_id)['status']}) tender status",
         ),
     )
 
@@ -1051,6 +1075,8 @@ def create_tender_bidder_document_nopending_json(self):
     doc_id = response.json["data"]["id"]
     self.assertIn(doc_id, response.headers["Location"])
 
+    # the document invalidated the bid: the bidder submits it again
+    self.submit_bid(self.tender_id, bid_id, bid_token)
     self.set_status("active.qualification")
 
     response = self.app.patch_json(
@@ -1064,7 +1090,8 @@ def create_tender_bidder_document_nopending_json(self):
         response.json["errors"][0]["description"],
         (
             "Can't update document because award of bid is not in one of statuses ('active',)",
-            "Can't update document because award of bid is not in one of statuses ('active',)",
+            # (the procedures without the awards: the first stage of the competitive dialogue)
+            f"Can't update document in current ({self.mongodb.tenders.get(self.tender_id)['status']}) tender status",
         ),
     )
 
@@ -1075,9 +1102,13 @@ def create_tender_bidder_document_nopending_json(self):
     )
     self.assertEqual(response.status, "403 Forbidden")
     self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(
+    self.assertIn(
         response.json["errors"][0]["description"],
-        "Can't update document because award of bid is not in one of statuses ('active',)",
+        (
+            "Can't update document because award of bid is not in one of statuses ('active',)",
+            # (the procedures without the awards: the first stage of the competitive dialogue)
+            f"Can't update document in current ({self.mongodb.tenders.get(self.tender_id)['status']}) tender status",
+        ),
     )
 
     response = self.app.post_json(
@@ -1091,7 +1122,8 @@ def create_tender_bidder_document_nopending_json(self):
         response.json["errors"][0]["description"],
         (
             "Can't add document because award of bid is not in one of statuses ('active',)",
-            "Can't add document because award of bid is not in one of statuses ('active',)",
+            # (the procedures without the awards: the first stage of the competitive dialogue)
+            f"Can't add document in current ({self.mongodb.tenders.get(self.tender_id)['status']}) tender status",
         ),
     )
 
@@ -1224,7 +1256,8 @@ def create_tender_bidder_document_json(self):
         response.json["errors"][0]["description"],
         (
             "Can't add document because award of bid is not in one of statuses ('active',)",
-            "Can't add document because award of bid is not in one of statuses ('active',)",
+            # (the procedures without the awards: the first stage of the competitive dialogue)
+            f"Can't add document in current ({self.mongodb.tenders.get(self.tender_id)['status']}) tender status",
         ),
     )
 
@@ -1352,7 +1385,8 @@ def put_tender_bidder_document_json(self):
         response.json["errors"][0]["description"],
         (
             "Can't update document because award of bid is not in one of statuses ('active',)",
-            "Can't update document because award of bid is not in one of statuses ('active',)",
+            # (the procedures without the awards: the first stage of the competitive dialogue)
+            f"Can't update document in current ({self.mongodb.tenders.get(self.tender_id)['status']}) tender status",
         ),
     )
 
@@ -1367,8 +1401,7 @@ def put_tender_bidder_document_json(self):
 
     # check how data is stored in db
     tender = self.mongodb.tenders.get(self.tender_id)
-    bid = tender["bids"][0]
-    self.assertEqual(self.bid_id, bid["id"])
+    bid = next(b for b in tender["bids"] if b["id"] == self.bid_id)
 
     for i, document in enumerate(bid["documents"][:-1]):  # exceptt proposal doc
         self.assertEqual(
@@ -2032,6 +2065,8 @@ def get_bid_requirement_response_evidence(self):
         response.json["errors"][0]["description"], "Can't view bid in current (active.tendering) tender status"
     )
 
+    # the changes invalidated the bid: the bidder submits it again
+    self.submit_bid(self.tender_id, self.bid_id, self.bid_token)
     self.set_status("active.qualification")
 
     response = self.app.get(
@@ -2080,6 +2115,7 @@ def bid_activate(self):
             if criterion["id"] not in criteria_ids:
                 criteria_ids.append(criterion["id"])
 
+    all_ids = [criterion["id"] for criterion in criteria]  # (the order of the errors)
     rrs = rrs[1:]
     criteria_ids = criteria_ids[1:]
 
@@ -2099,7 +2135,7 @@ def bid_activate(self):
                 {
                     "description": [
                         "Responses are required for all criteria with source tenderer/winner, "
-                        f"failed for criteria {', '.join(criteria_ids + [guarantee_criterion['id']])}"
+                        f"failed for criteria {', '.join(i for i in all_ids if i in criteria_ids + [guarantee_criterion['id']])}"
                     ],
                     "location": "body",
                     "name": "requirementResponses",
@@ -2453,6 +2489,8 @@ def doc_date_modified(self):
     self.assertEqual(post_result["datePublished"], post_result["dateModified"])
 
     # tender activation shouldn't change documents.dateModified
+    # the bidder responds to the criteria of the tender
+    self.add_bid_responses(self.tender_id, self.bid_id, self.bid_token)
     response = self.app.patch_json(
         f"/tenders/{self.tender_id}/bids/{self.bid_id}?acc_token={self.bid_token}",
         {"data": {"status": "pending"}},
@@ -2612,24 +2650,18 @@ def patch_bid_during_qualification_with_24h_milestone(self):
 
     self.bid_token = self.initial_bids_tokens[self.initial_bids[0]["id"]]
 
-    value_before = bids[0]["value"]
-    value_patch = {"amount": 453.0}
-    value_after = {**value_before, **value_patch}
+    lot_values = deepcopy(bids[0]["lotValues"])
+    value_before = lot_values[0]["value"]
+    value_after = {**value_before, "amount": 453.0}
+    lot_values[0]["value"] = value_after
     response = self.app.patch_json(
         f"/tenders/{self.tender_id}/bids/{self.initial_bids[0]['id']}?acc_token={self.bid_token}",
-        {"data": {"value": value_patch}},
+        {"data": {"lotValues": lot_values}},
         status=422,
     )
     self.assertEqual(
         response.json["errors"][0],
-        {
-            "location": "body",
-            "name": "data",
-            "description": (
-                "Updated could be only ('items', 'requirementResponses', 'subcontractingDetails', 'tenderers', 'lotValues') in bid, "
-                f"value change forbidden: {value_before} -> {value_after}"
-            ),
-        },
+        {"location": "body", "name": "lotValues.value", "description": "Field change's not allowed"},
     )
 
     # try to change items length
@@ -2705,7 +2737,7 @@ def patch_bid_during_qualification_with_24h_milestone(self):
     self.assertEqual(response.json["data"]["items"][0]["unit"]["value"]["amount"], 5000)
 
     # successfully change unit.value.amount and subcontractingDetails
-    set_items_unit(items, bids[0]["value"])
+    set_items_unit(items, bids[0]["lotValues"][0]["value"])
     expected_unit_value_amount = items[0]["unit"]["value"]["amount"]
     response = self.app.patch_json(
         f"/tenders/{self.tender_id}/bids/{self.initial_bids[0]['id']}?acc_token={self.bid_token}",

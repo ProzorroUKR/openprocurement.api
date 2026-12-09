@@ -6,7 +6,7 @@ from openprocurement.tender.core.utils import calculate_tender_full_date
 
 
 def active_tendering_to_pre_qual(self):
-    response = self.set_status("active.pre-qualification", {"status": "active.tendering"})
+    response = self.set_status("active.tendering", startend="end")
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
     self.assertEqual(response.json["data"]["status"], "active.tendering")
@@ -15,7 +15,7 @@ def active_tendering_to_pre_qual(self):
 
 
 def active_tendering_to_pre_qual_unsuccessful(self):
-    response = self.set_status("active.pre-qualification", {"status": "active.tendering"})
+    response = self.set_status("active.tendering", startend="end")
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
     self.assertEqual(response.json["data"]["status"], "active.tendering")
@@ -26,7 +26,7 @@ def active_tendering_to_pre_qual_unsuccessful(self):
     auction_start_date = calculate_tender_full_date(
         get_now(),
         timedelta(days=30),
-        tender=self.tender_document,
+        tender=self.mongodb.tenders.get(self.tender_id),
     ).isoformat()
     response = self.check_chronograph(
         data={"data": {"lots": [{"auctionPeriod": {"startDate": auction_start_date}}, {}, {}]}}
@@ -40,7 +40,7 @@ def active_tendering_to_pre_qual_unsuccessful(self):
     auction_start_date_2 = calculate_tender_full_date(
         get_now(),
         timedelta(days=31),
-        tender=self.tender_document,
+        tender=self.mongodb.tenders.get(self.tender_id),
     ).isoformat()
     response = self.check_chronograph(
         data={"data": {"lots": [{"auctionPeriod": {"startDate": auction_start_date_2}}, {}, {}]}}
@@ -52,7 +52,7 @@ def active_tendering_to_pre_qual_unsuccessful(self):
 
 
 def active_tendering_to_unsuccessful(self):
-    response = self.set_status("active.pre-qualification", {"status": "active.tendering"})
+    response = self.set_status("active.tendering", startend="end")
     self.assertEqual(response.json["data"]["status"], "active.tendering")
 
     response = self.check_chronograph()
@@ -72,13 +72,16 @@ def active_tendering_to_unsuccessful(self):
 
 
 def pre_qual_switch_to_auction(self):
-    response = self.set_status("active.auction", {"status": "active.pre-qualification"})
+    # the qualifications are pending: the tender stays in the pre-qualification however long it takes
+    self.set_status("active.pre-qualification")
+    self.travel_to(get_now() + timedelta(days=30))
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
 
 def pre_qual_switch_to_stand_still(self):
-    response = self.set_status("active.pre-qualification.stand-still", {"status": "active.pre-qualification"})
+    # the owner switches the tender to the stand-still, not the chronograph
+    self.set_status("active.pre-qualification")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
@@ -87,16 +90,7 @@ def pre_qual_switch_to_stand_still(self):
 
 
 def switch_to_auction(self):
-    response = self.app.get("/tenders/{}/qualifications?acc_token={}".format(self.tender_id, self.tender_token))
-    self.assertEqual(response.content_type, "application/json")
-    qualifications = response.json["data"]  # it's empty
-    for qualification in qualifications:
-        response = self.app.patch_json(
-            "/tenders/{}/qualifications/{}?acc_token={}".format(self.tender_id, qualification["id"], self.tender_token),
-            {"data": {"status": "active"}},
-        )
-
-    response = self.set_status("active.auction", {"status": "active.pre-qualification.stand-still"})
+    response = self.set_status("active.pre-qualification.stand-still", startend="end")
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")

@@ -48,26 +48,18 @@ class TenderStage2EUContractResourceTest(BaseCompetitiveDialogEUStage2ContentWeb
 
     def create_award(self):
         self.supplier_info = deepcopy(test_tender_cd_tenderer)
-        self.app.authorization = ("Basic", ("token", ""))
-        response = self.app.post_json(
-            "/tenders/{}/awards".format(self.tender_id),
-            {
-                "data": {
-                    "suppliers": [self.supplier_info],
-                    "status": "pending",
-                    "bid_id": self.bids[0]["id"],
-                    "value": self.initial_bids[0].get("value") or self.initial_bids[0].get("lotValues")[0].get("value"),
-                    "items": self.initial_data["items"],
-                    "lotID": self.initial_lots[0]["id"],
-                }
-            },
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(
+            a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == self.initial_lots[0]["id"]
         )
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
         self.app.authorization = ("Basic", ("broker", ""))
         self.award_value = award["value"]
         self.award_suppliers = award["suppliers"]
-        self.award_items = award["items"]
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
         self.app.patch_json(
             "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),
@@ -94,26 +86,18 @@ class TenderStage2UAContractResourceTest(BaseCompetitiveDialogUAStage2ContentWeb
 
     def create_award(self):
         auth = self.app.authorization
-        self.app.authorization = ("Basic", ("token", ""))
-        response = self.app.post_json(
-            "/tenders/{}/awards".format(self.tender_id),
-            {
-                "data": {
-                    "suppliers": [test_tender_cd_tenderer],
-                    "status": "pending",
-                    "bid_id": self.bids[0]["id"],
-                    "value": self.initial_bids[0].get("value") or self.initial_bids[0].get("lotValues")[0].get("value"),
-                    "items": self.initial_data["items"],
-                    "lotID": self.initial_lots[0]["id"],
-                }
-            },
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(
+            a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == self.initial_lots[0]["id"]
         )
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
         self.app.authorization = auth
         self.award_value = award["value"]
         self.award_suppliers = award["suppliers"]
-        self.award_items = award["items"]
         self.app.authorization = ("Basic", ("broker", ""))
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
         self.app.patch_json(
@@ -145,24 +129,13 @@ class TenderContractVATNotIncludedResourceTest(BaseCompetitiveDialogUAStage2Cont
 
     def create_award(self):
         auth = self.app.authorization
-        self.app.authorization = ("Basic", ("token", ""))
-        value = self.initial_bids[0].get("value") or self.initial_bids[0].get("lotValues")[0].get("value")
-        response = self.app.post_json(
-            "/tenders/{}/awards".format(self.tender_id),
-            {
-                "data": {
-                    "suppliers": [test_tender_cd_tenderer],
-                    "status": "pending",
-                    "bid_id": self.bids[0]["id"],
-                    "value": {
-                        "amount": value["amount"],
-                        "currency": value["currency"],
-                        "valueAddedTaxIncluded": False,
-                    },
-                    "lotID": self.initial_lots[0]["id"],
-                }
-            },
+        # the award of the qualification (the API generates it for the best bid of the lot)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(
+            a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == self.initial_lots[0]["id"]
         )
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         self.app.authorization = auth
         self.award_id = response.json["data"]["id"]
         self.app.authorization = ("Basic", ("broker", ""))

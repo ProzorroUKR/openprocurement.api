@@ -17,14 +17,14 @@ class ChangeState(ContractRequestRulesMixin, BaseState, ContractChangeStateMixin
     # --- request validation (called from the views) ---
 
     def validate_change_post_request(self):
-        if self.request.authenticated_role not in ("Administrator", "admins"):
+        if self.request.authenticated_role != "Administrator":
             self.validate_contract_owner()
         self.validate_input_data(self.get_post_data_model())
         self.validate_contract_change_allowed()
         self.validate_contract_change_no_pending()
 
     def validate_change_patch_request(self):
-        if self.request.authenticated_role not in ("Administrator", "admins"):
+        if self.request.authenticated_role != "Administrator":
             self.validate_contract_owner()
         self.validate_patch_input_data(self.get_patch_data_model())
         self.validate_patch_data(self.get_data_model(), item_name="change")

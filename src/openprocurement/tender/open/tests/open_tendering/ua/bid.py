@@ -5,44 +5,10 @@ from unittest.mock import patch
 
 from openprocurement.api.tests.base import snitch
 from openprocurement.api.utils import calculate_date, get_now
-from openprocurement.tender.open.tests.below_threshold.base import (
-    test_tender_below_author,
-    test_tender_below_lots,
-    test_tender_below_supplier,
-)
-from openprocurement.tender.open.tests.below_threshold.bid_blanks import (
-    bid_proposal_doc,
-    create_tender_bid_with_document,
-    create_tender_bid_with_document_invalid,
-    create_tender_bid_with_documents,
-    not_found,
-    patch_pending_bid,
-    patch_tender_bid_with_exceeded_lot_values,
-    post_tender_bid_with_exceeded_lot_values,
-)
 from openprocurement.tender.core.tests.utils import (
     set_bid_items,
     set_bid_lotvalues,
     set_bid_responses,
-)
-from openprocurement.tender.open.tests.open_tendering.ua.award import (
-    TenderAwardActiveResourceTestCase,
-    TenderAwardPendingResourceTestCase,
-)
-from openprocurement.tender.open.tests.open_tendering.ua.bid_blanks import (
-    bid_activate_with_invalid_evidence_document_type,
-    bid_evidence_document_type,
-    bid_statement_evidence_document_type,
-    bid_evidence_document_version,
-    winner_evidence_document_type,
-    winner_evidence_forbidden_after_contract_signed,
-)
-from openprocurement.tender.open.tests.open_tendering.ua.base import (
-    BaseTenderOpenTenderingUAContentWebTest,
-    test_tender_open_tendering_ua_bids,
-    test_tender_open_tendering_ua_criteria,
-    test_tender_open_tendering_ua_data,
-    test_tender_open_tendering_ua_features_data,
 )
 from openprocurement.tender.open.tests.above_threshold_ua.bid_blanks import (
     bid_activate,
@@ -58,8 +24,8 @@ from openprocurement.tender.open.tests.above_threshold_ua.bid_blanks import (
     create_tender_biddder_invalid,
     create_tender_bidder,
     create_tender_bidder_document_json,
-    create_tender_bidder_with_selfQualified,
     create_tender_bidder_document_nopending_json,
+    create_tender_bidder_with_selfQualified,
     delete_tender_bidder,
     doc_date_modified,
     draft1_bid,
@@ -82,6 +48,40 @@ from openprocurement.tender.open.tests.above_threshold_ua.bid_blanks import (
     patch_tender_with_bids_lots_none,
     put_tender_bidder_document_json,
     tender_bidder_confidential_document,
+)
+from openprocurement.tender.open.tests.below_threshold.base import (
+    test_tender_below_author,
+    test_tender_below_lots,
+    test_tender_below_supplier,
+)
+from openprocurement.tender.open.tests.below_threshold.bid_blanks import (
+    bid_proposal_doc,
+    create_tender_bid_with_document,
+    create_tender_bid_with_document_invalid,
+    create_tender_bid_with_documents,
+    not_found,
+    patch_pending_bid,
+    patch_tender_bid_with_exceeded_lot_values,
+    post_tender_bid_with_exceeded_lot_values,
+)
+from openprocurement.tender.open.tests.open_tendering.ua.award import (
+    TenderAwardActiveResourceTestCase,
+    TenderAwardPendingResourceTestCase,
+)
+from openprocurement.tender.open.tests.open_tendering.ua.base import (
+    BaseTenderOpenTenderingUAContentWebTest,
+    test_tender_open_tendering_ua_bids,
+    test_tender_open_tendering_ua_criteria,
+    test_tender_open_tendering_ua_data,
+    test_tender_open_tendering_ua_features_data,
+)
+from openprocurement.tender.open.tests.open_tendering.ua.bid_blanks import (
+    bid_activate_with_invalid_evidence_document_type,
+    bid_evidence_document_type,
+    bid_evidence_document_version,
+    bid_statement_evidence_document_type,
+    winner_evidence_document_type,
+    winner_evidence_forbidden_after_contract_signed,
 )
 
 
@@ -222,10 +222,14 @@ class TenderBidResourceTest(BaseTenderOpenTenderingUAContentWebTest, TenderBidRe
 
 test_tender_data_decimal = deepcopy(test_tender_open_tendering_ua_data)
 test_tender_data_decimal["value"]["amount"] = 319400.52
+test_tender_lots_decimal = deepcopy(test_tender_below_lots)
+test_tender_lots_decimal[0]["value"] = test_tender_data_decimal["value"]
+test_tender_lots_decimal[0]["minimalStep"] = {"amount": 3194.0, "currency": "UAH"}  # (1% of the value)
 
 
 class TenderBidDecimalResourceTest(BaseTenderOpenTenderingUAContentWebTest):
     initial_data = test_tender_data_decimal
+    initial_lots = test_tender_lots_decimal
     initial_status = "active.tendering"
     test_bids_data = test_tender_open_tendering_ua_bids
     author_data = test_tender_below_author
@@ -269,6 +273,8 @@ class TenderBidDocumentResourceTest(
     test_bids_data = test_tender_open_tendering_ua_bids
     author_data = test_tender_below_author
     initial_lots = test_tender_below_lots
+    # the bid of the competitor: it's submitted earlier with the same value, it wins the award
+    initial_bids = test_tender_open_tendering_ua_bids[:1]
 
     test_not_found = snitch(not_found)
 

@@ -1,4 +1,4 @@
-from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
+from pyramid.security import Allow, Everyone
 
 from openprocurement.api.procedure.utils import get_items, set_item
 from openprocurement.api.utils import (
@@ -42,7 +42,6 @@ class BaseClaimResource(TenderBaseResource):
             (Allow, "g:brokers", "create_claim"),
             (Allow, "g:brokers", "edit_claim"),
             (Allow, "g:Administrator", "edit_claim"),
-            (Allow, "g:admins", ALL_PERMISSIONS),
         ]
         return acl
 

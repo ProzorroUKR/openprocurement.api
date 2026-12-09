@@ -1,4 +1,3 @@
-from openprocurement.api.constants import ProcurementMethodType
 import json
 import os
 from base64 import b64encode
@@ -7,35 +6,39 @@ from datetime import datetime, timedelta
 from urllib.parse import urlencode
 from uuid import uuid4
 
+import freezegun
 import standards
+from freezegun import api as freezegun_api
+from freezegun import freeze_time
 from jsonschema.validators import RefResolver
 from nacl.encoding import HexEncoder
 from requests.models import Response
 from webtest import AppError
 
-from openprocurement.api.constants import ARTICLE_20, SESSION, TZ
+from openprocurement.api.constants import ARTICLE_20, SESSION
 from openprocurement.api.constants_env import TWO_PHASE_COMMIT_FROM
 from openprocurement.api.context import set_request_now
 from openprocurement.api.procedure.models.document import TenderDocumentType
-from openprocurement.api.procedure.utils import apply_data_patch
+from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.tests.base import BaseWebTest as BaseApiWebTest
 from openprocurement.api.utils import get_now
 from openprocurement.tender.core.constants import (
     CRITERION_EVIDENCE_DOCUMENT_TYPES,
     CRITERION_SUBCONTRACTING_PROPORTION,
 )
-from openprocurement.tender.core.procedure.models.qualification_milestone import QualificationMilestoneCode
 from openprocurement.tender.core.tests.utils import (
     change_auth,
+    generate_req_response,
     set_bid_items,
     set_bid_lotvalues,
+    set_bid_requirement_responses,
     set_bid_responses,
     set_criteria_evidences_document,
     set_tender_criteria,
     set_tender_lots,
     set_tender_periods,
 )
-from openprocurement.tender.core.utils import calculate_tender_date
+from openprocurement.tender.core.utils import get_tender_time_offset
 
 now = datetime.now()
 
@@ -43,6 +46,11 @@ current_dir = os.path.dirname(os.path.abspath(__file__))
 
 with open(os.path.join(current_dir, "data", "lcc_lot_criteria.json")) as json_file:
     test_lcc_lot_criteria = json.load(json_file)
+
+# the time travel of the tests (freezegun) isn't for the mongodb driver: it measures its timeouts by time.monotonic,
+# a jump of days fails the heartbeat of its server monitor, the pool is reset and the running operations are cancelled
+# ("operation cancelled")
+freezegun.configure(extend_ignore_list=["pymongo"])
 
 
 with open(os.path.join(current_dir, "data", "release-package-schema.json")) as json_file:
@@ -168,6 +176,28 @@ class BaseWebTest(BaseApiWebTest):
     def setUp(self):
         super().setUp()
         self.setUpDS()
+        self.time_travel = None
+
+    def travel_to(self, date):
+        """
+        Moves the time of the test (the API, the chronograph, get_now() of the test) to `date`, the time goes on
+        from it (freezegun with tick): the API reaches the later statuses by its real processes
+        """
+        if isinstance(date, str):
+            date = parse_date(date)
+        if freezegun_api.freeze_factories:
+            # the time is already frozen (by the test or the previous travel): the same clock moves
+            freezegun_api.freeze_factories[-1].move_to(date)
+            return
+        self.time_travel = freeze_time(date, tick=True)
+        self.time_travel.start()
+        # (a cleanup: it runs when setUp fails too, tearDown doesn't)
+        self.addCleanup(self.stop_time_travel)
+
+    def stop_time_travel(self):
+        if self.time_travel:
+            self.time_travel.stop()
+            self.time_travel = None
 
     def setUpDS(self):
         self.registry.docservice_url = self.docservice_url
@@ -224,6 +254,24 @@ class BaseCoreWebTest(BaseWebTest):
     initial_lots = None
     initial_agreement_data = None
 
+    # the bids the bidders submit when the tender has less than the procedure needs (minBidsNumber) to go on
+    default_bids = None
+    # the bids of the procedure have the parameters of the features of the tender
+    bids_have_parameters = True
+    # the tendering of the procedure ends when the questions are answered: the owner answers them
+    # (until enquiryPeriod.clarificationsUntil); False: the procedures that don't wait for the answers
+    answer_questions_before_tendering_end = True
+    # the lots of the tender of the procedure: the tender gets them when the test doesn't set initial_lots
+    default_lots = None
+
+    # the tenders of the procedures with lots (the items are related to the lots since RELATED_LOT_REQUIRED_FROM)
+    # get default_lots when the test doesn't set initial_lots
+    lots_required = True
+    # the procedure has lots (False: the procedures without lots, e.g. reporting, priceQuotation)
+    lots_allowed = True
+    # the owner adds the contract proforma to activate the tender (the procedures with contracts)
+    contract_proforma_required = True
+
     tender_for_funders = None
     guarantee_criterion = None
     bid_item_product_required = False
@@ -233,9 +281,24 @@ class BaseCoreWebTest(BaseWebTest):
     agreement_id = None
     tender_id = None
 
-    periods = None
-    now = None
     tender_class = None
+
+    # the statuses of all the procedures in their order (a procedure goes through some of them)
+    status_flow = (
+        "draft",
+        "active.enquiries",
+        "active.tendering",
+        "active.pre-qualification",
+        "active.pre-qualification.stand-still",
+        "active.auction",
+        "active.qualification",
+        "active.qualification.stand-still",
+        "active.awarded",
+        "complete",
+    )
+    # the statuses the procedure doesn't have: set_status reaches the status of the procedure that stands for them
+    # (e.g. the first stage of the competitive dialogue has no auction and qualification)
+    status_aliases: dict = {}
 
     def setUp(self):
         super().setUp()
@@ -244,6 +307,16 @@ class BaseCoreWebTest(BaseWebTest):
         self.initial_config = deepcopy(self.initial_config)
         if self.initial_data and ("tenderPeriod" in self.initial_data or "enquiryPeriod" in self.initial_data):
             set_tender_periods(self.initial_data)
+        if (
+            not self.initial_lots
+            and self.lots_required
+            and self.lots_allowed
+            and self.initial_data
+            and self.initial_data.get("items")
+        ):
+            if not self.default_lots:
+                self.fail(f"{type(self).__name__}: set default_lots (the lots of the tender of the procedure)")
+            self.initial_lots = self.default_lots
         if self.initial_lots:
             self.initial_lots = deepcopy(self.initial_lots)
             set_tender_lots(self.initial_data, self.initial_lots)
@@ -270,6 +343,9 @@ class BaseCoreWebTest(BaseWebTest):
     def set_initial_status(self, tender, status=None):
         if not status:
             status = self.primary_tender_status
+        # the test goes on with the tender it activates
+        self.tender_id = tender["data"]["id"]
+        self.tender_token = tender["access"]["token"]
 
         # pylint: disable-next=import-outside-toplevel, cyclic-import
         from openprocurement.tender.core.tests.criteria_utils import add_criteria
@@ -310,6 +386,8 @@ class BaseCoreWebTest(BaseWebTest):
         items = bid_data.get("items") or []
         if not items or any(item.get("id") not in item_ids for item in items):
             set_bid_items(self, bid_data, tender["items"], tender_id=tender_id)
+        else:
+            set_bid_requirement_responses(self, bid_data, tender)
 
         response = self.app.post_json("/tenders/{}/bids".format(tender_id), {"data": bid_data})
         token = response.json["access"]["token"]
@@ -396,6 +474,49 @@ class BaseCoreWebTest(BaseWebTest):
         )
         return response
 
+    def add_bid_responses(self, tender_id, bid_id, bid_token):
+        """the bidder responds to the criteria of the tender it hasn't responded yet"""
+        response = self.app.get(f"/tenders/{tender_id}/bids/{bid_id}?acc_token={bid_token}")
+        bid = response.json["data"]
+        responded = {response["requirement"]["id"] for response in bid.get("requirementResponses", [])}
+        response = self.app.get(f"/tenders/{tender_id}")
+        criteria = response.json["data"].get("criteria", [])
+        # (the criterion is answered by the responses to the requirements of one of its groups:
+        # the group the bidder has started to answer, the first one otherwise)
+        responses = []
+        for criterion in criteria:
+            if criterion.get("source", "tenderer") not in ("tenderer", "winner"):
+                continue
+            groups = criterion.get("requirementGroups", [])
+            answered = [g for g in groups if any(r["id"] in responded for r in g.get("requirements", []))]
+            for group in answered or groups[:1]:
+                responses.extend(
+                    generate_req_response(requirement)
+                    for requirement in group.get("requirements", [])
+                    if requirement["id"] not in responded
+                )
+        if responses:
+            response = self.app.post_json(
+                f"/tenders/{tender_id}/bids/{bid_id}/requirement_responses?acc_token={bid_token}",
+                {"data": responses},
+            )
+            self.assertEqual(response.status, "201 Created")
+        return bid
+
+    def submit_bid(self, tender_id, bid_id, bid_token):
+        """
+        The bidder submits the bid (again, after its changes): responds to the criteria it hasn't responded yet,
+        signs the proposal (again) and submits it
+        """
+        bid = self.add_bid_responses(tender_id, bid_id, bid_token)
+        proposal_id = next(
+            (d["id"] for d in bid.get("documents", []) if d.get("documentType") == "proposal"),
+            None,
+        )
+        response = self.activate_bid(tender_id, bid_id, bid_token, doc_id=proposal_id)
+        self.assertEqual(response.status, "200 OK")
+        return response
+
     def set_responses(self, tender_id, bid, status=None):
         if not status:
             status = "pending"
@@ -415,114 +536,502 @@ class BaseCoreWebTest(BaseWebTest):
         assert response.status == "200 OK"
         return response
 
-    def activate_bids(self):
-        if self.tender_document.get("bids", ""):
-            bids = self.tender_document["bids"]
-            for bid in bids:
-                if bid["status"] == "pending":
-                    bid.update({"status": "active"})
-                    if "value" in bid:
-                        bid["initialValue"] = bid["value"]
-                    if "lotValues" in bid:
-                        for lot_value in bid["lotValues"]:
-                            if lot_value["status"] == "pending":
-                                lot_value.update({"status": "active", "date": get_now().isoformat()})
-                                lot_value["initialValue"] = lot_value["value"]
-            self.tender_document_patch.update({"bids": bids})
+    def set_status(self, status, startend="start"):
+        """the tender reaches the status by the real processes of the API (`startend="end"`: its period has ended)"""
+        status = self.status_aliases.get(status, status)
+        if status in self.status_flow:
+            return self.reach_status(status, end=startend == "end")
+        if status == "unsuccessful" and startend == "start":
+            return self.reach_unsuccessful_status()
+        self.fail(f"the tender can't reach {status!r} ({startend}) by the API")
 
-    def set_status(self, status, extra=None, startend="start"):
-        self.now = get_now()
-        self.tender_document = self.mongodb.tenders.get(self.tender_id)
-        old_status = self.tender_document["status"]
-        self.tender_document_patch = {"status": status}
-        self.update_periods(status, startend=startend)
+    # the real status flow
 
-        if status == "active.pre-qualification.stand-still":
-            self.activate_bids()
-        elif status == "active.auction":
-            self.activate_bids()
-            self.update_qualification_complaint_periods()
-        elif status == "active.qualification":
-            self.activate_bids()
-            self.update_qualification_complaint_periods()
-        elif status == "active.awarded":
-            self.activate_bids()
-            self.update_qualification_complaint_periods()
-        elif status == "active.stage2.pending":
-            self.update_qualification_complaint_periods()
-
-        if extra:
-            self.tender_document_patch.update(extra)
-
-        self.save_changes()
+    def reach_status(self, status, end=False):
+        """
+        The tender reaches the status by the API: the owner, the bidders, the auction and the chronograph act,
+        the time travels to the ends of the periods. `end`: the period of the status has ended
+        (the chronograph hasn't switched the tender yet)
+        """
+        self.target_status = status
+        for _ in range(len(self.status_flow) + 1):
+            tender = self.mongodb.tenders.get(self.tender_id)
+            current = tender["status"]
+            if current == status:
+                break
+            if current not in self.status_flow or (
+                status in self.status_flow and self.status_flow.index(current) > self.status_flow.index(status)
+            ):
+                self.fail(f"the tender can't reach {status} from {current} by the API")
+            # the participants act with their own authorization (the owner is the broker that created the tender)
+            with change_auth(self.app, ("Basic", (tender["owner"], ""))):
+                getattr(self, "pass_" + current.replace(".", "_").replace("-", "_"))(tender)
+            if self.mongodb.tenders.get(self.tender_id)["status"] == current:
+                self.fail(f"the tender stays in {current} on the way to {status}")
+        else:
+            self.fail(f"the tender doesn't reach {status}")
+        if end:
+            self.travel_to_status_end(self.mongodb.tenders.get(self.tender_id))
         return self.get_tender()
 
-    def update_qualification_complaint_periods(self):
-        qualifications = self.tender_document.get("qualifications")
-        if qualifications:
-            complain_duration = self.tender_document["config"]["qualificationComplainDuration"]
-            for qualification in qualifications:
-                complaint_period = qualification.get("complaintPeriod")
-                if complaint_period and complaint_period.get("endDate"):
-                    start_date = get_now() - timedelta(days=complain_duration)
-                    qualification["complaintPeriod"]["startDate"] = start_date.isoformat()
-                    qualification["complaintPeriod"]["endDate"] = get_now().isoformat()
-            self.tender_document_patch.update({"qualifications": qualifications})
+    def travel_to_tender_date(self, tender, date):
+        """the date of the tender comes: the tender lives in its clock (the sandbox time_offset)"""
+        self.travel_to(date - (get_tender_time_offset(tender) or timedelta()))
 
-    def update_periods(self, status, startend="start", shift=None):
-        shift = shift or timedelta()
-        lots = self.tender_document.get("lots", [])
-        if status in self.periods:
-            for period in self.periods[status][startend]:
-                self.tender_document_patch.update({period: {}})
-                if period in ("auctionPeriod",) and lots:  # auctionPeriod should be on lot level
-                    continue
-                for date in self.periods[status][startend][period]:
-                    self.tender_document_patch[period][date] = (
-                        (self.calculate_period_date(date, period, startend, status) + shift).astimezone(TZ).isoformat()
-                    )
+    def end_awards_complaint_periods(self, tender_id=None):
+        """the complaint periods of the awards end: the time travels to the latest one"""
+        tender = self.mongodb.tenders.get(tender_id or self.tender_id)
+        ends = [
+            parse_date(award["complaintPeriod"]["endDate"])
+            for award in tender.get("awards", [])
+            if award.get("complaintPeriod", {}).get("endDate")
+        ]
+        if ends:
+            date = max(ends) + timedelta(seconds=1)
+            if date - (get_tender_time_offset(tender) or timedelta()) > get_now():
+                self.travel_to_tender_date(tender, date)
 
-            if lots:
-                for period in self.periods[status][startend]:
-                    if period in ("auctionPeriod",):
-                        for lot in lots:
-                            if lot.get("status", None) == "active":
-                                lot.update({period: {}})
-                                for date in self.periods[status][startend][period]:
-                                    lot[period][date] = (
-                                        (self.calculate_period_date(date, period, startend, status) + shift)
-                                        .astimezone(TZ)
-                                        .isoformat()
-                                    )
-                self.tender_document_patch.update({"lots": lots})
+    def set_enquiry_period_end(self):
+        """the enquiry period of the tender has ended (the chronograph hasn't switched the tender yet)"""
+        if self.primary_tender_status == "active.enquiries":
+            # the enquiries are the status of the procedure
+            self.set_status("active.enquiries", startend="end")
+            return
+        # the enquiries are the beginning of the tendering (the tendering goes on)
+        self.set_status("active.tendering")
+        tender = self.mongodb.tenders.get(self.tender_id)
+        if tender.get("enquiryPeriod", {}).get("endDate"):
+            self.travel_to_tender_date(tender, parse_date(tender["enquiryPeriod"]["endDate"]) + timedelta(seconds=1))
 
-    def calculate_period_date(self, date, period, startend, status):
-        period_date_item = self.periods[status][startend][period][date]
-        return calculate_tender_date(
-            self.now,
-            period_date_item,
-            tender=self.tender_document,
-            working_days=False,
+    def set_complaint_period_end(self):
+        """the complaint period of the tender has ended (the tendering goes on)"""
+        self.set_status("active.tendering")
+        tender = self.mongodb.tenders.get(self.tender_id)
+        # (the procedures without the complaints on the tender have no complaint period)
+        if tender.get("complaintPeriod", {}).get("endDate"):
+            self.travel_to_tender_date(tender, parse_date(tender["complaintPeriod"]["endDate"]) + timedelta(seconds=1))
+
+    def travel_to_status_end(self, tender):
+        if tender["status"] == "active.awarded":
+            # the awarding ends with the complaint periods of the awards (the contracts can be signed)
+            return self.end_awards_complaint_periods()
+        status_period = {
+            "active.enquiries": "enquiryPeriod",
+            "active.tendering": "tenderPeriod",
+            "active.pre-qualification.stand-still": "qualificationPeriod",
+            "active.qualification.stand-still": "awardPeriod",
+        }
+        period = tender.get(status_period.get(tender["status"], ""), {})
+        if not period.get("endDate"):
+            self.fail(f"no period end of the {tender['status']} status")
+        self.travel_to_tender_date(tender, parse_date(period["endDate"]) + timedelta(seconds=1))
+
+    def pass_draft(self, tender):
+        # the owner adds the criteria the tender doesn't have yet (the ones required to activate it)
+        # pylint: disable-next=import-outside-toplevel, cyclic-import
+        from openprocurement.tender.core.tests.criteria_utils import add_criteria
+
+        add_criteria(self, self.tender_id, self.tender_token)
+        lot_ids = [lot["id"] for lot in tender.get("lots", [])]
+        if lot_ids and any(not item.get("relatedLot") for item in tender["items"]):
+            # the owner relates the items to the lots
+            items = [{**item, "relatedLot": item.get("relatedLot") or lot_ids[0]} for item in tender["items"]]
+            response = self.app.patch_json(
+                f"/tenders/{self.tender_id}?acc_token={self.tender_token}",
+                {"data": {"items": items}},
+            )
+            self.assertEqual(response.status, "200 OK")
+        documents = tender.get("documents", [])
+        if (
+            self.contract_proforma_required
+            and not tender.get("contractTemplateName")
+            and not any(d.get("documentType") == "contractProforma" for d in documents)
+        ):
+            self.add_contract_proforma_doc(self.tender_id, self.tender_token)
+        if not any(d.get("documentType") == "notice" for d in documents):
+            self.add_sign_doc(self.tender_id, self.tender_token)
+        response = self.app.patch_json(
+            f"/tenders/{self.tender_id}?acc_token={self.tender_token}",
+            {"data": {"status": self.primary_tender_status}},
         )
+        self.assertEqual(response.status, "200 OK")
 
-    def time_shift(self, status, extra=None, startend="start", shift=None):
-        self.now = get_now()
-        self.tender_document = self.mongodb.tenders.get(self.tender_id)
-        self.tender_document_patch = {}
-        self.update_periods(status, startend=startend, shift=shift)
-        if extra:
-            self.tender_document_patch.update(extra)
-        if status != "active.pre-qualification.stand-still":
-            self.update_qualification_complaint_periods()
-        self.save_changes()
+    def pass_active_enquiries(self, tender):
+        if tender.get("inspector") and not any(
+            review_request.get("tenderStatus") == "active.enquiries" and review_request.get("approved")
+            for review_request in tender.get("reviewRequests", [])
+        ):
+            # the tender with the inspector: the owner requests the review, the inspector approves it
+            response = self.app.post_json(
+                f"/tenders/{self.tender_id}/review_requests?acc_token={self.tender_token}", {"data": {}}
+            )
+            self.assertEqual(response.status, "201 Created")
+            with change_auth(self.app, ("Basic", ("inspector", ""))):
+                response = self.app.patch_json(
+                    f"/tenders/{self.tender_id}/review_requests/{response.json['data']['id']}",
+                    {"data": {"approved": True}},
+                )
+                self.assertEqual(response.status, "200 OK")
+        # the tendering starts at the start of the tender period (the end of the enquiries if it has no start)
+        start = tender.get("tenderPeriod", {}).get("startDate") or tender["enquiryPeriod"]["endDate"]
+        self.travel_to_tender_date(tender, parse_date(start) + timedelta(seconds=1))
+        self.check_chronograph()
 
-    def save_changes(self):
-        if self.tender_document_patch:
-            patch = apply_data_patch(self.tender_document, self.tender_document_patch)
-            self.tender_document.update(patch)
-            self.mongodb.tenders.save(self.tender_document)
-            self.tender_document = self.mongodb.tenders.get(self.tender_id)
-            self.tender_document_patch = {}
+    def pass_active_pre_qualification(self, tender):
+        # the owner admits the bidders (the pending qualifications) and ends the pre-qualification
+        for qualification in tender.get("qualifications", []):
+            if qualification["status"] != "pending":
+                continue
+            self.add_sign_doc(
+                self.tender_id, self.tender_token, docs_url=f"/qualifications/{qualification['id']}/documents"
+            )
+            response = self.app.patch_json(
+                f"/tenders/{self.tender_id}/qualifications/{qualification['id']}?acc_token={self.tender_token}",
+                {"data": {"status": "active", "qualified": True, "eligible": True}},
+            )
+            self.assertEqual(response.status, "200 OK")
+        # the owner signs the evaluation report of the pre-qualification (a new version of the signed one)
+        report_id = next(
+            (d["id"] for d in tender.get("documents", []) if d.get("documentType") == "evaluationReports"), None
+        )
+        self.add_sign_doc(self.tender_id, self.tender_token, document_type="evaluationReports", doc_id=report_id)
+        response = self.app.patch_json(
+            f"/tenders/{self.tender_id}?acc_token={self.tender_token}",
+            {"data": {"status": "active.pre-qualification.stand-still"}},
+        )
+        self.assertEqual(response.status, "200 OK")
+
+    def pass_active_pre_qualification_stand_still(self, tender):
+        self.travel_to_tender_date(tender, parse_date(tender["qualificationPeriod"]["endDate"]) + timedelta(seconds=1))
+        self.check_chronograph()
+        tender = self.mongodb.tenders.get(self.tender_id)
+        if tender["status"] == "active.pre-qualification.stand-still":
+            # the stand-still ends when the complaints on the qualifications are reviewed
+            for qualification in tender.get("qualifications", []):
+                self.review_complaints(
+                    f"/tenders/{self.tender_id}/qualifications/{qualification['id']}/complaints",
+                    qualification.get("complaints", []),
+                )
+            self.check_chronograph()
+
+    def pass_active_qualification_stand_still(self, tender):
+        self.travel_to_tender_date(tender, parse_date(tender["awardPeriod"]["endDate"]) + timedelta(seconds=1))
+        self.check_chronograph()
+
+    def pass_active_tendering(self, tender):
+        if self.answer_questions_before_tendering_end:
+            self.answer_questions(tender)
+        self.submit_bids(tender)
+        self.travel_to_tender_date(tender, parse_date(tender["tenderPeriod"]["endDate"]) + timedelta(seconds=1))
+        self.check_chronograph()
+        tender = self.mongodb.tenders.get(self.tender_id)
+        if tender["status"] == "active.tendering" and tender.get("complaints"):
+            # the tendering ends when the complaints on the tender are reviewed
+            self.review_complaints(f"/tenders/{self.tender_id}/complaints", tender["complaints"])
+            self.check_chronograph()
+
+    def answer_questions(self, tender):
+        """the owner answers the questions (the tendering ends when they are answered)"""
+        for question in tender.get("questions", []):
+            if question.get("answer"):
+                continue
+            response = self.app.patch_json(
+                f"/tenders/{self.tender_id}/questions/{question['id']}?acc_token={self.tender_token}",
+                {"data": {"answer": "answer"}},
+            )
+            self.assertEqual(response.status, "200 OK")
+
+    def get_default_bids(self):
+        if self.default_bids:
+            return self.default_bids
+        # pylint: disable-next=import-outside-toplevel, cyclic-import
+        from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_bids
+
+        return test_tender_below_bids
+
+    def submit_bids(self, tender):
+        """the bidders submit the bids the procedure needs to go on (minBidsNumber of a lot)"""
+        config = tender.get("config") or {}
+        needed = config.get("minBidsNumber") or 1
+        target = getattr(self, "target_status", None)
+        if config.get("hasAuction") and target == "active.auction":
+            # the auction of the lot takes place with 2 bids at least
+            needed = max(needed, 2)
+        lot_ids = [lot["id"] for lot in tender.get("lots", []) if lot.get("status", "active") == "active"]
+        submitted = [bid for bid in tender.get("bids", []) if bid.get("status") in ("pending", "active")]
+        if lot_ids:
+            counts = [
+                sum(any(v.get("relatedLot") == lot_id for v in bid.get("lotValues", [])) for bid in submitted)
+                for lot_id in lot_ids
+            ]
+            # the tender goes on when a lot of it has the bids it needs
+            missing = min(needed - count for count in counts)
+        else:
+            missing = needed - len(submitted)
+        if missing <= 0:
+            return
+        end = parse_date(tender["tenderPeriod"]["endDate"]) - (get_tender_time_offset(tender) or timedelta())
+        if get_now() >= end:
+            self.fail(f"the tender period has ended with less bids than the procedure needs ({needed})")
+        if not hasattr(self, "initial_bids_tokens") or self.initial_bids_tokens is None:
+            self.initial_bids_tokens = {}
+        used = {t["identifier"]["id"] for bid in submitted for t in bid.get("tenderers", [])}
+        # the other bidders first (e.g. the second stage of the competitive dialogue is for the different firms)
+        templates = sorted(self.get_default_bids(), key=lambda b: b["tenderers"][0]["identifier"]["id"] in used)
+        for i in range(missing):
+            bid_data = deepcopy(templates[i % len(templates)])
+            bid_data.pop("lotValues", None)
+            bid_data.pop("items", None)
+            lot_value = next(
+                (lot["value"] for lot in tender.get("lots", []) if lot["id"] in lot_ids and "value" in lot),
+                tender.get("value"),
+            )
+            if lot_value and "amount" in bid_data.get("value", {}):
+                # the bid in the currency of the tender, not more than the value of the lot
+                bid_data["value"].update(
+                    currency=lot_value["currency"],
+                    valueAddedTaxIncluded=lot_value.get("valueAddedTaxIncluded", True),
+                    amount=min(bid_data["value"]["amount"], lot_value["amount"]),
+                )
+            if tender.get("features") and self.bids_have_parameters:
+                # the bidder chooses the values of the features of the tender
+                bid_data["parameters"] = [
+                    {"code": feature["code"], "value": feature["enum"][0]["value"]} for feature in tender["features"]
+                ]
+            # (create_bid responds to the criteria of the tender and submits the bid)
+            bid, token = self.create_bid(self.tender_id, bid_data)
+            self.initial_bids_tokens[bid["id"]] = token
+
+    def pass_active_auction(self, tender):
+        # the auction starts at its planned time and reports the bids as they are
+        lots = [lot for lot in tender.get("lots", []) if lot.get("status", "active") == "active"]
+        starts = [
+            parse_date(obj["auctionPeriod"]["startDate"])
+            for obj in (lots or [tender])
+            if obj.get("auctionPeriod", {}).get("startDate") and not obj["auctionPeriod"].get("endDate")
+        ]
+        if starts:
+            self.travel_to_tender_date(tender, max(starts) + timedelta(seconds=1))
+        with change_auth(self.app, ("Basic", ("auction", ""))):
+            response = self.app.get(f"/tenders/{self.tender_id}/auction")
+            auction = response.json["data"]
+            if lots:
+                for lot in lots:
+                    if lot.get("auctionPeriod", {}).get("endDate"):
+                        continue
+                    bids = [
+                        {
+                            "id": bid["id"],
+                            "lotValues": [
+                                {
+                                    "relatedLot": lot_value["relatedLot"],
+                                    "value": self.auction_bid_value(lot_value["value"]),
+                                }
+                                for lot_value in bid.get("lotValues", [])
+                            ],
+                        }
+                        for bid in auction.get("bids", [])
+                    ]
+                    self.app.post_json(f"/tenders/{self.tender_id}/auction/{lot['id']}", {"data": {"bids": bids}})
+            else:
+                bids = [
+                    {"id": bid["id"], "value": self.auction_bid_value(bid["value"])}
+                    for bid in auction.get("bids", [])
+                    if "value" in bid
+                ]
+                self.app.post_json(f"/tenders/{self.tender_id}/auction", {"data": {"bids": bids}})
+
+    def auction_bid_value(self, value):
+        """the value of the bid the auction reports (the fields the auction results of the procedure have)"""
+        return value
+
+    def pass_active_qualification(self, tender):
+        # the owner awards the bidders the qualification offers (the pending awards)
+        for award in tender.get("awards", []):
+            if award["status"] != "pending":
+                continue
+            if not any(d.get("documentType") == "notice" for d in award.get("documents", [])):
+                # (the award the test has signed already)
+                self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award['id']}/documents")
+            url = f"/tenders/{self.tender_id}/awards/{award['id']}?acc_token={self.tender_token}"
+            response = self.app.patch_json(
+                url, {"data": {"status": "active", "qualified": True, "eligible": True}}, expect_errors=True
+            )
+            if response.status_int == 422 and any(e.get("name") == "eligible" for e in response.json["errors"]):
+                # the procedures without the eligibility
+                response = self.app.patch_json(url, {"data": {"status": "active", "qualified": True}})
+            self.assertEqual(response.status, "200 OK", response.json)
+        self.check_chronograph()
+
+    def pass_active_awarded(self, tender):
+        # the complaint periods of the awards end, the owner and the winners sign the contracts
+        ends = [
+            parse_date(award["complaintPeriod"]["endDate"])
+            for award in tender.get("awards", [])
+            if award["status"] == "active" and award.get("complaintPeriod", {}).get("endDate")
+        ]
+        if ends:
+            self.travel_to_tender_date(tender, max(ends) + timedelta(seconds=1))
+            self.check_chronograph()
+        self.review_award_complaints()
+        # pylint: disable-next=import-outside-toplevel, cyclic-import
+        from openprocurement.tender.core.tests.utils import activate_contract
+
+        awards = {award["id"]: award for award in tender.get("awards", [])}
+        tender = self.mongodb.tenders.get(self.tender_id)
+        # the token of the winner (the bids created by the tests themselves: the token of the bid)
+        bid_tokens = {bid["id"]: bid.get("owner_token") for bid in tender.get("bids", [])}
+        bid_tokens.update(getattr(self, "initial_bids_tokens", None) or {})
+        for contract in tender.get("contracts", []):
+            if contract["status"] != "pending":
+                continue
+            bid_token = bid_tokens[awards[contract["awardID"]]["bid_id"]]
+            activate_contract(self, self.tender_id, contract["id"], self.tender_token, bid_token)
+        self.check_chronograph()
+
+    def review_complaints(self, complaints_url, complaints):
+        """
+        The blocking complaints are reviewed: the reviewer declines (stops) the complaints,
+        the owner answers the claims
+        """
+        for complaint in complaints:
+            url = f"{complaints_url}/{complaint['id']}"
+            status = complaint["status"]
+            if complaint.get("type", "complaint") == "claim":
+                if status == "claim":
+                    response = self.app.patch_json(
+                        f"{url}?acc_token={self.tender_token}",
+                        {
+                            "data": {
+                                "status": "answered",
+                                "resolutionType": "resolved",
+                                "resolution": "resolution text " * 2,
+                            }
+                        },
+                    )
+                    self.assertEqual(response.status, "200 OK", response.json)
+                continue
+            with change_auth(self.app, ("Basic", ("reviewer", ""))):
+                if status == "pending":
+                    response = self.app.patch_json(
+                        url,
+                        {"data": {"status": "accepted", "reviewDate": get_now().isoformat(), "reviewPlace": "here"}},
+                    )
+                    self.assertEqual(response.status, "200 OK", response.json)
+                    status = "accepted"
+                if status == "accepted":
+                    response = self.app.patch_json(url, {"data": {"status": "declined"}})
+                    self.assertEqual(response.status, "200 OK", response.json)
+                elif status == "stopping":
+                    response = self.app.patch_json(
+                        url, {"data": {"status": "stopped", "rejectReason": "tenderCancelled"}}
+                    )
+                    self.assertEqual(response.status, "200 OK", response.json)
+
+    def reach_unsuccessful_status(self):
+        """
+        The tender becomes unsuccessful: the owner disqualifies all the bidders (the complaints are reviewed,
+        the decisions made are cancelled), the stand-still and the complaint periods end
+        """
+        for _ in range(10):
+            tender = self.mongodb.tenders.get(self.tender_id)
+            status = tender["status"]
+            if status == "unsuccessful":
+                return self.get_tender()
+            with change_auth(self.app, ("Basic", (tender["owner"], ""))):
+                if status == "active.pre-qualification.stand-still":
+                    # the decisions are fixed in the stand-still: the reviewer satisfies a complaint on them
+                    # (the tender returns to the pre-qualification)
+                    self.satisfy_complaint("qualifications", tender)
+                elif status == "active.pre-qualification":
+                    self.disqualify_bidders("qualifications", tender)
+                    tender = self.mongodb.tenders.get(self.tender_id)
+                    if tender["status"] == "active.pre-qualification":
+                        self.pass_active_pre_qualification(tender)
+                        tender = self.mongodb.tenders.get(self.tender_id)
+                    self.travel_to_status_end(tender)
+                elif status in ("active.qualification", "active.awarded"):
+                    self.disqualify_bidders("awards", tender)
+                    self.end_awards_complaint_periods()
+                else:
+                    self.fail(f"the tender can't become unsuccessful from {status} by the API")
+                self.check_chronograph()
+        self.fail("the tender doesn't become unsuccessful")
+
+    def disqualify_bidders(self, collection, tender):
+        """the owner disqualifies the bidders: cancels the decisions made, rejects the pending ones"""
+        for obj in tender.get(collection, []):
+            # the complaints block the decisions
+            self.review_complaints(
+                f"/tenders/{self.tender_id}/{collection}/{obj['id']}/complaints", obj.get("complaints", [])
+            )
+        for obj in tender.get(collection, []):
+            if obj["status"] == "active":
+                response = self.app.patch_json(
+                    f"/tenders/{self.tender_id}/{collection}/{obj['id']}?acc_token={self.tender_token}",
+                    {"data": {"status": "cancelled"}},
+                )
+                self.assertEqual(response.status, "200 OK", response.json)
+        tender = self.mongodb.tenders.get(self.tender_id)
+        for obj in tender.get(collection, []):
+            if obj["status"] != "pending":
+                continue
+            self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/{collection}/{obj['id']}/documents")
+            url = f"/tenders/{self.tender_id}/{collection}/{obj['id']}?acc_token={self.tender_token}"
+            data = self.get_rejection_data({"status": "unsuccessful", "qualified": False, "eligible": False})
+            response = self.app.patch_json(url, {"data": data}, expect_errors=True)
+            if response.status_int == 422 and any(e.get("name") == "eligible" for e in response.json["errors"]):
+                # the procedures without the eligibility
+                data.pop("eligible")
+                response = self.app.patch_json(url, {"data": data})
+            self.assertEqual(response.status, "200 OK", response.json)
+        tender = self.mongodb.tenders.get(self.tender_id)
+        for obj in tender.get(collection, []):
+            for complaint in obj.get("complaints", []):
+                if complaint["status"] == "satisfied":
+                    # the owner has reconsidered the decision the complaint is satisfied on
+                    response = self.app.patch_json(
+                        f"/tenders/{self.tender_id}/{collection}/{obj['id']}/complaints/{complaint['id']}"
+                        f"?acc_token={self.tender_token}",
+                        {"data": {"status": "resolved", "tendererAction": "the decision is reconsidered"}},
+                    )
+                    self.assertEqual(response.status, "200 OK", response.json)
+
+    def satisfy_complaint(self, collection, tender):
+        """the reviewer satisfies a complaint on the decisions (the owner has to reconsider them)"""
+        for obj in tender.get(collection, []):
+            for complaint in obj.get("complaints", []):
+                if complaint.get("type", "complaint") != "complaint" or complaint["status"] not in (
+                    "pending",
+                    "accepted",
+                ):
+                    continue
+                url = f"/tenders/{self.tender_id}/{collection}/{obj['id']}/complaints/{complaint['id']}"
+                with change_auth(self.app, ("Basic", ("reviewer", ""))):
+                    if complaint["status"] == "pending":
+                        response = self.app.patch_json(
+                            url,
+                            {
+                                "data": {
+                                    "status": "accepted",
+                                    "reviewDate": get_now().isoformat(),
+                                    "reviewPlace": "here",
+                                }
+                            },
+                        )
+                        self.assertEqual(response.status, "200 OK", response.json)
+                    response = self.app.patch_json(url, {"data": {"status": "satisfied"}})
+                    self.assertEqual(response.status, "200 OK", response.json)
+                return
+        self.fail(f"no complaint on the {collection} to satisfy")
+
+    def review_award_complaints(self):
+        """the complaints on the awards are reviewed (they block the contracts)"""
+        tender = self.mongodb.tenders.get(self.tender_id)
+        for award in tender.get("awards", []):
+            self.review_complaints(
+                f"/tenders/{self.tender_id}/awards/{award['id']}/complaints", award.get("complaints", [])
+            )
 
     def get_tender(self, role="token"):
         with change_auth(self.app, ("Basic", (role, ""))):
@@ -543,8 +1052,6 @@ class BaseCoreWebTest(BaseWebTest):
                 pass
             else:
                 self.assertEqual(response.content_type, "application/json")
-                self.tender_document = self.mongodb.tenders.get(self.tender_id)
-                self.tender_document_patch = {}
                 return response
 
     def delete_tender(self):
@@ -552,35 +1059,20 @@ class BaseCoreWebTest(BaseWebTest):
             self.mongodb.tenders.delete(self.tender_id)
 
     def append_24hours_milestone(self, bid_id):
+        """the owner sets the 24 hours milestone to the bid (to its pending qualification or award)"""
         tender = self.mongodb.tenders.get(self.tender_id)
-        now = get_now()
-        qualification = {
-            "id": "0" * 32,
-            "bidID": bid_id,
-            "status": "pending",
-            "milestones": [
-                {
-                    "id": "0" * 32,
-                    "code": QualificationMilestoneCode.CODE_24_HOURS.value,
-                    "date": now.isoformat(),
-                    "dueDate": (now + timedelta(hours=24)).isoformat(),
-                }
-            ],
-        }
-        if tender["procurementMethodType"] in (
-            ProcurementMethodType.ABOVE_THRESHOLD,
-            ProcurementMethodType.COMPETITIVE_ORDERING,
-            "aboveThresholdUA",
-            "aboveThresholdUA.defense",
-            "simple.defense",
-            "competitiveDialogueUA.stage2",
-        ) or (tender["procurementMethodType"] == "openTendering" and not tender["config"]["hasPrequalification"]):
-            qualification["bid_id"] = bid_id
-            del qualification["bidID"]
-            tender["awards"] = [qualification]
-        else:
-            tender["qualifications"] = [qualification]
-        self.mongodb.tenders.save(tender)
+        for resource, bid_key in (("qualifications", "bidID"), ("awards", "bid_id")):
+            for item in tender.get(resource, []):
+                if item[bid_key] == bid_id and item["status"] == "pending":
+                    with change_auth(self.app, ("Basic", (tender["owner"], ""))):
+                        response = self.app.post_json(
+                            f"/tenders/{self.tender_id}/{resource}/{item['id']}/milestones"
+                            f"?acc_token={tender['owner_token']}",
+                            {"data": {"code": "24h", "description": "The documents of the bid are to be fixed"}},
+                        )
+                    self.assertEqual(response.status, "201 Created", response.json)
+                    return
+        self.fail(f"the bid {bid_id} has no pending qualification or award")
 
     def create_tender(self, config=None):
         data = deepcopy(self.initial_data)
@@ -626,11 +1118,13 @@ class BaseCoreWebTest(BaseWebTest):
             # self.app.patch_json(f"/tenders/{self.tender_id}?acc_token={self.tender_token}", {"data": {}})
             status = response.json["data"]["status"]
             bids = []
-            rrs = set_bid_responses(criteria)
+            # the responses to the criteria of the tender (the criteria required to activate it included)
+            response = self.app.get(f"/tenders/{self.tender_id}")
+            rrs = set_bid_responses(response.json["data"].get("criteria", []))
             for bid in self.initial_bids:
                 bid = bid.copy()
                 set_bid_items(self, bid, tender["items"])
-                if self.initial_criteria:
+                if rrs:
                     bid["requirementResponses"] = rrs
                 if hasattr(self, "initial_bid_status") and self.initial_bid_status:
                     bid["status"] = self.initial_bid_status
@@ -640,6 +1134,14 @@ class BaseCoreWebTest(BaseWebTest):
                 self.initial_bids_tokens[bid_id] = bid_token
             self.initial_bids = bids
         if self.initial_status and self.initial_status != status:
+            statuses = self.status_flow
+            if (
+                status in statuses
+                and self.initial_status in statuses
+                and statuses.index(self.initial_status) < statuses.index(status)
+            ):
+                # the tender with the bids has passed the initial status already
+                return
             status = self.initial_status
             self.set_status(status)
 

@@ -25,8 +25,8 @@ from openprocurement.tender.open.tests.request_for_proposal.base import (
     test_tender_rfp_config,
     test_tender_rfp_data_no_auction,
     test_tender_rfp_lots,
+    test_tender_rfp_lots_no_min_step,
     test_tender_rfp_multi_buyers_data,
-    test_tender_rfp_supplier,
 )
 from openprocurement.tender.open.tests.request_for_proposal.contract_blanks import (
     patch_econtract_multi_currency,
@@ -39,11 +39,7 @@ class TenderEcontractResourceTestMixin:
 
     def activate_contract(self, contract_id, status=200):
         # prepare contract for activating
-        doc = self.mongodb.tenders.get(self.tender_id)
-        for i in doc.get("awards", []):
-            if "complaintPeriod" in i:
-                i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-        self.mongodb.tenders.save(doc)
+        self.end_awards_complaint_periods()
 
         response = self.app.put_json(
             f"/contracts/{contract_id}/buyer/signer_info?acc_token={self.tender_token}",
@@ -101,18 +97,11 @@ class TenderEContractMultiBuyersResourceTestMixin:
 class CreateActiveAwardMixin:
     def create_award(self):
         auth = self.app.authorization
-        self.app.authorization = ("Basic", ("token", ""))
-        response = self.app.post_json(
-            f"/tenders/{self.tender_id}/awards",
-            {
-                "data": {
-                    "suppliers": [test_tender_rfp_supplier],
-                    "status": "pending",
-                    "bid_id": self.initial_bids[0]["id"],
-                    "value": self.initial_bids[0].get("value") or self.initial_bids[0].get("lotValues")[0].get("value"),
-                }
-            },
-        )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(a["id"] for a in awards if a["status"] == "pending")
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         self.app.authorization = auth
         award = response.json["data"]
         self.award_id = award["id"]
@@ -153,27 +142,13 @@ class TenderContractVATNotIncludedResourceTest(TenderContentWebTest):
     initial_bids = test_tender_rfp_bids
 
     def create_award(self):
-        auth = self.app.authorization
-        self.app.authorization = ("Basic", ("token", ""))
-        value = self.initial_bids[0].get("value") or self.initial_bids[0].get("lotValues")[0].get("value")
-        response = self.app.post_json(
-            f"/tenders/{self.tender_id}/awards",
-            {
-                "data": {
-                    "suppliers": [test_tender_rfp_supplier],
-                    "status": "pending",
-                    "bid_id": self.initial_bids[0]["id"],
-                    "items": self.initial_data["items"],
-                    "value": {
-                        "amount": value["amount"],
-                        "currency": value["currency"],
-                        "valueAddedTaxIncluded": False,
-                    },
-                }
-            },
-        )
-        self.app.authorization = auth
-        self.award_id = response.json["data"]["id"]
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(a["id"] for a in awards if a["status"] == "pending")
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
+        award = response.json["data"]
+        self.award_id = award["id"]
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
         self.app.patch_json(
             f"/tenders/{self.tender_id}/awards/{self.award_id}?acc_token={self.tender_token}",
@@ -181,6 +156,7 @@ class TenderContractVATNotIncludedResourceTest(TenderContentWebTest):
         )
         response = self.app.get(f"/tenders/{self.tender_id}")
         self.contracts_ids = [i["id"] for i in response.json["data"].get("contracts", "")]
+        self.bid_token = self.initial_bids_tokens[award["bid_id"]]
 
     def setUp(self):
         super().setUp()
@@ -219,19 +195,13 @@ class TenderLotContractMultiBuyersResourceTest(TenderContentWebTest):
         # Create award
 
         auth = self.app.authorization
-        self.app.authorization = ("Basic", ("token", ""))
-        response = self.app.post_json(
-            f"/tenders/{self.tender_id}/awards",
-            {
-                "data": {
-                    "suppliers": [test_tender_rfp_supplier],
-                    "status": "pending",
-                    "bid_id": self.initial_bids[0]["id"],
-                    "lotID": self.initial_lots[0]["id"],
-                    "value": self.initial_data["value"],
-                }
-            },
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(
+            a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == self.initial_lots[0]["id"]
         )
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
         self.app.authorization = auth
@@ -252,6 +222,7 @@ class TenderEContractResourceTest(
 ):
     initial_status = "active.qualification"
     initial_bids = test_tender_rfp_bids
+    default_lots = test_tender_rfp_lots_no_min_step  # (no auction)
     config = deepcopy(test_tender_rfp_config)
     config.update(
         {

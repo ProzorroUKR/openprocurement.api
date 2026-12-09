@@ -41,7 +41,9 @@ class TenderContractResourceTest(TenderContentWebTest):
     initial_bids = test_tender_pq_bids
 
     def get_award(self):
-        self.award_id = self.award_ids[-1]
+        # the award of the lowest bid (the chronograph has created it after the tendering)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        self.award_id = response.json["data"][-1]["id"]
         resp = self.app.get(
             "/tenders/{}/awards/{}".format(self.tender_id, self.award_id),
         )
@@ -68,6 +70,7 @@ class TenderContractResourceTest(TenderContentWebTest):
 # )
 class TenderContractMultiBuyersResourceTest(TenderContentWebTest):
     initial_data = test_tender_pq_multi_buyers_data
+    lots_allowed = False
     initial_status = "active.qualification"
     initial_bids = test_tender_pq_bids
 

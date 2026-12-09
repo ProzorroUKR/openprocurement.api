@@ -9,10 +9,11 @@ from openprocurement.api.constants import TZ
 from openprocurement.api.constants_env import RELEASE_ECRITERIA_ARTICLE_17
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
-from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_supplier
 from openprocurement.tender.cfaua.constants import CFA_UA_MAX_AGREEMENT_PERIOD
 from openprocurement.tender.core.tests.criteria_utils import add_criteria
+from openprocurement.tender.core.tests.utils import set_tender_periods
 from openprocurement.tender.core.utils import calculate_tender_full_date
+from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_supplier
 
 # TenderResourceTest
 
@@ -545,7 +546,7 @@ def patch_tender(self):
     data = deepcopy(self.initial_data)
     response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
     self.assertEqual(response.status, "201 Created")
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     response = self.set_initial_status(response.json)
     tender = response.json["data"]
     item_id = tender["items"][0]["id"]
@@ -579,7 +580,8 @@ def patch_tender(self):
     )
 
     response = self.app.patch_json(
-        "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"procurementMethodRationale": "Open"}}
+        "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
+        {"data": {"procurementMethodRationale": "Open"}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -766,7 +768,9 @@ def patch_tender(self):
     self.set_status("complete")
 
     response = self.app.patch_json(
-        "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"status": "active.auction"}}, status=403
+        "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
+        {"data": {"status": "active.auction"}},
+        status=403,
     )
     self.assertEqual(response.status, "403 Forbidden")
     self.assertEqual(response.content_type, "application/json")
@@ -791,6 +795,9 @@ def patch_tender_period(self):
 
     add_criteria(self)
     self.set_enquiry_period_end()
+    # the end of the tendering is close: the changes need the tender period to be extended
+    tender_doc = self.mongodb.tenders.get(self.tender_id)
+    self.travel_to_tender_date(tender_doc, parse_date(tender_doc["tenderPeriod"]["endDate"]) - timedelta(days=1))
     response = self.app.patch_json(
         "/tenders/{}?acc_token={}".format(tender["id"], self.tender_token),
         {"data": {"description": "new description"}},
@@ -848,7 +855,7 @@ def tender_contract_period(self):
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
     self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     response = self.set_initial_status(response.json)
 
     # self.app.authorization = ("Basic", ("token", ""))
@@ -918,7 +925,7 @@ def patch_unitprice_with_features(self):
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     self.set_initial_status(response.json)
 
     initial_bids = deepcopy(self.initial_bids)
@@ -931,7 +938,7 @@ def patch_unitprice_with_features(self):
         ]
         self.create_bid(tender_id, bid_data, "pending")
 
-    self.set_status("active.qualification.stand-still", "end")
+    self.set_status("active.qualification.stand-still", startend="end")
 
     self.check_chronograph()
     self.app.authorization = ("Basic", ("broker", ""))
@@ -972,7 +979,7 @@ def invalid_bid_tender_features(self):
     response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     self.set_initial_status(response.json)
     tender = response.json["data"]
     tender_id = self.tender_id = response.json["data"]["id"]
@@ -1030,7 +1037,7 @@ def invalid_bid_tender_features(self):
     self.assertNotIn("features", response.json["data"])
 
     # switch to active.qualification
-    self.set_status("active.tendering", "end")
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
     self.assertNotEqual(response.json["data"]["date"], tender["date"])
@@ -1049,7 +1056,7 @@ def invalid_bid_tender_lot(self):
     self.set_initial_status(response.json)
     tender = response.json["data"]
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
 
     initial_bids = deepcopy(self.initial_bids)
     initial_bids[0]["status"] = "draft"
@@ -1074,7 +1081,7 @@ def invalid_bid_tender_lot(self):
     )
 
     # switch to active.qualification
-    self.set_status("active.tendering", "end")
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
     self.assertNotEqual(response.json["data"]["date"], tender["date"])
@@ -1103,7 +1110,7 @@ def one_bid_tender(self):
     self.app.authorization = ("Basic", ("broker", ""))
     self.create_bid(tender_id, initial_bids[1], "pending")
     # switch to active.pre-qualification
-    self.set_status("active.tendering", "end")
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
     # tender should switch to "unsuccessful"
@@ -1121,7 +1128,7 @@ def unsuccessful_after_prequalification_tender(self):
     data = deepcopy(self.initial_data)
     response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     self.set_initial_status(response.json)
 
     # create bid
@@ -1134,7 +1141,7 @@ def unsuccessful_after_prequalification_tender(self):
         self.create_bid(tender_id, initial_bids[0], "pending")
 
     # switch to active.pre-qualification
-    self.set_status("active.tendering", "end")
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     # tender should switch to "active.pre-qualification"
     response = self.app.get("/tenders/{}".format(tender_id))
@@ -1170,7 +1177,7 @@ def unsuccessful_after_prequalification_tender(self):
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
 
     # switch to active.auction
-    self.set_status("active.pre-qualification.stand-still", "end")
+    self.set_status("active.pre-qualification.stand-still", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
 
@@ -1204,7 +1211,7 @@ def one_qualificated_bid_tender(self):
     data = deepcopy(self.initial_data)
     response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    tender_owner_token = response.json["access"]["token"]
+    tender_owner_token = self.tender_token = response.json["access"]["token"]
     self.set_initial_status(response.json)
     self.initial_lots = response.json["data"]["lots"]
     # create bids
@@ -1217,7 +1224,7 @@ def one_qualificated_bid_tender(self):
         response = self.create_bid(tender_id, initial_bids[0])
 
     # switch to active.pre-qualification
-    self.set_status("active.tendering", "end")
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     # tender should switch to "active.pre-qualification"
     response = self.app.get("/tenders/{}".format(tender_id))
@@ -1285,7 +1292,7 @@ def one_qualificated_bid_tender(self):
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
     # tender should switch to "unsuccessful"
-    self.set_status("active.pre-qualification.stand-still", "end")
+    self.set_status("active.pre-qualification.stand-still", startend="end")
     response = self.check_chronograph()
     # ensure that tender has been switched to "unsuccessful"
     response = self.app.get("/tenders/{}".format(tender_id))
@@ -1299,7 +1306,7 @@ def multiple_bidders_tender(self):
     data = deepcopy(self.initial_data)
     response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    tender_owner_token = response.json["access"]["token"]
+    tender_owner_token = self.tender_token = response.json["access"]["token"]
     # create bids
     bidder_data = deepcopy(test_tender_below_supplier)
     self.app.authorization = ("Basic", ("broker", ""))
@@ -1313,7 +1320,7 @@ def multiple_bidders_tender(self):
     bid_token = response.json["access"]["token"]
     response = self.app.post_json("/tenders/{}/bids".format(tender_id), {"data": bids_data[0]})
     # switch to active.pre-qualification
-    self.set_status("active.tendering", "end")
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     # tender should switch to "active.pre-qualification"
     response = self.app.get("/tenders/{}".format(tender_id))
@@ -1380,7 +1387,7 @@ def multiple_bidders_tender(self):
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
     # time traver
-    self.set_status("active.pre-qualification.stand-still", "end")
+    self.set_status("active.pre-qualification.stand-still", startend="end")
     # change tender state
     response = self.check_chronograph()
     self.assertEqual(response.status, "200 OK")
@@ -1440,12 +1447,7 @@ def multiple_bidders_tender(self):
     # XXX rewrite following part with less of magic actions
     # after stand slill period
     self.app.authorization = ("Basic", ("chronograph", ""))
-    self.set_status("active.awarded", "end")
-    # time travel
-    tender = self.mongodb.tenders.get(tender_id)
-    for i in tender.get("awards", []):
-        i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.set_status("active.awarded", startend="end")
     # sign agreement
     self.app.authorization = ("Basic", ("broker", ""))
     self.app.patch_json(
@@ -1463,7 +1465,7 @@ def lost_contract_for_active_award(self):
     data = deepcopy(self.initial_data)
     response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
 
     # create bids
     bids_data = deepcopy(self.initial_bids)
@@ -1472,7 +1474,7 @@ def lost_contract_for_active_award(self):
         response = self.app.post_json("/tenders/{}/bids".format(tender_id), {"data": bids_data[0]})
 
     # switch to active.pre-qualification
-    self.set_status("active.tendering", "end")
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     # tender should switch to "active.pre-qualification"
     response = self.app.get("/tenders/{}".format(tender_id))
@@ -1529,10 +1531,7 @@ def lost_contract_for_active_award(self):
     self.assertNotIn("next_check", response.json["data"])
     agreement_id = response.json["data"]["agreements"][-1]["id"]
     # time travel
-    tender = self.mongodb.tenders.get(tender_id)
-    for i in tender.get("awards", []):
-        i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods(self.tender_id)
     # sign agreement
     self.app.authorization = ("Basic", ("broker", ""))
     self.app.patch_json(
@@ -1697,6 +1696,8 @@ def patch_max_awards(self):
 def _awards_to_bids_number(self, max_awards_number, bids_number, expected_awards_number):
     initial_data = deepcopy(self.initial_data)
     initial_data["maxAwardsCount"] = max_awards_number
+    # (the time has travelled in the previous runs: the periods start now)
+    set_tender_periods(initial_data)
 
     response = self.app.post_json("/tenders", {"data": initial_data, "config": self.initial_config})
     self.tender_token = response.json["access"]["token"]
@@ -1710,7 +1711,7 @@ def _awards_to_bids_number(self, max_awards_number, bids_number, expected_awards
     for _ in range(bids_number):
         self.create_bid(self.tender_id, initial_bids[0])
     # switch to active.pre-qualification
-    self.set_status("active.tendering", "end")
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     # list qualifications
     response = self.app.get("/tenders/{}/qualifications".format(self.tender_id))
@@ -1765,7 +1766,7 @@ def awards_to_bids_number(self):
 
 
 def active_qualification_to_act_pre_qualification_st(self):
-    self.set_status("active.qualification", "end")
+    self.set_status("active.qualification")
     response = self.app.patch_json(
         "/tenders/{}?acc_token={}".format(self.tender_id, self.tender_token),
         {"data": {"status": "active.auction"}},
@@ -1787,7 +1788,7 @@ def active_qualification_to_act_pre_qualification_st(self):
 
 
 def active_pre_qualification_to_act_qualification_st(self):
-    self.set_status("active.pre-qualification", "end")
+    self.set_status("active.pre-qualification")
     response = self.app.patch_json(
         "/tenders/{}?acc_token={}".format(self.tender_id, self.tender_token),
         {"data": {"status": "active.qualification.stand-still"}},
@@ -2010,7 +2011,7 @@ def tender_with_main_procurement_category(self):
     self.assertEqual(response.json["data"]["mainProcurementCategory"], "services")
 
     tender = response.json["data"]
-    token = response.json["access"]["token"]
+    token = self.tender_token = response.json["access"]["token"]
     self.tender_id = tender["id"]
 
     # test success update tender in active.tendering status

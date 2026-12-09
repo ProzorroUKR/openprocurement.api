@@ -1,6 +1,16 @@
 import unittest
 
 from openprocurement.api.tests.base import snitch
+from openprocurement.tender.open.tests.above_threshold_ua.chronograph_blanks import (
+    set_auction_period_lot,
+    set_auction_period_lot_0bid,
+    switch_to_auction_lot,
+    switch_to_unsuccessful,
+    switch_to_unsuccessful_1bid,
+    switch_to_unsuccessful_lot,
+    switch_to_unsuccessful_lot_0bid,
+    switch_to_unsuccessful_lot_1bid,
+)
 from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_author,
     test_tender_below_lots,
@@ -14,17 +24,6 @@ from openprocurement.tender.open.tests.below_threshold.chronograph_blanks import
 from openprocurement.tender.open.tests.open_tendering.ua.base import (
     BaseTenderOpenTenderingUAContentWebTest,
     test_tender_open_tendering_ua_bids,
-)
-from openprocurement.tender.open.tests.above_threshold_ua.chronograph_blanks import (
-    set_auction_period_0bid,
-    set_auction_period_lot,
-    set_auction_period_lot_0bid,
-    switch_to_auction_lot,
-    switch_to_unsuccessful,
-    switch_to_unsuccessful_1bid,
-    switch_to_unsuccessful_lot,
-    switch_to_unsuccessful_lot_0bid,
-    switch_to_unsuccessful_lot_1bid,
 )
 
 
@@ -41,7 +40,7 @@ class TenderLotSwitchAuctionResourceTestMixin:
 class TenderSwitch0BidResourceTest(BaseTenderOpenTenderingUAContentWebTest):
     initial_status = "active.tendering"
     test_switch_to_unsuccessful_0bid = snitch(switch_to_unsuccessful_0bid)
-    test_set_auction_period_0bid = snitch(set_auction_period_0bid)
+    # (the auction period of the lots: TenderLotSwitch0BidResourceTest)
 
 
 class TenderSwitch1BidResourceTest(BaseTenderOpenTenderingUAContentWebTest):

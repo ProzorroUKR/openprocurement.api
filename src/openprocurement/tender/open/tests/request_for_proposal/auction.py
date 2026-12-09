@@ -45,8 +45,7 @@ auction_test_tender_data["submissionMethodDetails"] = "test submissionMethodDeta
 
 class TenderAuctionResourceTestMixin:
     test_get_tender_auction_not_found = snitch(get_tender_auction_not_found)
-    test_post_tender_auction = snitch(post_tender_auction)
-    test_post_tender_auction_document = snitch(post_tender_auction_document)
+    # (the auction results of the lots: TenderMultipleLotAuctionResourceTestMixin)
 
 
 class TenderLotAuctionResourceTestMixin:
@@ -166,8 +165,7 @@ class TenderFeaturesAuctionResourceTest(TenderContentWebTest):
         },
     ]
 
-    test_get_tender_auction = snitch(get_tender_auction_feature)
-    test_post_tender_auction = snitch(post_tender_auction_feature)
+    # (the auction of the lots with the features: TenderFeaturesMultilotAuctionResourceTest)
 
 
 class TenderFeaturesMultilotAuctionResourceTest(

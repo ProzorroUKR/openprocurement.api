@@ -30,7 +30,6 @@ from openprocurement.tender.open.tests.competitive_ordering.long.award_blanks im
 )
 from openprocurement.tender.open.tests.competitive_ordering.long.base import (
     BaseTenderCOLongContentWebTest,
-    test_tender_below_supplier,
     test_tender_co_long_bids,
     test_tender_co_long_criteria,
     test_tender_co_long_three_bids,
@@ -43,16 +42,11 @@ from openprocurement.tender.open.tests.above_threshold.award_blanks import (
     check_tender_award_complaint_period_dates,
     create_award_requirement_response,
     create_award_requirement_response_evidence,
-    create_tender_award,
     create_tender_award_claim,
     create_tender_award_complaint,
     create_tender_award_complaint_after_2020_04_19,
     create_tender_award_complaint_not_active,
-    create_tender_award_invalid,
-    create_tender_award_no_scale_invalid,
-    create_tender_lot_award,
     create_tender_lot_award_complaint,
-    create_tender_lots_award,
     create_tender_lots_award_complaint,
     create_tender_lots_unsuccessful_award_complaint_check_bidders,
     get_award_requirement_response,
@@ -80,7 +74,6 @@ from openprocurement.tender.open.tests.above_threshold.award_blanks import (
     put_tender_lots_award_complaint_document,
     review_tender_award_claim,
     review_tender_award_complaint,
-    review_tender_award_stopping_complaint,
     tender_award_complaint_period,
 )
 
@@ -97,8 +90,6 @@ class TenderCOAwardComplaintResourceTestMixin:
     test_patch_tender_award_complaint = snitch(patch_tender_award_complaint)
     test_review_tender_award_complaint = snitch(review_tender_award_complaint)
     test_review_tender_award_claim = snitch(review_tender_award_claim)
-    test_review_tender_award_stopping_complaint = snitch(review_tender_award_stopping_complaint)
-    test_create_tender_award_no_scale_invalid = snitch(create_tender_award_no_scale_invalid)
     test_bot_patch_tender_award_complaint = snitch(bot_patch_tender_award_complaint)
     test_bot_patch_tender_award_complaint_forbidden = snitch(bot_patch_tender_award_complaint_forbidden)
 
@@ -130,9 +121,6 @@ class TenderAwardResourceTest(BaseTenderCOLongContentWebTest):
     initial_lots = test_tender_below_lots
     initial_bids = test_tender_co_long_bids
 
-    test_create_tender_award = snitch(create_tender_award)
-    test_create_tender_award_invalid = snitch(create_tender_award_invalid)
-    test_create_tender_award_no_scale_invalid = snitch(create_tender_award_no_scale_invalid)
     test_get_tender_award = snitch(get_tender_award)
     test_check_tender_award_complaint_period_dates = snitch(check_tender_award_complaint_period_dates)
     test_patch_tender_award = snitch(patch_tender_award)
@@ -153,7 +141,6 @@ class TenderLotAwardResourceTest(BaseTenderCOLongContentWebTest):
     initial_lots = test_tender_below_lots
     initial_bids = test_tender_co_long_bids
 
-    test_create_lot_award = snitch(create_tender_lot_award)
     test_patch_tender_lot_award = snitch(patch_tender_lot_award)
     test_patch_tender_lot_award_unsuccessful = snitch(patch_tender_lot_award_unsuccessful)
     test_patch_tender_lot_award_lots_none = snitch(patch_tender_lot_award_lots_none)
@@ -168,7 +155,6 @@ class Tender2LotAwardResourceTest(BaseTenderCOLongContentWebTest):
     initial_lots = 2 * test_tender_below_lots
     initial_bids = test_tender_co_long_bids
 
-    test_create_tender_lots_award = snitch(create_tender_lots_award)
     test_patch_tender_lots_award = snitch(patch_tender_lots_award)
     test_qualified_eligible_awards = snitch(qualified_eligible_awards)
 
@@ -180,18 +166,11 @@ class TenderAwardPendingResourceTestCase(BaseTenderCOLongContentWebTest):
     def setUp(self):
         super().setUp()
         # Create award
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_below_supplier],
-                        "status": "pending",
-                        "bid_id": self.initial_bids[0]["id"],
-                        "lotID": self.initial_bids[0]["lotValues"][0]["relatedLot"] if self.initial_lots else None,
-                    }
-                },
-            )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(a["id"] for a in awards if a["status"] == "pending")
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
 
@@ -233,9 +212,9 @@ class TenderAwardActiveResourceTestCase(TenderAwardPendingResourceTestCase):
         super().setUp()
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
 
-        with change_auth(self.app, ("Basic", ("token", ""))):
+        with change_auth(self.app, ("Basic", ("broker", ""))):
             self.app.patch_json(
-                "/tenders/{}/awards/{}".format(self.tender_id, self.award_id),
+                "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),
                 {"data": {"status": "active", "qualified": True}},
             )
         self.bid_token = self.initial_bids_tokens[self.initial_bids[0]["id"]]

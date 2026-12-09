@@ -1,4 +1,4 @@
-from pyramid.security import ALL_PERMISSIONS, Allow
+from pyramid.security import Allow
 
 from openprocurement.api.utils import request_init_transfer
 from openprocurement.api.views.base import BaseResource
@@ -12,7 +12,6 @@ class TransferBaseResource(BaseResource):
         acl = [
             (Allow, "g:brokers", "view_transfer"),
             (Allow, "g:brokers", "create_transfer"),
-            (Allow, "g:admins", ALL_PERMISSIONS),
         ]
         return acl
 

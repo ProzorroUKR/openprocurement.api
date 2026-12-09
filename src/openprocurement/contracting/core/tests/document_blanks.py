@@ -931,15 +931,15 @@ confidential_documents_tender_params = [
 ]
 
 
-@patch(
-    "openprocurement.tender.core.procedure.state.award.AWARD_NOTICE_DOC_REQUIRED_FROM",
-    calculate_date(get_now(), timedelta(days=1)),
-)
-@patch(
-    "openprocurement.tender.core.procedure.state.tender_details.RELATED_LOT_REQUIRED_FROM",
-    calculate_date(get_now(), timedelta(days=1)),
-)
 def limited_contract_confidential_document(self, _, init_tender_data, init_tender_config, cause_details_data):
+    # the rules aren't in force yet (at the time of the test: the tender of the setUp has travelled to its contract)
+    for target in (
+        "openprocurement.tender.core.procedure.state.award.AWARD_NOTICE_DOC_REQUIRED_FROM",
+        "openprocurement.tender.core.procedure.state.tender_details.RELATED_LOT_REQUIRED_FROM",
+    ):
+        patcher = patch(target, calculate_date(get_now(), timedelta(days=1)))
+        patcher.start()
+        self.addCleanup(patcher.stop)
     tender_data = deepcopy(init_tender_data)
     tender_data["causeDetails"] = cause_details_data
     response = self.app.post_json("/tenders", {"data": tender_data, "config": init_tender_config})

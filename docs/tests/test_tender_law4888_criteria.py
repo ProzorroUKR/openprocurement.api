@@ -70,7 +70,7 @@ class TenderLaw4888CriteriaResourceTest(BaseTenderOpenTenderingUAWebTest, MockWe
         )
         self.assertEqual(response.status, "201 Created")
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
         for test_lot in test_lots:
@@ -361,20 +361,10 @@ class TenderLaw4888CriteriaResourceTest(BaseTenderOpenTenderingUAWebTest, MockWe
             self.assertEqual(response.status, "200 OK")
 
         self.set_status("active.qualification")
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [bid_data["tenderers"][0]],
-                        "status": "pending",
-                        "bid_id": bid_id,
-                        "lotID": lots[0]["id"],
-                    }
-                },
-            )
-            self.assertEqual(response.status, "201 Created")
-            award_id = response.json["data"]["id"]
+        # the award of the qualification (the API generates it for the best bid of the lot)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == lots[0]["id"])
 
         award_path = "/tenders/{}/awards/{}".format(self.tender_id, award_id)
         blocking_requirement_ids = {
@@ -399,7 +389,7 @@ class TenderLaw4888CriteriaResourceTest(BaseTenderOpenTenderingUAWebTest, MockWe
         self.add_sign_doc(self.tender_id, owner_token, docs_url=f"/awards/{award_id}/documents")
 
         with open(TARGET_DIR + "activate-award-with-exclusion-grounds.http", "w") as self.app.file_obj:
-            with change_auth(self.app, ("Basic", ("token", ""))):
+            with change_auth(self.app, ("Basic", ("broker", ""))):
                 self.app.patch_json(
                     "{}?acc_token={}".format(award_path, owner_token),
                     {"data": {"status": "active", "qualified": True, "eligible": True}},
@@ -415,7 +405,7 @@ class TenderLaw4888CriteriaResourceTest(BaseTenderOpenTenderingUAWebTest, MockWe
             )
 
         with open(TARGET_DIR + "activate-award.http", "w") as self.app.file_obj:
-            with change_auth(self.app, ("Basic", ("token", ""))):
+            with change_auth(self.app, ("Basic", ("broker", ""))):
                 response = self.app.patch_json(
                     "{}?acc_token={}".format(award_path, owner_token),
                     {"data": {"status": "active", "qualified": True, "eligible": True}},

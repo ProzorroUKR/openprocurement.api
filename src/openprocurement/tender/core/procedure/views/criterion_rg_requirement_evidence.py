@@ -1,7 +1,7 @@
 from logging import getLogger
 
 from pyramid.request import Request
-from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
+from pyramid.security import Allow, Everyone
 
 from openprocurement.api.procedure.utils import get_items, set_item
 from openprocurement.api.utils import context_unpack, json_view
@@ -43,7 +43,6 @@ class BaseEligibleEvidenceResource(TenderBaseResource):
             (Allow, "g:brokers", "create_evidence"),
             (Allow, "g:brokers", "edit_evidence"),
             (Allow, "g:Administrator", "edit_evidence"),
-            (Allow, "g:admins", ALL_PERMISSIONS),
         ]
 
     serializer_class = EligibleEvidenceSerializer

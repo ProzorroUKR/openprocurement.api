@@ -5,7 +5,6 @@ from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_author,
     test_tender_below_draft_complaint,
 )
-from openprocurement.tender.core.tests.base import test_exclusion_criteria
 from openprocurement.tender.core.tests.utils import generate_req_response
 from openprocurement.tender.open.tests.open_tendering.eu.base import (
     BaseTenderContentWebTest,
@@ -66,7 +65,6 @@ from openprocurement.tender.open.tests.above_threshold_eu.qualification_blanks i
     put_tender_qualification_complaint_document,
     review_tender_award_claim,
     review_tender_qualification_complaint,
-    review_tender_qualification_stopping_complaint,
     switch_bid_status_unsuccessul_to_active,
     switch_pre_qualif_stand_still_to_pre_qualif,
     tender_owner_create_qualification_document,
@@ -74,12 +72,20 @@ from openprocurement.tender.open.tests.above_threshold_eu.qualification_blanks i
 )
 
 
+# the exclusion criteria of the procedure (Law 4888)
+test_tender_open_tendering_eu_exclusion_criteria = [
+    criterion
+    for criterion in test_tender_open_tendering_eu_criteria
+    if criterion["classification"]["id"].startswith("CRITERION.EXCLUSION")
+]
+
+
 class TenderQualificationRequirementResponseTestMixin:
     test_create_qualification_requirement_response = snitch(create_qualification_requirement_response)
     test_patch_qualification_requirement_response = snitch(patch_qualification_requirement_response)
     test_get_qualification_requirement_response = snitch(get_qualification_requirement_response)
 
-    initial_criteria = test_exclusion_criteria
+    initial_criteria = test_tender_open_tendering_eu_exclusion_criteria
 
     def setUp(self):
         super().setUp()
@@ -102,7 +108,7 @@ class TenderQualificationRequirementResponseEvidenceTestMixin:
     test_patch_qualification_requirement_response_evidence = snitch(patch_qualification_requirement_response_evidence)
     test_get_qualification_requirement_response_evidence = snitch(get_qualification_requirement_response_evidence)
 
-    initial_criteria = test_exclusion_criteria
+    initial_criteria = test_tender_open_tendering_eu_exclusion_criteria
 
     def setUp(self):
         super().setUp()
@@ -163,7 +169,7 @@ class TenderQualificationBaseTestCase(BaseTenderContentWebTest):
     def setUp(self):
         super().setUp()
         # update periods to have possibility to change tender status by chronograph
-        self.set_status("active.pre-qualification", extra={"status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
@@ -265,7 +271,6 @@ class TenderQualificationComplaintResourceTest(TenderQualificationBaseTestCase):
     test_create_tender_qualification_complaint = snitch(create_tender_qualification_complaint)
     test_patch_tender_qualification_complaint = snitch(patch_tender_qualification_complaint)
     test_review_tender_qualification_complaint = snitch(review_tender_qualification_complaint)
-    test_review_tender_qualification_stopping_complaint = snitch(review_tender_qualification_stopping_complaint)
     test_review_tender_award_claim = snitch(review_tender_award_claim)
     test_get_tender_qualification_complaint = snitch(get_tender_qualification_complaint)
     test_get_tender_qualification_complaints = snitch(get_tender_qualification_complaints)

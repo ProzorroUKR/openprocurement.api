@@ -85,6 +85,7 @@ class TenderResourceTestMixin:
 
 class TenderResourceTest(MockMarketMixin, MockCriteriaIDMixin, BaseTenderWebTest, TenderResourceTestMixin):
     initial_data = test_tender_pq_data
+    lots_allowed = False
     initial_auth = ("Basic", ("broker", ""))
     allowed_proc_entity_kinds = KIND_PROCUREMENT_METHOD_TYPE_MAPPING["priceQuotation"]
 

@@ -66,7 +66,6 @@ def patch_criteria_rg(self):
 
 
 def patch_rg_requirement(self):
-    self.set_status("draft")
     response = self.app.post_json(
         "/tenders/{}/criteria/{}/requirement_groups/{}/requirements?acc_token={}".format(
             self.tender_id, self.criteria_id, self.rg_id, self.tender_token

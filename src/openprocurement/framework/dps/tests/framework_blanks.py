@@ -638,7 +638,7 @@ def create_framework_draft(self):
 
 
 def validate_procurement_entity_kind(self):
-    self.app.authorization = ("Basic", ("token", ""))
+    self.app.authorization = ("Basic", ("brokerr", ""))
     data = deepcopy(self.initial_data)
     config = deepcopy(self.initial_config)
 
@@ -666,7 +666,7 @@ def validate_procurement_entity_kind(self):
 
 
 def validate_procurement_entity_kind_patch(self):
-    self.app.authorization = ("Basic", ("token", ""))
+    self.app.authorization = ("Basic", ("brokerr", ""))
 
     data = deepcopy(self.initial_data)
     entity = deepcopy(data["procuringEntity"])

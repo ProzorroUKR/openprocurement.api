@@ -42,7 +42,7 @@ class TenderStage2EUAuctionResourceTest(BaseCompetitiveDialogEUStage2ContentWebT
     def setUp(self):
         super().setUp()
         # switch to active.pre-qualification
-        self.time_shift("active.pre-qualification")
+        self.set_status("active.tendering", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.status, "200 OK")
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
@@ -79,7 +79,7 @@ class TenderStage2EUSameValueAuctionResourceTest(BaseCompetitiveDialogEUStage2Co
         super().setUp()
         auth = self.app.authorization
         # switch to active.pre-qualification
-        self.set_status("active.pre-qualification", {"status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.status, "200 OK")
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
@@ -105,7 +105,7 @@ class TenderStage2EUSameValueAuctionResourceTest(BaseCompetitiveDialogEUStage2Co
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
 
         # switch to active.auction
-        self.set_status("active.auction", {"status": "active.pre-qualification.stand-still"})
+        self.set_status("active.pre-qualification.stand-still", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.status, "200 OK")
         self.assertEqual(response.json["data"]["status"], "active.auction")
@@ -177,7 +177,7 @@ class TenderStage2EUFeaturesAuctionResourceTest(BaseCompetitiveDialogEUStage2Con
         """
         Qualify bids and switch to pre-qualification.stand-still (before auction status)
         """
-        self.time_shift("active.pre-qualification")
+        self.set_status("active.tendering", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 

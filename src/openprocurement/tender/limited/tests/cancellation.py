@@ -70,6 +70,7 @@ class TenderCancellationResourceTest(
     BaseTenderContentWebTest,
 ):
     initial_data = test_tender_reporting_data
+    lots_allowed = False
 
     test_patch_tender_cancellation_2020_04_19 = snitch(patch_tender_cancellation_2020_04_19)
     test_patch_tender_cancellation_2020_04_19_to_pending = None
@@ -91,6 +92,7 @@ class TenderNegotiationCancellationResourceTest(
             "/tenders/{}/awards?acc_token={}".format(self.tender_id, self.tender_token),
             {
                 "data": {
+                    "lotID": self.initial_lots[0]["id"],
                     "suppliers": [test_tender_below_supplier],
                     "qualified": True,
                     "value": {"amount": 40, "currency": "UAH", "valueAddedTaxIncluded": False},
@@ -110,6 +112,7 @@ class TenderNegotiationCancellationResourceTest(
         self.set_all_awards_complaint_period_end()
 
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     valid_reasonType_choices = [
         "noObjectiveness",
         "unFixable",
@@ -134,6 +137,7 @@ class TenderNegotiationQuickCancellationResourceTest(
             "/tenders/{}/awards?acc_token={}".format(self.tender_id, self.tender_token),
             {
                 "data": {
+                    "lotID": self.initial_lots[0]["id"],
                     "suppliers": [test_tender_below_supplier],
                     "qualified": True,
                     "value": {"amount": 40, "currency": "UAH", "valueAddedTaxIncluded": False},
@@ -153,6 +157,7 @@ class TenderNegotiationQuickCancellationResourceTest(
         self.set_all_awards_complaint_period_end()
 
     initial_data = test_tender_negotiation_quick_data
+    lots_allowed = True
     valid_reasonType_choices = [
         "noObjectiveness",
         "unFixable",
@@ -165,6 +170,7 @@ class TenderNegotiationQuickCancellationResourceTest(
 
 class TenderCancellationDocumentResourceTest(BaseTenderContentWebTest, TenderCancellationDocumentResourceTestMixin):
     initial_data = test_tender_reporting_data
+    lots_allowed = False
 
     def setUp(self):
         super().setUp()
@@ -180,6 +186,7 @@ class TenderCancellationDocumentResourceTest(BaseTenderContentWebTest, TenderCan
 
 class TenderNegotiationCancellationDocumentResourceTest(TenderCancellationDocumentResourceTest):
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
 
 
@@ -187,6 +194,7 @@ class TenderNegotiationQuickCancellationComplaintResourceTest(
     BaseTenderContentWebTest, TenderCancellationComplaintResourceTestMixin
 ):
     initial_data = test_tender_negotiation_quick_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
 
     @patch("openprocurement.tender.core.procedure.utils.RELEASE_2020_04_19", get_now() - timedelta(days=1))
@@ -196,6 +204,7 @@ class TenderNegotiationQuickCancellationComplaintResourceTest(
             "/tenders/{}/awards?acc_token={}".format(self.tender_id, self.tender_token),
             {
                 "data": {
+                    "lotID": self.initial_lots[0]["id"],
                     "suppliers": [test_tender_below_supplier],
                     "qualified": True,
                     "value": {"amount": 40, "currency": "UAH", "valueAddedTaxIncluded": False},
@@ -229,6 +238,7 @@ class TenderNegotiationCancellationComplaintResourceTest(
     BaseTenderContentWebTest, TenderCancellationComplaintResourceTestMixin
 ):
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
 
     @patch("openprocurement.tender.core.procedure.utils.RELEASE_2020_04_19", get_now() - timedelta(days=1))
@@ -238,6 +248,7 @@ class TenderNegotiationCancellationComplaintResourceTest(
             "/tenders/{}/awards?acc_token={}".format(self.tender_id, self.tender_token),
             {
                 "data": {
+                    "lotID": self.initial_lots[0]["id"],
                     "suppliers": [test_tender_below_supplier],
                     "qualified": True,
                     "value": {"amount": 40, "currency": "UAH", "valueAddedTaxIncluded": False},
@@ -269,12 +280,14 @@ class TenderNegotiationCancellationComplaintResourceTest(
 
 class TenderNegotiationQuickCancellationDocumentResourceTest(TenderNegotiationCancellationDocumentResourceTest):
     initial_data = test_tender_negotiation_quick_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
 
 
 class TenderNegotiationLotsCancellationResourceTest(BaseTenderContentWebTest):
     initial_lots = 2 * test_lots
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
 
     test_create_tender_cancellation = snitch(create_tender_lots_cancellation)
@@ -290,6 +303,7 @@ class TenderNegotiationLotsCancellationResourceTest(BaseTenderContentWebTest):
 
 class TenderNegotiationQuickLotsCancellationResourceTest(TenderNegotiationLotsCancellationResourceTest):
     initial_data = test_tender_negotiation_quick_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
 
 
@@ -297,7 +311,7 @@ class NegotiatedWithoutPriorNoticeCancellationResourceTest(BaseNegotiatedWithout
     def setUp(self):
         super().setUp()
         self.publish(self.create_award()["id"])
-        self.end_award_complaint_periods()
+        self.end_awards_complaint_periods()
 
     test_cancellation_reasons = snitch(cancellation_reasons)
 

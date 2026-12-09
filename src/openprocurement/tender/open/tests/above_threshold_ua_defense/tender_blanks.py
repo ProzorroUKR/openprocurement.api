@@ -315,7 +315,7 @@ def patch_tender(self):
 
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     self.assertEqual(response.status, "201 Created")
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     self.tender_id = response.json["data"]["id"]
     response = self.set_initial_status(response.json)
     tender = response.json["data"]
@@ -323,7 +323,9 @@ def patch_tender(self):
     dateModified = tender.pop("dateModified")
 
     response = self.app.patch_json(
-        "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"status": "cancelled"}}, status=422
+        "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
+        {"data": {"status": "cancelled"}},
+        status=422,
     )
     self.assertEqual(response.json["errors"][0]["location"], "body")
     self.assertEqual(response.json["errors"][0]["name"], "status")
@@ -374,7 +376,8 @@ def patch_tender(self):
     )
 
     response = self.app.patch_json(
-        "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"procurementMethodRationale": "Open"}}
+        "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
+        {"data": {"procurementMethodRationale": "Open"}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -503,7 +506,9 @@ def patch_tender(self):
     self.set_status("complete")
 
     response = self.app.patch_json(
-        "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"status": "active.auction"}}, status=403
+        "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
+        {"data": {"status": "active.auction"}},
+        status=403,
     )
     self.assertEqual(response.status, "403 Forbidden")
     self.assertEqual(response.content_type, "application/json")
@@ -514,10 +519,13 @@ def patch_tender_ua(self):
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     self.assertEqual(response.status, "201 Created")
     tender = response.json["data"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     dateModified = tender.pop("dateModified")
     self.tender_id = tender["id"]
     self.set_enquiry_period_end()
+    # the end of the tendering is close: the changes need the tender period to be extended
+    tender_doc = self.mongodb.tenders.get(self.tender_id)
+    self.travel_to_tender_date(tender_doc, parse_date(tender_doc["tenderPeriod"]["endDate"]) - timedelta(days=1))
 
     response = self.app.patch_json(
         "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
@@ -561,19 +569,17 @@ def one_valid_bid_tender_ua(self):
     # create tender
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     # switch to active.tendering XXX temporary action.
-    response = self.set_status(
-        "active.tendering", {"auctionPeriod": {"startDate": calculate_date(get_now(), timedelta(days=16)).isoformat()}}
-    )
-    self.assertIn("auctionPeriod", response.json["data"])
+    response = self.set_status("active.tendering")
+    self.assertIn("auctionPeriod", response.json["data"]["lots"][0])
 
     # create bid
     self.app.authorization = ("Basic", ("broker", ""))
     self.create_bid(tender_id, self.initial_bids[0])
 
     # switch to active.qualification
-    self.set_status("active.auction", {"auctionPeriod": {"startDate": None}, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.qualification")
 
@@ -586,13 +592,13 @@ def one_invalid_bid_tender(self):
     # create tender
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     self.set_initial_status(response.json)
     # create bid
     self.app.authorization = ("Basic", ("broker", ""))
     self.create_bid(tender_id, self.initial_bids[0])
     # switch to active.qualification
-    self.set_status("active.auction", {"auctionPeriod": {"startDate": None}, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     # get awards
     self.assertEqual(response.json["data"]["status"], "active.qualification")
@@ -616,11 +622,7 @@ def one_invalid_bid_tender(self):
         response = self.app.get("/tenders/{}".format(tender_id))
     else:
         # time travel
-        tender = self.mongodb.tenders.get(tender_id)
-        for i in tender.get("awards", []):
-            if i.get("complaintPeriod", None):
-                i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-        self.mongodb.tenders.save(tender)
+        self.end_awards_complaint_periods(self.tender_id)
         # set tender status after stand slill period
         response = self.check_chronograph()
 

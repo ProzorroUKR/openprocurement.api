@@ -1,3 +1,4 @@
+from openprocurement.api.utils import get_first_revision_date
 from copy import deepcopy
 from datetime import timedelta
 from unittest import mock
@@ -107,7 +108,6 @@ def patch_criteria_rg(self):
 
 
 def delete_requirement_evidence(self):
-    self.set_status("draft")
     response = self.app.post_json(
         "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}/evidences?acc_token={}".format(
             self.tender_id, self.criteria_id, self.rg_id, self.requirement_id, self.tender_token
@@ -195,7 +195,8 @@ def delete_requirement_evidence(self):
             )
             with mock.patch(
                 "openprocurement.tender.core.procedure.state.tender_details.CRITERION_REQUIREMENT_STATUSES_FROM",
-                get_now() - timedelta(days=1),
+                # before the creation of the tender (the date the rules of the tender are chosen by)
+                get_first_revision_date(self.mongodb.tenders.get(self.tender_id)) - timedelta(days=1),
             ):
                 response = self.app.delete(
                     "{}/{}?acc_token={}".format(base_request_path, evidence_id, self.tender_token),
@@ -439,7 +440,6 @@ def put_rg_requirement_valid(self):
 
 
 def create_patch_delete_evidences_from_requirement(self):
-    self.set_status("draft")
     request_path = "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}?acc_token={}".format(
         self.tender_id,
         self.exclusion_criteria_id,

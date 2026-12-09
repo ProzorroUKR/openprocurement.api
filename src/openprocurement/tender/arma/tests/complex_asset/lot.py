@@ -96,8 +96,11 @@ class TenderLotProcessTest(BaseTenderContentWebTest, TenderLotProcessTestMixin):
     setUp = BaseTenderContentWebTest.setUp
 
     initial_data = test_tender_arma_data
+    initial_status = None  # (the tender of setUp isn't used)
 
     test_lots_data = test_tender_arma_lots
+    # the tests create the lots of the tender by the API
+    lots_required = False
     test_bids_data = test_tender_arma_bids
 
     days_till_auction_starts = 16

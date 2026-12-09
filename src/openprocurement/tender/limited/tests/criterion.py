@@ -73,11 +73,13 @@ class TenderCriteriaBaseTestMixin:
             self.rg_id = criterion["requirementGroups"][0]["id"]
             self.requirement_id = criterion["requirementGroups"][0]["requirements"][0]["id"]
 
-        self.set_status(self.initial_status)
+            # (the activation of the tender checks the criteria with the market)
+            self.set_status(self.initial_status)
 
 
 class NegotiationTenderCriteriaTest(TenderCriteriaTestMixin, BaseTenderContentWebTest):
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_lots = test_lots_data = test_lots
     initial_config = test_tender_negotiation_config
     initial_status = "draft"
@@ -88,6 +90,7 @@ class NegotiationTenderCriteriaTest(TenderCriteriaTestMixin, BaseTenderContentWe
 
 class ReportingTenderCriteriaTest(TenderCriteriaTestMixin, BaseTenderContentWebTest):
     initial_data = test_tender_reporting_data
+    lots_allowed = False
     initial_config = test_tender_reporting_config
     initial_status = "draft"
     required_criteria = []
@@ -97,6 +100,7 @@ class ReportingTenderCriteriaTest(TenderCriteriaTestMixin, BaseTenderContentWebT
 
 class TenderCriteriaRGTest(TenderCriteriaBaseTestMixin, BaseTenderContentWebTest):
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_lots = test_lots_data = test_lots
     initial_config = test_tender_negotiation_config
     initial_status = "draft"
@@ -108,6 +112,7 @@ class TenderCriteriaRGTest(TenderCriteriaBaseTestMixin, BaseTenderContentWebTest
 
 class TenderCriteriaRGRequirementTest(TenderCriteriaBaseTestMixin, BaseTenderContentWebTest):
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_lots = test_lots_data = test_lots
     initial_config = test_tender_negotiation_config
     initial_status = "draft"

@@ -5,6 +5,7 @@ from uuid import uuid4
 
 from openprocurement.api.constants import FrameworkType
 from openprocurement.api.context import get_request_now, set_request_now
+from openprocurement.api.procedure.utils import parse_date
 from openprocurement.framework.core.tests.base import FrameworkActionsTestMixin
 from openprocurement.framework.dps.tests.base import (
     test_framework_dps_config,
@@ -159,7 +160,7 @@ class TenderrCOShortResourceTest(
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         # add relatedLot for item
 
@@ -454,9 +455,10 @@ class TenderrCOShortResourceTest(
         award = response.json["data"][0]
         award_id = award["id"]
         self.assertEqual(len(award.get("milestones", "")), 1)
+        # the due date of the milestone of the award comes
         tender = self.mongodb.tenders.get(self.tender_id)
-        tender["awards"][0]["milestones"][0]["dueDate"] = (get_request_now() - datetime.timedelta(days=1)).isoformat()
-        self.mongodb.tenders.save(tender)
+        due_date = parse_date(tender["awards"][0]["milestones"][0]["dueDate"])
+        self.travel_to_tender_date(tender, due_date + datetime.timedelta(seconds=1))
 
         self.add_sign_doc(self.tender_id, owner_token, docs_url=f"/awards/{award_id}/documents")
         self.app.patch_json(
@@ -642,7 +644,7 @@ class TenderrCOLongResourceTest(
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         # add relatedLot for item
 
@@ -820,27 +822,7 @@ class TenderrCOLongResourceTest(
         self.assertEqual(response.status, "201 Created")
         bid2_id = response.json["data"]["id"]
         bid2_token = response.json["access"]["token"]
-        self.add_sign_doc(
-            self.tender_id,
-            bid2_token,
-            docs_url=f"/bids/{bid2_id}/documents",
-            document_type="proposal",
-        )
-        self.set_responses(self.tender_id, response.json, "pending")
-
-        lot_values = response.json["data"]["lotValues"]
-
-        # Bids confirmation
-        bid2_patch_data = {
-            "lotValues": [{**lot_values[0], "value": {"amount": 500}, "relatedLot": lot["id"]}],
-            "status": "pending",
-        }
-        set_bid_items(self, bid2_patch_data, tender["items"])
-        response = self.app.patch_json(
-            f"/tenders/{tender_id}/bids/{bid2_id}?acc_token={bid2_token}",
-            {"data": bid2_patch_data},
-        )
-        self.assertEqual(response.status, "200 OK")
+        self.submit_bid(tender_id, bid2_id, bid2_token)
 
         # Registering bid 3
         agreement = self.mongodb.agreements.get(self.agreement_id)
@@ -949,9 +931,10 @@ class TenderrCOLongResourceTest(
         award = response.json["data"][0]
         award_id = award["id"]
         self.assertEqual(len(award.get("milestones", "")), 1)
+        # the due date of the milestone of the award comes
         tender = self.mongodb.tenders.get(self.tender_id)
-        tender["awards"][0]["milestones"][0]["dueDate"] = (get_request_now() - datetime.timedelta(days=1)).isoformat()
-        self.mongodb.tenders.save(tender)
+        due_date = parse_date(tender["awards"][0]["milestones"][0]["dueDate"])
+        self.travel_to_tender_date(tender, due_date + datetime.timedelta(seconds=1))
 
         self.add_sign_doc(self.tender_id, owner_token, docs_url=f"/awards/{award_id}/documents")
         self.app.patch_json(

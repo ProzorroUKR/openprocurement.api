@@ -349,9 +349,9 @@ def award_activation_blocked_by_exclusion_criteria(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
 
     def activate(status=None):
-        with change_auth(self.app, ("Basic", ("token", ""))):
+        with change_auth(self.app, ("Basic", ("broker", ""))):
             return self.app.patch_json(
-                award_path,
+                f"{award_path}?acc_token={self.tender_token}",
                 {"data": {"status": "active", "qualified": True, "eligible": True}},
                 status=status,
             )

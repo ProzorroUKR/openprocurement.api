@@ -2,16 +2,15 @@ from copy import deepcopy
 from datetime import timedelta
 from unittest.mock import patch
 
-from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.utils import calculate_date, get_now
-from openprocurement.tender.open.tests.below_threshold.base import (
-    test_tender_below_cancellation,
-    test_tender_below_supplier,
-)
 from openprocurement.tender.core.tests.cancellation import (
     activate_cancellation_after_2020_04_19,
 )
 from openprocurement.tender.core.tests.utils import activate_contract
+from openprocurement.tender.open.tests.below_threshold.base import (
+    test_tender_below_cancellation,
+    test_tender_below_supplier,
+)
 
 
 def create_tender_cancellation_invalid(self):
@@ -118,18 +117,7 @@ def create_tender_cancellation(self):
     second_cancellation = response.json["data"]
     self.assertEqual(second_cancellation["reason"], "cancellation reason")
 
-    if get_now() < RELEASE_2020_04_19:
-        response = self.app.patch_json(
-            "/tenders/{}/cancellations/{}?acc_token={}".format(
-                self.tender_id, second_cancellation["id"], self.tender_token
-            ),
-            {"data": {"status": "active", "qualified": True}},
-        )
-        self.assertEqual(response.status, "200 OK")
-        self.assertEqual(response.content_type, "application/json")
-        self.assertEqual(response.json["data"]["status"], "active")
-    else:
-        activate_cancellation_after_2020_04_19(self, second_cancellation["id"])
+    activate_cancellation_after_2020_04_19(self, second_cancellation["id"])
 
     response = self.app.get("/tenders/{}".format(self.tender_id))
     self.assertEqual(response.status, "200 OK")
@@ -175,13 +163,8 @@ def create_tender_cancellation_with_post(self):
     self.assertEqual(response.content_type, "application/json")
     cancellation = response.json["data"]
     self.assertEqual(cancellation["reason"], "cancellation reason")
-    if get_now() < RELEASE_2020_04_19:
-        self.assertEqual(cancellation["status"], "active")
-        self.assertIn("id", cancellation)
-        self.assertIn(cancellation["id"], response.headers["Location"])
-    else:
-        self.assertEqual(cancellation["status"], "draft")
-        activate_cancellation_after_2020_04_19(self, cancellation["id"])
+    self.assertEqual(cancellation["status"], "draft")
+    activate_cancellation_after_2020_04_19(self, cancellation["id"])
 
     response = self.app.get("/tenders/{}".format(self.tender_id))
     self.assertEqual(response.status, "200 OK")
@@ -269,10 +252,7 @@ def create_tender_lots_cancellation(self):
     self.assertIn("id", cancellation)
     self.assertIn(cancellation["id"], response.headers["Location"])
 
-    if RELEASE_2020_04_19 > get_now():
-        self.assertEqual(cancellation["status"], "active")
-    else:
-        activate_cancellation_after_2020_04_19(self, cancellation["id"])
+    activate_cancellation_after_2020_04_19(self, cancellation["id"])
 
     response = self.app.get("/tenders/{}".format(self.tender_id))
     self.assertEqual(response.status, "200 OK")
@@ -310,10 +290,7 @@ def create_tender_lots_cancellation(self):
     self.assertIn("id", cancellation)
     self.assertIn(cancellation["id"], response.headers["Location"])
 
-    if RELEASE_2020_04_19 > get_now():
-        self.assertEqual(cancellation["status"], "active")
-    else:
-        activate_cancellation_after_2020_04_19(self, cancellation["id"])
+    activate_cancellation_after_2020_04_19(self, cancellation["id"])
 
     response = self.app.get("/tenders/{}".format(self.tender_id))
     self.assertEqual(response.status, "200 OK")
@@ -370,10 +347,7 @@ def delete_first_lot_second_cancel(self):
     self.assertIn("id", cancellation)
     self.assertIn(cancellation["id"], response.headers["Location"])
 
-    if RELEASE_2020_04_19 > get_now():
-        self.assertEqual(cancellation["status"], "active")
-    else:
-        activate_cancellation_after_2020_04_19(self, cancellation["id"])
+    activate_cancellation_after_2020_04_19(self, cancellation["id"])
 
     response = self.app.get("/tenders/{}?acc_token={}".format(self.tender_id, self.tender_token))
     self.assertEqual(response.status, "200 OK")
@@ -397,12 +371,7 @@ def cancel_tender(self):
     self.assertEqual(response.content_type, "application/json")
     cancellation = response.json["data"]
     self.assertEqual(cancellation["reason"], "cancellation reason")
-    if get_now() < RELEASE_2020_04_19:
-        self.assertEqual(cancellation["status"], "active")
-        self.assertIn("id", cancellation)
-        self.assertIn(cancellation["id"], response.headers["Location"])
-    else:
-        activate_cancellation_after_2020_04_19(self, cancellation["id"])
+    activate_cancellation_after_2020_04_19(self, cancellation["id"])
 
     # Check tender
     response = self.app.get("/tenders/{}?acc_token={}".format(self.tender_id, self.tender_token))
@@ -449,11 +418,7 @@ def create_cancellation_on_tender_with_one_complete_lot(self):
     self.assertEqual(response.json["data"]["status"], "active")
 
     # time travel
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        if i.get("complaintPeriod", {}):  # reporting procedure does not have complaintPeriod
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods()
 
     # Sign contract
     response = self.app.get("/tenders/{}/contracts".format(self.tender_id))
@@ -500,8 +465,7 @@ def cancellation_on_not_active_lot(self):
     self.assertEqual(response.content_type, "application/json")
     cancellation_id = response.json["data"]["id"]
 
-    if RELEASE_2020_04_19 < get_now():
-        activate_cancellation_after_2020_04_19(self, cancellation_id)
+    activate_cancellation_after_2020_04_19(self, cancellation_id)
 
     # check lot status
     response = self.app.get("/tenders/{}/lots/{}".format(self.tender_id, lot["id"]))

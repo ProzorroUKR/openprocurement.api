@@ -1,31 +1,21 @@
-from copy import deepcopy
 from datetime import timedelta
 
 from openprocurement.api.utils import get_now
 from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_claim
-from openprocurement.tender.cfaselectionua.constants import CFA_SELECTION_BOT_NAME
-from openprocurement.tender.cfaselectionua.tests.base import (
-    test_tender_cfaselectionua_agreement,
-)
 
 # TenderSwitchTenderingResourceTest
 
 
 def switch_to_tendering(self):
-    self.set_status("draft.pending")
-
-    self.app.authorization = ("Basic", (CFA_SELECTION_BOT_NAME, ""))
-    agreement = deepcopy(test_tender_cfaselectionua_agreement)
+    # the agreement (of the other system) changes before the tender selects it
+    agreement = self.mongodb.agreements.get(self.agreement_id)
     agreement["contracts"][1]["unitPrices"][0]["value"]["amount"] = (
         agreement["contracts"][2]["unitPrices"][0]["value"]["amount"] * 2
     )
-    agreement_id = self.initial_data["agreements"][0]["id"]
-    response = self.app.patch_json(
-        "/tenders/{}/agreements/{}".format(self.tender_id, agreement_id), {"data": agreement}
-    )
-    self.assertEqual((response.status, response.content_type), ("200 OK", "application/json"))
+    agreement.pop("_rev", None)
+    self.create_agreement(agreement)
 
-    self.set_status("active.enquiries", start_end="end")
+    self.set_status("active.enquiries", startend="end")
 
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.tendering")
@@ -38,9 +28,11 @@ def switch_to_tendering_by_tender_period_start_date(self):
     contracts = response.json["data"]["agreements"][0]["contracts"]
     for contract in contracts:
         self.assertIn("value", contract)
-        self.assertEqual(
+        # (the amount is rounded to the cents)
+        self.assertAlmostEqual(
             contract["value"]["amount"],
             self.initial_data["items"][0]["quantity"] * contract["unitPrices"][0]["value"]["amount"],
+            delta=0.01,
         )
 
     # testing min 1 day delta before patching from active.enquiries to active.tendering by chronograph
@@ -49,7 +41,7 @@ def switch_to_tendering_by_tender_period_start_date(self):
     self.assertEqual(response.json["data"]["status"], "active.enquiries")  # not changed
 
     # time travel  change enquiryPeriod.endDate && tenderPeriod.startDate <= they are equal
-    self.set_status("active.enquiries", start_end="end")
+    self.set_status("active.enquiries", startend="end")
 
     response = self.check_chronograph()
     self.assertEqual((response.status, response.content_type), ("200 OK", "application/json"))
@@ -60,7 +52,7 @@ def switch_to_tendering_by_tender_period_start_date(self):
 
 
 def switch_to_qualification(self):
-    self.set_status("active.tendering", start_end="end")
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.qualification")
     self.assertEqual(len(response.json["data"]["awards"]), 1)
@@ -70,7 +62,7 @@ def switch_to_qualification(self):
 
 
 def switch_to_auction(self):
-    self.set_status("active.tendering", start_end="end")
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
 
@@ -79,7 +71,7 @@ def switch_to_auction(self):
 
 
 def switch_to_unsuccessful(self):
-    self.set_status("active.tendering", start_end="end")
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.content_type, "application/json")
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -98,7 +90,7 @@ def switch_to_ignored_on_complete(self):
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.json["data"]["status"], "claim")
 
-    self.set_status("active.tendering", "end")
+    self.set_status("active.tendering", startend="end")
     self.check_chronograph()
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -194,10 +186,7 @@ def award_switch_to_ignored_on_complete(self):
     response = self.app.get("/tenders/{}".format(self.tender_id))
     contract_id = response.json["data"]["contracts"][-1]["id"]
 
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods()
 
     response = self.app.patch_json(
         "/tenders/{}/contracts/{}?acc_token={}".format(self.tender_id, contract_id, self.tender_token),

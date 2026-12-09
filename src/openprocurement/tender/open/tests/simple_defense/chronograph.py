@@ -12,9 +12,6 @@ from openprocurement.tender.open.tests.below_threshold.chronograph_blanks import
     switch_to_unsuccessful as switch_to_unsuccessful_belowthreshold,
 )
 from openprocurement.tender.open.tests.above_threshold_ua.chronograph_blanks import (
-    set_auction_period_0bid,
-)
-from openprocurement.tender.open.tests.above_threshold_ua.chronograph_blanks import (
     set_auction_period_lot as set_auction_period_lot_ua,
 )
 from openprocurement.tender.open.tests.above_threshold_ua.chronograph_blanks import (
@@ -47,7 +44,7 @@ from openprocurement.tender.open.tests.simple_defense.base import (
 class TenderSwitch0BidResourceTest(BaseSimpleDefContentWebTest):
     test_switch_to_unsuccessful = snitch(switch_to_unsuccessful_belowthreshold)
 
-    test_set_auction_period = snitch(set_auction_period_0bid)
+    # (the auction period of the lots: TenderLotSwitch0BidResourceTest)
 
 
 class TenderSwitch1BidResourceTest(BaseSimpleDefContentWebTest):

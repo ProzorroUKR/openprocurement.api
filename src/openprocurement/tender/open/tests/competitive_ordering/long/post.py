@@ -8,7 +8,6 @@ from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_cancellation,
     test_tender_below_draft_complaint,
     test_tender_below_lots,
-    test_tender_below_supplier,
 )
 from openprocurement.tender.open.tests.competitive_ordering.long.base import (
     BaseTenderCOLongContentWebTest,
@@ -110,26 +109,21 @@ class TenderAwardComplaintPostResourceTest(
         super().setUp()
 
         # Create award
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_below_supplier],
-                        "status": "pending",
-                        "bid_id": self.initial_bids[0]["id"],
-                        "lotID": self.initial_lots[0]["id"],
-                    }
-                },
-            )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(
+            a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == self.initial_lots[0]["id"]
+        )
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
 
         award = response.json["data"]
         self.award_id = award["id"]
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
 
-        with change_auth(self.app, ("Basic", ("token", ""))):
+        with change_auth(self.app, ("Basic", ("broker", ""))):
             response = self.app.patch_json(
-                "/tenders/{}/awards/{}".format(self.tender_id, self.award_id),
+                "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),
                 {"data": {"status": "active", "qualified": True}},
             )
 

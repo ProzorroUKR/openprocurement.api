@@ -1,7 +1,7 @@
 from logging import getLogger
 
 from pyramid.request import Request
-from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
+from pyramid.security import Allow, Everyone
 
 from openprocurement.api.procedure.state.base import BaseState
 from openprocurement.api.procedure.utils import get_items, set_item
@@ -35,7 +35,6 @@ class BaseReqResponseResource(TenderBaseResource):
             (Allow, "g:brokers", "create_req_response"),
             (Allow, "g:brokers", "edit_req_response"),
             (Allow, "g:Administrator", "edit_req_response"),  # wtf ???
-            (Allow, "g:admins", ALL_PERMISSIONS),  # some tests use this, idk why
         ]
 
     serializer_class = RequirementResponseSerializer

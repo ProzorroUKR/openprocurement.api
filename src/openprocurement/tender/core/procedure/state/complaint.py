@@ -52,7 +52,7 @@ class BaseComplaintStateMixin:
     complaint_item_name = "complaint"
     complaint_documents_route_key = "complaint_id"
     # award / qualification complaints (claims): the requester must own a bid in these statuses
-    # (None = no bid owner check); admins are exempt
+    # (None = no bid owner check)
     complaint_post_bid_owner_statuses: tuple | None = None
     # PATCH: the requester must own one of these objects, unless the role is exempt
     complaint_patch_owner_item_names: tuple = ("tender", "complaint")
@@ -65,7 +65,7 @@ class BaseComplaintStateMixin:
     complaint_author_identifier_required: bool = False
 
     def validate_complaint_post_request(self):
-        if self.complaint_post_bid_owner_statuses is not None and self.request.authenticated_role != "admins":
+        if self.complaint_post_bid_owner_statuses is not None:
             self.validate_bid_owner(self.complaint_post_bid_owner_statuses)
         self.validate_input_data(self.get_post_data_model())
         self.validate_data_documents(route_key=self.complaint_documents_route_key, uid_key="id")

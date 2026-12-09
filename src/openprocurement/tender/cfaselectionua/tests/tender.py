@@ -103,7 +103,6 @@ class TenderResourceTestMixin:
 
 class TenderResourceTest(BaseTenderWebTest, TenderResourceTestMixin):
     initial_data = test_tender_cfaselectionua_data
-    primary_tender_status = "draft"
     initial_auth = ("Basic", ("broker", ""))
     initial_agreement = test_tender_cfaselectionua_agreement
     initial_agreement_with_features = test_tender_cfaselectionua_agreement_features
@@ -132,7 +131,6 @@ class TenderResourceTest(BaseTenderWebTest, TenderResourceTestMixin):
 
 class TenderProcessTest(BaseTenderWebTest):
     initial_data = test_tender_cfaselectionua_data
-    primary_tender_status = "draft"
     initial_auth = ("Basic", ("broker", ""))
 
     test_invalid_tender_conditions = snitch(invalid_tender_conditions)

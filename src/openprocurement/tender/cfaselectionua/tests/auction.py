@@ -88,14 +88,20 @@ class TenderFeaturesAuctionResourceTest(TenderContentWebTest):
                 {"code": i["code"], "value": 0.1} for i in test_tender_cfaselectionua_agreement_features["features"]
             ],
             "tenderers": [test_tender_cfaselectionua_supplier],
-            "value": {"amount": 469, "currency": "UAH", "valueAddedTaxIncluded": True},
+            "value": {"amount": 469, "currency": "UAH", "valueAddedTaxIncluded": False},
         },
         {
             "parameters": [
                 {"code": i["code"], "value": 0.15} for i in test_tender_cfaselectionua_agreement_features["features"]
             ],
-            "tenderers": [test_tender_cfaselectionua_supplier],
-            "value": {"amount": 479, "currency": "UAH", "valueAddedTaxIncluded": True},
+            # (the second supplier of the agreement)
+            "tenderers": [
+                {
+                    **test_tender_cfaselectionua_supplier,
+                    "identifier": {**test_tender_cfaselectionua_supplier["identifier"], "id": "00037257"},
+                }
+            ],
+            "value": {"amount": 479, "currency": "UAH", "valueAddedTaxIncluded": False},
         },
     ]
 

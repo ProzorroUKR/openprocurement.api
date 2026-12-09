@@ -1,15 +1,16 @@
+from copy import deepcopy
 from datetime import timedelta
 
 from freezegun import freeze_time
 
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import get_now
+from openprocurement.tender.core.procedure.utils import dt_from_iso
+from openprocurement.tender.core.tests.utils import activate_contract, change_auth
 from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_bids,
     test_tender_below_claim,
 )
-from openprocurement.tender.core.procedure.utils import dt_from_iso
-from openprocurement.tender.core.tests.utils import activate_contract, change_auth
 
 # TenderSwitchTenderingResourceTest
 
@@ -21,10 +22,7 @@ def switch_to_tendering_by_tender_period_start_date(self):
     self.assertEqual((response.status, response.content_type), ("200 OK", "application/json"))
     self.assertEqual(response.json["data"]["status"], "active.enquiries")  # not changed
 
-    self.set_status(
-        "active.tendering",
-        extra={"status": "active.enquiries"},
-    )
+    self.set_status("active.enquiries", startend="end")
 
     response = self.check_chronograph()
     self.assertEqual((response.status, response.content_type), ("200 OK", "application/json"))
@@ -64,28 +62,26 @@ def switch_to_tendering_by_time_offset(self):
 
 
 def switch_to_qualification(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.qualification")
     self.assertEqual(len(response.json["data"]["awards"]), 1)
 
 
 def switch_to_qualification_one_bid(self):
-    # # switch to tendering
-    self.set_status(
-        "active.tendering", {"status": "active.enquiries", "tenderPeriod": {"startDate": get_now().isoformat()}}
-    )
-    response = self.check_chronograph(data={"data": {"auctionPeriod": {"startDate": get_now().isoformat()}}})
+    # the enquiry period ends: the chronograph switches the tender to tendering
+    self.set_status("active.enquiries", startend="end")
+    response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.tendering")
 
-    self.create_bid(self.tender_id, test_tender_below_bids[0])
+    self.create_bid(self.tender_id, deepcopy(test_tender_below_bids[0]))
 
-    # switch to auction
-    self.set_status("active.auction", {"status": "active.tendering"})
+    # the tender period ends: the lot with one bid goes to the qualification without the auction
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
 
     self.assertEqual(response.json["data"]["status"], "active.qualification")
-    self.assertNotIn("auctionPeriod", response.json["data"])
+    self.assertNotIn("startDate", response.json["data"]["lots"][0].get("auctionPeriod", {}))
     self.assertEqual(len(response.json["data"]["awards"]), 1)
 
 
@@ -93,7 +89,7 @@ def switch_to_qualification_one_bid(self):
 
 
 def switch_to_auction(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
 
@@ -128,7 +124,7 @@ def switch_to_auction_with_non_auction_lot(self):
 
 
 def switch_to_unsuccessful(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
 
     response = self.app.get(f"/tenders/{self.tender_id}")
     if self.initial_lots:
@@ -158,7 +154,8 @@ def set_auction_period(self):
             ch_response_item = ch_response.json["data"]
         return ch_response, ch_response_item
 
-    self.set_status("active.tendering", {"status": "active.enquiries"})
+    # (the bids are submitted: the chronograph has switched the tender to the tendering)
+    self.set_status("active.tendering")
 
     response, item = check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.tendering")
@@ -176,7 +173,8 @@ def set_auction_period(self):
 
 
 def set_auction_period_lot_separately(self):
-    self.set_status("active.tendering", {"status": "active.enquiries"})
+    # (the bids are submitted: the chronograph has switched the tender to the tendering)
+    self.set_status("active.tendering")
     response = self.check_chronograph()
     data = response.json["data"]
 
@@ -233,7 +231,8 @@ def reset_auction_period(self):
             ch_response_item = ch_response.json["data"]
         return ch_response, ch_response_item
 
-    self.set_status("active.tendering", {"status": "active.enquiries"})
+    # (the bids are submitted: the chronograph has switched the tender to the tendering)
+    self.set_status("active.tendering")
 
     response, item = check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.tendering")
@@ -245,7 +244,7 @@ def reset_auction_period(self):
         parse_date(response.json["data"]["next_check"]), parse_date(response.json["data"]["tenderPeriod"]["endDate"])
     )
 
-    self.set_status("active.auction", {"status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
     item = response.json["data"]["lots"][0] if self.initial_lots else response.json["data"]
@@ -259,7 +258,10 @@ def reset_auction_period(self):
             elif l.get("status", "active") == "unsuccessful":
                 self.assertNotIn("auctionPeriod", l)
 
-    self.time_shift("active.auction", shift=-timedelta(days=2))
+    # the auction hasn't taken place at its planned time: the chronograph plans it again
+    tender = self.mongodb.tenders.get(self.tender_id)
+    planned = (tender["lots"][0] if self.initial_lots else tender)["auctionPeriod"]["startDate"]
+    self.travel_to_tender_date(tender, parse_date(planned) + timedelta(days=2))
 
     response, item = check_chronograph()
     self.assertGreaterEqual(item["auctionPeriod"]["shouldStartAfter"], response.json["data"]["tenderPeriod"]["endDate"])
@@ -282,10 +284,7 @@ def award_switch_to_ignored_on_complete(self):
     response = self.app.get("/tenders/{}".format(self.tender_id))
     contract_id = response.json["data"]["contracts"][-1]["id"]
 
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods()
 
     activate_contract(self, self.tender_id, contract_id, self.tender_token, token)
 

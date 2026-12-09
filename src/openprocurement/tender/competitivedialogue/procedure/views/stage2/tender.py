@@ -1,5 +1,5 @@
 from cornice.resource import resource
-from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
+from pyramid.security import Allow, Everyone
 
 from openprocurement.api.constants import ProcurementMethodType
 from openprocurement.tender.competitivedialogue.procedure.state.stage2.tender_details import (
@@ -17,7 +17,6 @@ def stage2_acl():
         (Allow, Everyone, "view_tender"),
         (Allow, "g:brokers", "edit_tender"),
         (Allow, "g:Administrator", "edit_tender"),
-        (Allow, "g:admins", ALL_PERMISSIONS),  # some tests use this, idk why
     ]
     return acl
 

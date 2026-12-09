@@ -2,11 +2,10 @@ import os
 from copy import deepcopy
 from datetime import timedelta
 
+from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
-from openprocurement.tender.core.tests.utils import change_auth
 from openprocurement.tender.open.tests.above_threshold_ua.base import test_tender_openua_bids
 from openprocurement.tender.open.tests.above_threshold_ua_defense.tender import BaseTenderUAWebTest
-from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_supplier
 from tests.base.constants import AUCTIONS_URL, DOCS_URL
 from tests.base.data import (
     test_docs_bid,
@@ -222,6 +221,9 @@ class TenderUAResourceTest(BaseTenderUAWebTest, MockWebTestMixin, TenderConfigCS
             self.assertEqual(response.status, "200 OK")
 
         self.set_enquiry_period_end()
+        # the end of the tendering is close: the changes need the tender period to be extended
+        tender_doc = self.mongodb.tenders.get(self.tender_id)
+        self.travel_to_tender_date(tender_doc, parse_date(tender_doc["tenderPeriod"]["endDate"]) - timedelta(days=1))
         self.tick()
         self.app.authorization = ("Basic", ("broker", ""))
 
@@ -322,6 +324,7 @@ class TenderUAResourceTest(BaseTenderUAWebTest, MockWebTestMixin, TenderConfigCS
             bid2_id = response.json["data"]["id"]
             bids_access[bid2_id] = response.json["access"]["token"]
             self.assertEqual(response.status, "201 Created")
+        self.submit_bid(self.tender_id, bid2_id, bids_access[bid2_id])
 
         #### Auction
         self.set_status("active.auction")
@@ -504,10 +507,11 @@ class TenderUAResourceTest(BaseTenderUAWebTest, MockWebTestMixin, TenderConfigCS
 
         #### Creating tender
 
+        # (the time has gone on: the tender period from now)
+        tender_data = deepcopy(test_tender_defence_data)
+        tender_data["tenderPeriod"] = {"endDate": calculate_date(get_now(), timedelta(days=26)).isoformat()}
         with open(TARGET_DIR + "tender-post-attempt-json-data.http", "w") as self.app.file_obj:
-            response = self.app.post_json(
-                "/tenders?opt_pretty=1", {"data": test_tender_defence_data, "config": self.initial_config}
-            )
+            response = self.app.post_json("/tenders?opt_pretty=1", {"data": tender_data, "config": self.initial_config})
             self.assertEqual(response.status, "201 Created")
 
 
@@ -528,25 +532,21 @@ class TenderUADefenceNewComplaintsResourceTest(BaseTenderUAWebTest, MockWebTestM
     auctions_url = AUCTIONS_URL
 
     initial_status = "active.qualification"
-    initial_data = test_tender_defence_data
+    # the minimal step of the tender with lots is the one of its lots
+    initial_data = {key: value for key, value in test_tender_defence_data.items() if key != "minimalStep"}
     initial_bids = test_bids
 
     def setUp(self):
         self.setUpMock()
         super().setUp()
         self.create_tender()
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_below_supplier],
-                        "status": "pending",
-                        "bid_id": self.initial_bids[0]["id"],
-                        "lotID": self.initial_bids[0]["lotValues"][0]["relatedLot"] if self.initial_lots else None,
-                    }
-                },
-            )
+        # the award of the qualification (the API generates it for the best bid of the lot)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(
+            a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == self.initial_lots[0]["id"]
+        )
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
 

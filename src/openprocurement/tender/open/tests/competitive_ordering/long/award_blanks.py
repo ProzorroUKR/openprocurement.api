@@ -1,27 +1,17 @@
 from datetime import timedelta
 from unittest.mock import patch
 
-from openprocurement.api.utils import get_now
-from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_supplier
+from openprocurement.api.utils import get_first_revision_date
 
 
 def qualified_eligible_awards(self):
-    self.app.authorization = ("Basic", ("token", ""))
-    response = self.app.post_json(
-        f"/tenders/{self.tender_id}/awards?acc_token={self.tender_token}",
-        {
-            "data": {
-                "suppliers": [test_tender_below_supplier],
-                "status": "pending",
-                "bid_id": self.initial_bids[0]["id"],
-                "lotID": self.initial_lots[1]["id"],
-            }
-        },
+    # the award of the qualification (generated for the winner of the auction)
+    response = self.app.get(f"/tenders/{self.tender_id}/awards")
+    award_id = next(
+        a["id"]
+        for a in response.json["data"]
+        if a["status"] == "pending" and a.get("lotID") == self.initial_lots[1]["id"]
     )
-    self.assertEqual(response.status, "201 Created")
-    self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(response.json["data"]["status"], "pending")
-    award_id = response.json["data"]["id"]
     # activate award without qualified and eligible
     self.app.authorization = ("Basic", ("broker", ""))
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award_id}/documents")
@@ -67,7 +57,8 @@ def qualified_eligible_awards(self):
 
     with patch(
         "openprocurement.tender.core.procedure.state.award.NEW_ARTICLE_17_CRITERIA_REQUIRED",
-        get_now() - timedelta(days=1),
+        # before the creation of the tender (the date the rules of the tender are chosen by)
+        get_first_revision_date(self.mongodb.tenders.get(self.tender_id)) - timedelta(days=1),
     ):
         response = self.app.patch_json(
             f"/tenders/{self.tender_id}/awards/{award_id}?acc_token={self.tender_token}",

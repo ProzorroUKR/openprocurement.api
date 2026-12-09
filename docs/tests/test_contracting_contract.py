@@ -7,7 +7,6 @@ from dateutil.parser import parse
 
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.contracting.core.procedure.models.guarantee import (
-    GUARANTEE_CRITERION_CLASSIFICATION_ID,
     GUARANTEE_DURATION_REQUIREMENT_TITLE,
     GUARANTEE_FORM_REQUIREMENT_TITLE,
     GUARANTEE_SIZE_REQUIREMENT_TITLE,
@@ -16,6 +15,7 @@ from openprocurement.contracting.core.tests.data import (
     test_contract_data,
     test_signer_info,
 )
+from openprocurement.tender.core.tests.base import test_contract_guarantee_criteria
 from openprocurement.tender.core.tests.mock import patch_market
 from openprocurement.tender.core.tests.utils import set_bid_items, set_items_unit, set_tender_criteria
 from openprocurement.tender.open.tests.below_threshold.base import (
@@ -23,6 +23,7 @@ from openprocurement.tender.open.tests.below_threshold.base import (
 )
 from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_data,
+    test_tender_below_lots,
     test_tender_below_multi_buyers_data,
     test_tender_below_supplier,
 )
@@ -31,11 +32,9 @@ from openprocurement.tender.pricequotation.tests.data import (
     test_tender_pq_category,
     test_tender_pq_criteria_1,
     test_tender_pq_data,
-    test_tender_pq_response_1,
     test_tender_pq_supplier,
 )
 from openprocurement.tender.pricequotation.tests.utils import (
-    copy_criteria_req_id,
     criteria_drop_uuids,
 )
 from tests.base.constants import DOCS_URL, MOCK_DATETIME
@@ -51,6 +50,13 @@ TARGET_DIR = "docs/source/contracting/contract/http/"
 
 class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin):
     AppClass = DumpsWebTestApp
+    # the profile of the tender items in the market (the activation checks the tender criteria against it)
+    initial_profile = {
+        "id": "1" * 32,
+        "relatedCategory": "655360-30230000-889652",
+        "criteria": deepcopy(test_tender_pq_criteria_1),
+        "agreementID": BaseTenderWebTest.agreement_id,
+    }
 
     relative_to = os.path.dirname(__file__)
     initial_data = test_tender_data
@@ -93,12 +99,11 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin):
                 "startDate": calculate_date(get_now(), timedelta(days=2)).isoformat(),
                 "endDate": calculate_date(get_now(), timedelta(days=5)).isoformat(),
             }
-        tender_criteria = criteria_drop_uuids(deepcopy(test_tender_pq_criteria_1))
-        set_tender_criteria(
-            tender_criteria,
-            test_tender_data.get("lots", []),
-            test_tender_data.get("items", []),
-        )
+        tender_criteria = []
+        for item in test_tender_data["items"]:
+            item_criteria = criteria_drop_uuids(deepcopy(test_tender_pq_criteria_1))
+            set_tender_criteria(item_criteria, test_tender_data.get("lots", []), [item])
+            tender_criteria.extend(item_criteria)
         test_tender_data.update(
             {
                 "tenderPeriod": {"endDate": calculate_date(get_now(), timedelta(days=14)).isoformat()},
@@ -111,15 +116,10 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin):
 
         response = self.app.post_json("/tenders", {"data": test_tender_data, "config": self.initial_config})
         tender_id = self.tender_id = response.json["data"]["id"]
-        tender_token = response.json["access"]["token"]
+        tender_token = self.tender_token = response.json["access"]["token"]
         tender_items = response.json["data"]["items"]
         # switch to active.tendering
-        response = self.set_status(
-            "active.tendering",
-            extra={"auctionPeriod": {"startDate": calculate_date(get_now(), timedelta(days=10)).isoformat()}},
-        )
-        tender = response.json["data"]
-        self.assertIn("auctionPeriod", response.json["data"])
+        self.set_status("active.tendering")
         # create bid
         self.app.authorization = ("Basic", ("broker", ""))
         bid, bid_token = self.create_bid(
@@ -127,7 +127,6 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin):
             {
                 "tenderers": [test_tender_pq_supplier],
                 "value": {"amount": 500},
-                "requirementResponses": copy_criteria_req_id(tender["criteria"], test_tender_pq_response_1),
                 "items": [
                     {
                         "id": tender_items[0]["id"],
@@ -684,7 +683,7 @@ class MultiContractsTenderResourceTest(BaseBelowWebTest, MockWebTestMixin):
             response = self.app.post_json("/tenders", {"data": tender_data, "config": self.initial_config})
             self.assertEqual(response.status, "201 Created")
         self.tender_id = self.tender_id = response.json["data"]["id"]
-        self.owner_token = response.json["access"]["token"]
+        self.owner_token = self.tender_token = response.json["access"]["token"]
 
         self.process_tender_to_qualification()
 
@@ -821,7 +820,7 @@ class MultiContractsTenderResourceTest(BaseBelowWebTest, MockWebTestMixin):
 
         self.assertEqual(response.status, "201 Created")
         self.tender_id = response.json["data"]["id"]
-        self.owner_token = response.json["access"]["token"]
+        self.owner_token = self.tender_token = response.json["access"]["token"]
 
         self.process_tender_to_qualification()
 
@@ -895,45 +894,24 @@ class MultiContractsTenderResourceTest(BaseBelowWebTest, MockWebTestMixin):
         response = self.app.post_json("/tenders", {"data": tender_data, "config": self.initial_config})
         self.assertEqual(response.status, "201 Created")
         self.tender_id = response.json["data"]["id"]
-        self.owner_token = response.json["access"]["token"]
+        self.owner_token = self.tender_token = response.json["access"]["token"]
 
-        self.process_tender_to_qualification()
+        # the owner adds the contract guarantee criterion (source winner) to the draft tender
+        guarantee_criteria = deepcopy(test_contract_guarantee_criteria)
+        set_tender_criteria(guarantee_criteria, [], tender_data["items"])
+        response = self.app.post_json(
+            f"/tenders/{self.tender_id}/criteria?acc_token={self.tender_token}", {"data": guarantee_criteria}
+        )
+        self.assertEqual(response.status, "201 Created")
 
-        # winner answers the requirements of the contract guarantee criterion
-        # (source=winner, so the answers are attached to the bid after it becomes the winner)
-        guarantee_requirements = [
-            {"id": uuid4().hex, "title": GUARANTEE_FORM_REQUIREMENT_TITLE, "status": "active"},
-            {
-                "id": uuid4().hex,
-                "title": GUARANTEE_SIZE_REQUIREMENT_TITLE,
-                "status": "active",
-                "unit": {"code": "P1"},
-            },
-            {
-                "id": uuid4().hex,
-                "title": GUARANTEE_DURATION_REQUIREMENT_TITLE,
-                "status": "active",
-                "unit": {"code": "DAY"},
-            },
-        ]
-        guarantee_responses = [
-            {"requirement": {"id": guarantee_requirements[0]["id"]}, "values": ["Банківська гарантія"]},
-            {"requirement": {"id": guarantee_requirements[1]["id"]}, "value": 5},
-            {"requirement": {"id": guarantee_requirements[2]["id"]}, "value": 30},
-        ]
-
-        tender_document = self.mongodb.tenders.get(self.tender_id)
-        tender_document.setdefault("criteria", []).append(
-            {
-                "id": uuid4().hex,
-                "source": "winner",
-                "classification": {"id": GUARANTEE_CRITERION_CLASSIFICATION_ID},
-                "requirementGroups": [{"id": uuid4().hex, "requirements": guarantee_requirements}],
+        # the bidder answers the requirements of the contract guarantee criterion in the bid
+        self.process_tender_to_qualification(
+            responses={
+                GUARANTEE_FORM_REQUIREMENT_TITLE: {"values": ["Банківська гарантія"]},
+                GUARANTEE_SIZE_REQUIREMENT_TITLE: {"value": 5},
+                GUARANTEE_DURATION_REQUIREMENT_TITLE: {"value": 30},
             }
         )
-        winner_bid = next(b for b in tender_document["bids"] if b["id"] == self.bid_id)
-        winner_bid["requirementResponses"] = (winner_bid.get("requirementResponses") or []) + guarantee_responses
-        self.mongodb.tenders.save(tender_document)
 
         # get awards
         response = self.app.get(f"/tenders/{self.tender_id}/awards?acc_token={self.owner_token}")
@@ -959,46 +937,62 @@ class MultiContractsTenderResourceTest(BaseBelowWebTest, MockWebTestMixin):
         self.assertEqual(response.status, "200 OK")
         self.assertEqual(response.json["data"]["guarantee"]["type"]["code"], "guarantor")
 
-    def process_tender_to_qualification(self):
-        # switch to active.tendering
-        response = self.set_status(
-            "active.tendering",
-            {"auctionPeriod": {"startDate": calculate_date(get_now(), timedelta(days=10)).isoformat()}},
+    def process_tender_to_qualification(self, responses=None):
+        """`responses`: the responses of the bidder to the requirements (by the titles)"""
+        # the owner adds the lot of the tender (the activation relates the items to it)
+        response = self.app.post_json(
+            f"/tenders/{self.tender_id}/lots?acc_token={self.tender_token}", {"data": test_tender_below_lots[0]}
         )
-        self.assertIn("auctionPeriod", response.json["data"])
+        self.assertEqual(response.status, "201 Created")
+        lot_id = response.json["data"]["id"]
+
+        # switch to active.tendering
+        response = self.set_status("active.tendering")
+        self.assertIn("auctionPeriod", response.json["data"]["lots"][0])
         tender = response.json["data"]
 
         # create bid
         self.app.authorization = ("Basic", ("broker", ""))
         bid_data = {
             "tenderers": [test_tender_below_supplier],
-            "value": {"amount": 500},
+            "lotValues": [{"value": {"amount": 500}, "relatedLot": lot_id}],
+            "status": "draft",
         }
         set_bid_items(self, bid_data, tender["items"])
-        response = self.app.post_json(
-            "/tenders/{}/bids".format(self.tender_id),
-            {"data": bid_data},
-        )
-        self.bid_id = response.json["data"]["id"]
-        self.bid_token = response.json["access"]["token"]
-
-        response = self.app.patch_json(
-            f"/tenders/{self.tender_id}/bids/{self.bid_id}?acc_token={self.bid_token}", {"data": {"status": "pending"}}
-        )
+        bid, self.bid_token = self.create_bid(self.tender_id, bid_data)
+        self.bid_id = bid["id"]
+        if responses:
+            response = self.app.get(f"/tenders/{self.tender_id}")
+            criteria = response.json["data"]["criteria"]
+            requirement_ids = {
+                requirement["title"]: requirement["id"]
+                for criterion in criteria
+                for group in criterion["requirementGroups"][:1]
+                for requirement in group["requirements"]
+            }
+            response = self.app.post_json(
+                f"/tenders/{self.tender_id}/bids/{self.bid_id}/requirement_responses?acc_token={self.bid_token}",
+                {
+                    "data": [
+                        {"requirement": {"id": requirement_ids[title]}, **response}
+                        for title, response in responses.items()
+                    ]
+                },
+            )
+            self.assertEqual(response.status, "201 Created")
+        # the bidder responds to the criteria of the tender, signs the proposal and submits the bid
+        self.submit_bid(self.tender_id, self.bid_id, self.bid_token)
 
         # switch to active.qualification
-        self.set_status("active.auction", {"status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         response = self.check_chronograph()
-        self.assertNotIn("auctionPeriod", response.json["data"])
+        self.assertNotIn("auctionPeriod", response.json["data"]["lots"][0])
 
     def process_tender_to_awarded(self):
         # after stand still period
         # self.app.authorization = ('Basic', ('chronograph', ''))
-        self.set_status("complete", {"status": "active.awarded"})
+        self.set_status("active.awarded", startend="end")
         self.tick()
 
-        # time travel
-        tender = self.mongodb.tenders.get(self.tender_id)
-        for i in tender.get("awards", []):
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-        self.mongodb.tenders.save(tender)
+        # the complaint periods of the awards end
+        self.end_awards_complaint_periods()

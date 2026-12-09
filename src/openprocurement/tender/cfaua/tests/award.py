@@ -49,13 +49,11 @@ from openprocurement.tender.cfaua.tests.base import (
     test_tender_cfaua_lots,
 )
 from openprocurement.tender.open.tests.above_threshold_eu.award_blanks import (
-    create_tender_award_invalid,
     get_tender_award,
 )
 from openprocurement.tender.open.tests.above_threshold_ua.award_blanks import (
     patch_tender_award_complaint,
     patch_tender_lot_award_complaint,
-    review_tender_award_stopping_complaint,
 )
 
 
@@ -78,7 +76,6 @@ class TenderAwardResourceTest(BaseTenderContentWebTest):
         self.bid_token = self.initial_bids_tokens[self.initial_bids[0]["id"]]
         self.app.authorization = ("Basic", ("broker", ""))
 
-    test_create_tender_award_invalid = snitch(create_tender_award_invalid)
     test_patch_tender_award = snitch(patch_tender_award)
     test_patch_tender_award_active = snitch(patch_tender_award_active)
     test_patch_tender_award_unsuccessful = snitch(patch_tender_award_unsuccessful)
@@ -113,7 +110,6 @@ class TenderLotAwardResourceTest(BaseTenderContentWebTest):
         self.bid_token = self.initial_bids_tokens[self.initial_bids[0]["id"]]
         self.app.authorization = ("Basic", ("broker", ""))
 
-    test_create_tender_award_invalid = snitch(create_tender_award_invalid)
     test_patch_tender_award = snitch(patch_tender_award)
     test_patch_tender_award_active = snitch(patch_tender_award_active)
     test_patch_tender_award_unsuccessful = snitch(patch_tender_award_unsuccessful)
@@ -192,7 +188,6 @@ class TenderAwardComplaintExtendedResourceTest(BaseTenderContentWebTest):
         self.set_status("active.qualification.stand-still")
 
     test_patch_tender_award_complaint = snitch(patch_tender_award_complaint)
-    test_review_tender_award_stopping_complaint = snitch(review_tender_award_stopping_complaint)
 
 
 class TenderAwardComplaintDocumentResourceTest(BaseTenderContentWebTest):

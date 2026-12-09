@@ -34,7 +34,8 @@ class TenderDocumentResourceTestMixin:
 
 class TenderDocumentResourceTest(TenderContentWebTest, TenderDocumentResourceTestMixin):
     initial_lots = test_tender_cfaselectionua_lots
-    initial_status = "active.enquiries"
+    # (the tender documents are the ones the test adds)
+    initial_status = "draft"
     should_add_contract_proforma_doc = False
 
     test_create_document_active_tendering_status = snitch(create_document_active_tendering_status)

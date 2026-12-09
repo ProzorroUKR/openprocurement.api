@@ -3,10 +3,13 @@ from copy import deepcopy
 from datetime import timedelta
 from unittest import mock
 
+from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.competitivedialogue.tests.base import (
+    CD_STAGE2_STATUS_FLOW,
     BaseCompetitiveDialogEUWebTest,
     BaseCompetitiveDialogUAWebTest,
+    test_tender_cd_stage2_bids,
     test_tender_cdeu_criteria,
     test_tender_cdua_criteria,
 )
@@ -96,7 +99,7 @@ class CDStage2Mixin:
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         # add lots
         response = self.app.post_json(
@@ -183,7 +186,7 @@ class CDStage2Mixin:
         self.set_responses(tender_id, response.json, "pending")
 
         # switch to active.pre-qualification
-        self.time_shift("active.pre-qualification")
+        self.set_status("active.tendering", startend="end")
         self.check_chronograph()
 
         response = self.app.get("/tenders/{}/qualifications?acc_token={}".format(self.tender_id, owner_token))
@@ -208,9 +211,7 @@ class CDStage2Mixin:
 
         ###### Pending
 
-        self.set_status(
-            "active.stage2.pending", {"id": self.tender_id, "status": "active.pre-qualification.stand-still"}
-        )
+        self.set_status("active.pre-qualification.stand-still", startend="end")
         self.check_chronograph()
 
         response = self.app.get("/tenders/{}?acc_token={}".format(self.tender_id, owner_token))
@@ -226,7 +227,12 @@ class CDStage2Mixin:
         self.tender_id = response.json["data"]["stage2TenderID"]
         response = self.app.patch_json("/tenders/{}/credentials?acc_token={}".format(self.tender_id, owner_token), {})
         self.assertEqual(response.status, "200 OK")
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
+        # the second stage goes on as the open procedure (the shortlisted firms bid, the contracts are signed)
+        self.status_flow = CD_STAGE2_STATUS_FLOW
+        self.status_aliases = {}
+        self.default_bids = test_tender_cd_stage2_bids
+        self.contract_proforma_required = True
 
         # TODO: this should be in docs text
         response = self.app.patch_json(
@@ -318,7 +324,7 @@ class TenderResourceTest(BaseCompetitiveDialogEUWebTest, MockWebTestMixin, Tende
             self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
         # Check tender
@@ -500,6 +506,9 @@ class TenderResourceTest(BaseCompetitiveDialogEUWebTest, MockWebTestMixin, Tende
             self.assertEqual(response.status, "200 OK")
 
         self.set_enquiry_period_end()
+        # the end of the tendering is close: the changes need the tender period to be extended
+        tender_doc = self.mongodb.tenders.get(self.tender_id)
+        self.travel_to_tender_date(tender_doc, parse_date(tender_doc["tenderPeriod"]["endDate"]) - timedelta(days=1))
         self.app.authorization = ("Basic", ("broker", ""))
 
         response = self.app.get("/tenders/{}?acc_token={}".format(tender["id"], owner_token))
@@ -789,7 +798,7 @@ class TenderResourceTest(BaseCompetitiveDialogEUWebTest, MockWebTestMixin, Tende
 
         # Pre-qualification
 
-        self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         response = self.check_chronograph()
 
         with open(TARGET_DIR + "qualifications-listing.http", "w") as self.app.file_obj:
@@ -864,9 +873,7 @@ class TenderResourceTest(BaseCompetitiveDialogEUWebTest, MockWebTestMixin, Tende
 
         ###### Pending
 
-        self.set_status(
-            "active.stage2.pending", {"id": self.tender_id, "status": "active.pre-qualification.stand-still"}
-        )
+        self.set_status("active.pre-qualification.stand-still", startend="end")
         response = self.check_chronograph()
 
         with open(TARGET_DIR + "stage2-pending.http", "w") as self.app.file_obj:
@@ -1080,17 +1087,10 @@ class TenderResourceTest(BaseCompetitiveDialogEUWebTest, MockWebTestMixin, Tende
             response = self.app.get("/tenders/{}/questions/{}".format(self.tender_id, question_id))
             self.assertEqual(response.status, "200 OK")
 
-        extra = {
-            "items": [
-                {
-                    "deliveryDate": {
-                        "startDate": calculate_date(get_now(), timedelta(days=20)).isoformat(),
-                        "endDate": calculate_date(get_now(), timedelta(days=50)).isoformat(),
-                    }
-                }
-            ]
-        }
-        self.time_shift("active.tendering", extra=extra, startend="enquiry_end")
+        self.set_enquiry_period_end()
+        # the end of the tendering is close: the changes need the tender period to be extended
+        tender_doc = self.mongodb.tenders.get(self.tender_id)
+        self.travel_to_tender_date(tender_doc, parse_date(tender_doc["tenderPeriod"]["endDate"]) - timedelta(days=1))
         self.app.authorization = ("Basic", ("broker", ""))
         response = self.app.get("/tenders/{}?acc_token={}".format(tender["id"], owner_token))
         endDate = calculate_date(get_now(), timedelta(days=31)).isoformat()
@@ -1406,7 +1406,7 @@ class TenderResourceTest(BaseCompetitiveDialogEUWebTest, MockWebTestMixin, Tende
 
         # Pre-qualification
 
-        self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         response = self.check_chronograph()
 
         with open(TARGET_DIR + "stage2/EU/qualifications-listing.http", "w") as self.app.file_obj:
@@ -1691,7 +1691,7 @@ class TenderResourceTest(BaseCompetitiveDialogEUWebTest, MockWebTestMixin, Tende
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         # add lots
         with open(TARGET_DIR_MULTIPLE + "tender-add-lot.http", "w") as self.app.file_obj:
@@ -1898,7 +1898,7 @@ class TenderResourceTest(BaseCompetitiveDialogEUWebTest, MockWebTestMixin, Tende
         ).json["data"]["id"]
         self.set_responses(tender_id, response.json, "pending")
         # switch to active.pre-qualification
-        self.time_shift("active.pre-qualification")
+        self.set_status("active.tendering", startend="end")
         self.check_chronograph()
 
         with open(TARGET_DIR_MULTIPLE + "tender-view-pre-qualification.http", "w") as self.app.file_obj:
@@ -1973,9 +1973,7 @@ class TenderResourceTest(BaseCompetitiveDialogEUWebTest, MockWebTestMixin, Tende
 
         ###### Pending
 
-        self.set_status(
-            "active.stage2.pending", {"id": self.tender_id, "status": "active.pre-qualification.stand-still"}
-        )
+        self.set_status("active.pre-qualification.stand-still", startend="end")
         response = self.check_chronograph()
 
         with open(TARGET_DIR_MULTIPLE + "stage2-pending.http", "w") as self.app.file_obj:
@@ -2137,6 +2135,9 @@ class TenderResourceTestStage2UA(BaseCompetitiveDialogUAWebTest, MockWebTestMixi
                 status=422,
             )
 
+        # (the second stage tender)
+        response = self.app.get("/tenders/{}".format(self.tender_id))
+        tender = response.json["data"]
         tender_period_end_date = calculate_date(get_now(), timedelta(days=31))
         with open(TARGET_DIR + "stage2/UA/patch-tender-periods.http", "w") as self.app.file_obj:
             response = self.app.patch_json(
@@ -2276,6 +2277,9 @@ class TenderResourceTestStage2UA(BaseCompetitiveDialogUAWebTest, MockWebTestMixi
             self.assertEqual(response.status, "200 OK")
 
         self.set_enquiry_period_end()
+        # the end of the tendering is close: the changes need the tender period to be extended
+        tender_doc = self.mongodb.tenders.get(self.tender_id)
+        self.travel_to_tender_date(tender_doc, parse_date(tender_doc["tenderPeriod"]["endDate"]) - timedelta(days=1))
         self.app.authorization = ("Basic", ("broker", ""))
         endDate = calculate_date(get_now(), timedelta(days=31)).isoformat()
         items = deepcopy(tender["items"])
@@ -2447,6 +2451,7 @@ class TenderResourceTestStage2UA(BaseCompetitiveDialogUAWebTest, MockWebTestMixi
             bid2_id = response.json["data"]["id"]
             bids_access[bid2_id] = response.json["access"]["token"]
             self.assertEqual(response.status, "201 Created")
+        self.submit_bid(self.tender_id, bid2_id, bids_access[bid2_id])
 
         #### Auction
         self.set_status("active.auction")

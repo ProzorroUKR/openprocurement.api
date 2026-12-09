@@ -1,22 +1,7 @@
 import unittest
 from copy import deepcopy
-from datetime import timedelta
-from unittest.mock import patch
 
 from openprocurement.api.tests.base import snitch
-from openprocurement.api.utils import calculate_date, get_now
-from openprocurement.tender.open.tests.below_threshold.auction import (
-    TenderAuctionResourceTestMixin,
-    TenderMultipleLotAuctionResourceTestMixin,
-)
-from openprocurement.tender.open.tests.below_threshold.auction_blanks import (
-    get_tender_lots_auction_features,
-    post_tender_lots_auction_features,
-)
-from openprocurement.tender.open.tests.below_threshold.base import (
-    test_tender_below_lots,
-    test_tender_below_supplier,
-)
 from openprocurement.tender.esco.tests.auction_blanks import patch_tender_auction
 from openprocurement.tender.open.tests.above_threshold_eu.auction_blanks import (
     get_tender_auction,
@@ -31,6 +16,18 @@ from openprocurement.tender.open.tests.above_threshold_eu.base import (
     test_tender_openeu_bids,
     test_tender_openeu_features_data,
 )
+from openprocurement.tender.open.tests.below_threshold.auction import (
+    TenderAuctionResourceTestMixin,
+    TenderMultipleLotAuctionResourceTestMixin,
+)
+from openprocurement.tender.open.tests.below_threshold.auction_blanks import (
+    get_tender_lots_auction_features,
+    post_tender_lots_auction_features,
+)
+from openprocurement.tender.open.tests.below_threshold.base import (
+    test_tender_below_lots,
+    test_tender_below_supplier,
+)
 
 
 class TenderAuctionResourceTest(BaseTenderContentWebTest, TenderAuctionResourceTestMixin):
@@ -42,7 +39,7 @@ class TenderAuctionResourceTest(BaseTenderContentWebTest, TenderAuctionResourceT
     def setUp(self):
         super().setUp()
         # switch to active.pre-qualification
-        self.time_shift("active.pre-qualification")
+        self.set_status("active.tendering", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.status, "200 OK")
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
@@ -74,43 +71,6 @@ class TenderSameValueAuctionResourceTest(BaseTenderContentWebTest):
     tenderer_info = deepcopy(test_tender_below_supplier)
     initial_bids = test_bids_data = [test_tender_openeu_bids[0] for i in range(3)]
     initial_lots = test_tender_below_lots
-
-    @patch(
-        "openprocurement.tender.core.procedure.state.tender_details.EVALUATION_REPORTS_DOC_REQUIRED_FROM",
-        calculate_date(get_now(), timedelta(days=1)),
-    )
-    def setUp(self):
-        super().setUp()
-        auth = self.app.authorization
-        # switch to active.pre-qualification
-        self.set_status("active.pre-qualification", {"status": "active.tendering"})
-        response = self.check_chronograph()
-        self.assertEqual(response.status, "200 OK")
-        self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
-        self.app.authorization = auth
-
-        response = self.app.get("/tenders/{}/qualifications".format(self.tender_id))
-        for qualific in response.json["data"]:
-            response = self.app.patch_json(
-                "/tenders/{}/qualifications/{}".format(self.tender_id, qualific["id"]),
-                {"data": {"status": "active", "qualified": True, "eligible": True}},
-            )
-            self.assertEqual(response.status, "200 OK")
-
-        # switch to active.pre-qualification.stand-still
-        response = self.app.patch_json(
-            "/tenders/{}?acc_token={}".format(self.tender_id, self.tender_token),
-            {"data": {"status": "active.pre-qualification.stand-still"}},
-        )
-        self.assertEqual(response.status, "200 OK")
-        self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
-
-        # switch to active.auction
-        self.set_status("active.auction", {"status": "active.pre-qualification.stand-still"})
-        response = self.check_chronograph()
-        self.assertEqual(response.status, "200 OK")
-        self.assertEqual(response.json["data"]["status"], "active.auction")
-        self.app.authorization = auth
 
     test_post_tender_auction_not_changed = snitch(post_tender_auction_not_changed)
     test_post_tender_auction_reversed = snitch(post_tender_auction_reversed)

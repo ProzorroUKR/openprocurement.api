@@ -99,13 +99,11 @@ class AwardStateMixin(RejectionReasonsMixin, AwardRequirementResponsesRulesMixin
     award_considered_status_allowed: bool = False
 
     def validate_award_post_request(self):
-        if self.request.authenticated_role != "admins":
-            self.validate_item_owner("tender")
+        self.validate_item_owner("tender")
         self.validate_input_data(self.get_post_data_model())
 
     def validate_award_patch_request(self):
-        if self.request.authenticated_role != "admins":
-            self.validate_item_owner("tender")
+        self.validate_item_owner("tender")
         self.validate_patch_input_data(self.get_patch_data_model())
         self.validate_rejection_reasons_allowed()
         self.validate_patch_data_simple(self.get_data_model(), "award")

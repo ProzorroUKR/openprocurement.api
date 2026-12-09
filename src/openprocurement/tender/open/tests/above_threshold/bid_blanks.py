@@ -4,7 +4,6 @@ from unittest import mock
 
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.open.tests.below_threshold.base import (
-    now,
     test_tender_below_supplier,
 )
 from openprocurement.tender.core.tests.utils import (
@@ -239,22 +238,11 @@ def create_tender_bidder(self):
     self.assertEqual(bid["tenderers"][0]["name"], test_tender_below_supplier["name"])
     self.assertIn("id", bid)
     self.assertIn(bid["id"], response.headers["Location"])
+    # the bidder submits the (draft) bid
+    self.submit_bid(self.tender_id, bid["id"], response.json["access"]["token"])
 
-    # set tender period in future  # WTF this change, tender in active.tendering
-    # data = deepcopy(self.initial_data)
-    # data["tenderPeriod"]["endDate"] = calculate_date(now, timedelta(days=17)).isoformat()
-    # data["tenderPeriod"]["startDate"] = calculate_date(now, timedelta(days=1)).isoformat()
-    # response = self.app.patch_json(
-    #     "/tenders/{}?acc_token={}".format(self.tender_id, self.tender_token),
-    #     {"data": {"tenderPeriod": data["tenderPeriod"]}},
-    # )
-    # self.assertEqual(response.status, "200 OK")
-    tender = self.mongodb.tenders.get(self.tender_id)
-    tender["tenderPeriod"] = {
-        "startDate": calculate_date(now, timedelta(days=1)).isoformat(),
-        "endDate": calculate_date(now, timedelta(days=17)).isoformat(),
-    }
-    self.mongodb.tenders.save(tender)
+    # the tender period has ended (the chronograph hasn't switched the tender yet)
+    self.set_status("active.tendering", startend="end")
 
     response = self.app.post_json(
         "/tenders/{}/bids".format(self.tender_id),
@@ -446,6 +434,10 @@ def patch_tender_draft_bidder(self):
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
+
+    # the bidder responds to the criteria of the tender
+
+    self.add_bid_responses(self.tender_id, bid["id"], bid_token)
 
     response = self.app.patch_json(
         "/tenders/{}/bids/{}?acc_token={}".format(self.tender_id, bid["id"], bid_token),
@@ -663,6 +655,8 @@ def get_tender_tenderers(self):
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
     bid = response.json["data"]
+    # the bidder submits the bid
+    self.submit_bid(self.tender_id, bid["id"], response.json["access"]["token"])
 
     response = self.app.get("/tenders/{}/bids".format(self.tender_id), status=403)
     self.assertEqual(response.status, "403 Forbidden")
@@ -676,7 +670,10 @@ def get_tender_tenderers(self):
     response = self.app.get("/tenders/{}/bids".format(self.tender_id))
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(response.json["data"][0], bid)
+    api_bid = next(b for b in response.json["data"] if b["id"] == bid["id"])
+    self.assertEqual(api_bid["status"], "active")
+    self.assertEqual(api_bid["tenderers"], bid["tenderers"])
+    self.assertEqual(api_bid["lotValues"][0]["relatedLot"], bid["lotValues"][0]["relatedLot"])
 
     response = self.app.get("/tenders/some_id/bids", status=404)
     self.assertEqual(response.status, "404 Not Found")
@@ -746,14 +743,8 @@ def draft1_bid(self):
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
 
-    self.set_status("active.auction")
-    self.set_status(
-        "active.auction",
-        {
-            "auctionPeriod": {"startDate": None},
-            "status": "active.tendering",
-        },
-    )
+    # the tender period ends with the draft bids only
+    self.set_status("active.tendering", startend="end")
 
     response = self.check_chronograph()
 
@@ -778,8 +769,8 @@ def draft2_bids(self):
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
 
-    self.set_status("active.auction")
-    self.set_status("active.auction", {"auctionPeriod": {"startDate": None}, "status": "active.tendering"})
+    # the tender period ends with the draft bids only
+    self.set_status("active.tendering", startend="end")
 
     response = self.check_chronograph()
 
@@ -986,6 +977,9 @@ def features_bidder(self):
         bid.pop("submissionDate")
         bid.pop("items")
         i.pop("items")
+        # (the responses to the criteria of the tender)
+        bid.pop("requirementResponses", None)
+        i.pop("requirementResponses", None)
         for v in bid["lotValues"]:
             v.pop("date")
         for k in ("documents",):
@@ -1150,6 +1144,8 @@ def create_tender_bidder_document_nopending_json(self):
     doc_id = response.json["data"]["id"]
     self.assertIn(doc_id, response.headers["Location"])
 
+    # the document invalidated the bid: the bidder submits it again
+    self.submit_bid(self.tender_id, bid_id, bid_token)
     self.set_status("active.qualification")
 
     response = self.app.patch_json(
@@ -1468,8 +1464,7 @@ def put_tender_bidder_document_json(self):
 
     # check how data is stored in db
     tender = self.mongodb.tenders.get(self.tender_id)
-    bid = tender["bids"][0]
-    self.assertEqual(self.bid_id, bid["id"])
+    bid = next(b for b in tender["bids"] if b["id"] == self.bid_id)
 
     for i, document in enumerate(bid["documents"][:-1]):  # except proposal doc
         self.assertEqual(
@@ -2660,6 +2655,8 @@ def doc_date_modified(self):
     self.assertEqual(post_result["datePublished"], post_result["dateModified"])
 
     # tender activation shouldn't change documents.dateModified
+    # the bidder responds to the criteria of the tender
+    self.add_bid_responses(self.tender_id, self.bid_id, self.bid_token)
     response = self.app.patch_json(
         f"/tenders/{self.tender_id}/bids/{self.bid_id}?acc_token={self.bid_token}",
         {"data": {"status": "pending"}},

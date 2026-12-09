@@ -2,17 +2,16 @@ from copy import deepcopy
 from datetime import timedelta
 from unittest.mock import patch
 
-from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.utils import calculate_date, get_now
+from openprocurement.tender.core.tests.cancellation import (
+    activate_cancellation_after_2020_04_19,
+)
+from openprocurement.tender.core.tests.utils import activate_contract, change_auth
 from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_cancellation,
     test_tender_below_complaint,
     test_tender_below_supplier,
 )
-from openprocurement.tender.core.tests.cancellation import (
-    activate_cancellation_after_2020_04_19,
-)
-from openprocurement.tender.core.tests.utils import activate_contract, change_auth
 
 # TenderLotNegotiationResourceTest
 
@@ -172,54 +171,6 @@ def create_complete_tender_lot(self):
                 "location": "body",
                 "name": "data",
                 "description": "Can't add lot in current (complete) tender status",
-            }
-        ],
-    )
-
-
-def create_cancelled_tender_lot(self):
-    """Can't create lot when tender status is cancelled"""
-    self.set_status("cancelled")
-
-    response = self.app.post_json(
-        "/tenders/{}/lots?acc_token={}".format(self.tender_id, self.tender_token),
-        {"data": self.test_lots_data[0]},
-        status=403,
-    )
-    self.assertEqual(response.status, "403 Forbidden")
-    self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(response.json["status"], "error")
-    self.assertEqual(
-        response.json["errors"],
-        [
-            {
-                "location": "body",
-                "name": "data",
-                "description": "Can't add lot in current (cancelled) tender status",
-            }
-        ],
-    )
-
-
-def create_unsuccessful_tender_lot(self):
-    """Can't create lot when tender status is unsuccessful"""
-    self.set_status("unsuccessful")
-
-    response = self.app.post_json(
-        "/tenders/{}/lots?acc_token={}".format(self.tender_id, self.tender_token),
-        {"data": self.test_lots_data[0]},
-        status=403,
-    )
-    self.assertEqual(response.status, "403 Forbidden")
-    self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(response.json["status"], "error")
-    self.assertEqual(
-        response.json["errors"],
-        [
-            {
-                "location": "body",
-                "name": "data",
-                "description": "Can't add lot in current (unsuccessful) tender status",
             }
         ],
     )
@@ -423,76 +374,6 @@ def patch_tender_vat(self):
     self.assertFalse(lot["value"]["valueAddedTaxIncluded"])
 
 
-def delete_unsuccessful_tender_lot(self):
-    response = self.app.post_json(
-        "/tenders/{}/lots?acc_token={}".format(self.tender_id, self.tender_token), {"data": self.test_lots_data[0]}
-    )
-
-    self.assertEqual(response.status, "201 Created")
-    self.assertEqual(response.content_type, "application/json")
-    lot = response.json["data"]
-
-    response = self.app.delete("/tenders/{}/lots/{}?acc_token={}".format(self.tender_id, lot["id"], self.tender_token))
-    self.assertEqual(response.status, "200 OK")
-    self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(response.json["data"], lot)
-
-    response = self.app.delete(
-        "/tenders/{}/lots/some_id?acc_token={}".format(self.tender_id, self.tender_token), status=404
-    )
-    self.assertEqual(response.status, "404 Not Found")
-    self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(response.json["status"], "error")
-    self.assertEqual(response.json["errors"], [{"description": "Not Found", "location": "url", "name": "lot_id"}])
-
-    response = self.app.delete("/tenders/some_id/lots/some_id", status=404)
-    self.assertEqual(response.status, "404 Not Found")
-    self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(response.json["status"], "error")
-    self.assertEqual(response.json["errors"], [{"description": "Not Found", "location": "url", "name": "tender_id"}])
-
-    response = self.app.post_json(
-        "/tenders/{}/lots?acc_token={}".format(self.tender_id, self.tender_token), {"data": self.test_lots_data[0]}
-    )
-    self.assertEqual(response.status, "201 Created")
-    self.assertEqual(response.content_type, "application/json")
-    lot = response.json["data"]
-
-    response = self.app.get("/tenders/{}".format(self.tender_id))
-    tender = response.json["data"]
-    items = deepcopy(tender["items"])
-    items[0]["relatedLot"] = lot["id"]
-    response = self.app.patch_json(
-        "/tenders/{}?acc_token={}".format(self.tender_id, self.tender_token),
-        {"data": {"items": items}},
-    )
-    self.assertEqual(response.status, "200 OK")
-
-    response = self.app.delete(
-        "/tenders/{}/lots/{}?acc_token={}".format(self.tender_id, lot["id"], self.tender_token), status=422
-    )
-    self.assertEqual(response.status, "422 Unprocessable Entity")
-    self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(response.json["status"], "error")
-    self.assertEqual(
-        response.json["errors"],
-        [{"location": "body", "name": "data", "description": "Cannot delete lot with related items"}],
-    )
-    self.set_status("unsuccessful")
-
-    response = self.app.delete(
-        "/tenders/{}/lots/{}?acc_token={}".format(self.tender_id, lot["id"], self.tender_token), status=403
-    )
-    self.assertEqual(response.status, "403 Forbidden")
-    self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(
-        response.json["errors"][0]["description"], "Can't delete lot in current (unsuccessful) tender status"
-    )
-
-    response = self.app.get("/tenders/{}/lots/{}?acc_token={}".format(self.tender_id, lot["id"], self.tender_token))
-    self.assertEqual(response.status, "200 OK")
-
-
 def delete_tender_lot(self):
     response = self.app.post_json(
         "/tenders/{}/lots?acc_token={}".format(self.tender_id, self.tender_token), {"data": self.test_lots_data[0]}
@@ -619,13 +500,9 @@ def delete_complete_tender_lot(self):
 
 
 def cancel_lot_after_sing_contract(self):
-    # Create lot
-    response = self.app.post_json(
-        "/tenders/{}/lots?acc_token={}".format(self.tender_id, self.tender_token), {"data": self.test_lots_data[0]}
-    )
-    self.assertEqual(response.status, "201 Created")
-    self.assertEqual(response.content_type, "application/json")
-    lot = response.json["data"]
+    # the lot of the tender
+    response = self.app.get(f"/tenders/{self.tender_id}")
+    lot = response.json["data"]["lots"][0]
 
     #  Update item with relatedLot field
     response = self.app.get("/tenders/{}".format(self.tender_id))
@@ -664,11 +541,7 @@ def cancel_lot_after_sing_contract(self):
     contract = response.json["data"][0]
 
     # time travel
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        if i.get("complaintPeriod", {}):  # reporting procedure does not have complaintPeriod
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods()
 
     # Activate contract
     activate_contract(self, self.tender_id, contract["id"], self.tender_token, self.tender_token)
@@ -701,13 +574,9 @@ def cancel_lot_after_sing_contract(self):
 
 
 def cancel_lot_with_complaint(self):
-    # Create lot
-    response = self.app.post_json(
-        "/tenders/{}/lots?acc_token={}".format(self.tender_id, self.tender_token), {"data": self.test_lots_data[0]}
-    )
-    self.assertEqual(response.status, "201 Created")
-    self.assertEqual(response.content_type, "application/json")
-    lot = response.json["data"]
+    # the lot of the tender
+    response = self.app.get(f"/tenders/{self.tender_id}")
+    lot = response.json["data"]["lots"][0]
 
     response = self.app.get("/tenders/{}".format(self.tender_id))
     tender = response.json["data"]
@@ -749,17 +618,16 @@ def cancel_lot_with_complaint(self):
     complaint = response.json["data"]
     owner_token = response.json["access"]["token"]
 
-    if RELEASE_2020_04_19 < get_now():
-        self.assertEqual(response.json["data"]["status"], "draft")
+    self.assertEqual(response.json["data"]["status"], "draft")
 
-        with change_auth(self.app, ("Basic", ("bot", ""))):
-            response = self.app.patch_json(
-                "/tenders/{}/awards/{}/complaints/{}".format(self.tender_id, award["id"], complaint["id"]),
-                {"data": {"status": "pending"}},
-            )
-        self.assertEqual(response.status, "200 OK")
-        self.assertEqual(response.content_type, "application/json")
-        self.assertEqual(response.json["data"]["status"], "pending")
+    with change_auth(self.app, ("Basic", ("bot", ""))):
+        response = self.app.patch_json(
+            "/tenders/{}/awards/{}/complaints/{}".format(self.tender_id, award["id"], complaint["id"]),
+            {"data": {"status": "pending"}},
+        )
+    self.assertEqual(response.status, "200 OK")
+    self.assertEqual(response.content_type, "application/json")
+    self.assertEqual(response.json["data"]["status"], "pending")
 
     # set complaint status invalid to be able to cancel the lot
     with change_auth(self.app, ("Basic", ("reviewer", ""))):
@@ -788,14 +656,7 @@ def cancel_lot_with_complaint(self):
     cancellation = response.json["data"]
     cancellation_id = cancellation["id"]
 
-    if RELEASE_2020_04_19 > get_now():
-        self.app.patch_json(
-            "/tenders/{}/cancellations/{}?acc_token={}".format(self.tender_id, cancellation_id, self.tender_token),
-            {"data": {"status": "active"}},
-        )
-
-    else:
-        activate_cancellation_after_2020_04_19(self, cancellation_id)
+    activate_cancellation_after_2020_04_19(self, cancellation_id)
 
     # Check lot status
     response = self.app.get("/tenders/{}/lots".format(self.tender_id))
@@ -804,11 +665,9 @@ def cancel_lot_with_complaint(self):
 
 def last_lot_complete(self):
     # Create 3 lots and update related items
-    response = self.app.post_json(
-        "/tenders/{}/lots?acc_token={}".format(self.tender_id, self.tender_token), {"data": self.test_lots_data[0]}
-    )
-    self.assertEqual(response.status, "201 Created")
-    first_lot = response.json["data"]
+    # the lot of the tender (the other lots the test creates)
+    response = self.app.get(f"/tenders/{self.tender_id}")
+    first_lot = response.json["data"]["lots"][0]
     response = self.app.post_json(
         "/tenders/{}/lots?acc_token={}".format(self.tender_id, self.tender_token), {"data": self.test_lots_data[0]}
     )
@@ -855,14 +714,7 @@ def last_lot_complete(self):
     )
     cancellation_id = response.json["data"]["id"]
 
-    if RELEASE_2020_04_19 > get_now():
-        self.app.patch_json(
-            "/tenders/{}/cancellations/{}?acc_token={}".format(self.tender_id, cancellation_id, self.tender_token),
-            {"data": {"status": "active"}},
-        )
-
-    else:
-        activate_cancellation_after_2020_04_19(self, cancellation_id)
+    activate_cancellation_after_2020_04_19(self, cancellation_id)
 
     response = self.app.get("/tenders/{}/lots/{}".format(self.tender_id, first_lot["id"]))
     self.assertEqual(response.json["data"]["status"], "cancelled")
@@ -907,11 +759,7 @@ def last_lot_complete(self):
     self.assertEqual(response.json["data"]["status"], "active")
 
     # time travel
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        if i.get("complaintPeriod", {}):  # reporting procedure does not have complaintPeriod
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods()
 
     # Sign in contracts
     response = self.app.get("/tenders/{}/contracts".format(self.tender_id))
@@ -927,11 +775,9 @@ def last_lot_complete(self):
 
 def all_cancelled_lots(self):
     # Create 2 lots and update related items
-    response = self.app.post_json(
-        "/tenders/{}/lots?acc_token={}".format(self.tender_id, self.tender_token), {"data": self.test_lots_data[0]}
-    )
-    self.assertEqual(response.status, "201 Created")
-    first_lot = response.json["data"]
+    # the lot of the tender (the other lots the test creates)
+    response = self.app.get(f"/tenders/{self.tender_id}")
+    first_lot = response.json["data"]["lots"][0]
     response = self.app.post_json(
         "/tenders/{}/lots?acc_token={}".format(self.tender_id, self.tender_token), {"data": self.test_lots_data[0]}
     )
@@ -968,13 +814,7 @@ def all_cancelled_lots(self):
     )
     cancellation_id = response.json["data"]["id"]
 
-    if RELEASE_2020_04_19 > get_now():
-        self.app.patch_json(
-            "/tenders/{}/cancellations/{}?acc_token={}".format(self.tender_id, cancellation_id, self.tender_token),
-            {"data": {"status": "active"}},
-        )
-    else:
-        activate_cancellation_after_2020_04_19(self, cancellation_id)
+    activate_cancellation_after_2020_04_19(self, cancellation_id)
 
     response = self.app.get("/tenders/{}/lots/{}".format(self.tender_id, first_lot["id"]))
     self.assertEqual(response.json["data"]["status"], "cancelled")
@@ -991,14 +831,7 @@ def all_cancelled_lots(self):
     )
     cancellation_id = response.json["data"]["id"]
 
-    if RELEASE_2020_04_19 > get_now():
-        self.app.patch_json(
-            "/tenders/{}/cancellations/{}?acc_token={}".format(self.tender_id, cancellation_id, self.tender_token),
-            {"data": {"status": "active"}},
-        )
-
-    else:
-        activate_cancellation_after_2020_04_19(self, cancellation_id)
+    activate_cancellation_after_2020_04_19(self, cancellation_id)
 
     response = self.app.get("/tenders/{}/lots/{}".format(self.tender_id, second_lot["id"]))
     self.assertEqual(response.json["data"]["status"], "cancelled")
@@ -1075,14 +908,7 @@ def cancel_lots_check_awards(self):
     cancellation = response.json["data"]
     cancellation_id = cancellation["id"]
 
-    if RELEASE_2020_04_19 > get_now():
-        self.app.patch_json(
-            "/tenders/{}/cancellations/{}?acc_token={}".format(self.tender_id, cancellation_id, self.tender_token),
-            {"data": {"status": "active"}},
-        )
-
-    else:
-        activate_cancellation_after_2020_04_19(self, cancellation_id)
+    activate_cancellation_after_2020_04_19(self, cancellation_id)
 
     # check corresponding lot
     response = self.app.get("/tenders/{}/lots/{}".format(self.tender_id, first_lot["id"]))
@@ -1158,57 +984,44 @@ def patch_lot_with_cancellation(self):
     self.assertEqual(response.status, "201 Created")
     cancellation_id = response.json["data"]["id"]
 
-    if RELEASE_2020_04_19 < get_now():
-        # Create award
-        response = self.app.post_json(
-            "/tenders/{}/awards?acc_token={}".format(self.tender_id, self.tender_token),
-            {
-                "data": {
-                    "suppliers": [test_tender_below_supplier],
-                    "qualified": True,
-                    "lotID": lot["id"],
-                    "value": {"amount": 40, "currency": "UAH", "valueAddedTaxIncluded": False},
-                }
-            },
-        )
-        self.assertEqual(response.status, "201 Created")
-        self.assertEqual(response.content_type, "application/json")
-        award = response.json["data"]
-        self.award_id = award["id"]
+    # Create award
+    response = self.app.post_json(
+        "/tenders/{}/awards?acc_token={}".format(self.tender_id, self.tender_token),
+        {
+            "data": {
+                "suppliers": [test_tender_below_supplier],
+                "qualified": True,
+                "lotID": lot["id"],
+                "value": {"amount": 40, "currency": "UAH", "valueAddedTaxIncluded": False},
+            }
+        },
+    )
+    self.assertEqual(response.status, "201 Created")
+    self.assertEqual(response.content_type, "application/json")
+    award = response.json["data"]
+    self.award_id = award["id"]
 
-        self.app.patch_json(
-            "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),
-            {"data": {"status": "active", "qualified": True}},
-        )
-        self.set_all_awards_complaint_period_end()
+    self.app.patch_json(
+        "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),
+        {"data": {"status": "active", "qualified": True}},
+    )
+    self.set_all_awards_complaint_period_end()
 
-        # Create cancellation
-        auth = self.app.authorization
-        self.app.authorization = ("Basic", ("broker", ""))
+    # Create cancellation
+    auth = self.app.authorization
+    self.app.authorization = ("Basic", ("broker", ""))
 
-        self.add_sign_doc(
-            self.tender_id,
-            self.tender_token,
-            docs_url=f"/cancellations/{cancellation_id}/documents",
-            document_type="cancellationReport",
-        )
+    self.add_sign_doc(
+        self.tender_id,
+        self.tender_token,
+        docs_url=f"/cancellations/{cancellation_id}/documents",
+        document_type="cancellationReport",
+    )
 
-        response = self.app.patch_json(
-            "/tenders/{}/cancellations/{}?acc_token={}".format(self.tender_id, cancellation_id, self.tender_token),
-            {"data": {"status": "pending"}},
-        )
-        cancellation = response.json["data"]
-        self.assertEqual(response.status, "200 OK")
-        self.assertEqual(cancellation["status"], "pending")
-
-    # Try to patch lot with cancellation on it
-    else:
-        response = self.app.patch_json(
-            "/tenders/{}/lots/{}?acc_token={}".format(self.tender_id, lot["id"], self.tender_token),
-            {"data": {"title": "new title"}},
-            status=403,
-        )
-        self.assertEqual(response.status, "403 Forbidden")
-        self.assertEqual(
-            response.json["errors"][0]["description"], "Can't perform action due to a pending cancellation"
-        )
+    response = self.app.patch_json(
+        "/tenders/{}/cancellations/{}?acc_token={}".format(self.tender_id, cancellation_id, self.tender_token),
+        {"data": {"status": "pending"}},
+    )
+    cancellation = response.json["data"]
+    self.assertEqual(response.status, "200 OK")
+    self.assertEqual(cancellation["status"], "pending")

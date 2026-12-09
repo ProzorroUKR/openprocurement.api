@@ -1,8 +1,6 @@
 import unittest
 
-from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.tests.base import snitch
-from openprocurement.api.utils import get_now
 from openprocurement.tender.arma.tests.complex_asset.cancellation import (
     TenderCancellationBidsAvailabilityUtils,
 )
@@ -100,8 +98,7 @@ class TenderCancellationDocumentResourceTest(
     def setUp(self):
         super().setUp()
 
-        if RELEASE_2020_04_19 < get_now():
-            self.set_complaint_period_end()
+        self.set_complaint_period_end()
 
         response = self.app.post_json(
             "/tenders/{}/cancellations?acc_token={}".format(self.tender_id, self.tender_token),

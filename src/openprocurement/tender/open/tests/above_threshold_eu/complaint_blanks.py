@@ -1,5 +1,3 @@
-from openprocurement.api.constants_env import RELEASE_2020_04_19
-from openprocurement.api.utils import get_now
 from openprocurement.tender.core.tests.utils import change_auth
 
 # TenderComplaintDocumentResourceTest
@@ -82,19 +80,11 @@ def put_tender_complaint_document(self):
     self.assertIn("Signature=", response.location)
     self.assertIn("KeyID=", response.location)
 
-    if get_now() < RELEASE_2020_04_19:
+    with change_auth(self.app, ("Basic", ("bot", ""))):
         response = self.app.patch_json(
-            "/tenders/{}/complaints/{}?acc_token={}".format(
-                self.tender_id, self.complaint_id, self.complaint_owner_token
-            ),
+            "/tenders/{}/complaints/{}".format(self.tender_id, self.complaint_id),
             {"data": {"status": "pending"}},
         )
-    else:
-        with change_auth(self.app, ("Basic", ("bot", ""))):
-            response = self.app.patch_json(
-                "/tenders/{}/complaints/{}".format(self.tender_id, self.complaint_id),
-                {"data": {"status": "pending"}},
-            )
 
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "pending")

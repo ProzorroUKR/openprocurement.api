@@ -1,11 +1,10 @@
-from openprocurement.api.constants import ProcurementMethodType
 import copy
 import os
 from datetime import timedelta
 
+from openprocurement.api.constants import ProcurementMethodType
 from openprocurement.api.constants_env import RELEASE_ECRITERIA_ARTICLE_17
 from openprocurement.api.utils import calculate_date, get_now
-from openprocurement.tender.arma.tests.complex_asset.periods import PERIODS
 from openprocurement.tender.core.tests.base import (
     get_criteria_by_ids,
     test_article_16_criteria,
@@ -128,10 +127,13 @@ test_tender_arma_data = {
 set_tender_periods(test_tender_arma_data, start=now)
 
 
+test_tender_arma_lot_base = {
+    "title": "lot title",
+    "description": "lot description",
+}
 test_tender_arma_lots = [
     {
-        "title": "lot title",
-        "description": "lot description",
+        **test_tender_arma_lot_base,
         "value": {"amountPercentage": 50},
         "minimalStep": {"amountPercentage": 1},
         "minExpectedIncome": {"amount": 100000.00, "currency": "UAH", "valueAddedTaxIncluded": True},
@@ -177,7 +179,9 @@ class BaseTenderWebTest(BaseTenderUAWebTest):
     initial_config = test_tender_arma_config
     initial_status = "active.tendering"
     initial_bids = None
+    default_bids = test_tender_arma_bids
     initial_lots = None
+    default_lots = test_tender_arma_lots
     initial_auth = None
     forbidden_question_add_actions_status = (
         "active.pre-qualification"  # status, in which adding tender questions is forbidden
@@ -192,13 +196,6 @@ class BaseTenderWebTest(BaseTenderUAWebTest):
         "active.pre-qualification.stand-still"  # status, in which adding document to tender auction is forbidden
     )
     enquiry_period_allowed = True
-    periods = PERIODS
-
-    def set_enquiry_period_end(self):
-        self.set_status("active.tendering", startend="enquiry_end")
-
-    def set_complaint_period_end(self):
-        self.set_status("active.tendering", startend="complaint_end")
 
     def setUp(self):
         super(BaseTenderUAWebTest, self).setUp()
@@ -206,7 +203,7 @@ class BaseTenderWebTest(BaseTenderUAWebTest):
 
     def prepare_award(self):
         # switch to active.pre-qualification
-        self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
@@ -230,7 +227,7 @@ class BaseTenderWebTest(BaseTenderUAWebTest):
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
 
         # switch to active.auction
-        self.set_status("active.auction", {"id": self.tender_id, "status": "active.pre-qualification.stand-still"})
+        self.set_status("active.pre-qualification.stand-still", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.json["data"]["status"], "active.auction")
 

@@ -4,7 +4,6 @@ from datetime import timedelta
 from unittest.mock import Mock, patch
 from uuid import uuid4
 
-from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.procedure.kind_details import get_kind_details_reference
 from openprocurement.api.tests.base import test_signer_info
 from openprocurement.api.utils import calculate_date, get_now
@@ -46,11 +45,9 @@ from openprocurement.tender.pricequotation.tests.data import (
     test_tender_pq_category,
     test_tender_pq_criteria_1,
     test_tender_pq_data,
-    test_tender_pq_response_1,
     test_tender_pq_supplier,
 )
 from openprocurement.tender.pricequotation.tests.utils import (
-    copy_criteria_req_id,
     criteria_drop_uuids,
 )
 from tests.base.constants import AUCTIONS_URL, DOCS_URL
@@ -128,25 +125,8 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
         self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
-
-        # add lot
-        response = self.app.post_json(
-            "/tenders/{}/lots?acc_token={}".format(tender["id"], owner_token), {"data": test_lots[0]}
-        )
-        self.assertEqual(response.status, "201 Created")
-        lot = response.json["data"]
-        lot_id = lot["id"]
-
-        # add relatedLot for item
-        items = deepcopy(tender["items"])
-        for item in items:
-            item["relatedLot"] = lot_id
-        response = self.app.patch_json(
-            "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"items": items}}
-        )
-        self.assertEqual(response.status, "200 OK")
 
         self.set_status("active.tendering")
 
@@ -190,16 +170,10 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
             )
             self.assertEqual(response.status, "201 Created")
 
-        if get_now() < RELEASE_2020_04_19:
+        with change_auth(self.app, ("Basic", ("bot", ""))):
             response = self.app.patch_json(
-                "{}/{}?acc_token={}".format(complaint_url, complaint3_id, complaint3_token),
-                {"data": {"status": "pending"}},
+                "{}/{}".format(complaint_url, complaint3_id), {"data": {"status": "pending"}}
             )
-        else:
-            with change_auth(self.app, ("Basic", ("bot", ""))):
-                response = self.app.patch_json(
-                    "{}/{}".format(complaint_url, complaint3_id), {"data": {"status": "pending"}}
-                )
         self.assertEqual(response.status, "200 OK")
         self.assertEqual(response.json["data"]["status"], "pending")
 
@@ -216,21 +190,14 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
             response = self.app.post_json("/tenders/{}/complaints".format(self.tender_id), {"data": complaint})
             self.assertEqual(response.status, "201 Created")
 
-        complaint1_token = response.json["access"]["token"]
         complaint1_id = response.json["data"]["id"]
 
         with open(TARGET_DIR + "complaints/complaint-complaint.http", "w") as self.app.file_obj:
-            if get_now() < RELEASE_2020_04_19:
+            with change_auth(self.app, ("Basic", ("bot", ""))):
                 response = self.app.patch_json(
-                    "/tenders/{}/complaints/{}?acc_token={}".format(self.tender_id, complaint1_id, complaint1_token),
+                    "/tenders/{}/complaints/{}".format(self.tender_id, complaint1_id),
                     {"data": {"status": "pending"}},
                 )
-            else:
-                with change_auth(self.app, ("Basic", ("bot", ""))):
-                    response = self.app.patch_json(
-                        "/tenders/{}/complaints/{}".format(self.tender_id, complaint1_id),
-                        {"data": {"status": "pending"}},
-                    )
             self.assertEqual(response.status, "200 OK")
 
         with open(TARGET_DIR + "complaints/complaint-answer.http", "w") as self.app.file_obj:
@@ -264,14 +231,6 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
                 {"data": {"satisfied": True, "status": "resolved"}},
             )
             self.assertEqual(response.status, "200 OK")
-
-        if get_now() < RELEASE_2020_04_19:
-            with open(TARGET_DIR + "complaints/complaint-escalate.http", "w") as self.app.file_obj:
-                response = self.app.patch_json(
-                    "/tenders/{}/complaints/{}?acc_token={}".format(self.tender_id, complaint4_id, claim_token),
-                    {"data": {"satisfied": False, "status": "pending"}},
-                )
-                self.assertEqual(response.status, "200 OK")
 
         complaint5_id, complaint5_token = complaint_create_pending(self, complaint_url, complaint_data)
         complaint6_id, complaint6_token = complaint_create_pending(self, complaint_url, complaint_data)
@@ -357,55 +316,19 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
             )
             self.assertEqual(response.status, "200 OK")
 
-        if RELEASE_2020_04_19 > get_now():
-            with open(OUTDATED_DIR + "complaints/complaint-accepted-stopping.http", "w") as self.app.file_obj:
-                response = self.app.patch_json(
-                    "/tenders/{}/complaints/{}?acc_token={}".format(self.tender_id, complaint6_id, complaint6_token),
-                    {"data": {"cancellationReason": "Тендер скасовується замовником", "status": "stopping"}},
-                    status=200,
-                )
+        # since RELEASE_2020_04_19 from draft to mistaken transition was available by complainant
+        self.app.authorization = ("Basic", ("broker", ""))
+        response = self.app.post_json("/tenders/{}/complaints".format(self.tender_id), {"data": complaint})
+        self.assertEqual(response.status, "201 Created")
+        complaint7_id = response.json["data"]["id"]
+        complaint7_token = response.json["access"]["token"]
+
+        with open(TARGET_DIR + "complaints/complaint-mistaken.http", "w") as self.app.file_obj:
+            response = self.app.patch_json(
+                "/tenders/{}/complaints/{}?acc_token={}".format(self.tender_id, complaint7_id, complaint7_token),
+                {"data": {"status": "mistaken"}},
+            )
             self.assertEqual(response.status, "200 OK")
-
-            self.app.authorization = ("Basic", ("reviewer", ""))
-            with open(OUTDATED_DIR + "complaints/complaint-stopping-stopped.http", "w") as self.app.file_obj:
-                response = self.app.patch_json(
-                    "/tenders/{}/complaints/{}".format(self.tender_id, complaint6_id),
-                    {
-                        "data": {
-                            "decision": "Тендер скасовується замовником",
-                            "status": "stopped",
-                            "rejectReason": "tenderCancelled",
-                        }
-                    },
-                )
-                self.assertEqual(response.status, "200 OK")
-
-        if get_now() < RELEASE_2020_04_19:
-            # before RELEASE_2020_04_19 from pending to mistaken transition was available by reviewer
-            self.app.authorization = ("Basic", ("broker", ""))
-            complaint7_id, complaint7_token = complaint_create_pending(self, complaint_url, complaint_data)
-
-            with open(OUTDATED_DIR + "complaints/complaint-mistaken.http", "w") as self.app.file_obj:
-                self.app.authorization = ("Basic", ("reviewer", ""))
-                response = self.app.patch_json(
-                    "/tenders/{}/complaints/{}?acc_token={}".format(self.tender_id, complaint7_id, complaint7_token),
-                    {"data": {"status": "mistaken"}},
-                )
-                self.assertEqual(response.status, "200 OK")
-        else:
-            # since RELEASE_2020_04_19 from draft to mistaken transition was available by complainant
-            self.app.authorization = ("Basic", ("broker", ""))
-            response = self.app.post_json("/tenders/{}/complaints".format(self.tender_id), {"data": complaint})
-            self.assertEqual(response.status, "201 Created")
-            complaint7_id = response.json["data"]["id"]
-            complaint7_token = response.json["access"]["token"]
-
-            with open(TARGET_DIR + "complaints/complaint-mistaken.http", "w") as self.app.file_obj:
-                response = self.app.patch_json(
-                    "/tenders/{}/complaints/{}?acc_token={}".format(self.tender_id, complaint7_id, complaint7_token),
-                    {"data": {"status": "mistaken"}},
-                )
-                self.assertEqual(response.status, "200 OK")
 
         self.app.authorization = ("Basic", ("broker", ""))
         complaint_url = "/tenders/{}/complaints".format(self.tender_id)
@@ -581,24 +504,7 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
 
         tender = response.json["data"]
         self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
-
-        # add lot
-        response = self.app.post_json(
-            "/tenders/{}/lots?acc_token={}".format(tender["id"], owner_token), {"data": test_lots[0]}
-        )
-        self.assertEqual(response.status, "201 Created")
-        lot = response.json["data"]
-        lot_id = lot["id"]
-
-        # add relatedLot for item
-        items = deepcopy(tender["items"])
-        for item in items:
-            item["relatedLot"] = lot_id
-        response = self.app.patch_json(
-            "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"items": items}}
-        )
-        self.assertEqual(response.status, "200 OK")
+        self.tender_token = response.json["access"]["token"]
 
         self.set_status("active.tendering")
 
@@ -715,25 +621,8 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
         self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
-
-        # add lot
-        response = self.app.post_json(
-            "/tenders/{}/lots?acc_token={}".format(tender["id"], owner_token), {"data": test_lots[0]}
-        )
-        self.assertEqual(response.status, "201 Created")
-        lot = response.json["data"]
-        lot_id = lot["id"]
-
-        # add relatedLot for item
-        items = deepcopy(tender["items"])
-        for item in items:
-            item["relatedLot"] = lot_id
-        response = self.app.patch_json(
-            "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"items": items}}
-        )
-        self.assertEqual(response.status, "200 OK")
 
         self.set_status("active.tendering")
 
@@ -844,45 +733,22 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
         self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
-        # add lot
-        response = self.app.post_json(
-            "/tenders/{}/lots?acc_token={}".format(tender["id"], owner_token), {"data": test_lots[0]}
-        )
-        self.assertEqual(response.status, "201 Created")
-        lot = response.json["data"]
-        lot_id = lot["id"]
-
-        # add relatedLot for item
-        items = deepcopy(tender["items"])
-        for item in items:
-            item["relatedLot"] = lot_id
-        response = self.app.patch_json(
-            "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"items": items}}
-        )
-        self.assertEqual(response.status, "200 OK")
+        # the lot of the tender (the items are related to it)
+        lot = tender["lots"][0]
 
         self.set_status("active.tendering")
 
         bid_data = deepcopy(bid)
         set_bid_lotvalues(bid_data, [lot])
         set_bid_items(self, bid_data, tender["items"])
-        response = self.app.post_json("/tenders/{}/bids".format(self.tender_id), {"data": bid_data})
-        bid_id = response.json["data"]["id"]
-        bid_token = response.json["access"]["token"]
-
-        self.add_sign_doc(
-            self.tender_id,
-            bid_token,
-            docs_url=f"/bids/{bid_id}/documents",
-            document_type="proposal",
-        )
-        response = self.app.patch_json(
-            "/tenders/{}/bids/{}?acc_token={}".format(self.tender_id, bid_id, bid_token),
-            {"data": {"status": "pending"}},
-        )
+        bid_data["status"] = "draft"
+        bid_created, bid_token = self.create_bid(self.tender_id, bid_data)
+        bid_id = bid_created["id"]
+        # the bidder responds to the criteria of the tender, signs the proposal and submits the bid
+        self.submit_bid(self.tender_id, bid_id, bid_token)
 
         # create second bid
         self.app.authorization = ("Basic", ("broker", ""))
@@ -893,7 +759,7 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
         self.create_bid(self.tender_id, bid_data_2)
 
         # Pre-qualification
-        self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
 
         self.check_chronograph()
 
@@ -952,21 +818,13 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
             self.assertEqual(response.status, "201 Created")
 
         with open(TARGET_DIR + "complaints/qualification-complaint-complaint.http", "w") as self.app.file_obj:
-            if get_now() < RELEASE_2020_04_19:
+            with change_auth(self.app, ("Basic", ("bot", ""))):
                 response = self.app.patch_json(
-                    "/tenders/{}/qualifications/{}/complaints/{}?acc_token={}".format(
-                        self.tender_id, qualification_id, complaint1_id, complaint1_token
+                    "/tenders/{}/qualifications/{}/complaints/{}".format(
+                        self.tender_id, qualification_id, complaint1_id
                     ),
                     {"data": {"status": "pending"}},
                 )
-            else:
-                with change_auth(self.app, ("Basic", ("bot", ""))):
-                    response = self.app.patch_json(
-                        "/tenders/{}/qualifications/{}/complaints/{}".format(
-                            self.tender_id, qualification_id, complaint1_id
-                        ),
-                        {"data": {"status": "pending"}},
-                    )
         self.assertEqual(response.status, "200 OK")
 
         complaint_data = {"data": complaint.copy()}
@@ -1275,43 +1133,28 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
             )
             self.assertEqual(response.status, "200 OK")
 
-        if get_now() < RELEASE_2020_04_19:
-            # before RELEASE_2020_04_19 from pending to mistaken transition was available by reviewer
-            self.app.authorization = ("Basic", ("broker", ""))
-            complaint9_id, complaint9_token = complaint_create_pending(self, complaint_url, complaint_data, bid_token)
+        # since RELEASE_2020_04_19 from draft to mistaken transition was available by complainant
+        self.app.authorization = ("Basic", ("broker", ""))
+        response = self.app.post_json(
+            "/tenders/{}/qualifications/{}/complaints?acc_token={}".format(
+                self.tender_id,
+                qualification_id,
+                bid_token,
+            ),
+            {"data": complaint},
+        )
+        self.assertEqual(response.status, "201 Created")
+        complaint9_id = response.json["data"]["id"]
+        complaint9_token = response.json["access"]["token"]
 
-            with open(OUTDATED_DIR + "complaints/qualification-complaint-mistaken.http", "w") as self.app.file_obj:
-                self.app.authorization = ("Basic", ("reviewer", ""))
-                response = self.app.patch_json(
-                    "/tenders/{}/qualifications/{}/complaints/{}?acc_token={}".format(
-                        self.tender_id, qualification_id, complaint9_id, complaint9_token
-                    ),
-                    {"data": {"status": "mistaken"}},
-                )
-                self.assertEqual(response.status, "200 OK")
-        else:
-            # since RELEASE_2020_04_19 from draft to mistaken transition was available by complainant
-            self.app.authorization = ("Basic", ("broker", ""))
-            response = self.app.post_json(
-                "/tenders/{}/qualifications/{}/complaints?acc_token={}".format(
-                    self.tender_id,
-                    qualification_id,
-                    bid_token,
+        with open(TARGET_DIR + "complaints/qualification-complaint-mistaken.http", "w") as self.app.file_obj:
+            response = self.app.patch_json(
+                "/tenders/{}/qualifications/{}/complaints/{}?acc_token={}".format(
+                    self.tender_id, qualification_id, complaint9_id, complaint9_token
                 ),
-                {"data": complaint},
+                {"data": {"status": "mistaken"}},
             )
-            self.assertEqual(response.status, "201 Created")
-            complaint9_id = response.json["data"]["id"]
-            complaint9_token = response.json["access"]["token"]
-
-            with open(TARGET_DIR + "complaints/qualification-complaint-mistaken.http", "w") as self.app.file_obj:
-                response = self.app.patch_json(
-                    "/tenders/{}/qualifications/{}/complaints/{}?acc_token={}".format(
-                        self.tender_id, qualification_id, complaint9_id, complaint9_token
-                    ),
-                    {"data": {"status": "mistaken"}},
-                )
-                self.assertEqual(response.status, "200 OK")
+            self.assertEqual(response.status, "200 OK")
 
         self.app.authorization = ("Basic", ("reviewer", ""))
         with open(TARGET_DIR + "complaints/qualification-complaint-reject.http", "w") as self.app.file_obj:
@@ -1399,37 +1242,6 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
             )
             self.assertEqual(response.status, "200 OK")
 
-        if RELEASE_2020_04_19 > get_now():
-            with open(
-                OUTDATED_DIR + "complaints/qualification-complaint-accepted-stopping.http", "w"
-            ) as self.app.file_obj:
-                response = self.app.patch_json(
-                    "/tenders/{}/qualifications/{}/complaints/{}?acc_token={}".format(
-                        self.tender_id, qualification_id, complaint4_id, complaint4_token
-                    ),
-                    {"data": {"cancellationReason": "Тендер скасовується замовником", "status": "stopping"}},
-                    status=200,
-                )
-                self.assertEqual(response.status, "200 OK")
-
-                self.app.authorization = ("Basic", ("reviewer", ""))
-                with open(
-                    OUTDATED_DIR + "complaints/qualification-complaint-stopping-stopped.http", "w"
-                ) as self.app.file_obj:
-                    response = self.app.patch_json(
-                        "/tenders/{}/qualifications/{}/complaints/{}".format(
-                            self.tender_id, qualification_id, complaint4_id
-                        ),
-                        {
-                            "data": {
-                                "decision": "Тендер скасовується замовником",
-                                "status": "stopped",
-                                "rejectReason": "tenderCancelled",
-                            }
-                        },
-                    )
-                    self.assertEqual(response.status, "200 OK")
-
         self.app.authorization = None
         with open(TARGET_DIR + "complaints/qualification-complaints-list.http", "w") as self.app.file_obj:
             response = self.app.get("/tenders/{}/qualifications/{}/complaints".format(self.tender_id, qualification_id))
@@ -1450,46 +1262,23 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
         self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
-        # add lot
-        response = self.app.post_json(
-            "/tenders/{}/lots?acc_token={}".format(tender["id"], owner_token), {"data": test_lots[0]}
-        )
-        self.assertEqual(response.status, "201 Created")
-        lot = response.json["data"]
+        # the lot of the tender (the items are related to it)
+        lot = tender["lots"][0]
         lot_id = lot["id"]
-
-        # add relatedLot for item
-        items = deepcopy(tender["items"])
-        for item in items:
-            item["relatedLot"] = lot_id
-        response = self.app.patch_json(
-            "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"items": items}}
-        )
-        tender = response.json["data"]
-        self.assertEqual(response.status, "200 OK")
 
         self.set_status("active.tendering")
 
         bid_data = deepcopy(bid)
         set_bid_lotvalues(bid_data, [lot])
         set_bid_items(self, bid_data, tender["items"])
-        response = self.app.post_json("/tenders/{}/bids".format(self.tender_id), {"data": bid_data})
-        bid_id = response.json["data"]["id"]
-        bid_token = response.json["access"]["token"]
-
-        self.add_sign_doc(
-            self.tender_id,
-            bid_token,
-            docs_url=f"/bids/{bid_id}/documents",
-            document_type="proposal",
-        )
-        response = self.app.patch_json(
-            "/tenders/{}/bids/{}?acc_token={}".format(self.tender_id, bid_id, bid_token),
-            {"data": {"status": "pending"}},
-        )
+        bid_data["status"] = "draft"
+        bid_created, bid_token = self.create_bid(self.tender_id, bid_data)
+        bid_id = bid_created["id"]
+        # the bidder responds to the criteria of the tender, signs the proposal and submits the bid
+        self.submit_bid(self.tender_id, bid_id, bid_token)
 
         # fetch sign data
         with open(TARGET_DIR + "sign-data/sign-bid-data.http", "w") as self.app.file_obj:
@@ -1507,7 +1296,7 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
         _, bid_token_2 = self.create_bid(self.tender_id, bid_data_2)
 
         # Pre-qualification
-        self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         self.check_chronograph()
 
         response = self.app.get("/tenders/{}/qualifications".format(self.tender_id))
@@ -1687,19 +1476,11 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
             self.assertEqual(response.status, "201 Created")
 
         with open(TARGET_DIR + "complaints/award-complaint-complaint.http", "w") as self.app.file_obj:
-            if get_now() < RELEASE_2020_04_19:
+            with change_auth(self.app, ("Basic", ("bot", ""))):
                 response = self.app.patch_json(
-                    "/tenders/{}/awards/{}/complaints/{}?acc_token={}".format(
-                        self.tender_id, award_id, complaint1_id, complaint1_token
-                    ),
+                    "/tenders/{}/awards/{}/complaints/{}".format(self.tender_id, award_id, complaint1_id),
                     {"data": {"status": "pending"}},
                 )
-            else:
-                with change_auth(self.app, ("Basic", ("bot", ""))):
-                    response = self.app.patch_json(
-                        "/tenders/{}/awards/{}/complaints/{}".format(self.tender_id, award_id, complaint1_id),
-                        {"data": {"status": "pending"}},
-                    )
 
             self.assertEqual(response.status, "200 OK")
 
@@ -2097,36 +1878,6 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
             )
             self.assertEqual(response.status, "200 OK")
 
-        if RELEASE_2020_04_19 > get_now():
-            with open(OUTDATED_DIR + "complaints/award-complaint-accepted-stopping.http", "w") as self.app.file_obj:
-                response = self.app.patch_json(
-                    "/tenders/{}/awards/{}/complaints/{}?acc_token={}".format(
-                        self.tender_id, award_id, complaint4_id, complaint4_token
-                    ),
-                    {
-                        "data": {
-                            "cancellationReason": "Тендер скасовується замовником",
-                            "status": "stopping",
-                        }
-                    },
-                    status=200,
-                )
-                self.assertEqual(response.status, "200 OK")
-
-            self.app.authorization = ("Basic", ("reviewer", ""))
-            with open(OUTDATED_DIR + "complaints/award-complaint-stopping-stopped.http", "w") as self.app.file_obj:
-                response = self.app.patch_json(
-                    "/tenders/{}/awards/{}/complaints/{}".format(self.tender_id, award_id, complaint4_id),
-                    {
-                        "data": {
-                            "decision": "Тендер скасовується замовником",
-                            "status": "stopped",
-                            "rejectReason": "tenderCancelled",
-                        }
-                    },
-                )
-                self.assertEqual(response.status, "200 OK")
-
         self.app.authorization = ("Basic", ("reviewer", ""))
         response = self.app.patch_json(
             "/tenders/{}/awards/{}/complaints/{}?acc_token={}".format(
@@ -2170,39 +1921,24 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
             )
             self.assertEqual(response.status, "201 Created")
 
-        if get_now() < RELEASE_2020_04_19:
-            # before RELEASE_2020_04_19 from pending to mistaken transition was available by reviewer
-            self.app.authorization = ("Basic", ("broker", ""))
-            complaint9_id, complaint9_token = complaint_create_pending(self, complaint_url, complaint_data, bid_token)
+        # since RELEASE_2020_04_19 from draft to mistaken transition was available by complainant
+        self.app.authorization = ("Basic", ("broker", ""))
+        response = self.app.post_json(
+            "/tenders/{}/awards/{}/complaints?acc_token={}".format(self.tender_id, award_id, bid_token),
+            {"data": complaint},
+        )
+        self.assertEqual(response.status, "201 Created")
+        complaint9_id = response.json["data"]["id"]
+        complaint9_token = response.json["access"]["token"]
 
-            with open(OUTDATED_DIR + "complaints/award-complaint-mistaken.http", "w") as self.app.file_obj:
-                self.app.authorization = ("Basic", ("reviewer", ""))
-                response = self.app.patch_json(
-                    "/tenders/{}/awards/{}/complaints/{}?acc_token={}".format(
-                        self.tender_id, award_id, complaint9_id, complaint9_token
-                    ),
-                    {"data": {"status": "mistaken"}},
-                )
-                self.assertEqual(response.status, "200 OK")
-        else:
-            # since RELEASE_2020_04_19 from draft to mistaken transition was available by complainant
-            self.app.authorization = ("Basic", ("broker", ""))
-            response = self.app.post_json(
-                "/tenders/{}/awards/{}/complaints?acc_token={}".format(self.tender_id, award_id, bid_token),
-                {"data": complaint},
+        with open(TARGET_DIR + "complaints/award-complaint-mistaken.http", "w") as self.app.file_obj:
+            response = self.app.patch_json(
+                "/tenders/{}/awards/{}/complaints/{}?acc_token={}".format(
+                    self.tender_id, award_id, complaint9_id, complaint9_token
+                ),
+                {"data": {"status": "mistaken"}},
             )
-            self.assertEqual(response.status, "201 Created")
-            complaint9_id = response.json["data"]["id"]
-            complaint9_token = response.json["access"]["token"]
-
-            with open(TARGET_DIR + "complaints/award-complaint-mistaken.http", "w") as self.app.file_obj:
-                response = self.app.patch_json(
-                    "/tenders/{}/awards/{}/complaints/{}?acc_token={}".format(
-                        self.tender_id, award_id, complaint9_id, complaint9_token
-                    ),
-                    {"data": {"status": "mistaken"}},
-                )
-                self.assertEqual(response.status, "200 OK")
+            self.assertEqual(response.status, "200 OK")
 
         with open(TARGET_DIR + "qualification/award-active-cancel.http", "w") as self.app.file_obj:
             response = self.app.patch_json(
@@ -2306,25 +2042,8 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
         self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
-
-        # add lot
-        response = self.app.post_json(
-            "/tenders/{}/lots?acc_token={}".format(tender["id"], owner_token), {"data": test_lots[0]}
-        )
-        self.assertEqual(response.status, "201 Created")
-        lot = response.json["data"]
-        lot_id = lot["id"]
-
-        # add relatedLot for item
-        items = deepcopy(tender["items"])
-        for item in items:
-            item["relatedLot"] = lot_id
-        response = self.app.patch_json(
-            "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"items": items}}
-        )
-        self.assertEqual(response.status, "200 OK")
 
         self.set_status("active.tendering")
 
@@ -2387,21 +2106,11 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
         complaint4_id, complaint4_token = complaint_create_pending(self, complaint_url, complaint_data)
 
         with open(TARGET_DIR + "complaints/cancellation-complaint-complaint.http", "w") as self.app.file_obj:
-            if get_now() < RELEASE_2020_04_19:
+            with change_auth(self.app, ("Basic", ("bot", ""))):
                 response = self.app.patch_json(
-                    "/tenders/{}/cancellations/{}/complaints/{}?acc_token={}".format(
-                        self.tender_id, cancellation_id, complaint1_id, complaint1_token
-                    ),
+                    "/tenders/{}/cancellations/{}/complaints/{}".format(self.tender_id, cancellation_id, complaint1_id),
                     {"data": {"status": "pending"}},
                 )
-            else:
-                with change_auth(self.app, ("Basic", ("bot", ""))):
-                    response = self.app.patch_json(
-                        "/tenders/{}/cancellations/{}/complaints/{}".format(
-                            self.tender_id, cancellation_id, complaint1_id
-                        ),
-                        {"data": {"status": "pending"}},
-                    )
 
             self.assertEqual(response.status, "200 OK")
 
@@ -2654,7 +2363,7 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
         self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
         # add lot
@@ -2979,6 +2688,13 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
             response = self.app.get("/tenders/{}/criteria/{}".format(self.tender_id, criteria_id_1))
             self.assertEqual(response.status, "200 OK")
 
+        # the draft tender: the criteria can be deleted
+        with open(TARGET_DIR + "criteria/delete-criteria.http", "wb") as self.app.file_obj:
+            response = self.app.delete(
+                "/tenders/{}/criteria/{}?acc_token={}".format(self.tender_id, criteria_id_1, owner_token),
+            )
+            self.assertEqual(response.status, "200 OK")
+
         self.set_status("active.tendering")
         with open(TARGET_DIR + "criteria/put-exclusion-criteria-requirement.http", "wb") as self.app.file_obj:
             response = self.app.put_json(
@@ -3036,20 +2752,10 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
 
         with open(TARGET_DIR + "criteria/delete-criteria-invalid.http", "wb") as self.app.file_obj:
             response = self.app.delete(
-                "/tenders/{}/criteria/{}?acc_token={}".format(self.tender_id, criteria_id_1, owner_token),
+                "/tenders/{}/criteria/{}?acc_token={}".format(self.tender_id, criteria_id_2, owner_token),
                 status=403,
             )
             self.assertEqual(response.status, "403 Forbidden")
-
-        tender = self.mongodb.tenders.get(self.tender_id)
-        tender["status"] = "draft"
-        self.mongodb.tenders.save(tender)
-
-        with open(TARGET_DIR + "criteria/delete-criteria.http", "wb") as self.app.file_obj:
-            response = self.app.delete(
-                "/tenders/{}/criteria/{}?acc_token={}".format(self.tender_id, criteria_id_1, owner_token),
-            )
-            self.assertEqual(response.status, "200 OK")
 
     def test_tender_criteria_article_16(self):
         self.app.authorization = ("Basic", ("broker", ""))
@@ -3060,7 +2766,7 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
         self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
         # add lot
@@ -3111,27 +2817,11 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
         self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
-        # add lot
-        response = self.app.post_json(
-            "/tenders/{}/lots?acc_token={}".format(tender["id"], owner_token), {"data": test_lots[0]}
-        )
-        self.assertEqual(response.status, "201 Created")
-        lot = response.json["data"]
-        lot_id = lot["id"]
-
-        # add relatedLot for item
-        items = deepcopy(tender["items"])
-        for item in items:
-            item["relatedLot"] = lot_id
-        response = self.app.patch_json(
-            "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"items": items}}
-        )
-        self.assertEqual(response.status, "200 OK")
-
-        self.set_status("active.tendering")
+        # the lot of the tender (the items are related to it)
+        lot = tender["lots"][0]
 
         response = self.app.get("/tenders/{}".format(self.tender_id))
         tender = response.json["data"]
@@ -3153,6 +2843,9 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
         self.assertEqual(response.status, "201 Created")
 
         criteria = response.json["data"]
+
+        # the owner activates the tender with the criteria
+        self.set_status("active.tendering")
 
         bid_data = deepcopy(bid)
         set_bid_lotvalues(bid_data, [lot])
@@ -3315,6 +3008,60 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
             )
             self.assertEqual(response.status, "200 OK")
 
+        with open(TARGET_DIR + "criteria/delete-requirement-response-evidence.http", "wb") as self.app.file_obj:
+            response = self.app.delete(
+                "/tenders/{}/bids/{}/requirement_responses/{}/evidences/{}?acc_token={}".format(
+                    self.tender_id, bid_id, rr_id, evidence_id, bid_token
+                )
+            )
+            self.assertEqual(response.status, "200 OK")
+
+        with open(TARGET_DIR + "criteria/delete-requirement-response.http", "wb") as self.app.file_obj:
+            response = self.app.delete(
+                "/tenders/{}/bids/{}/requirement_responses/{}?acc_token={}".format(
+                    self.tender_id, bid_id, rr_id, bid_token
+                )
+            )
+            self.assertEqual(response.status, "200 OK")
+
+        # the response and its evidence again (for the examples of the submitted bid)
+        response = self.app.post_json(
+            "/tenders/{}/bids/{}/requirement_responses?acc_token={}".format(self.tender_id, bid_id, bid_token),
+            {"data": test_rr_data},
+        )
+        self.assertEqual(response.status, "201 Created")
+        rr_id = response.json["data"][0]["id"]
+        response = self.app.post_json(
+            "/tenders/{}/bids/{}/requirement_responses/{}/evidences?acc_token={}".format(
+                self.tender_id, bid_id, rr_id, bid_token
+            ),
+            {"data": evidence_data},
+        )
+        self.assertEqual(response.status, "201 Created")
+        evidence_id = response.json["data"]["id"]
+
+        # the bidder corrects the responses the requirements don't accept and submits the bid
+        response = self.app.get(f"/tenders/{self.tender_id}")
+        tender = response.json["data"]
+        expected_values = {
+            requirement["id"]: requirement["expectedValue"]
+            for criterion in tender["criteria"]
+            for group in criterion["requirementGroups"]
+            for requirement in group["requirements"]
+            if "expectedValue" in requirement
+        }
+        response = self.app.get(f"/tenders/{self.tender_id}/bids/{bid_id}?acc_token={bid_token}")
+        bid_rrs = response.json["data"]
+        for rr in bid_rrs.get("requirementResponses", []):
+            expected_value = expected_values.get(rr["requirement"]["id"])
+            if expected_value is not None and rr.get("value") != expected_value:
+                response = self.app.patch_json(
+                    f"/tenders/{self.tender_id}/bids/{bid_id}/requirement_responses/{rr['id']}?acc_token={bid_token}",
+                    {"data": {"value": expected_value}},
+                )
+                self.assertEqual(response.status, "200 OK")
+        self.submit_bid(self.tender_id, bid_id, bid_token)
+
         self.set_status("active.auction")
         with open(TARGET_DIR + "criteria/requirement-response-list.http", "wb") as self.app.file_obj:
             response = self.app.get("/tenders/{}/bids/{}/requirement_responses".format(self.tender_id, bid_id))
@@ -3340,24 +3087,6 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
             )
             self.assertEqual(response.status, "200 OK")
 
-        self.set_status("draft")
-
-        with open(TARGET_DIR + "criteria/delete-requirement-response-evidence.http", "wb") as self.app.file_obj:
-            response = self.app.delete(
-                "/tenders/{}/bids/{}/requirement_responses/{}/evidences/{}?acc_token={}".format(
-                    self.tender_id, bid_id, rr_id, evidence_id, bid_token
-                )
-            )
-            self.assertEqual(response.status, "200 OK")
-
-        with open(TARGET_DIR + "criteria/delete-requirement-response.http", "wb") as self.app.file_obj:
-            response = self.app.delete(
-                "/tenders/{}/bids/{}/requirement_responses/{}?acc_token={}".format(
-                    self.tender_id, bid_id, rr_id, bid_token
-                )
-            )
-            self.assertEqual(response.status, "200 OK")
-
     def test_award_requirement_response(self):
         self.app.authorization = ("Basic", ("broker", ""))
 
@@ -3367,27 +3096,12 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
         self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
-        # add lot
-        response = self.app.post_json(
-            "/tenders/{}/lots?acc_token={}".format(tender["id"], owner_token), {"data": test_lots[0]}
-        )
-        self.assertEqual(response.status, "201 Created")
-        lot = response.json["data"]
+        # the lot of the tender (the items are related to it)
+        lot = tender["lots"][0]
         lot_id = lot["id"]
-
-        # add relatedLot for item
-        items = deepcopy(tender["items"])
-        for item in items:
-            item["relatedLot"] = lot_id
-        response = self.app.patch_json(
-            "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"items": items}}
-        )
-        self.assertEqual(response.status, "200 OK")
-
-        self.set_status("active.tendering")
 
         response = self.app.get("/tenders/{}".format(self.tender_id))
         tender = response.json["data"]
@@ -3406,25 +3120,19 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
 
         criteria = response.json["data"]
 
+        # the owner activates the tender with the criteria
+        self.set_status("active.tendering")
+
         bid_data = deepcopy(bid)
         bid_data["status"] = "draft"
         set_bid_lotvalues(bid_data, [lot])
         set_bid_items(self, bid_data, tender["items"])
 
-        response = self.app.post_json("/tenders/{}/bids".format(self.tender_id), {"data": bid_data})
-        bid_id = response.json["data"]["id"]
-        bid_token = response.json["access"]["token"]
-
-        self.add_sign_doc(
-            self.tender_id,
-            bid_token,
-            docs_url=f"/bids/{bid_id}/documents",
-            document_type="proposal",
-        )
-        response = self.app.patch_json(
-            "/tenders/{}/bids/{}?acc_token={}".format(self.tender_id, bid_id, bid_token),
-            {"data": {"status": "pending"}},
-        )
+        bid_data["status"] = "draft"
+        bid_created, bid_token = self.create_bid(self.tender_id, bid_data)
+        bid_id = bid_created["id"]
+        # the bidder responds to the criteria of the tender, signs the proposal and submits the bid
+        self.submit_bid(self.tender_id, bid_id, bid_token)
 
         # create second bid
         bid_data_2 = deepcopy(bid2)
@@ -3434,7 +3142,7 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
         self.create_bid(self.tender_id, bid_data_2)
 
         # Pre-qualification
-        self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         self.check_chronograph()
 
         response = self.app.get("/tenders/{}/qualifications".format(self.tender_id))
@@ -3545,11 +3253,12 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
             )
             self.assertEqual(response.status, "200 OK")
 
-        tender = self.mongodb.tenders.get(self.tender_id)
-        for a in tender["awards"]:
-            if a["id"] == award_id:
-                del a["requirementResponses"]
-        self.mongodb.tenders.save(tender)
+        # the owner removes the responses of the award
+        response = self.app.patch_json(
+            "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, owner_token),
+            {"data": {"requirementResponses": []}},
+        )
+        self.assertEqual(response.status, "200 OK")
 
         test_rr_data = [
             deepcopy(rr_mock),
@@ -3644,27 +3353,11 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
         self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
-        # add lot
-        response = self.app.post_json(
-            "/tenders/{}/lots?acc_token={}".format(tender["id"], owner_token), {"data": test_lots[0]}
-        )
-        self.assertEqual(response.status, "201 Created")
-        lot = response.json["data"]
-        lot_id = lot["id"]
-
-        # add relatedLot for item
-        items = deepcopy(tender["items"])
-        for item in items:
-            item["relatedLot"] = lot_id
-        response = self.app.patch_json(
-            "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"items": items}}
-        )
-        self.assertEqual(response.status, "200 OK")
-
-        self.set_status("active.tendering")
+        # the lot of the tender (the items are related to it)
+        lot = tender["lots"][0]
 
         response = self.app.get("/tenders/{}".format(self.tender_id))
         tender = response.json["data"]
@@ -3683,25 +3376,19 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
 
         criteria = response.json["data"]
 
+        # the owner activates the tender with the criteria
+        self.set_status("active.tendering")
+
         bid_data = deepcopy(bid)
         bid_data["status"] = "draft"
         set_bid_lotvalues(bid_data, [lot])
         set_bid_items(self, bid_data, tender["items"])
 
-        response = self.app.post_json("/tenders/{}/bids".format(self.tender_id), {"data": bid_data})
-        bid_id = response.json["data"]["id"]
-        bid_token = response.json["access"]["token"]
-
-        self.add_sign_doc(
-            self.tender_id,
-            bid_token,
-            docs_url=f"/bids/{bid_id}/documents",
-            document_type="proposal",
-        )
-        response = self.app.patch_json(
-            "/tenders/{}/bids/{}?acc_token={}".format(self.tender_id, bid_id, bid_token),
-            {"data": {"status": "pending"}},
-        )
+        bid_data["status"] = "draft"
+        bid_created, bid_token = self.create_bid(self.tender_id, bid_data)
+        bid_id = bid_created["id"]
+        # the bidder responds to the criteria of the tender, signs the proposal and submits the bid
+        self.submit_bid(self.tender_id, bid_id, bid_token)
 
         # create second bid
         self.app.authorization = ("Basic", ("broker", ""))
@@ -3712,7 +3399,7 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
         self.create_bid(self.tender_id, bid_data_2)
 
         # Pre-qualification
-        self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         self.check_chronograph()
 
         response = self.app.get("/tenders/{}/qualifications".format(self.tender_id))
@@ -4168,27 +3855,21 @@ class TenderBelowThresholdResourceTest(BelowThresholdBaseTenderWebTest, MockWebT
             self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
-        # add lot
-        response = self.app.post_json(
-            "/tenders/{}/lots?acc_token={}".format(tender["id"], owner_token), {"data": test_lots[0]}
-        )
-        self.assertEqual(response.status, "201 Created")
-        lot = response.json["data"]
-        lot_id = lot["id"]
+        # the lot of the tender (the items are related to it)
+        lot = tender["lots"][0]
 
-        # add relatedLot for item
-        items = deepcopy(tender["items"])
-        for item in items:
-            item["relatedLot"] = lot_id
-        response = self.app.patch_json(
-            "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"items": items}}
-        )
-        self.assertEqual(response.status, "200 OK")
-
-        self.set_status("active.tendering")
+        # the technical features criteria of the profile of the item
+        tech_criteria = deepcopy(test_tech_feature_criteria)
+        set_tender_criteria(tech_criteria, [], tender["items"][:1])
+        with patch_market(profile, category):
+            response = self.app.post_json(
+                f"/tenders/{self.tender_id}/criteria?acc_token={owner_token}", {"data": tech_criteria}
+            )
+            self.assertEqual(response.status, "201 Created")
+            self.set_status("active.tendering")
 
         # Create bid with items
 
@@ -4477,16 +4158,7 @@ class TenderBelowThresholdResourceTest(BelowThresholdBaseTenderWebTest, MockWebT
                 {"data": {"contractTemplateName": None, "procuringEntity": self.initial_data["procuringEntity"]}},
             )
 
-        lot = deepcopy(test_lots[0])
-        lot["value"] = self.initial_data["value"]
-        response = self.app.post_json(f"/tenders/{self.tender_id}/lots?acc_token={self.tender_token}", {"data": lot})
-        lot_id = response.json["data"]["id"]
-        items = deepcopy(self.app.get(f"/tenders/{self.tender_id}").json["data"]["items"])
-        for item in items:
-            item["relatedLot"] = lot_id
-        self.app.patch_json(f"/tenders/{self.tender_id}?acc_token={self.tender_token}", {"data": {"items": items}})
-
-        self.set_status("active.pre-qualification")
+        self.set_status("active.tendering")
 
         with open(
             TARGET_DIR + "contract-template-name/set-contract-template-in-incorrect-statuese.http", "w"
@@ -4494,12 +4166,12 @@ class TenderBelowThresholdResourceTest(BelowThresholdBaseTenderWebTest, MockWebT
             response = self.app.patch_json(
                 f"/tenders/{self.tender_id}?acc_token={self.tender_token}",
                 {"data": {"contractTemplateName": "GENERAL.0001.01"}},
-                status=422,
+                status=403,
             )
-            self.assertEqual(response.status, "422 Unprocessable Entity")
+            self.assertEqual(response.status, "403 Forbidden")
             self.assertEqual(
                 response.json["errors"][0]["description"],
-                "Can't change contract template name in current tender 'active.pre-qualification' status",
+                "Can't update tender in current (active.tendering) status",
             )
 
     def test_LCC_criteria(self):
@@ -4513,10 +4185,15 @@ class TenderBelowThresholdResourceTest(BelowThresholdBaseTenderWebTest, MockWebT
         tender = response.json["data"]
         owner_token = response.json["access"]["token"]
 
+        # the criteria of the tender with lots are related to its lot
+        criteria = deepcopy(test_lcc_tender_criteria)
+        for criterion in criteria:
+            criterion["relatesTo"] = "lot"
+            criterion["relatedItem"] = tender["lots"][0]["id"]
         with open(TARGET_DIR + "criteria/lcc-with-invalid-award-criteria.http", "w") as self.app.file_obj:
             self.app.post_json(
                 f"/tenders/{tender['id']}/criteria?acc_token={owner_token}",
-                {"data": test_lcc_tender_criteria},
+                {"data": criteria},
                 status=422,
             )
 
@@ -4527,10 +4204,12 @@ class TenderBelowThresholdResourceTest(BelowThresholdBaseTenderWebTest, MockWebT
             tender = response.json["data"]
             owner_token = response.json["access"]["token"]
 
+        for criterion in criteria:
+            criterion["relatedItem"] = tender["lots"][0]["id"]
         with open(TARGET_DIR + "criteria/lcc-with-valid-award-criteria.http", "w") as self.app.file_obj:
             self.app.post_json(
                 f"/tenders/{tender['id']}/criteria?acc_token={owner_token}",
-                {"data": test_lcc_tender_criteria},
+                {"data": criteria},
             )
 
     def test_docs_time_offset(self):
@@ -4581,6 +4260,13 @@ class TenderBelowThresholdResourceTest(BelowThresholdBaseTenderWebTest, MockWebT
 
 class TenderPQResourceTest(BasePQWebTest, MockWebTestMixin):
     AppClass = DumpsWebTestApp
+    # the profile of the tender items in the market (the activation checks the tender criteria against it)
+    initial_profile = {
+        "id": "1" * 32,
+        "relatedCategory": "655360-30230000-889652",
+        "criteria": deepcopy(test_tender_pq_criteria_1),
+        "agreementID": BasePQWebTest.agreement_id,
+    }
 
     relative_to = os.path.dirname(__file__)
     docservice_url = DOCS_URL
@@ -4625,12 +4311,11 @@ class TenderPQResourceTest(BasePQWebTest, MockWebTestMixin):
                 "startDate": calculate_date(get_now(), timedelta(days=2)).isoformat(),
                 "endDate": calculate_date(get_now(), timedelta(days=5)).isoformat(),
             }
-        tender_criteria = criteria_drop_uuids(deepcopy(test_tender_pq_criteria_1))
-        set_tender_criteria(
-            tender_criteria,
-            tender_data.get("lots", []),
-            tender_data.get("items", []),
-        )
+        tender_criteria = []
+        for item in tender_data["items"]:
+            item_criteria = criteria_drop_uuids(deepcopy(test_tender_pq_criteria_1))
+            set_tender_criteria(item_criteria, tender_data.get("lots", []), [item])
+            tender_criteria.extend(item_criteria)
         tender_data.update(
             {
                 "tenderPeriod": {"endDate": calculate_date(get_now(), timedelta(days=14)).isoformat()},
@@ -4655,15 +4340,10 @@ class TenderPQResourceTest(BasePQWebTest, MockWebTestMixin):
         with open(TARGET_DIR + "contract-owner/add-contract-owner-buyer.http", "w") as self.app.file_obj:
             response = self.app.post_json("/tenders", {"data": tender_data, "config": self.initial_config})
         tender_id = self.tender_id = response.json["data"]["id"]
-        tender_token = response.json["access"]["token"]
+        tender_token = self.tender_token = response.json["access"]["token"]
         tender_items = response.json["data"]["items"]
         # switch to active.tendering
-        response = self.set_status(
-            "active.tendering",
-            extra={"auctionPeriod": {"startDate": calculate_date(get_now(), timedelta(days=10)).isoformat()}},
-        )
-        tender = response.json["data"]
-        self.assertIn("auctionPeriod", response.json["data"])
+        self.set_status("active.tendering")
         # create bid
         self.app.authorization = ("Basic", ("broker", ""))
         supplier = deepcopy(test_tender_pq_supplier)
@@ -4683,7 +4363,6 @@ class TenderPQResourceTest(BasePQWebTest, MockWebTestMixin):
                     "status": "draft",
                     "tenderers": [supplier],
                     "value": {"amount": 500},
-                    "requirementResponses": copy_criteria_req_id(tender["criteria"], test_tender_pq_response_1),
                     "items": [
                         {
                             "id": tender_items[0]["id"],
@@ -4710,6 +4389,7 @@ class TenderPQResourceTest(BasePQWebTest, MockWebTestMixin):
                     ],
                 },
             )
+        self.submit_bid(self.tender_id, bid["id"], bid_token)
         # switch to active.qualification
         self.set_status("active.qualification")
         # get awards

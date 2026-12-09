@@ -101,7 +101,7 @@ class TenderResourceTest(
 
         tender = response.json["data"]
         self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         # add lots
         response = self.app.post_json(
             "/tenders/{}/lots?acc_token={}".format(tender["id"], owner_token), {"data": test_tender_rfp_lots[0]}
@@ -189,7 +189,7 @@ class TenderResourceTest(
             self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
         with open(TARGET_DIR + "tutorial/blank-tender-view.http", "w") as self.app.file_obj:
@@ -562,6 +562,8 @@ class TenderResourceTest(
 
         tenderers = deepcopy(test_docs_bid_draft["tenderers"])
         tenderers[0]["name"] = "Школяр"
+        # (the member of the agreement)
+        tenderers[0]["identifier"]["id"] = "12345678"
         with open(TARGET_DIR + "tutorial/patch-pending-bid.http", "w") as self.app.file_obj:
             response = self.app.patch_json(
                 "/tenders/{}/bids/{}?acc_token={}".format(self.tender_id, bid1_id, bids_access[bid1_id]),
@@ -613,6 +615,7 @@ class TenderResourceTest(
             bid2_id = response.json["data"]["id"]
             bids_access[bid2_id] = response.json["access"]["token"]
             self.assertEqual(response.status, "201 Created")
+        self.submit_bid(self.tender_id, bid2_id, bids_access[bid2_id])
 
         # Auction
 
@@ -810,7 +813,7 @@ class TenderResourceTest(
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         self.app.authorization = ("Basic", ("broker", ""))
 
@@ -1137,12 +1140,8 @@ class TenderResourceTest(
             {"data": {"status": "active", "qualified": True}},
         )
 
-        # Bypass complaintPeriod
-        tender = self.mongodb.tenders.get(self.tender_id)
-        for i in tender.get("awards", []):
-            if "complaintPeriod" in i:
-                i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-        self.mongodb.tenders.save(tender)
+        # the complaint periods of the awards end
+        self.end_awards_complaint_periods()
 
         # Activating contract
         response = self.app.get("/tenders/{}/contracts?acc_token={}".format(self.tender_id, owner_token))
@@ -1220,7 +1219,7 @@ class TenderResourceTest(
 
             tender = response.json["data"]
             self.tender_id = tender_id = response.json["data"]["id"]
-            owner_token = response.json["access"]["token"]
+            owner_token = self.tender_token = response.json["access"]["token"]
 
         response = self.app.post_json(
             "/tenders/{}/lots?acc_token={}".format(tender_id, owner_token), {"data": test_tender_rfp_lots[0]}

@@ -1,4 +1,3 @@
-from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.utils import get_now
 
 
@@ -6,7 +5,7 @@ def skip_complaint_period_2020_04_19(func):
     def wrapper(self):
         set_complaint_period_end = getattr(self, "set_complaint_period_end", None)
 
-        if RELEASE_2020_04_19 < get_now() and set_complaint_period_end:
+        if set_complaint_period_end:
             set_complaint_period_end()
         return func(self)
 

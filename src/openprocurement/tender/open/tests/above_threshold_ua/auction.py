@@ -51,8 +51,7 @@ class TenderFeaturesAuctionResourceTest(BaseTenderUAContentWebTest):
     initial_data = test_tender_openua_features_data
     initial_status = "active.tendering"
 
-    test_get_tender_auction = snitch(get_tender_auction_feature)
-    test_post_tender_auction = snitch(post_tender_auction_feature)
+    # (the auction of the lots with the features: TenderFeaturesMultilotAuctionResourceTest)
 
     def setUp(self):
         self.initial_bids = deepcopy(test_tender_openua_bids[:2])

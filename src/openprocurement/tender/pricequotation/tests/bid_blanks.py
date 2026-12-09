@@ -386,13 +386,17 @@ def create_tender_bid(self):
 def requirement_response_validation_multiple_requirements(self):
     response = self.app.get(f"/tenders/{self.tender_id}")
     tender = response.json["data"]
+    # the responses to the exclusion criteria of the tender (the ones required to activate it)
+    exclusion_rr = set_bid_responses(
+        [c for c in tender["criteria"] if c["classification"]["id"].startswith("CRITERION.EXCLUSION")]
+    )
     rr = deepcopy(test_tender_pq_response_1)
     copy_criteria_req_id(tender["criteria"], rr)
 
     bid_data = {
         "tenderers": [test_tender_pq_supplier],
         "value": {"amount": 500},
-        "requirementResponses": rr,
+        "requirementResponses": rr + exclusion_rr,
     }
     set_bid_items(self, bid_data, items=tender["items"])
     response = self.app.post_json(
@@ -411,7 +415,7 @@ def requirement_response_validation_multiple_requirements(self):
                 "status": "active",
                 "tenderers": [test_tender_pq_supplier],
                 "value": {"amount": 500},
-                "requirementResponses": test_response,
+                "requirementResponses": test_response + exclusion_rr,
             }
         },
         status=422,
@@ -443,7 +447,7 @@ def requirement_response_validation_multiple_requirements(self):
                 "status": "active",
                 "tenderers": [test_tender_pq_supplier],
                 "value": {"amount": 500},
-                "requirementResponses": test_response,
+                "requirementResponses": test_response + exclusion_rr,
             }
         },
         status=422,
@@ -475,7 +479,7 @@ def requirement_response_validation_multiple_requirements(self):
                 "status": "active",
                 "tenderers": [test_tender_pq_supplier],
                 "value": {"amount": 500},
-                "requirementResponses": test_response,
+                "requirementResponses": test_response + exclusion_rr,
             }
         },
         status=422,
@@ -515,7 +519,7 @@ def requirement_response_validation_multiple_requirements(self):
                 "status": "active",
                 "tenderers": [test_tender_pq_supplier],
                 "value": {"amount": 500},
-                "requirementResponses": test_response,
+                "requirementResponses": test_response + exclusion_rr,
             }
         },
         status=422,
@@ -545,7 +549,7 @@ def requirement_response_validation_multiple_requirements(self):
                 "status": "active",
                 "tenderers": [test_tender_pq_supplier],
                 "value": {"amount": 500},
-                "requirementResponses": test_response,
+                "requirementResponses": test_response + exclusion_rr,
             }
         },
         status=422,
@@ -575,7 +579,7 @@ def requirement_response_validation_multiple_requirements(self):
                 "status": "active",
                 "tenderers": [test_tender_pq_supplier],
                 "value": {"amount": 500},
-                "requirementResponses": test_response,
+                "requirementResponses": test_response + exclusion_rr,
             }
         },
         status=422,
@@ -608,7 +612,7 @@ def requirement_response_validation_multiple_requirements(self):
                 "status": "active",
                 "tenderers": [test_tender_pq_supplier],
                 "value": {"amount": 500},
-                "requirementResponses": test_response,
+                "requirementResponses": test_response + exclusion_rr,
             }
         },
         status=422,
@@ -814,6 +818,10 @@ def requirement_response_validation_multiple_groups(self):
     response = self.app.get(f"/tenders/{self.tender_id}")
     rr = deepcopy(test_tender_pq_response_2)
     criteria = response.json["data"]["criteria"]
+    # the responses to the exclusion criteria of the tender (the ones required to activate it)
+    exclusion_rr = set_bid_responses(
+        [c for c in criteria if c["classification"]["id"].startswith("CRITERION.EXCLUSION")]
+    )
     copy_criteria_req_id(criteria, rr)
 
     response = self.app.post_json(
@@ -823,7 +831,7 @@ def requirement_response_validation_multiple_groups(self):
                 "status": "active",
                 "tenderers": [test_tender_pq_supplier],
                 "value": {"amount": 500},
-                "requirementResponses": rr,
+                "requirementResponses": rr + exclusion_rr,
             }
         },
         status=422,
@@ -851,6 +859,10 @@ def requirement_response_validation_multiple_groups_multiple_requirements(self):
     response = self.app.get(f"/tenders/{self.tender_id}")
     rr = deepcopy(test_tender_pq_response_3)
     criteria = response.json["data"]["criteria"]
+    # the responses to the exclusion criteria of the tender (the ones required to activate it)
+    exclusion_rr = set_bid_responses(
+        [c for c in criteria if c["classification"]["id"].startswith("CRITERION.EXCLUSION")]
+    )
     copy_criteria_req_id(criteria, rr)
 
     response = self.app.post_json(
@@ -860,7 +872,7 @@ def requirement_response_validation_multiple_groups_multiple_requirements(self):
                 "status": "active",
                 "tenderers": [test_tender_pq_supplier],
                 "value": {"amount": 500},
-                "requirementResponses": rr,
+                "requirementResponses": rr + exclusion_rr,
             }
         },
         status=422,
@@ -887,6 +899,10 @@ def requirement_response_validation_multiple_groups_multiple_requirements(self):
 def requirement_response_validation_one_group_multiple_requirements(self):
     response = self.app.get(f"/tenders/{self.tender_id}")
     tender = response.json["data"]
+    # the responses to the exclusion criteria of the tender (the ones required to activate it)
+    exclusion_rr = set_bid_responses(
+        [c for c in tender["criteria"] if c["classification"]["id"].startswith("CRITERION.EXCLUSION")]
+    )
     rr = deepcopy(test_tender_pq_response_4)
     copy_criteria_req_id(tender["criteria"], rr)
 
@@ -894,7 +910,7 @@ def requirement_response_validation_one_group_multiple_requirements(self):
         "status": "active",
         "tenderers": [test_tender_pq_supplier],
         "value": {"amount": 500},
-        "requirementResponses": rr,
+        "requirementResponses": rr + exclusion_rr,
     }
     set_bid_items(self, bid_data, items=tender["items"])
     response = self.app.post_json(
@@ -922,7 +938,7 @@ def requirement_response_validation_one_group_multiple_requirements(self):
     rr = deepcopy(test_tender_pq_response_4)
     copy_criteria_req_id(tender["criteria"], rr)
     rr[0]["values"] = ["Розчин"]
-    bid_data["requirementResponses"] = rr
+    bid_data["requirementResponses"] = rr + exclusion_rr
     bid_data["status"] = "draft"
     response = self.app.post_json(
         "/tenders/{}/bids".format(self.tender_id),
@@ -942,6 +958,10 @@ def requirement_response_dictionary_expected_items_match(self):
     #     so the subset check is relaxed here.
     response = self.app.get(f"/tenders/{self.tender_id}")
     tender = response.json["data"]
+    # the responses to the exclusion criteria of the tender (the ones required to activate it)
+    exclusion_rr = set_bid_responses(
+        [c for c in tender["criteria"] if c["classification"]["id"].startswith("CRITERION.EXCLUSION")]
+    )
     rr_template = deepcopy(test_tender_pq_response_1)
     copy_criteria_req_id(tender["criteria"], rr_template)
 
@@ -952,7 +972,7 @@ def requirement_response_dictionary_expected_items_match(self):
             "status": "pending",
             "tenderers": [test_tender_pq_supplier],
             "value": {"amount": 500},
-            "requirementResponses": responses,
+            "requirementResponses": responses + exclusion_rr,
         }
         set_bid_items(self, bid_data, items=tender["items"])
         return self.app.post_json(
@@ -1018,6 +1038,10 @@ def requirement_response_dictionary_expected_items_match(self):
 def requirement_response_dictionary_extra_value_exceeds_max(self):
     response = self.app.get(f"/tenders/{self.tender_id}")
     tender = response.json["data"]
+    # the responses to the exclusion criteria of the tender (the ones required to activate it)
+    exclusion_rr = set_bid_responses(
+        [c for c in tender["criteria"] if c["classification"]["id"].startswith("CRITERION.EXCLUSION")]
+    )
 
     requirement = tender["criteria"][0]["requirementGroups"][0]["requirements"][0]
     requirement_id = requirement["id"]
@@ -1034,7 +1058,7 @@ def requirement_response_dictionary_extra_value_exceeds_max(self):
         "status": "pending",
         "tenderers": [test_tender_pq_supplier],
         "value": {"amount": 500},
-        "requirementResponses": rr,
+        "requirementResponses": rr + exclusion_rr,
     }
     set_bid_items(self, bid_data, items=tender["items"])
 
@@ -1058,7 +1082,7 @@ def requirement_response_dictionary_extra_value_exceeds_max(self):
 
     # matches the product's declared response (mocked product: "Letter" -> ["A"]) -> accepted
     rr[0]["values"] = ["A"]
-    bid_data["requirementResponses"] = rr
+    bid_data["requirementResponses"] = rr + exclusion_rr
     response = self.app.post_json(
         f"/tenders/{self.tender_id}/bids",
         {"data": bid_data},
@@ -1067,7 +1091,7 @@ def requirement_response_dictionary_extra_value_exceeds_max(self):
 
     # model-valid subset, but "B" is not declared by the product -> rejected by CS-18252 check
     rr[0]["values"] = ["A", "B"]
-    bid_data["requirementResponses"] = rr
+    bid_data["requirementResponses"] = rr + exclusion_rr
     response = self.app.post_json(
         f"/tenders/{self.tender_id}/bids",
         {"data": bid_data},
@@ -1092,6 +1116,10 @@ def _pq_product_with_responses(responses):
 def requirement_response_product_modified_value(self):
     response = self.app.get(f"/tenders/{self.tender_id}")
     tender = response.json["data"]
+    # the responses to the exclusion criteria of the tender (the ones required to activate it)
+    exclusion_rr = set_bid_responses(
+        [c for c in tender["criteria"] if c["classification"]["id"].startswith("CRITERION.EXCLUSION")]
+    )
     rr = deepcopy(test_tender_pq_response_1)
     copy_criteria_req_id(tender["criteria"], rr)
 
@@ -1107,7 +1135,7 @@ def requirement_response_product_modified_value(self):
         "status": "pending",
         "tenderers": [test_tender_pq_supplier],
         "value": {"amount": 500},
-        "requirementResponses": rr,
+        "requirementResponses": rr + exclusion_rr,
     }
     set_bid_items(self, bid_data, items=tender["items"])
     with patch_market_product(product):
@@ -1131,6 +1159,10 @@ def requirement_response_product_modified_value(self):
 def requirement_response_product_missing_response(self):
     response = self.app.get(f"/tenders/{self.tender_id}")
     tender = response.json["data"]
+    # the responses to the exclusion criteria of the tender (the ones required to activate it)
+    exclusion_rr = set_bid_responses(
+        [c for c in tender["criteria"] if c["classification"]["id"].startswith("CRITERION.EXCLUSION")]
+    )
     rr = deepcopy(test_tender_pq_response_1)
     copy_criteria_req_id(tender["criteria"], rr)
 
@@ -1146,7 +1178,7 @@ def requirement_response_product_missing_response(self):
         "status": "pending",
         "tenderers": [test_tender_pq_supplier],
         "value": {"amount": 500},
-        "requirementResponses": rr,
+        "requirementResponses": rr + exclusion_rr,
     }
     set_bid_items(self, bid_data, items=tender["items"])
     with patch_market_product(product):
@@ -1172,6 +1204,10 @@ def requirement_response_product_match(self):
     # PATCH draft -> pending (status_up).
     response = self.app.get(f"/tenders/{self.tender_id}")
     tender = response.json["data"]
+    # the responses to the exclusion criteria of the tender (the ones required to activate it)
+    exclusion_rr = set_bid_responses(
+        [c for c in tender["criteria"] if c["classification"]["id"].startswith("CRITERION.EXCLUSION")]
+    )
     rr = deepcopy(test_tender_pq_response_1)
     copy_criteria_req_id(tender["criteria"], rr)
 
@@ -1188,7 +1224,7 @@ def requirement_response_product_match(self):
         "status": "pending",
         "tenderers": [test_tender_pq_supplier],
         "value": {"amount": 500},
-        "requirementResponses": rr,
+        "requirementResponses": rr + exclusion_rr,
     }
     set_bid_items(self, bid_data, items=tender["items"])
     with patch_market_product(product):
@@ -1589,6 +1625,8 @@ def patch_tender_bid_document(self):
     self.assertEqual(doc_id, response.json["data"]["id"])
     self.assertEqual("document description", response.json["data"]["description"])
 
+    # the bidder submits the bid again (after the changes of its documents)
+    self.submit_bid(self.tender_id, self.bid_id, self.bid_token)
     self.set_status("active.awarded")
 
     response = self.app.patch_json(
@@ -1633,7 +1671,7 @@ def invalidate_not_agreement_member_bid_via_chronograph(self):
         {"data": {"status": "pending"}},
     )
 
-    self.set_status("active.tendering", "end")
+    self.set_status("active.tendering", startend="end")
     self.check_chronograph()
     response = self.app.get(f"/tenders/{self.tender_id}/bids")
     self.assertEqual(response.json["data"][0]["status"], "invalid")

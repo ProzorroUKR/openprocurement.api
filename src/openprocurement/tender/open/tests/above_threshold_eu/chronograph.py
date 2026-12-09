@@ -1,13 +1,6 @@
 import unittest
 
 from openprocurement.api.tests.base import snitch
-from openprocurement.tender.open.tests.below_threshold.base import (
-    test_tender_below_author,
-    test_tender_below_supplier,
-)
-from openprocurement.tender.open.tests.below_threshold.chronograph_blanks import (
-    switch_to_unsuccessful,
-)
 from openprocurement.tender.core.tests.chronograph import (
     switch_award_complaints_draft,
     switch_qualification_complaints_draft,
@@ -15,7 +8,6 @@ from openprocurement.tender.core.tests.chronograph import (
     switch_tender_cancellation_complaints_draft,
     switch_tender_complaints_draft,
 )
-from openprocurement.tender.core.tests.utils import change_auth
 from openprocurement.tender.open.tests.above_threshold_eu.base import (
     BaseTenderContentWebTest,
     test_tender_openeu_bids,
@@ -30,15 +22,18 @@ from openprocurement.tender.open.tests.above_threshold_eu.chronograph_blanks imp
     switch_to_auction,
 )
 from openprocurement.tender.open.tests.above_threshold_ua.chronograph_blanks import (
-    set_auction_period_0bid as set_auction_period,
-)
-from openprocurement.tender.open.tests.above_threshold_ua.chronograph_blanks import (
     set_auction_period_lot_0bid as set_auction_period_lot,
+)
+from openprocurement.tender.open.tests.below_threshold.base import (
+    test_tender_below_author,
+)
+from openprocurement.tender.open.tests.below_threshold.chronograph_blanks import (
+    switch_to_unsuccessful,
 )
 
 
 class TenderSwitchPreQualificationResourceTest(BaseTenderContentWebTest):
-    initial_status = "active.pre-qualification"
+    initial_status = "active.tendering"
     initial_bids = test_tender_openeu_bids
 
     test_switch_to_pre_qual = snitch(active_tendering_to_pre_qual)
@@ -57,10 +52,6 @@ class TenderSwitchUnsuccessfulResourceTest(BaseTenderContentWebTest):
     initial_status = "active.tendering"
 
     test_switch_to_unsuccessful = snitch(switch_to_unsuccessful)
-
-
-class TenderLotSwitchPreQualificationResourceTest(TenderSwitchPreQualificationResourceTest):
-    initial_lots = test_tender_openeu_lots
 
 
 class TenderLotSwitchPreQualificationUnsuccessfulTest(BaseTenderContentWebTest):
@@ -112,7 +103,7 @@ class TenderLotSwitchUnsuccessfulResourceTest(TenderSwitchUnsuccessfulResourceTe
 class TenderAuctionPeriodResourceTest(BaseTenderContentWebTest):
     initial_status = "active.tendering"
 
-    test_set_auction_period = snitch(set_auction_period)
+    # (the auction period of the lots: TenderLotAuctionPeriodResourceTest)
     test_switch_tender_complaints_draft = snitch(switch_tender_complaints_draft)
     test_switch_tender_cancellation_complaints_draft = snitch(switch_tender_cancellation_complaints_draft)
 
@@ -145,20 +136,13 @@ class TenderAwardComplaintSwitchResourceTest(BaseTenderContentWebTest):
 
     def setUp(self):
         super().setUp()
-        # Create award
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_below_supplier],
-                        "status": "pending",
-                        "bid_id": self.initial_bids[0]["id"],
-                    }
-                },
-            )
-            award = response.json["data"]
-            self.award_id = award["id"]
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(a["id"] for a in awards if a["status"] == "pending")
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
+        award = response.json["data"]
+        self.award_id = award["id"]
 
     test_switch_award_complaints_draft = snitch(switch_award_complaints_draft)
 

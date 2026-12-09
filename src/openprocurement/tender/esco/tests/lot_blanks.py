@@ -2,6 +2,7 @@ from copy import deepcopy
 
 from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_supplier
 from openprocurement.tender.core.tests.utils import set_bid_items
+from openprocurement.tender.esco.tests.base import test_tender_esco_data
 
 
 def create_tender_lot_invalid(self):
@@ -238,7 +239,7 @@ def get_tender_lots(self):
     response = self.app.get("/tenders/{}/lots".format(self.tender_id))
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
-    api_lot = response.json["data"][0]
+    api_lot = next(i for i in response.json["data"] if i["id"] == lot["id"])
     self.assertIn("endDate", api_lot["auctionPeriod"])
     self.assertNotIn("shouldStartAfter", api_lot["auctionPeriod"])
     if "auctionPeriod" in api_lot:
@@ -355,7 +356,8 @@ def tender_lot_funding_kind(self):
 
 
 def tender_1lot_fundingKind_default(self):
-    data = deepcopy(self.initial_data)
+    # (the tender without the lots: the test creates its own)
+    data = deepcopy(test_tender_esco_data)
     del data["fundingKind"]
     lot = deepcopy(self.test_lots_data[0])
 
@@ -433,7 +435,8 @@ def tender_1lot_fundingKind_default(self):
 
 
 def lot_yppr_validation(self):
-    data = deepcopy(self.initial_data)
+    # (the tender without the lots: the test creates its own)
+    data = deepcopy(test_tender_esco_data)
     data["fundingKind"] = "budget"  # for tender
 
     lot = deepcopy(self.test_lots_data[0])
@@ -462,7 +465,7 @@ def lot_yppr_validation(self):
     lots = response.json["data"]["lots"]
 
     # add item
-    item = deepcopy(self.initial_data["items"][0])
+    item = deepcopy(test_tender_esco_data["items"][0])
     items = [deepcopy(item) for _ in lots]
     self.app.patch_json(
         "/tenders/{}?acc_token={}".format(tender_id, owner_token),
@@ -541,7 +544,8 @@ def lot_yppr_validation(self):
 
 
 def tender_2lot_fundingKind_default(self):
-    data = deepcopy(self.initial_data)
+    # (the tender without the lots: the test creates its own)
+    data = deepcopy(test_tender_esco_data)
     lot = deepcopy(self.test_lots_data[0])
     data["lots"] = []
     data["lots"].append(deepcopy(lot))
@@ -596,7 +600,8 @@ def tender_2lot_fundingKind_default(self):
 
 
 def tender_lot_yearlyPaymentsPercentageRange(self):
-    data = deepcopy(self.initial_data)
+    # (the tender without the lots: the test creates its own)
+    data = deepcopy(test_tender_esco_data)
     data["fundingKind"] = "budget"
     lot = deepcopy(self.test_lots_data[0])
     data["lots"] = []
@@ -683,7 +688,8 @@ def tender_lot_yearlyPaymentsPercentageRange(self):
 
 def tender_lot_fundingKind_yppr(self):
     # create no lot tender
-    data = deepcopy(self.initial_data)
+    # (the tender without the lots: the test creates its own)
+    data = deepcopy(test_tender_esco_data)
     response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
@@ -793,7 +799,8 @@ def tender_lot_fundingKind_yppr(self):
     self.assertEqual(response.json["data"]["fundingKind"], "other")
 
     # try to create not valid 1 lot tender
-    data = deepcopy(self.initial_data)
+    # (the tender without the lots: the test creates its own)
+    data = deepcopy(test_tender_esco_data)
     lot["yearlyPaymentsPercentageRange"] = 0.6
     data["lots"] = [lot]
 
@@ -823,7 +830,8 @@ def tender_lot_fundingKind_yppr(self):
     self.assertEqual(response.json["data"]["lots"][0]["fundingKind"], "other")
 
     # try to create not valid 2 lot tender
-    data = deepcopy(self.initial_data)
+    # (the tender without the lots: the test creates its own)
+    data = deepcopy(test_tender_esco_data)
     lot["fundingKind"] = "budget"
     lot["yearlyPaymentsPercentageRange"] = 0.6
     data["lots"] = [lot, deepcopy(lot)]
@@ -1249,7 +1257,7 @@ def patch_tender_bid(self):
 
     lot_values = response.json["data"]["lotValues"]
 
-    self.time_shift("active.pre-qualification")
+    self.set_status("active.tendering", startend="end")
     self.check_chronograph()
 
     lot_values[0]["value"]["yearlyPaymentsPercentage"] = 0.8
@@ -1490,7 +1498,7 @@ def create_tender_feature_bid(self):
     self.assertIn("id", bid)
     self.assertIn(bid["id"], response.headers["Location"])
 
-    self.time_shift("active.pre-qualification")
+    self.set_status("active.tendering", startend="end")
     self.check_chronograph()
 
     response = self.app.post_json(

@@ -1,7 +1,6 @@
 from copy import deepcopy
 
 from openprocurement.api.constants import GUARANTEE_ALLOWED_TENDER_TYPES
-from openprocurement.api.tests.base import change_auth
 from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_supplier
 from openprocurement.api.tests.base import test_signer_info
 from openprocurement.tender.core.tests.utils import (
@@ -259,30 +258,10 @@ def contract_owner_required_in_bid_tenderers(self):
 def create_tender_bid(self):
     dateModified = self.mongodb.tenders.get(self.tender_id).get("dateModified")
 
-    response = self.app.post_json(
-        f"/tenders/{self.tender_id}/bids",
-        {"data": {"tenderers": [test_tender_below_supplier], "value": {"amount": 700}}},
-        status=422,
-    )
-    self.assertEqual(response.status, "422 Unprocessable Entity")
-    self.assertEqual(response.json["status"], "error")
-    self.assertIn("value of bid should be less than value of tender", response.json["errors"][0]["description"])
-
-    response = self.app.post_json(
-        f"/tenders/{self.tender_id}/bids",
-        {"data": {"tenderers": [test_tender_below_supplier], "value": {"amount": 300, "currency": "EUR"}}},
-        status=422,
-    )
-    self.assertEqual(response.status, "422 Unprocessable Entity")
-    self.assertEqual(response.json["status"], "error")
-    self.assertIn(
-        "currency of bid should be identical to currency of value of tender", response.json["errors"][0]["description"]
-    )
-
+    # (the value and the currency of the lot values: Tender2LotBidResourceTest)
     bid_data = {
         "tenderers": [test_tender_below_supplier],
         "value": {"amount": 500},
-        "lotValues": None,
         "parameters": None,
         "documents": None,
         "subcontractingDetails": "test",
@@ -497,6 +476,8 @@ def get_tender_bid(self):
             "status": "pending",
             "submissionDate": response.json["data"]["submissionDate"],
             "date": response.json["data"]["date"],
+            # the lot values get the date of the submission too
+            **({"lotValues": response.json["data"]["lotValues"]} if "lotValues" in response.json["data"] else {}),
         }
     )
     self.assertEqual(response.json["data"], bid)
@@ -574,6 +555,8 @@ def get_tender_bid_data_for_sign(self):
             "status": "pending",
             "submissionDate": response.json["data"]["submissionDate"],
             "date": response.json["data"]["date"],
+            # the lot values get the date of the submission too
+            **({"lotValues": response.json["data"]["lotValues"]} if "lotValues" in response.json["data"] else {}),
         }
     )
     self.assertEqual(response.json["data"], bid)
@@ -668,7 +651,8 @@ def get_tender_tenderers(self):
             "status": "active",
             "submissionDate": response.json["data"][0]["submissionDate"],
             "date": response.json["data"][0]["date"],
-            "initialValue": response.json["data"][0]["value"],
+            # the lot values are activated with the bid
+            "lotValues": response.json["data"][0]["lotValues"],
         }
     )
     self.assertEqual(response.json["data"][0], bid)
@@ -711,7 +695,7 @@ def bid_Administrator_change(self):
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
-    self.assertNotEqual(response.json["data"]["value"]["amount"], 400)
+    self.assertNotEqual(response.json["data"]["lotValues"][0]["value"]["amount"], 400)
     self.assertEqual(response.json["data"]["tenderers"][0]["identifier"]["id"], "00000000")
 
 
@@ -1445,7 +1429,7 @@ def update_tender_bid_pmr_related_tenderer(self):
                 "status": "active",
                 "requirementResponses": rr_data,
                 "tenderers": [test_tender_below_supplier],
-                "value": {"amount": 500},
+                "lotValues": [{"value": {"amount": 500}, "relatedLot": self.initial_lots[0]["id"]}],
             }
         },
         status=422,
@@ -1501,7 +1485,7 @@ def update_tender_rr(self):
             "data": {
                 "requirementResponses": rr_data,
                 "tenderers": [test_tender_below_supplier],
-                "value": {"amount": 500},
+                "lotValues": bid["lotValues"],
             }
         },
     )
@@ -1555,7 +1539,7 @@ def update_tender_rr_evidence_id(self):
             "data": {
                 "requirementResponses": rr_data,
                 "tenderers": [test_tender_below_supplier],
-                "value": {"amount": 500},
+                "lotValues": bid["lotValues"],
             }
         },
     )
@@ -2102,18 +2086,14 @@ def create_tender_bid_document_with_award_json(self):
         ],
     )
 
-    with change_auth(self.app, ("Basic", ("token", ""))):  # this copied from above
-        self.set_status("active.qualification")
-        response = self.app.post_json(
-            "/tenders/{}/awards".format(self.tender_id),
-            {
-                "data": {
-                    "suppliers": [test_tender_below_supplier],
-                    "status": "pending",
-                    "bid_id": self.bid_id,
-                }
-            },
-        )
+    # the changes invalidated the bid: the bidder submits it again
+    self.submit_bid(self.tender_id, self.bid_id, self.bid_token)
+    self.set_status("active.qualification")
+    # the award of the qualification (generated for the bid)
+    response = self.app.get(f"/tenders/{self.tender_id}/awards")
+    awards = response.json["data"]
+    award_id = next(a["id"] for a in awards if a["status"] == "pending" and a["bid_id"] == self.bid_id)
+    response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
     award = response.json["data"]
     award_id = award["id"]
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award_id}/documents")
@@ -2153,20 +2133,10 @@ def create_tender_bid_document_with_award_json(self):
 
 
 def create_tender_bid_document_active_qualification(self):
-    response = self.app.get("/tenders/{}".format(self.tender_id))
-    with change_auth(self.app, ("Basic", ("token", ""))):  # this copied from above
-        self.set_status("active.qualification")
-        response = self.app.post_json(
-            "/tenders/{}/awards".format(self.tender_id),
-            {
-                "data": {
-                    "suppliers": [test_tender_below_supplier],
-                    "status": "pending",
-                    "bid_id": self.bid_id,
-                }
-            },
-            status=201,
-        )
+    self.set_status("active.qualification")
+    # the qualification generates the award of the bid
+    response = self.app.get("/tenders/{}/awards".format(self.tender_id))
+    self.assertEqual([award["bid_id"] for award in response.json["data"]], [self.bid_id])
 
 
 def create_tender_bid_document_with_award_json_bulk(self):
@@ -2232,19 +2202,14 @@ def create_tender_bid_document_with_award_json_bulk(self):
             ],
         )
 
+    # the changes invalidated the bid: the bidder submits it again
+    self.submit_bid(self.tender_id, self.bid_id, self.bid_token)
     self.set_status("active.qualification")
-
-    with change_auth(self.app, ("Basic", ("token", ""))):
-        response = self.app.post_json(
-            "/tenders/{}/awards".format(self.tender_id),
-            {
-                "data": {
-                    "suppliers": [test_tender_below_supplier],
-                    "status": "pending",
-                    "bid_id": self.bid_id,
-                }
-            },
-        )
+    # the award of the qualification (generated for the bid)
+    response = self.app.get(f"/tenders/{self.tender_id}/awards")
+    awards = response.json["data"]
+    award_id = next(a["id"] for a in awards if a["status"] == "pending" and a["bid_id"] == self.bid_id)
+    response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
     award = response.json["data"]
     award_id = award["id"]
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award_id}/documents")
@@ -2798,49 +2763,42 @@ def create_tender_bid_with_documents(self):
 
 
 def bid_activate_with_cancelled_tenderer_criterion(self):
-    self.set_status("active.enquiries")
-    response = self.app.get("/tenders/{}".format(self.tender_id))
-    next_status = "pending"
     response = self.app.get("/tenders/{}/criteria".format(self.tender_id))
     self.assertEqual(response.content_type, "application/json")
     criteria = response.json["data"]
 
-    criteria_ids = []
-    for criterion in criteria[:-1]:
-        if criterion["id"] not in criteria_ids:
-            criteria_ids.append(criterion["id"])
+    # the owner cancels the requirements of the last criterion in the enquiries
+    criterion_to_cancel = criteria[-1]
+    criterion_id = criterion_to_cancel["id"]
+    requirement_url = "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}?acc_token={}"
+    for rg in criterion_to_cancel["requirementGroups"]:
+        for requirement in rg["requirements"]:
+            response = self.app.put_json(
+                requirement_url.format(self.tender_id, criterion_id, rg["id"], requirement["id"], self.tender_token),
+                {"data": {"status": "cancelled"}},
+            )
+            self.assertEqual(response.status, "200 OK")
+            self.assertEqual(response.content_type, "application/json")
 
-    rrs = set_bid_responses(criteria[:-1])
-    rrs = rrs[1:]  # Already added in setUp
-
-    if not hasattr(self, "tender_auth"):
-        self.tender_auth = self.app.authorization
-    with change_auth(self.app, self.tender_auth) as app:
-        criterion_to_cancel = criteria[-1]
-        criterion_id = criterion_to_cancel["id"]
-        for rg in criterion_to_cancel["requirementGroups"]:
-            rg_id = rg["id"]
-            requirement_ids = [requirement["id"] for requirement in rg["requirements"]]
-            requirement_url = "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}?acc_token={}"
-            for requirement_id in requirement_ids:
-                response = self.app.put_json(
-                    requirement_url.format(self.tender_id, criterion_id, rg_id, requirement_id, self.tender_token),
-                    {"data": {"status": "cancelled"}},
-                )
-                self.assertEqual(response.status, "200 OK")
-                self.assertEqual(response.content_type, "application/json")
-
+    # the bid responds to the other criteria only
     self.set_status("active.tendering")
+    bid_data = deepcopy(self.test_bids_data[0])
+    bid_data["status"] = "draft"
+    set_bid_items(self, bid_data)
+    response = self.app.post_json("/tenders/{}/bids".format(self.tender_id), {"data": bid_data})
+    self.assertEqual(response.status, "201 Created")
+    bid_id, bid_token = response.json["data"]["id"], response.json["access"]["token"]
+
     response = self.app.post_json(
-        "/tenders/{}/bids/{}/requirement_responses?acc_token={}".format(self.tender_id, self.bid_id, self.bid_token),
-        {"data": rrs},
+        "/tenders/{}/bids/{}/requirement_responses?acc_token={}".format(self.tender_id, bid_id, bid_token),
+        {"data": set_bid_responses(criteria[:-1])},
     )
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
 
     response = self.app.patch_json(
-        "/tenders/{}/bids/{}?acc_token={}".format(self.tender_id, self.bid_id, self.bid_token),
-        {"data": {"status": next_status}},
+        "/tenders/{}/bids/{}?acc_token={}".format(self.tender_id, bid_id, bid_token),
+        {"data": {"status": "pending"}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")

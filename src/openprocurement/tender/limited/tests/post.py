@@ -51,6 +51,7 @@ class TenderNegotiationAwardComplaintPostResourceTest(
     BaseTenderContentWebTest, ComplaintPostResourceMixin, TenderAwardComplaintPostResourceMixin
 ):
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
 
     def setUp(self):
@@ -60,6 +61,7 @@ class TenderNegotiationAwardComplaintPostResourceTest(
             "/tenders/{}/awards?acc_token={}".format(self.tender_id, self.tender_token),
             {
                 "data": {
+                    "lotID": self.initial_lots[0]["id"],
                     "suppliers": [test_tender_below_supplier],
                     "status": "pending",
                     "qualified": True,
@@ -96,6 +98,7 @@ class TenderNegotiationAwardComplaintPostResourceTest(
 
 class TenderNegotiationQuickAwardComplaintPostResourceTest(TenderNegotiationAwardComplaintPostResourceTest):
     initial_data = test_tender_negotiation_quick_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
 
 
@@ -104,6 +107,7 @@ class TenderNegotiationCancellationComplaintPostResourceTest(
     BaseTenderContentWebTest, ComplaintPostResourceMixin, TenderCancellationComplaintPostResourceMixin
 ):
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
 
     @patch(
@@ -117,6 +121,7 @@ class TenderNegotiationCancellationComplaintPostResourceTest(
             "/tenders/{}/awards?acc_token={}".format(self.tender_id, self.tender_token),
             {
                 "data": {
+                    "lotID": self.initial_lots[0]["id"],
                     "suppliers": [test_tender_below_supplier],
                     "qualified": True,
                     "value": {"amount": 40, "currency": "UAH", "valueAddedTaxIncluded": False},

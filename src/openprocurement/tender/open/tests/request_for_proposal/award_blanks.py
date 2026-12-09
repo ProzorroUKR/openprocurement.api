@@ -1,10 +1,8 @@
 from datetime import timedelta
 from unittest.mock import patch
 
-from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
-from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_supplier
 from openprocurement.tender.core.procedure.utils import dt_from_iso
 from openprocurement.tender.core.utils import calculate_tender_date
 from openprocurement.tender.open.tests.request_for_proposal.base import test_tender_rfp_claim
@@ -12,25 +10,12 @@ from openprocurement.tender.open.tests.request_for_proposal.base import test_ten
 
 def award_sign_not_required(self):
     auth = self.app.authorization
-    self.app.authorization = ("Basic", ("token", ""))
-    request_path = "/tenders/{}/awards".format(self.tender_id)
-    response = self.app.post_json(
-        request_path,
-        {
-            "data": {
-                "suppliers": [test_tender_below_supplier],
-                "status": "pending",
-                "bid_id": self.initial_bids[0]["id"],
-                "lotID": self.initial_lots[0]["id"],
-                "value": {"amount": 500},
-            }
-        },
+    # the award of the qualification (generated for the winner of the auction)
+    response = self.app.get(f"/tenders/{self.tender_id}/awards")
+    award = next(
+        a for a in response.json["data"] if a["status"] == "pending" and a.get("lotID") == self.initial_lots[0]["id"]
     )
-    self.assertEqual(response.status, "201 Created")
-    self.assertEqual(response.content_type, "application/json")
-    award = response.json["data"]
-
-    self.app.authorization = auth
+    request_path = "/tenders/{}/awards".format(self.tender_id)
 
     # try to make unsuccessful award without signing
     response = self.app.patch_json(
@@ -85,27 +70,20 @@ def milestone_24h(self):
         {"data": {"code": "alp"}},
         status=422,
     )
-    if get_now() > RELEASE_2020_04_19:
-        milestones_codes = ["24h", "extensionPeriod"] if self.context_name == "award" else ["24h"]
-        self.assertEqual(
-            response.json,
-            {
-                "status": "error",
-                "errors": [
-                    {
-                        "location": "body",
-                        "name": "code",
-                        "description": [f"Value must be one of {milestones_codes}."],
-                    }
-                ],
-            },
-        )
-    else:
-        self.assertEqual(
-            response.json,
-            {"status": "error", "errors": [{"location": "body", "name": "data", "description": "Forbidden"}]},
-        )
-        return
+    milestones_codes = ["24h", "extensionPeriod"] if self.context_name == "award" else ["24h"]
+    self.assertEqual(
+        response.json,
+        {
+            "status": "error",
+            "errors": [
+                {
+                    "location": "body",
+                    "name": "code",
+                    "description": [f"Value must be one of {milestones_codes}."],
+                }
+            ],
+        },
+    )
 
     # valid creation
     request_data = {
@@ -295,23 +273,11 @@ def milestone_24h_dueDate_less_than_24h(self):
 
 
 def patch_tender_award_unsuccessful_to_cancelled_cancels_subsequent_award_complaints(self):
-    auth = self.app.authorization
-    self.app.authorization = ("Basic", ("token", ""))
-    response = self.app.post_json(
-        "/tenders/{}/awards".format(self.tender_id),
-        {
-            "data": {
-                "suppliers": [test_tender_below_supplier],
-                "status": "pending",
-                "bid_id": self.initial_bids[0]["id"],
-                "lotID": self.initial_lots[0]["id"],
-                "value": {"amount": 500},
-            }
-        },
+    # the award of the qualification (generated for the winner of the auction)
+    response = self.app.get(f"/tenders/{self.tender_id}/awards")
+    award = next(
+        a for a in response.json["data"] if a["status"] == "pending" and a.get("lotID") == self.initial_lots[0]["id"]
     )
-    self.assertEqual(response.status, "201 Created")
-    award = response.json["data"]
-    self.app.authorization = auth
 
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token),
@@ -445,26 +411,17 @@ def patch_tender_award_unsuccessful_to_cancelled_cancels_subsequent_lot_awards(s
 
 
 def patch_tender_award_unsuccessful_to_cancelled_keeps_other_lot_awards(self):
-    auth = self.app.authorization
-    self.app.authorization = ("Basic", ("token", ""))
-    response = self.app.post_json(
-        "/tenders/{}/awards".format(self.tender_id),
-        {
-            "data": {
-                "suppliers": [test_tender_below_supplier],
-                "status": "pending",
-                "bid_id": self.initial_bids[0]["id"],
-                "lotID": self.initial_lots[0]["id"],
-                "value": {"amount": 500},
-            }
-        },
+    # the award of the qualification (generated for the winner of the auction)
+    response = self.app.get(f"/tenders/{self.tender_id}/awards")
+    award = next(
+        a for a in response.json["data"] if a["status"] == "pending" and a.get("lotID") == self.initial_lots[0]["id"]
     )
-    self.assertEqual(response.status, "201 Created")
-    award = response.json["data"]
-    self.app.authorization = auth
+
+    # the second lot has its own award (the qualifications of the lots go in parallel)
+    response = self.app.get("/tenders/{}/awards".format(self.tender_id))
+    other_lot_award_id = next(a["id"] for a in response.json["data"] if a["lotID"] == self.initial_lots[1]["id"])
 
     # rejecting the first bid generates the next award of the first lot
-    # and the first award of the second lot
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token),
         {"data": {"status": "unsuccessful", "qualified": False}},
@@ -477,15 +434,14 @@ def patch_tender_award_unsuccessful_to_cancelled_keeps_other_lot_awards(self):
     self.assertEqual(len(awards), 3)
     self.assertEqual(awards[0]["id"], award["id"])
     self.assertEqual(awards[0]["status"], "unsuccessful")
-    self.assertEqual(awards[1]["lotID"], self.initial_lots[0]["id"])
+    self.assertEqual(awards[1]["id"], other_lot_award_id)
     self.assertEqual(awards[1]["status"], "pending")
-    self.assertEqual(awards[2]["lotID"], self.initial_lots[1]["id"])
+    self.assertEqual(awards[2]["lotID"], self.initial_lots[0]["id"])
     self.assertEqual(awards[2]["status"], "pending")
-    next_award_id = awards[1]["id"]
-    other_lot_award_id = awards[2]["id"]
+    next_award_id = awards[2]["id"]
 
     # hasAwardingOrder=True: only the later awards of the same lot are cancelled,
-    # the other lot's award placed after the current one stays pending
+    # the other lot's award stays pending
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token),
         {"data": {"status": "cancelled"}},
@@ -503,12 +459,12 @@ def patch_tender_award_unsuccessful_to_cancelled_keeps_other_lot_awards(self):
     self.assertEqual(len(awards), 4)
     self.assertEqual(awards[0]["id"], award["id"])
     self.assertEqual(awards[0]["status"], "cancelled")
-    self.assertEqual(awards[1]["id"], next_award_id)
-    self.assertEqual(awards[1]["status"], "cancelled")
-    self.assertEqual(awards[2]["id"], other_lot_award_id)
-    self.assertEqual(awards[2]["status"], "pending")
+    self.assertEqual(awards[1]["id"], other_lot_award_id)
+    self.assertEqual(awards[1]["status"], "pending")
+    self.assertEqual(awards[2]["id"], next_award_id)
+    self.assertEqual(awards[2]["status"], "cancelled")
     # qualification of the first lot restarts from the first-ranked bid
     self.assertEqual(awards[3]["id"], new_award_id)
     self.assertEqual(awards[3]["lotID"], self.initial_lots[0]["id"])
     self.assertEqual(awards[3]["status"], "pending")
-    self.assertEqual(awards[3]["bid_id"], self.initial_bids[0]["id"])
+    self.assertEqual(awards[3]["bid_id"], award["bid_id"])

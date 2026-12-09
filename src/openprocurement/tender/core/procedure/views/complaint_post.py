@@ -1,4 +1,4 @@
-from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
+from pyramid.security import Allow, Everyone
 
 from openprocurement.api.procedure.utils import get_items
 from openprocurement.api.utils import context_unpack, json_view, update_logging_context
@@ -32,7 +32,6 @@ class BaseComplaintPostResource(TenderBaseResource):
             (Allow, "g:brokers", "create_complaint_post"),
             # (Allow, "g:Administrator", "edit_complaint"),
             (Allow, "g:aboveThresholdReviewers", "create_complaint_post"),
-            (Allow, "g:admins", ALL_PERMISSIONS),
         ]
         return acl
 

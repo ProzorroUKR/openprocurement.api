@@ -1,4 +1,4 @@
-from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
+from pyramid.security import Allow, Everyone
 
 from openprocurement.api.database import atomic_transaction
 from openprocurement.api.utils import (
@@ -59,7 +59,6 @@ class FrameworkBaseResource(BaseResource):  # TODO: make more specific classes
             # Question permissions
             (Allow, "g:brokers", "create_question"),
             (Allow, "g:brokers", "edit_question"),
-            (Allow, "g:admins", ALL_PERMISSIONS),
         ]
         return acl
 

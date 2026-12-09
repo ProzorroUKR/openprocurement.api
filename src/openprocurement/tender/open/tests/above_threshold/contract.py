@@ -3,7 +3,6 @@ import unittest
 from openprocurement.api.tests.base import snitch
 from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_lots,
-    test_tender_below_supplier,
 )
 from openprocurement.tender.open.tests.below_threshold.contract import (
     TenderEContractMultiBuyersResourceTestMixin,
@@ -33,25 +32,13 @@ from openprocurement.tender.open.tests.above_threshold.contract_blanks import (
 
 class CreateActiveAwardMixin:
     def create_award(self):
-        authorization = self.app.authorization
-        self.app.authorization = ("Basic", ("token", ""))
-        response = self.app.post_json(
-            "/tenders/{}/awards".format(self.tender_id),
-            {
-                "data": {
-                    "suppliers": [test_tender_below_supplier],
-                    "status": "pending",
-                    "bid_id": self.initial_bids[0]["id"],
-                    "lotID": self.initial_lots[0]["id"],
-                    "value": self.initial_bids[0]["lotValues"][0]["value"],
-                }
-            },
-        )
-        award = response.json["data"]
+        # the award of the qualification (the API generates it for the best bid of the lot)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award = next(a for a in awards if a["status"] == "pending" and a["lotID"] == self.initial_lots[0]["id"])
         self.award_id = award["id"]
         self.award_value = award["value"]
         self.award_suppliers = award["suppliers"]
-        self.app.authorization = authorization
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
         response = self.app.patch_json(
             "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),
@@ -88,27 +75,10 @@ class TenderContractVATNotIncludedResourceTest(BaseTenderUAContentWebTest):
     initial_lots = test_tender_below_lots
 
     def create_award(self):
-        auth = self.app.authorization
-        self.app.authorization = ("Basic", ("token", ""))
-        value = self.initial_bids[0]["lotValues"][0]["value"]
-        response = self.app.post_json(
-            f"/tenders/{self.tender_id}/awards",
-            {
-                "data": {
-                    "suppliers": [test_tender_below_supplier],
-                    "status": "pending",
-                    "bid_id": self.initial_bids[0]["id"],
-                    "lotID": self.initial_lots[0]["id"],
-                    "value": {
-                        "amount": value["amount"],
-                        "currency": value["currency"],
-                        "valueAddedTaxIncluded": False,
-                    },
-                }
-            },
-        )
-        self.app.authorization = auth
-        award = response.json["data"]
+        # the award of the qualification (the API generates it for the best bid of the lot)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award = next(a for a in awards if a["status"] == "pending" and a["lotID"] == self.initial_lots[0]["id"])
         self.award_id = award["id"]
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
         self.app.patch_json(

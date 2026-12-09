@@ -3,28 +3,23 @@ import uuid
 from copy import deepcopy
 from datetime import timedelta
 
+from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import get_now
-from openprocurement.tender.open.tests.below_threshold.base import (
-    BaseTenderWebTest,
-    test_tender_below_config,
-    test_tender_below_data,
-)
 from openprocurement.tender.competitivedialogue.tests.base import (
-    test_tender_cd_access_token,
+    CD_STAGE1_STATUS_FLOW,
     test_tender_cd_lots,
+    test_tender_cd_stage1_bids,
     test_tender_cdeu_config,
     test_tender_cdeu_data,
-    test_tender_cdeu_stage2_config,
-    test_tender_cdeu_stage2_data,
     test_tender_cdua_config,
     test_tender_cdua_data,
-    test_tender_cdua_stage2_config,
     test_tender_cdua_stage2_data,
 )
 from openprocurement.tender.core.tests.criteria_utils import add_criteria
-from openprocurement.tender.core.tests.utils import change_auth
+from openprocurement.tender.core.tests.utils import change_auth, set_tender_periods
 from openprocurement.tender.core.utils import calculate_tender_full_date
 from openprocurement.tender.limited.tests.base import (
+    test_lots,
     test_tender_negotiation_config,
     test_tender_negotiation_data,
     test_tender_negotiation_quick_config,
@@ -47,6 +42,11 @@ from openprocurement.tender.open.tests.above_threshold_ua.base import (
 from openprocurement.tender.open.tests.above_threshold_ua_defense.base import (
     test_tender_openuadefense_config,
     test_tender_openuadefense_data,
+)
+from openprocurement.tender.open.tests.below_threshold.base import (
+    BaseTenderWebTest,
+    test_tender_below_config,
+    test_tender_below_data,
 )
 from openprocurement.tender.open.tests.simple_defense.base import (
     test_tender_simpledefense_config,
@@ -356,8 +356,35 @@ class TenderOwnershipChangeTest(BaseTenderOwnershipChangeTest):
         self.assertEqual(response.json["data"]["owner"], self.central_owner)
 
     def test_validate_status(self):
-        # terminated contract is also protected
-        self.set_status("cancelled")
+        # the cancelled tender is also protected: the owner activates the tender and cancels it
+        self.set_status(self.primary_tender_status)
+        response = self.app.post_json(
+            f"/tenders/{self.tender_id}/cancellations?acc_token={self.tender_token}",
+            {"data": {"reason": "cancellation reason", "reasonType": "noDemand"}},
+        )
+        self.assertEqual(response.status, "201 Created")
+        cancellation_id = response.json["data"]["id"]
+        self.add_sign_doc(
+            self.tender_id,
+            self.tender_token,
+            docs_url=f"/cancellations/{cancellation_id}/documents",
+            document_type="cancellationReport",
+        )
+        tender = self.mongodb.tenders.get(self.tender_id)
+        # (the cancellation with the complaints is pending during its complaint period)
+        status = "pending" if tender["config"]["hasCancellationComplaints"] else "active"
+        response = self.app.patch_json(
+            f"/tenders/{self.tender_id}/cancellations/{cancellation_id}?acc_token={self.tender_token}",
+            {"data": {"status": status}},
+        )
+        self.assertEqual(response.status, "200 OK")
+        if status == "pending":
+            # the complaint period of the cancellation ends
+            end = parse_date(response.json["data"]["complaintPeriod"]["endDate"])
+            self.travel_to_tender_date(tender, end + timedelta(seconds=1))
+            self.check_chronograph()
+        response = self.app.get(f"/tenders/{self.tender_id}")
+        self.assertEqual(response.json["data"]["status"], "cancelled")
 
         response = self.app.post_json(
             "/tenders/{}/ownership".format(self.tender_id),
@@ -383,6 +410,7 @@ class OpenTenderOwnershipChangeTest(TenderOwnershipChangeTest):
     second_owner = "broker3"
     test_owner = "broker3t"
     invalid_owner = "broker1"
+    primary_tender_status = "active.tendering"
 
 
 class OpenUATenderOwnershipChangeTest(TenderOwnershipChangeTest):
@@ -391,6 +419,7 @@ class OpenUATenderOwnershipChangeTest(TenderOwnershipChangeTest):
     second_owner = "broker3"
     test_owner = "broker3t"
     invalid_owner = "broker1"
+    primary_tender_status = "active.tendering"
 
 
 class OpenUADefenseTenderOwnershipChangeTest(TenderOwnershipChangeTest):
@@ -399,6 +428,7 @@ class OpenUADefenseTenderOwnershipChangeTest(TenderOwnershipChangeTest):
     second_owner = "broker3"
     test_owner = "broker3t"
     invalid_owner = "broker1"
+    primary_tender_status = "active.tendering"
 
 
 class SimpleDefenseTenderOwnershipChangeTest(TenderOwnershipChangeTest):
@@ -407,6 +437,7 @@ class SimpleDefenseTenderOwnershipChangeTest(TenderOwnershipChangeTest):
     second_owner = "broker3"
     test_owner = "broker3t"
     invalid_owner = "broker1"
+    primary_tender_status = "active.tendering"
 
 
 class OpenUACompetitiveTenderOwnershipChangeTest(TenderOwnershipChangeTest):
@@ -415,6 +446,10 @@ class OpenUACompetitiveTenderOwnershipChangeTest(TenderOwnershipChangeTest):
     second_owner = "broker3"
     test_owner = "broker3t"
     invalid_owner = "broker1"
+    primary_tender_status = "active.tendering"
+    status_flow = CD_STAGE1_STATUS_FLOW
+    # (the first stage has no contracts)
+    contract_proforma_required = False
 
 
 class OpenEUCompetitiveTenderOwnershipChangeTest(TenderOwnershipChangeTest):
@@ -423,39 +458,60 @@ class OpenEUCompetitiveTenderOwnershipChangeTest(TenderOwnershipChangeTest):
     second_owner = "broker3"
     test_owner = "broker3t"
     invalid_owner = "broker1"
+    primary_tender_status = "active.tendering"
+    status_flow = CD_STAGE1_STATUS_FLOW
+    # (the first stage has no contracts)
+    contract_proforma_required = False
 
 
 class OpenUACompetitiveDialogueStage2TenderOwnershipChangeTest(TenderOwnershipChangeTest):
-    initial_data = test_tender_cdua_stage2_data
-    initial_config = test_tender_cdua_stage2_config
+    # the first stage (the dialogue) creates the second stage tender
+    initial_data = test_tender_cdua_data
+    initial_config = test_tender_cdua_config
     initial_lots = test_tender_cd_lots
+    primary_tender_status = "active.tendering"
+    status_flow = CD_STAGE1_STATUS_FLOW
+    default_bids = test_tender_cd_stage1_bids
+    # (the first stage has no contracts)
+    contract_proforma_required = False
     second_owner = "broker3"
     test_owner = "broker3t"
     invalid_owner = "broker1"
 
     def create_tender(self):
-        data = deepcopy(self.initial_data)
-        data["owner"] = self.first_owner
-        config = self.initial_config
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json("/tenders", {"data": data, "config": config})
-        self.assertEqual(response.status, "201 Created")
-        self.assertEqual(response.content_type, "application/json")
+        # the first stage ends with the pre-qualification: the owner sends the dialogue to the second stage
+        # (the periods of the dialogue from now: the test creates another one later)
+        set_tender_periods(self.initial_data)
+        super().create_tender()
+        dialogue_token = self.tender_token
+        self.set_status("active.stage2.pending")
+        response = self.app.patch_json(
+            f"/tenders/{self.tender_id}?acc_token={dialogue_token}",
+            {"data": {"status": "active.stage2.waiting"}},
+        )
+        self.assertEqual(response.status, "200 OK")
+        self.tender_id = response.json["data"]["stage2TenderID"]
+
+        # the second stage tender (in draft.stage2): the owner of the dialogue gets its credentials
+        response = self.app.patch_json(
+            f"/tenders/{self.tender_id}/credentials?acc_token={dialogue_token}", {"data": ""}
+        )
+        self.assertEqual(response.status, "200 OK")
         self.assertIn("transfer", response.json["access"])
         self.assertNotIn("transfer_token", response.json["data"])
-        self.tender_id = response.json["data"]["id"]
-        self.set_status("draft.stage2")
-
-        response = self.app.patch_json(
-            "/tenders/{}/credentials?acc_token={}".format(self.tender_id, test_tender_cd_access_token), {"data": ""}
-        )
         self.tender_transfer = response.json["access"]["transfer"]
-        tender_access_token = response.json["access"]["token"]
+        self.tender_token = response.json["access"]["token"]
 
-        add_criteria(self, tender_token=tender_access_token)
+        # the owner adds the milestones (the second stage requires the delivery and the financing ones) and the criteria
+        response = self.app.patch_json(
+            f"/tenders/{self.tender_id}?acc_token={self.tender_token}",
+            {"data": {"milestones": deepcopy(test_tender_cdua_stage2_data["milestones"])}},
+        )
+        self.assertEqual(response.status, "200 OK")
+        add_criteria(self, tender_token=self.tender_token)
 
         response = self.app.patch_json(
-            "/tenders/{}?acc_token={}".format(self.tender_id, tender_access_token),
+            "/tenders/{}?acc_token={}".format(self.tender_id, self.tender_token),
             {"data": {"status": "active.tendering"}},
         )
 
@@ -523,28 +579,12 @@ class OpenUACompetitiveDialogueStage2TenderOwnershipChangeTest(TenderOwnershipCh
         )
         self.assertEqual(response.status, "403 Forbidden")
 
-        # try to use already applied transfer on new tender created by bridge
-        data = deepcopy(self.initial_data)
-        data["owner"] = self.first_owner
-        config = self.initial_config
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json("/tenders", {"data": data, "config": config})
-        self.assertEqual(response.status, "201 Created")
-        self.assertEqual(response.content_type, "application/json")
-        self.assertIn("transfer", response.json["access"])
-        self.assertNotIn("transfer_token", response.json["data"])
-        tender = response.json["data"]
-        self.tender_id = tender["id"]
-        self.set_status("draft.stage2")
-
-        response = self.app.patch_json(
-            "/tenders/{}/credentials?acc_token={}".format(tender["id"], test_tender_cd_access_token), {"data": ""}
-        )
-        access = response.json["access"]
+        # try to use already applied transfer on new tender created by another dialogue
+        self.create_tender()
         with change_auth(self.app, ("Basic", (self.second_owner, ""))):
             response = self.app.post_json(
-                "/tenders/{}/ownership".format(tender["id"]),
-                {"data": {"id": transfer["id"], "transfer": access["transfer"]}},
+                "/tenders/{}/ownership".format(self.tender_id),
+                {"data": {"id": transfer["id"], "transfer": self.tender_transfer}},
                 status=403,
             )
         self.assertEqual(response.status, "403 Forbidden")
@@ -557,12 +597,12 @@ class OpenUACompetitiveDialogueStage2TenderOwnershipChangeTest(TenderOwnershipCh
         # is successfully applied to a tender and relation is saved in transfer,
         # but tender is not stored with new credentials)
         transfer_doc = self.mongodb.transfers.get(transfer["id"])
-        transfer_doc["usedFor"] = "/tenders/" + tender["id"]
+        transfer_doc["usedFor"] = "/tenders/" + self.tender_id
         self.mongodb.transfers.save(transfer_doc)
         with change_auth(self.app, ("Basic", (self.second_owner, ""))):
             response = self.app.post_json(
-                "/tenders/{}/ownership".format(tender["id"]),
-                {"data": {"id": transfer["id"], "transfer": access["transfer"]}},
+                "/tenders/{}/ownership".format(self.tender_id),
+                {"data": {"id": transfer["id"], "transfer": self.tender_transfer}},
                 status=200,
             )
         self.assertEqual(self.second_owner, response.json["data"]["owner"])
@@ -571,8 +611,8 @@ class OpenUACompetitiveDialogueStage2TenderOwnershipChangeTest(TenderOwnershipCh
 class OpenEUCompetitiveDialogueStage2TenderOwnershipChangeTest(
     OpenUACompetitiveDialogueStage2TenderOwnershipChangeTest
 ):
-    initial_data = test_tender_cdeu_stage2_data
-    initial_config = test_tender_cdeu_stage2_config
+    initial_data = test_tender_cdeu_data
+    initial_config = test_tender_cdeu_config
     second_owner = "broker3"
     invalid_owner = "broker1"
     test_owner = "broker3t"
@@ -584,30 +624,42 @@ class OpenEUTenderOwnershipChangeTest(TenderOwnershipChangeTest):
     second_owner = "broker3"
     test_owner = "broker3t"
     invalid_owner = "broker1"
+    primary_tender_status = "active.tendering"
 
 
 class ReportingTenderOwnershipChangeTest(TenderOwnershipChangeTest):
     initial_data = test_tender_reporting_data
+    lots_allowed = False
     initial_config = test_tender_reporting_config
     second_owner = "broker1"
     test_owner = "broker1t"
     invalid_owner = "broker4"
+    primary_tender_status = "active"
+    status_flow = ("draft", "active", "complete")
 
 
 class NegotiationTenderOwnershipChangeTest(TenderOwnershipChangeTest):
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
+    default_lots = test_lots  # (no auction: no minimalStep)
     initial_config = test_tender_negotiation_config
     second_owner = "broker3"
     test_owner = "broker3t"
     invalid_owner = "broker1"
+    primary_tender_status = "active"
+    status_flow = ("draft", "active", "complete")
 
 
 class NegotiationQuickTenderOwnershipChangeTest(TenderOwnershipChangeTest):
     initial_data = test_tender_negotiation_quick_data
+    lots_allowed = True
+    default_lots = test_lots  # (no auction: no minimalStep)
     initial_config = test_tender_negotiation_quick_config
     second_owner = "broker3"
     test_owner = "broker3t"
     invalid_owner = "broker1"
+    primary_tender_status = "active"
+    status_flow = ("draft", "active", "complete")
 
 
 class TenderOwnerOwnershipChangeTest(BaseTenderOwnershipChangeTest):

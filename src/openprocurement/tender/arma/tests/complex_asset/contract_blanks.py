@@ -34,7 +34,7 @@ def patch_tender_contract(self):
         ),
     )
 
-    self.set_status("complete", {"status": "active.awarded"})
+    self.set_status("active.awarded", startend="end")
 
     one_hour_in_future = (get_now() + timedelta(hours=1)).isoformat()
     response = self.app.patch_json(
@@ -102,7 +102,7 @@ def patch_tender_contract_datesigned(self):
     response = self.app.get(f"/tenders/{self.tender_id}/contracts")
     contract = response.json["data"][0]
 
-    self.set_status("complete", {"status": "active.awarded"})
+    self.set_status("active.awarded", startend="end")
 
     value = contract["value"]
     response = self.app.patch_json(
@@ -133,10 +133,12 @@ def patch_tender_contract_datesigned(self):
 def patch_tender_contract_value(self):
     response = self.app.get(f"/tenders/{self.tender_id}/contracts")
     contract = response.json["data"][0]
+    # the awarded amount percentage (of the bid of the award)
+    awarded = contract["value"]["amountPercentage"]
 
     response = self.app.patch_json(
         f"/contracts/{contract['id']}?acc_token={self.tender_token}",
-        {"data": {"value": {"amountPercentage": 51}}},
+        {"data": {"value": {"amountPercentage": awarded + 1}}},
         status=403,
     )
     self.assertEqual(response.status, "403 Forbidden")
@@ -147,16 +149,16 @@ def patch_tender_contract_value(self):
 
     response = self.app.patch_json(
         f"/contracts/{contract['id']}?acc_token={self.tender_token}",
-        {"data": {"value": {"amountPercentage": 50}}},
+        {"data": {"value": {"amountPercentage": awarded}}},
     )
     self.assertEqual(response.status, "200 OK")
 
     response = self.app.patch_json(
         f"/contracts/{contract['id']}?acc_token={self.tender_token}",
-        {"data": {"value": {"amountPercentage": 49}}},
+        {"data": {"value": {"amountPercentage": awarded - 1}}},
     )
     self.assertEqual(response.status, "200 OK")
-    self.assertEqual(response.json["data"]["value"]["amountPercentage"], 49)
+    self.assertEqual(response.json["data"]["value"]["amountPercentage"], awarded - 1)
 
     response = self.app.patch_json(
         f"/contracts/{contract['id']}?acc_token={self.tender_token}",

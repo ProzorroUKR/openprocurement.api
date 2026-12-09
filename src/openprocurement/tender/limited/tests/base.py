@@ -3,6 +3,7 @@ from copy import deepcopy
 from datetime import datetime, timedelta
 
 from openprocurement.api.utils import get_now
+from openprocurement.tender.core.tests.utils import set_tender_multi_buyers
 from openprocurement.tender.open.tests.below_threshold.base import (
     BaseTenderWebTest as BaseBaseTenderWebTest,
 )
@@ -11,7 +12,6 @@ from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_data,
     test_tender_below_supplier,
 )
-from openprocurement.tender.core.tests.utils import set_tender_multi_buyers
 
 now = datetime.now()
 test_tender_reporting_data = test_tender_below_data.copy()
@@ -48,9 +48,11 @@ test_tender_negotiation_quick_data_2items["items"] = [
     deepcopy(test_tender_negotiation_quick_data_2items["items"][0]),
 ]
 
-test_lots = [
-    {"title": "lot title", "description": "lot description", "value": deepcopy(test_tender_negotiation_data["value"])}
-]
+test_lot_base = {
+    "title": "lot title",
+    "description": "lot description",
+}
+test_lots = [{**test_lot_base, "value": deepcopy(test_tender_negotiation_data["value"])}]
 
 test_tender_data_multi_buyers = set_tender_multi_buyers(
     test_tender_reporting_data,
@@ -156,6 +158,8 @@ class BaseTenderWebTest(BaseBaseTenderWebTest):
     initial_status = "active"
     initial_bids = None
     initial_lots = None
+    lots_allowed = False
+    default_lots = test_lots
     initial_auth = ("Basic", ("broker", ""))
     primary_tender_status = "active"  # status, to which tender should be switched from 'draft'
     forbidden_document_modification_actions_status = (
@@ -165,7 +169,50 @@ class BaseTenderWebTest(BaseBaseTenderWebTest):
         "complete"  # status, in which operations with tender's contract documents (adding, updating) are forbidden
     )
 
-    periods = {}
+    # the limited procedures: the owner awards the suppliers in the active tender
+    status_flow = ("draft", "active", "complete")
+
+    def pass_active(self, tender):
+        # the owner awards the supplier the objects (the lots or the tender) without the active award
+        # pylint: disable-next=import-outside-toplevel, cyclic-import
+        from openprocurement.tender.core.tests.utils import activate_contract
+
+        lots = [lot for lot in tender.get("lots", []) if lot.get("status", "active") == "active"]
+        awards = tender.get("awards", [])
+        for obj in lots or [tender]:
+            obj_awards = [a for a in awards if a.get("lotID") == obj.get("id") or not lots]
+            if any(a["status"] == "active" for a in obj_awards):
+                continue
+            award = next((a for a in obj_awards if a["status"] == "pending"), None)
+            if not award:
+                data = {
+                    "suppliers": [test_tender_below_supplier],
+                    "qualified": True,
+                    "status": "pending",
+                    "value": obj["value"],
+                }
+                if lots:
+                    data["lotID"] = obj["id"]
+                response = self.app.post_json(
+                    f"/tenders/{self.tender_id}/awards?acc_token={self.tender_token}", {"data": data}
+                )
+                self.assertEqual(response.status, "201 Created", response.json)
+                award = response.json["data"]
+            if not any(d.get("documentType") == "notice" for d in award.get("documents", [])):
+                self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award['id']}/documents")
+            response = self.app.patch_json(
+                f"/tenders/{self.tender_id}/awards/{award['id']}?acc_token={self.tender_token}",
+                {"data": {"status": "active", "qualified": True}},
+            )
+            self.assertEqual(response.status, "200 OK", response.json)
+        # the complaint periods of the awards end, the owner signs the contracts (the supplier is the owner)
+        self.end_awards_complaint_periods()
+        self.review_award_complaints()
+        tender = self.mongodb.tenders.get(self.tender_id)
+        for contract in tender.get("contracts", []):
+            if contract["status"] == "pending":
+                activate_contract(self, self.tender_id, contract["id"], self.tender_token, self.tender_token)
+        self.check_chronograph()
 
     def set_all_awards_complaint_period_end(self):
         now = get_now()
@@ -261,10 +308,3 @@ class BaseNegotiatedWithoutPriorNoticeWebTest(BaseTenderWebTest):
 
     def get_tender(self):
         return self.app.get(f"/tenders/{self.tender_id}").json["data"]
-
-    def end_award_complaint_periods(self):
-        tender = self.mongodb.tenders.get(self.tender_id)
-        for award in tender["awards"]:
-            if award.get("complaintPeriod"):
-                award["complaintPeriod"]["endDate"] = award["complaintPeriod"]["startDate"]
-        self.mongodb.tenders.save(tender)

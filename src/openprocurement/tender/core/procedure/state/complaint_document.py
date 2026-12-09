@@ -12,8 +12,8 @@ class ComplaintDocumentState(ComplaintPostValidationsMixin, BaseDocumentState):
     post_data_model = PostComplaintDocument
     patch_data_model = PatchComplaintDocument
 
-    document_post_owner_exempt_roles = ("admins", "aboveThresholdReviewers")
-    document_update_owner_exempt_roles = ("admins", "aboveThresholdReviewers")
+    document_post_owner_exempt_roles = ("aboveThresholdReviewers",)
+    document_update_owner_exempt_roles = ("aboveThresholdReviewers",)
     allowed_complaint_status_for_role = {  # copied from open.constants.STATUS4ROLE
         "complaint_owner": [
             "draft",

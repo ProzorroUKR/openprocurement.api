@@ -32,7 +32,6 @@ class CDStage1TenderDetailsStateMixin(TenderDetailsMixin, CDStage1TenderState):
     required_multilingual_fields = EU_REQUIRED_MULTILINGUAL_FIELDS
     procuring_entity_available_language_default = "uk"
     tender_period_extra = CD_TENDERING_EXTRA_PERIOD
-    tender_patch_owner_check_exempt_roles = ("Administrator", "admins")
     tender_patch_allowed_statuses = (
         "draft",
         "active.tendering",

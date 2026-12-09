@@ -1,12 +1,6 @@
 from copy import deepcopy
 from unittest.mock import patch
 
-from openprocurement.tender.open.tests.below_threshold.base import (
-    test_tender_below_author,
-    test_tender_below_cancellation,
-    test_tender_below_draft_complaint,
-    test_tender_below_supplier,
-)
 from openprocurement.tender.core.tests.utils import change_auth
 from openprocurement.tender.open.tests.above_threshold.base import test_tender_open_complaint_objection
 from openprocurement.tender.open.tests.above_threshold.post import (
@@ -17,6 +11,11 @@ from openprocurement.tender.open.tests.above_threshold.post import (
     TenderComplaintPostResourceMixin,
     TenderQualificationComplaintPostResourceMixin,
     date_after_2020_04_19,
+)
+from openprocurement.tender.open.tests.below_threshold.base import (
+    test_tender_below_author,
+    test_tender_below_cancellation,
+    test_tender_below_draft_complaint,
 )
 from openprocurement.tender.open.tests.open_tendering.eu.base import (
     BaseTenderContentWebTest,
@@ -64,7 +63,7 @@ class TenderQualificationComplaintPostResourceTest(
         super().setUp()
 
         # update periods to have possibility to change tender status by chronograph
-        self.set_status("active.pre-qualification", extra={"status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
 
         # simulate chronograph tick
         response = self.check_chronograph()
@@ -124,25 +123,19 @@ class TenderAwardComplaintPostResourceTest(
     def setUp(self):
         super().setUp()
         # Create award
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_below_supplier],
-                        "status": "pending",
-                        "bid_id": self.initial_bids[0]["id"],
-                    }
-                },
-            )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(a["id"] for a in awards if a["status"] == "pending")
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
 
         award = response.json["data"]
         self.award_id = award["id"]
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
 
-        with change_auth(self.app, ("Basic", ("token", ""))):
+        with change_auth(self.app, ("Basic", ("broker", ""))):
             response = self.app.patch_json(
-                "/tenders/{}/awards/{}".format(self.tender_id, self.award_id),
+                "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),
                 {"data": {"status": "active", "qualified": True, "eligible": True}},
             )
 

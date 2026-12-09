@@ -286,7 +286,7 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
 
         # Switch tender to active.tendering
 
-        self.set_status("active.enquiries", start_end="end")
+        self.set_status("active.enquiries", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.json["data"]["status"], "active.tendering")
 

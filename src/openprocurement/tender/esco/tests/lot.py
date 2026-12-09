@@ -236,8 +236,11 @@ class TenderLotFeatureBidResourceTest(BaseESCOContentWebTest):
 class TenderLotProcessTest(BaseESCOContentWebTest, TenderLotProcessTestMixin):
     setUp = BaseESCOContentWebTest.setUp
     test_lots_data = test_tender_esco_lots  # TODO: change attribute identifier
+    # the tests create the lots of the tender by the API
+    lots_required = False
     test_bids_data = test_tender_esco_bids
     initial_data = test_tender_esco_data
+    initial_status = None  # (the tender of setUp isn't used)
 
     days_till_auction_starts = 16
 

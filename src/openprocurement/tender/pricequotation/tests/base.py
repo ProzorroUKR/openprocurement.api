@@ -1,15 +1,15 @@
+import json
 import os
-from datetime import datetime
-from uuid import uuid4
 
-from openprocurement.api.constants import TZ
 from openprocurement.api.tests.base import BaseWebTest
-from openprocurement.api.utils import get_now
-from openprocurement.tender.open.constants import BELOW_THRESHOLD_MIN_BIDS_NUMBER
 from openprocurement.tender.core.tests.base import BaseCoreWebTest
 from openprocurement.tender.core.tests.mock import patch_market, patch_market_product
+from openprocurement.tender.core.tests.utils import (
+    set_bid_requirement_responses,
+    set_bid_responses,
+)
+from openprocurement.tender.open.constants import BELOW_THRESHOLD_MIN_BIDS_NUMBER
 from openprocurement.tender.pricequotation.tests.data import (
-    PERIODS,
     test_agreement_pq_data,
     test_bid_pq_product,
     test_tender_pq_bids,
@@ -28,6 +28,7 @@ class BaseApiWebTest(BaseWebTest):
 class BaseTenderWebTest(BaseCoreWebTest):
     relative_to = os.path.dirname(__file__)
     initial_data = test_tender_pq_data
+    lots_allowed = False
     initial_config = test_tender_pq_config
     initial_status = None
     maxDiff = None
@@ -52,11 +53,16 @@ class BaseTenderWebTest(BaseCoreWebTest):
     forbidden_auction_document_create_actions_status = (
         "active.tendering"  # status, in which adding document to tender auction is forbidden
     )
-    periods = PERIODS
     meta_initial_bids = test_tender_pq_bids
     initial_profile = test_tender_pq_short_profile
     initial_category = test_tender_pq_category
     bid_item_product_required = True
+    # the statuses of the procedure (no auction, the award of the lowest bid is created after the tendering)
+    status_flow = ("draft", "active.tendering", "active.qualification", "active.awarded", "complete")
+    status_aliases = {"active.auction": "active.qualification"}
+    default_bids = test_tender_pq_bids
+    # the criteria the owner adds to activate the tender (the technical features of the profile, the exclusion ones)
+    default_criteria = test_tender_pq_criteria
 
     def setUp(self):
         super().setUp()
@@ -66,78 +72,6 @@ class BaseTenderWebTest(BaseCoreWebTest):
     def tearDown(self):
         self.delete_agreement()
         super().tearDown()
-
-    def generate_awards(self, status, startend):
-        bids = self.tender_document.get("bids", []) or self.tender_document_patch.get("bids", [])
-        awardPeriod_startDate = (self.now + self.periods[status][startend]["awardPeriod"]["startDate"]).isoformat()
-        if "awards" not in self.tender_document and bids:
-            self.award_ids = []
-            self.tender_document_patch["awards"] = []
-            id_ = uuid4().hex
-            award = {
-                "status": "pending",
-                "suppliers": bids[0]["tenderers"],
-                "bid_id": bids[0]["id"],
-                "value": bids[0]["value"],
-                "date": awardPeriod_startDate,
-                "id": id_,
-            }
-            if status in ("active.awarded", "complete"):
-                award["documents"] = [
-                    {
-                        "id": uuid4().hex,
-                        "title": "sign.p7s",
-                        "documentType": "notice",
-                        "url": self.generate_docservice_url(),
-                        "hash": "md5:" + "0" * 32,
-                        "format": "sign/pkcs7-signature",
-                        "documentOf": "tender",
-                        "datePublished": datetime.now(TZ).isoformat(),
-                    }
-                ]
-            self.tender_document_patch["awards"].append(award)
-            self.award_ids.append(id_)
-            self.save_changes()
-
-    def activate_awards(self, status):
-        self.tender_document_patch["status"] = "active.awarded"
-        self.save_changes()
-        self.tender_document = self.mongodb.tenders.get(self.tender_id)
-
-        awards = self.tender_document.get("awards", [])
-        if awards:
-            for award in awards:
-                if award["status"] == "pending":
-                    response = self.app.patch_json(
-                        f"/tenders/{self.tender_id}/awards/{award['id']}?acc_token={self.tender_token}",
-                        {"data": {"status": "active", "qualified": True}},
-                    )
-                    self.assertEqual(response.status, "200 OK")
-        self.tender_document = self.mongodb.tenders.get(self.tender_id)
-        self.tender_document_patch = {"status": status}
-
-    def set_status(self, status, startend="start", extra=None):
-        self.now = get_now()
-        self.tender_document = self.mongodb.tenders.get(self.tender_id)
-        self.tender_document_patch = {"status": status}
-        self.save_changes()  # apply status
-        self.update_periods(status, startend)
-
-        if status == "active.qualification":
-            self.activate_bids()
-            self.generate_awards(status, startend)
-        elif status == "active.awarded":
-            self.activate_bids()
-            self.generate_awards(status, startend)
-            self.activate_awards(status)
-        elif status == "complete":
-            self.activate_bids()
-            self.generate_awards(status, startend)
-            self.activate_awards(status)
-        if extra:
-            self.tender_document_patch.update(extra)
-        self.save_changes()
-        return self.get_tender()
 
     @property
     def tender_token(self):
@@ -152,9 +86,30 @@ class BaseTenderWebTest(BaseCoreWebTest):
         with patch_market(self.initial_profile, self.initial_category):
             super().create_tender()
 
+    def pass_draft(self, tender):
+        # the activation of the tender checks its profile and category in the market
+        with patch_market(self.initial_profile, self.initial_category):
+            super().pass_draft(tender)
+
     def create_bid(self, tender_id, bid_data, status=None):
+        # the product of the bidder has the responses of the bid (to the criteria of the tender)
+        set_bid_requirement_responses(self, bid_data, self.mongodb.tenders.get(tender_id) or {})
         with patch_market_product(self.build_market_product(tender_id, bid_data)):
             return super().create_bid(tender_id, bid_data, status)
+
+    def submit_bid(self, tender_id, bid_id, bid_token):
+        # the product of the bidder has the responses of the bid, the ones the bidder adds to submit it too
+        tender = self.mongodb.tenders.get(tender_id)
+        bid = next(bid for bid in tender.get("bids", []) if bid["id"] == bid_id)
+        # (the db decimals are the json numbers)
+        responses = json.loads(json.dumps(bid.get("requirementResponses") or [], default=float))
+        criteria = json.loads(json.dumps(tender.get("criteria") or [], default=float))
+        responded = {response["requirement"]["id"] for response in responses}
+        responses = responses + [
+            response for response in set_bid_responses(criteria) if response["requirement"]["id"] not in responded
+        ]
+        with patch_market_product(self.build_market_product(tender_id, {"requirementResponses": responses})):
+            return super().submit_bid(tender_id, bid_id, bid_token)
 
     def build_market_product(self, tender_id, bid_data):
         tender = self.mongodb.tenders.get(tender_id) or {}

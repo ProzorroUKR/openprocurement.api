@@ -1,9 +1,7 @@
 from openprocurement.api.constants import FrameworkType
 import os
-from copy import deepcopy
 from datetime import timedelta
 
-from openprocurement.api.procedure.utils import apply_data_patch
 from openprocurement.api.tests.base import BaseWebTest, change_auth
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.framework.core.tests.base import (
@@ -12,7 +10,6 @@ from openprocurement.framework.core.tests.base import (
     test_submission_config,
 )
 from openprocurement.framework.dps.procedure.models.framework import Framework
-from openprocurement.framework.dps.tests.periods import PERIODS
 
 now = get_now()
 
@@ -64,61 +61,9 @@ class BaseFrameworkWebTest(BaseFrameworkCoreWebTest):
     initial_config = test_framework_dps_config
     initial_submission_data: dict | None = None
     initial_submission_config: dict | None = None
+    default_submission_data = test_submission_data
     framework_class = Framework
     framework_type = FrameworkType.DYNAMIC_PURCHASING_SYSTEM
-    periods = PERIODS
-
-    def save_changes(self):
-        if self.framework_document_patch:
-            patch = apply_data_patch(self.framework_document, self.framework_document_patch)
-            self.framework_document.update(patch)
-            self.mongodb.frameworks.save(self.framework_document)
-            self.framework_document = self.mongodb.frameworks.get(self.framework_id)
-            self.framework_document_patch = {}
-
-    def set_submission_status(self, status, extra=None):
-        self.now = get_now()
-        self.submission_document = self.mongodb.submissions.get(self.submission_id)
-        self.submission_document_patch = {"status": status}
-        if extra:
-            self.submission_document_patch.update(extra)
-        self.save_submission_changes()
-        return self.get_submission("chronograph")
-
-    def save_submission_changes(self):
-        if self.submission_document_patch:
-            patch = apply_data_patch(self.submission_document, self.submission_document_patch)
-            self.submission_document.update(patch)
-            self.mongodb.submissions.save(self.submission_document)
-            self.submission_document = self.mongodb.submissions.get(self.submission_id)
-            self.submission_document_patch = {}
-
-    def set_agreement_status(self, status, extra=None):
-        self.now = get_now()
-        self.agreement_document = self.mongodb.agreements.get(self.agreement_id)
-        self.agreement_document_patch = {"status": status}
-        if extra:
-            self.agreement_document_patch.update(extra)
-        self.save_agreement_changes()
-        return self.get_agreement("view")
-
-    def save_agreement_changes(self):
-        if self.agreement_document_patch:
-            patch = apply_data_patch(self.agreement_document, self.agreement_document_patch)
-            self.agreement_document.update(patch)
-            self.mongodb.agreements.save(self.agreement_document)
-            self.agreement_document = self.mongodb.agreements.get(self.agreement_id)
-            self.agreement_document_patch = {}
-
-    def set_contract_status(self, status):
-        self.now = get_now()
-        self.agreement_document = self.mongodb.agreements.get(self.agreement_id)
-        self.agreement_document_patch = deepcopy(self.agreement_document)
-        for contract in self.agreement_document_patch["contracts"]:
-            if contract["id"] == self.contract_id:
-                contract["status"] = status
-        self.save_agreement_changes()
-        return self.get_agreement("view")
 
 
 class FrameworkContentWebTest(BaseFrameworkWebTest):

@@ -26,7 +26,6 @@ from openprocurement.tender.competitivedialogue.tests.base import (
 )
 from openprocurement.tender.competitivedialogue.tests.stage2.award_blanks import (
     create_tender_award_complaint_document,
-    create_tender_award_invalid,
     get_tender_award,
     patch_tender_award_complaint_document,
     put_tender_award_complaint_document,
@@ -42,9 +41,7 @@ from openprocurement.tender.open.tests.above_threshold_ua.award import (
     TenderUAAwardComplaintResourceTestMixin,
 )
 from openprocurement.tender.open.tests.above_threshold_ua.award_blanks import (
-    create_tender_lot_award,
     create_tender_lot_award_complaint,
-    create_tender_lots_award,
     create_tender_lots_award_complaint,
     patch_tender_award_active,
 )
@@ -76,7 +73,7 @@ class TenderStage2EULotAwardResourceTest(BaseCompetitiveDialogEUStage2ContentWeb
     def setUp(self):
         super().setUp()
         # switch to active.pre-qualification
-        self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
@@ -100,7 +97,7 @@ class TenderStage2EULotAwardResourceTest(BaseCompetitiveDialogEUStage2ContentWeb
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
 
         # switch to active.auction
-        self.set_status("active.auction", {"id": self.tender_id, "status": "active.pre-qualification.stand-still"})
+        self.set_status("active.pre-qualification.stand-still", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.json["data"]["status"], "active.auction")
 
@@ -136,7 +133,7 @@ class TenderStage2EU2LotAwardResourceTest(
     def setUp(self):
         super().setUp()
         # switch to active.pre-qualification
-        self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
@@ -160,7 +157,7 @@ class TenderStage2EU2LotAwardResourceTest(
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
 
         # switch to active.auction
-        self.set_status("active.auction", {"id": self.tender_id, "status": "active.pre-qualification.stand-still"})
+        self.set_status("active.pre-qualification.stand-still", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.json["data"]["status"], "active.auction")
 
@@ -197,7 +194,7 @@ class TenderStage2EUAwardComplaintResourceTest(
     def setUp(self):
         super().setUp()
         # switch to active.pre-qualification
-        self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
@@ -222,7 +219,7 @@ class TenderStage2EUAwardComplaintResourceTest(
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
 
         # switch to active.auction
-        self.set_status("active.auction", {"id": self.tender_id, "status": "active.pre-qualification.stand-still"})
+        self.set_status("active.pre-qualification.stand-still", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.json["data"]["status"], "active.auction")
 
@@ -264,7 +261,7 @@ class TenderStage2EULotAwardComplaintResourceTest(
         super().setUp()
 
         # switch to active.pre-qualification
-        self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
@@ -288,7 +285,7 @@ class TenderStage2EULotAwardComplaintResourceTest(
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
 
         # switch to active.auction
-        self.set_status("active.auction", {"id": self.tender_id, "status": "active.pre-qualification.stand-still"})
+        self.set_status("active.pre-qualification.stand-still", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.json["data"]["status"], "active.auction")
 
@@ -310,22 +307,17 @@ class TenderStage2EULotAwardComplaintResourceTest(
         response = self.app.get("/tenders/{}".format(self.tender_id))
         self.assertEqual(response.json["data"]["status"], "active.qualification")
 
-        # Create award
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            bid = self.bids[0]
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_cd_tenderer],
-                        "status": "pending",
-                        "bid_id": bid["id"],
-                        "lotID": bid["lotValues"][0]["relatedLot"],
-                    }
-                },
-            )
-            award = response.json["data"]
-            self.award_id = award["id"]
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(
+            a["id"]
+            for a in awards
+            if a["status"] == "pending" and a["lotID"] == self.bids[0]["lotValues"][0]["relatedLot"]
+        )
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
+        award = response.json["data"]
+        self.award_id = award["id"]
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
         self.app.patch_json(
             "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),
@@ -350,18 +342,13 @@ class TenderStage2EUAwardComplaintDocumentResourceTest(
     def setUp(self):
         super().setUp()
         # Create award
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_cd_tenderer],
-                        "status": "pending",
-                        "bid_id": self.bids[0]["id"],
-                        "lotID": self.initial_lots[0]["id"],
-                    }
-                },
-            )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(
+            a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == self.initial_lots[0]["id"]
+        )
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
@@ -388,31 +375,15 @@ class TenderStage2EU2LotAwardComplaintDocumentResourceTest(BaseCompetitiveDialog
 
     def setUp(self):
         super().setUp()
-        # Create award
-        bid = self.bids[0]
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_cd_tenderer],
-                        "status": "pending",
-                        "bid_id": bid["id"],
-                        "lotID": bid["lotValues"][1]["relatedLot"],
-                    }
-                },
-            )
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_cd_tenderer],
-                        "status": "pending",
-                        "bid_id": bid["id"],
-                        "lotID": bid["lotValues"][0]["relatedLot"],
-                    }
-                },
-            )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(
+            a["id"]
+            for a in awards
+            if a["status"] == "pending" and a["lotID"] == self.bids[0]["lotValues"][0]["relatedLot"]
+        )
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
@@ -446,18 +417,13 @@ class TenderStage2EUAwardDocumentResourceTest(
     def setUp(self):
         super().setUp()
         # Create award
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_cd_tenderer],
-                        "status": "pending",
-                        "bid_id": self.bids[0]["id"],
-                        "lotID": self.initial_lots[0]["id"],
-                    }
-                },
-            )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(
+            a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == self.initial_lots[0]["id"]
+        )
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
 
@@ -473,18 +439,13 @@ class TenderStage2EU2LotAwardDocumentResourceTest(
         super().setUp()
         # Create award
         bid = self.bids[0]
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_cd_tenderer],
-                        "status": "pending",
-                        "bid_id": bid["id"],
-                        "lotID": bid["lotValues"][0]["relatedLot"],
-                    }
-                },
-            )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(
+            a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == bid["lotValues"][0]["relatedLot"]
+        )
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
 
@@ -498,7 +459,6 @@ class TenderStage2UAAwardResourceTest(BaseCompetitiveDialogUAStage2ContentWebTes
     initial_lots = test_tender_cd_lots
 
     test_patch_tender_award_active = snitch(patch_tender_award_active)
-    test_create_tender_award_invalid = snitch(create_tender_award_invalid)
     test_get_tender_award = snitch(get_tender_award)
 
 
@@ -507,7 +467,6 @@ class TenderStage2UALotAwardResourceTest(BaseCompetitiveDialogUAStage2ContentWeb
     initial_lots = deepcopy(test_tender_cd_lots)
     initial_bids = test_tender_bids
 
-    test_create_lot_award = snitch(create_tender_lot_award)
     test_patch_tender_lot_award = snitch(patch_tender_lot_award)
     test_patch_tender_lot_award_unsuccessful = snitch(patch_tender_lot_award_unsuccessful)
 
@@ -517,7 +476,6 @@ class TenderStage2UA2LotAwardResourceTest(BaseCompetitiveDialogUAStage2ContentWe
     initial_lots = deepcopy(2 * test_tender_cd_lots)
     initial_bids = test_tender_bids
 
-    test_create_tender_lots_award = snitch(create_tender_lots_award)
     test_patch_tender_lots_award = snitch(patch_tender_lots_award)
 
 
@@ -528,18 +486,11 @@ class BaseTenderUAAwardPendingTest(BaseCompetitiveDialogUAStage2ContentWebTest):
     def setUp(self):
         super().setUp()
         # Create award
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_cd_tenderer],
-                        "status": "pending",
-                        "bid_id": self.bids[0]["id"],
-                        "lotID": self.initial_bids[0]["lotValues"][0]["relatedLot"] if self.initial_lots else None,
-                    }
-                },
-            )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(a["id"] for a in awards if a["status"] == "pending")
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
 
@@ -550,11 +501,10 @@ class BaseTenderUAAwardActiveTest(BaseTenderUAAwardPendingTest):
     def setUp(self):
         super().setUp()
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            self.app.patch_json(
-                "/tenders/{}/awards/{}".format(self.tender_id, self.award_id),
-                {"data": {"status": "active", "qualified": True, "eligible": True}},
-            )
+        self.app.patch_json(
+            f"/tenders/{self.tender_id}/awards/{self.award_id}?acc_token={self.tender_token}",
+            {"data": {"status": "active", "qualified": True, "eligible": True}},
+        )
         self.bid_token = self.initial_bids_tokens[self.bids[0]["id"]]
 
 

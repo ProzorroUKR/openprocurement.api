@@ -12,7 +12,6 @@ from openprocurement.tender.open.tests.above_threshold_ua.base import (
     now,
     test_tender_below_features_data,
 )
-from openprocurement.tender.open.tests.above_threshold_ua_defense.periods import PERIODS
 from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_bids,
     test_tender_below_data,
@@ -106,19 +105,11 @@ class BaseTenderUAWebTest(BaseTenderWebTest):
     initial_config = test_tender_openuadefense_config
     initial_status = "active.tendering"
     initial_bids = None
+    default_bids = test_tender_openuadefense_bids
     initial_lots = None
     forbidden_lot_actions_status = (
         "active.auction"  # status, in which operations with tender lots (adding, updating, deleting) are forbidden
     )
-
-    periods = PERIODS
-
-    def set_enquiry_period_end(self):
-        self.set_status("active.tendering", startend="enquiry_end")
-
-    def set_complaint_period_end(self):
-        a = self.set_status("active.tendering", startend="complaint_end")
-        return a
 
 
 class BaseTenderUAContentWebTest(BaseTenderUAWebTest):

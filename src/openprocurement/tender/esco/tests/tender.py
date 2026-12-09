@@ -41,7 +41,6 @@ from openprocurement.tender.esco.tests.tender_blanks import (  # TenderESCOTest;
     tender_with_nbu_discount_rate,
 )
 from openprocurement.tender.open.tests.above_threshold.tender_blanks import tender_finance_milestones
-from openprocurement.tender.open.tests.above_threshold_eu.periods import TENDERING_DAYS
 from openprocurement.tender.open.tests.above_threshold_eu.tender_blanks import (
     invalid_bid_tender_lot,
     lost_contract_for_active_award,
@@ -87,7 +86,7 @@ class TestTenderEU(BaseESCOContentWebTest, TenderResourceTestMixin, TenderUAReso
     initial_data["minValue"] = {"amount": 0}
     initial_lots = test_lots_data = test_tender_esco_lots
     initial_bids = test_bids_data = test_tender_esco_bids
-    tender_period_duration = TENDERING_DAYS
+    tender_period_duration = 30
     allowed_proc_entity_kinds = KIND_PROCUREMENT_METHOD_TYPE_MAPPING["esco"]
 
     test_tender_fields = snitch(tender_fields)

@@ -3,11 +3,14 @@ from copy import deepcopy
 from datetime import timedelta
 
 from openprocurement.api.constants import SESSION
-from openprocurement.api.procedure.utils import apply_data_patch
+from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.tests.base import BaseWebTest as BaseApiWebTest
 from openprocurement.api.tests.base import change_auth
 from openprocurement.api.utils import calculate_date, get_now
-from openprocurement.framework.core.utils import calculate_framework_full_date
+from openprocurement.framework.core.utils import (
+    calculate_framework_full_date,
+    get_framework_time_offset,
+)
 from openprocurement.tender.core.tests.base import BaseWebTest
 
 here = os.path.dirname(os.path.abspath(__file__))
@@ -242,6 +245,33 @@ class FrameworkActionsTestMixin:
         self.assertEqual(response.json["data"]["qualificationType"], self.framework_type)
         return response
 
+    def complete_submission(self):
+        """the submission completes: it is submitted, the framework owner qualifies it"""
+        if self.mongodb.submissions.get(self.submission_id)["status"] == "draft":
+            self.activate_submission()
+        submission = self.mongodb.submissions.get(self.submission_id)
+        if submission["status"] == "active":
+            self.activate_qualification(submission["qualificationID"])
+        self.assertEqual(self.mongodb.submissions.get(self.submission_id)["status"], "complete")
+
+    def terminate_contract(self):
+        """the contract of the agreement terminates: the framework owner meets its activation milestone"""
+        agreement = self.mongodb.agreements.get(self.agreement_id)
+        contract = next(c for c in agreement["contracts"] if c["id"] == self.contract_id)
+        activation = next(m for m in contract["milestones"] if m["type"] == "activation")
+        framework = self.mongodb.frameworks.get(agreement["frameworkID"])
+        with change_auth(self.app, ("Basic", (framework["owner"], ""))):
+            response = self.app.patch_json(
+                f"/agreements/{self.agreement_id}/contracts/{self.contract_id}/milestones/{activation['id']}"
+                f"?acc_token={framework['owner_token']}",
+                {"data": {"status": "met"}},
+            )
+        self.assertEqual(response.status, "200 OK", response.json)
+        contract = next(
+            c for c in self.mongodb.agreements.get(self.agreement_id)["contracts"] if c["id"] == self.contract_id
+        )
+        self.assertEqual(contract["status"], "terminated")
+
     def get_agreement(self, role=None):
         with change_auth(self.app, self.get_auth(role)):
             url = "/agreements/{}".format(self.agreement_id)
@@ -259,50 +289,52 @@ class BaseFrameworkCoreWebTest(BaseWebTest, FrameworkActionsTestMixin):
     framework_id = None
     min_qualification_duration = 365
 
-    periods = None
-    now = None
     framework_class = None
+    # the submission of the framework type (complete_framework gets the submissions of the framework)
+    default_submission_data: dict | None = None
+    # the minimal number of the submissions of the successful framework
+    min_submissions_number = 3
 
     def tearDown(self):
         self.delete_framework()
         super().tearDown()
 
-    def set_status(self, status, extra=None):
-        self.now = get_now()
-        self.framework_document = self.mongodb.frameworks.get(self.framework_id)
-        self.framework_document_patch = {"status": status}
-        self.update_periods(status)
-        if extra:
-            self.framework_document_patch.update(extra)
-        self.save_changes()
-        return self.get_framework("chronograph")
+    def travel_to_framework_date(self, framework, date):
+        """the date of the framework comes: the framework lives in its clock (the sandbox time_offset)"""
+        self.travel_to(date - (get_framework_time_offset(framework) or timedelta()))
 
-    def update_periods(self, status, startend="start"):
-        if status in self.periods:
-            for period in self.periods[status][startend]:
-                self.framework_document_patch.update({period: {}})
-                for date in self.periods[status][startend][period]:
-                    self.framework_document_patch[period][date] = (
-                        self.calculate_period_date(date, period, startend, status)
-                    ).isoformat()
-
-    def calculate_period_date(self, date, period, startend, status):
-        framework = self.framework_class.model_validate(self.framework_document)
-        period_date_item = self.periods[status][startend][period][date]
-        return calculate_framework_full_date(
-            self.now,
-            period_date_item,
-            framework=framework,
-            working_days=False,
+    def complete_framework(self):
+        """
+        The framework completes: it is active, it gets the submissions (the minimal number of them),
+        its qualification period ends
+        """
+        framework = self.mongodb.frameworks.get(self.framework_id)
+        owner_auth = ("Basic", (framework["owner"], ""))
+        if framework["status"] == "draft":
+            with change_auth(self.app, owner_auth):
+                self.activate_framework()
+        with change_auth(self.app, owner_auth):
+            for number in range(self.min_submissions_number):
+                # the submissions of the different tenderers
+                data = deepcopy(self.default_submission_data)
+                data["frameworkID"] = self.framework_id
+                data["tenderers"][0]["identifier"]["id"] = f"{number:08d}"
+                response = self.app.post_json(
+                    "/submissions", {"data": data, "config": deepcopy(test_submission_config)}
+                )
+                self.assertEqual(response.status, "201 Created", response.json)
+                response = self.app.patch_json(
+                    f"/submissions/{response.json['data']['id']}?acc_token={response.json['access']['token']}",
+                    {"data": {"status": "active"}},
+                )
+                self.assertEqual(response.status, "200 OK", response.json)
+        framework = self.mongodb.frameworks.get(self.framework_id)
+        self.travel_to_framework_date(
+            framework, parse_date(framework["qualificationPeriod"]["endDate"]) + timedelta(seconds=1)
         )
-
-    def save_changes(self):
-        if self.framework_document_patch:
-            patch = apply_data_patch(self.framework_document, self.framework_document_patch)
-            self.framework_document.update(patch)
-            self.mongodb.frameworks.save(self.framework_document)
-            self.framework_document = self.mongodb.frameworks.get(self.framework_id)
-            self.framework_document_patch = {}
+        response = self.check_chronograph()
+        self.assertEqual(response.json["data"]["status"], "complete")
+        return response
 
     def check_chronograph(self, data=None):
         with change_auth(self.app, ("Basic", ("chronograph", ""))):

@@ -9,7 +9,6 @@ from openprocurement.api.constants import (
 )
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.contracting.core.procedure.models.guarantee import (
-    GUARANTEE_CRITERION_CLASSIFICATION_ID,
     GUARANTEE_DURATION_REQUIREMENT_TITLE,
     GUARANTEE_FORM_REQUIREMENT_TITLE,
     GUARANTEE_IBAN_REQUIREMENT_TITLE,
@@ -2311,21 +2310,16 @@ def contract_guarantee_guarantor(self):
     self.set_bid_guarantee_responses(
         [
             {
-                "requirement": {"id": uuid4().hex, "title": GUARANTEE_FORM_REQUIREMENT_TITLE},
-                "classification": {"id": GUARANTEE_CRITERION_CLASSIFICATION_ID},
+                "requirement": {"title": GUARANTEE_FORM_REQUIREMENT_TITLE},
                 "values": ["Банківська гарантія"],
             },
             {
-                "requirement": {"id": uuid4().hex, "title": GUARANTEE_SIZE_REQUIREMENT_TITLE},
-                "classification": {"id": GUARANTEE_CRITERION_CLASSIFICATION_ID},
+                "requirement": {"title": GUARANTEE_SIZE_REQUIREMENT_TITLE},
                 "value": 5,
-                "unit": {"code": "P1"},
             },
             {
-                "requirement": {"id": uuid4().hex, "title": GUARANTEE_DURATION_REQUIREMENT_TITLE},
-                "classification": {"id": GUARANTEE_CRITERION_CLASSIFICATION_ID},
+                "requirement": {"title": GUARANTEE_DURATION_REQUIREMENT_TITLE},
                 "value": 30,
-                "unit": {"code": "DAY"},
             },
         ]
     )
@@ -2345,15 +2339,12 @@ def contract_guarantee_deposit(self):
     self.set_bid_guarantee_responses(
         [
             {
-                "requirement": {"id": uuid4().hex, "title": GUARANTEE_IBAN_REQUIREMENT_TITLE},
-                "classification": {"id": GUARANTEE_CRITERION_CLASSIFICATION_ID},
+                "requirement": {"title": GUARANTEE_IBAN_REQUIREMENT_TITLE},
                 "values": ["UA213223130000026007233566001"],
             },
             {
-                "requirement": {"id": uuid4().hex, "title": GUARANTEE_SIZE_REQUIREMENT_TITLE},
-                "classification": {"id": GUARANTEE_CRITERION_CLASSIFICATION_ID},
-                "value": 10,
-                "unit": {"code": "P1"},
+                "requirement": {"title": GUARANTEE_SIZE_REQUIREMENT_TITLE},
+                "value": 5,
             },
         ]
     )
@@ -2361,7 +2352,7 @@ def contract_guarantee_deposit(self):
 
     self.assertEqual(self.contract["guarantee"]["type"]["code"], GUARANTEE_TYPE_DEPOSIT)
     self.assertEqual(self.contract["guarantee"]["iban"], "UA213223130000026007233566001")
-    self.assertEqual(self.contract["guarantee"]["size"]["value"], 10)
+    self.assertEqual(self.contract["guarantee"]["size"]["value"], 5)
     self.assertNotIn("form", self.contract["guarantee"])
     self.assertNotIn("duration", self.contract["guarantee"])
 

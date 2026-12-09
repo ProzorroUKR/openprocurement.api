@@ -6,10 +6,8 @@ from openprocurement.tender.open.tests.below_threshold.auction import (
     TenderMultipleLotAuctionResourceTestMixin,
 )
 from openprocurement.tender.open.tests.below_threshold.auction_blanks import (
-    get_tender_auction_feature,
     get_tender_lots_auction_features,
     patch_tender_lots_auction,
-    post_tender_auction_feature,
     post_tender_auction_not_changed,
     post_tender_auction_reversed,
     post_tender_lots_auction_features,
@@ -76,8 +74,7 @@ class TenderFeaturesAuctionResourceTest(BaseTenderUAContentWebTest):
         },
     ]
 
-    test_get_tender_auction = snitch(get_tender_auction_feature)
-    test_post_tender_auction = snitch(post_tender_auction_feature)
+    # (the auction of the lots with the features: TenderFeaturesMultilotAuctionResourceTest)
 
 
 class TenderFeaturesMultilotAuctionResourceTest(

@@ -1,5 +1,3 @@
-from openprocurement.api.constants_env import RELEASE_2020_04_19
-from openprocurement.api.utils import get_now
 from openprocurement.tender.core.tests.utils import change_auth
 
 
@@ -11,13 +9,8 @@ def complaint_create_pending(self, uri, data, token=None):
     complaint_id = response.json["data"]["id"]
     complaint_token = response.json["access"]["token"]
 
-    if get_now() < RELEASE_2020_04_19:
-        response = self.app.patch_json(
-            "{}/{}?acc_token={}".format(uri, complaint_id, complaint_token), {"data": {"status": "pending"}}
-        )
-    else:
-        with change_auth(self.app, ("Basic", ("bot", ""))):
-            response = self.app.patch_json("{}/{}".format(uri, complaint_id), {"data": {"status": "pending"}})
+    with change_auth(self.app, ("Basic", ("bot", ""))):
+        response = self.app.patch_json("{}/{}".format(uri, complaint_id), {"data": {"status": "pending"}})
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "pending")
 

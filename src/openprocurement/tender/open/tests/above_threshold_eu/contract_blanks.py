@@ -1,12 +1,11 @@
 from datetime import timedelta
 
-from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.utils import get_now
 from openprocurement.contracting.core.tests.data import test_signer_info
+from openprocurement.tender.core.tests.utils import change_auth
 from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_draft_complaint,
 )
-from openprocurement.tender.core.tests.utils import change_auth
 
 # TenderContractResourceTest
 
@@ -61,8 +60,6 @@ def patch_tender_contract(self):
     self.assertEqual(response.content_type, "application/json")
     self.assertIn("Can't sign contract before stand-still period end (", response.json["errors"][0]["description"])
 
-    self.set_status("complete", {"status": "active.awarded"})
-
     token = self.initial_bids_tokens[self.initial_bids[0]["id"]]
     response = self.app.post_json(
         f"/tenders/{self.tender_id}/awards/{self.award_id}/complaints?acc_token={token}",
@@ -72,28 +69,21 @@ def patch_tender_contract(self):
     complaint = response.json["data"]
     owner_token = response.json["access"]["token"]
 
-    if get_now() < RELEASE_2020_04_19:
+    with change_auth(self.app, ("Basic", ("bot", ""))):
         response = self.app.patch_json(
-            f"/tenders/{self.tender_id}/awards/{self.award_id}/complaints/{complaint['id']}?acc_token={owner_token}",
+            f"/tenders/{self.tender_id}/awards/{self.award_id}/complaints/{complaint['id']}",
             {"data": {"status": "pending"}},
         )
-    else:
-        with change_auth(self.app, ("Basic", ("bot", ""))):
-            response = self.app.patch_json(
-                f"/tenders/{self.tender_id}/awards/{self.award_id}/complaints/{complaint['id']}",
-                {"data": {"status": "pending"}},
-            )
 
     self.assertEqual(response.status, "200 OK")
 
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods()
+    # the award whose complaint period has ended
+    award = self.mongodb.tenders.get(self.tender_id)["awards"][-1]
 
     response = self.app.patch_json(
         f"/contracts/{contract['id']}?acc_token={self.tender_token}",
-        {"data": {"dateSigned": i["complaintPeriod"]["endDate"]}},
+        {"data": {"dateSigned": award["complaintPeriod"]["endDate"]}},
         status=422,
     )
     self.assertEqual(response.status, "422 Unprocessable Entity")
@@ -103,7 +93,7 @@ def patch_tender_contract(self):
             {
                 "description": [
                     "Contract signature date should be after award complaint period end date ({})".format(
-                        i["complaintPeriod"]["endDate"]
+                        award["complaintPeriod"]["endDate"]
                     )
                 ],
                 "location": "body",

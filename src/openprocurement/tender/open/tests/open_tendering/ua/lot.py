@@ -6,25 +6,6 @@ from uuid import uuid4
 
 from openprocurement.api.tests.base import snitch
 from openprocurement.api.utils import calculate_date, get_now
-from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_lots
-from openprocurement.tender.open.tests.below_threshold.lot import (
-    TenderLotFeatureResourceTestMixin,
-    TenderLotProcessTestMixin,
-    TenderLotResourceTestMixin,
-)
-from openprocurement.tender.open.tests.below_threshold.lot_blanks import (  # TenderLotResourceTest
-    create_tender_lot_minimalstep_validation,
-    patch_tender_lot_minimalstep_validation,
-    tender_lot_guarantee,
-    tender_lot_milestones,
-)
-from openprocurement.tender.open.tests.open_tendering.ua.base import (
-    BaseTenderOpenTenderingUAContentWebTest,
-    test_tender_open_tendering_ua_bids,
-    test_tender_open_tendering_ua_criteria,
-    test_tender_open_tendering_ua_data,
-    test_tender_open_tendering_ua_features_data,
-)
 from openprocurement.tender.open.tests.above_threshold_ua.lot_blanks import (  # TenderLotResourceTest; TenderLotEdgeCasesTest; TenderLotBidderResourceTest; TenderLotFeatureBidderResourceTest; TenderLotProcessTest
     claim_blocking,
     create_tender_bidder_feature,
@@ -51,6 +32,25 @@ from openprocurement.tender.open.tests.above_threshold_ua.lot_blanks import (  #
     proc_2lot_2bid_1lot_del,
     proc_2lot_2bid_2com_2win,
     question_blocking,
+)
+from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_lots
+from openprocurement.tender.open.tests.below_threshold.lot import (
+    TenderLotFeatureResourceTestMixin,
+    TenderLotProcessTestMixin,
+    TenderLotResourceTestMixin,
+)
+from openprocurement.tender.open.tests.below_threshold.lot_blanks import (  # TenderLotResourceTest
+    create_tender_lot_minimalstep_validation,
+    patch_tender_lot_minimalstep_validation,
+    tender_lot_guarantee,
+    tender_lot_milestones,
+)
+from openprocurement.tender.open.tests.open_tendering.ua.base import (
+    BaseTenderOpenTenderingUAContentWebTest,
+    test_tender_open_tendering_ua_bids,
+    test_tender_open_tendering_ua_criteria,
+    test_tender_open_tendering_ua_data,
+    test_tender_open_tendering_ua_features_data,
 )
 
 
@@ -172,9 +172,12 @@ class TenderLotProcessTest(
     BaseTenderOpenTenderingUAContentWebTest, TenderLotProcessTestMixin, TenderOpenTenderingUALotProcessTestMixin
 ):
     initial_data = test_tender_open_tendering_ua_data
+    initial_status = None  # (the tender of setUp isn't used)
 
     test_bids_data = test_tender_open_tendering_ua_bids
     test_lots_data = test_tender_below_lots
+    # the tests create the lots of the tender by the API
+    lots_required = False
     test_features_tender_data = test_tender_open_tendering_ua_features_data
 
     setUp = BaseTenderOpenTenderingUAContentWebTest.setUp

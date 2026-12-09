@@ -69,7 +69,7 @@ def create_tender_question_with_question(self):
     self.assertEqual(response.content_type, "application/json")
     self.assertEqual(response.json["errors"][0]["description"], "Can add question only in enquiryPeriod")
 
-    self.time_shift("active.pre-qualification")
+    self.set_status("active.tendering", startend="end")
     self.check_chronograph()
     response = self.app.post_json(
         "/tenders/{}/questions".format(self.tender_id),
@@ -104,7 +104,7 @@ def create_tender_question(self):
     self.assertEqual(response.content_type, "application/json")
     self.assertEqual(response.json["errors"][0]["description"], "Can add question only in enquiryPeriod")
 
-    self.time_shift("active.pre-qualification")
+    self.set_status("active.tendering", startend="end")
     self.check_chronograph()
     response = self.app.post_json(
         "/tenders/{}/questions".format(self.tender_id),

@@ -1,7 +1,7 @@
 from copy import deepcopy
 from logging import getLogger
 
-from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
+from pyramid.security import Allow, Everyone
 
 from openprocurement.api.procedure.utils import get_items, set_item
 from openprocurement.api.utils import context_unpack, json_view, update_logging_context
@@ -37,7 +37,6 @@ class TenderBidResource(TenderBaseResource):
             (Allow, "g:brokers", "create_bid"),
             (Allow, "g:brokers", "edit_bid"),
             (Allow, "g:Administrator", "edit_bid"),  # wtf ???
-            (Allow, "g:admins", ALL_PERMISSIONS),  # some tests use this, idk why
         ]
         return acl
 

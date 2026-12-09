@@ -1,6 +1,5 @@
 import os
 from copy import deepcopy
-from uuid import uuid4
 
 from openprocurement.api.procedure.utils import apply_data_patch
 from openprocurement.api.utils import get_now
@@ -8,12 +7,12 @@ from openprocurement.contracting.core.procedure.models.guarantee import (
     GUARANTEE_CRITERION_CLASSIFICATION_ID,
 )
 from openprocurement.contracting.core.tests.data import test_signer_info
+from openprocurement.tender.core.tests.utils import set_tender_periods
 from openprocurement.tender.pricequotation.tests.base import (
     TenderContentWebTest as BaseCoreWebTest,
 )
 from openprocurement.tender.pricequotation.tests.data import (
     test_tender_pq_bids,
-    test_tender_pq_supplier,
 )
 
 
@@ -35,21 +34,10 @@ class BaseContractTest(BaseCoreWebTest):
             self.tender_document_patch = {}
 
     def create_award(self):
-        auth = self.app.authorization
-        self.app.authorization = ("Basic", ("token", ""))
-        response = self.app.post_json(
-            f"/tenders/{self.tender_id}/awards",
-            {
-                "data": {
-                    "suppliers": [test_tender_pq_supplier],
-                    "status": "pending",
-                    "bid_id": self.initial_bids[0]["id"],
-                    "value": self.initial_bids[0].get("value") or self.initial_bids[0].get("lotValues")[0].get("value"),
-                }
-            },
-        )
-        self.app.authorization = auth
-        self.award = response.json["data"]
+        """the award of the qualification (the API generates it for the best bid)"""
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        self.award = next(a for a in awards if a["status"] == "pending")
         self.award_id = self.award["id"]
 
 
@@ -82,31 +70,53 @@ class BaseContractWebTest(BaseContractTest):
         self.contract = response.json["data"]
 
     def set_bid_guarantee_responses(self, responses):
-        tender_document = self.mongodb.tenders.get(self.tender_id)
-        bid = next(b for b in tender_document["bids"] if b["id"] == self.award["bid_id"])
+        """
+        The tender with the contract guarantee criterion (source winner): the bidder answers it in the bid
+        (`responses` by the titles of the requirements of a group), the bid wins the award
+        """
+        self.guarantee_criterion = True
+        self.initial_bids = None
+        self.initial_status = None
+        # (the periods of the new tender from now)
+        self.initial_data = deepcopy(self.initial_data)
+        set_tender_periods(self.initial_data)
+        self.create_tender()
+        self.set_status("active.tendering")
 
-        requirements = []
-        stored_responses = []
-        for response in responses:
-            requirement = {"id": response["requirement"]["id"], "title": response["requirement"]["title"]}
-            if "unit" in response:
-                requirement["unit"] = response["unit"]
-            requirements.append({**requirement, "status": "active"})
-            stored_responses.append(
-                {k: v for k, v in response.items() if k not in ("classification", "unit")}
-                | {"requirement": {"id": requirement["id"]}}
-            )
-
-        tender_document.setdefault("criteria", []).append(
-            {
-                "id": uuid4().hex,
-                "source": "winner",
-                "classification": {"id": GUARANTEE_CRITERION_CLASSIFICATION_ID},
-                "requirementGroups": [{"id": uuid4().hex, "requirements": requirements}],
-            }
+        response = self.app.get(f"/tenders/{self.tender_id}")
+        criteria = response.json["data"]["criteria"]
+        criterion = next(c for c in criteria if c["classification"]["id"] == GUARANTEE_CRITERION_CLASSIFICATION_ID)
+        titles = {response["requirement"]["title"] for response in responses}
+        group = next(
+            group
+            for group in criterion["requirementGroups"]
+            if titles <= {requirement["title"] for requirement in group["requirements"]}
         )
-        bid["requirementResponses"] = stored_responses
-        self.mongodb.tenders.save(tender_document)
+        requirement_ids = {requirement["title"]: requirement["id"] for requirement in group["requirements"]}
+
+        # (the bid of the procedure of the test class)
+        bid_data = deepcopy(type(self).initial_bids[0])
+        bid, bid_token = self.create_bid(self.tender_id, {**bid_data, "status": "draft"})
+        response = self.app.post_json(
+            f"/tenders/{self.tender_id}/bids/{bid['id']}/requirement_responses?acc_token={bid_token}",
+            {
+                "data": [
+                    {k: v for k, v in response.items() if k in ("value", "values")}
+                    | {"requirement": {"id": requirement_ids[response["requirement"]["title"]]}}
+                    for response in responses
+                ]
+            },
+        )
+        self.assertEqual(response.status, "201 Created")
+        self.submit_bid(self.tender_id, bid["id"], bid_token)
+        self.initial_bids_tokens = {bid["id"]: bid_token}
+
+        # the award of the bid
+        self.set_status("active.qualification")
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        self.award = next(award for award in awards if award["status"] == "pending")
+        self.award_id = self.award["id"]
 
     def save_contract_changes(self):
         if self.contract_document_patch:

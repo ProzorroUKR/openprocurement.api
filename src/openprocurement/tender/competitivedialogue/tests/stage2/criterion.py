@@ -26,10 +26,6 @@ class TenderCDEUCriteriaTest(TenderCriteriaTestMixin, BaseCompetitiveDialogEUSta
     required_criteria = ()
 
     @mock.patch(
-        "openprocurement.tender.core.procedure.state.tender_details.get_criteria_rules",
-        mock.Mock(return_value={}),
-    )
-    @mock.patch(
         "openprocurement.tender.core.procedure.state.req_response.RELEASE_ECRITERIA_ARTICLE_17",
         get_now() - timedelta(days=1),
     )
@@ -44,10 +40,6 @@ class TenderCDUACriteriaTest(TenderCriteriaTestMixin, BaseCompetitiveDialogUASta
 
     required_criteria = ()
 
-    @mock.patch(
-        "openprocurement.tender.core.procedure.state.tender_details.get_criteria_rules",
-        mock.Mock(return_value={}),
-    )
     @mock.patch(
         "openprocurement.tender.core.procedure.state.req_response.RELEASE_ECRITERIA_ARTICLE_17",
         get_now() - timedelta(days=1),

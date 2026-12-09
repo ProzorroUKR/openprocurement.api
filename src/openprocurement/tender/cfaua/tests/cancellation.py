@@ -3,30 +3,14 @@ from copy import deepcopy
 from datetime import timedelta
 from unittest.mock import patch
 
-from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.tests.base import snitch
 from openprocurement.api.utils import get_now
-from openprocurement.tender.open.tests.below_threshold.base import (
-    test_tender_below_author,
-    test_tender_below_cancellation,
-)
-from openprocurement.tender.open.tests.below_threshold.cancellation import (
-    TenderCancellationResourceTestMixin,
-)
-from openprocurement.tender.open.tests.below_threshold.cancellation_blanks import (
-    create_tender_cancellation_document,
-    create_tender_lot_cancellation,
-    not_found,
-    patch_tender_cancellation_document,
-    patch_tender_lot_cancellation,
-    put_tender_cancellation_document,
-)
 from openprocurement.tender.cfaua.tests.base import (
     BaseTenderContentWebTest,
     test_tender_cfaua_bids,
     test_tender_cfaua_lots,
 )
-from openprocurement.tender.cfaua.tests.cancellation_blanks import (  # Cancellation tender; Cancellation lot
+from openprocurement.tender.cfaua.tests.cancellation_blanks import (
     cancel_lot_active_auction,
     cancel_lot_active_awarded,
     cancel_lot_active_pre_qualification,
@@ -39,7 +23,6 @@ from openprocurement.tender.cfaua.tests.cancellation_blanks import (  # Cancella
     cancellation_tender_active_pre_qualification,
     cancellation_tender_active_pre_qualification_stand_still,
     cancellation_tender_active_qualification,
-    cancellation_tender_active_qualification_stand_still,
     cancellation_tender_active_tendering,
 )
 from openprocurement.tender.open.tests.above_threshold_eu.cancellation_blanks import (
@@ -55,6 +38,21 @@ from openprocurement.tender.open.tests.above_threshold_ua.cancellation_blanks im
     create_tender_cancellation,
     create_tender_cancellation_with_cancellation_lots,
     patch_tender_cancellation,
+)
+from openprocurement.tender.open.tests.below_threshold.base import (
+    test_tender_below_author,
+    test_tender_below_cancellation,
+)
+from openprocurement.tender.open.tests.below_threshold.cancellation import (
+    TenderCancellationResourceTestMixin,
+)
+from openprocurement.tender.open.tests.below_threshold.cancellation_blanks import (
+    create_tender_cancellation_document,
+    create_tender_lot_cancellation,
+    not_found,
+    patch_tender_cancellation_document,
+    patch_tender_lot_cancellation,
+    put_tender_cancellation_document,
 )
 
 no_award_logic = True
@@ -114,8 +112,7 @@ class TenderCancellationDocumentResourceTest(BaseTenderContentWebTest):
     def setUp(self):
         super().setUp()
 
-        if RELEASE_2020_04_19 < get_now():
-            self.set_complaint_period_end()
+        self.set_complaint_period_end()
 
         # Create cancellation
         response = self.app.post_json(
@@ -144,9 +141,6 @@ class CancellationTenderAndLotOnAllStage(BaseTenderContentWebTest):
     )
     test_cancellation_tender_active_auction = snitch(cancellation_tender_active_auction)
     test_cancellation_tender_active_qualification = snitch(cancellation_tender_active_qualification)
-    test_cancellation_tender_active_qualification_stand_still = snitch(
-        cancellation_tender_active_qualification_stand_still
-    )
     test_cancellation_tender_active_awarded = snitch(cancellation_tender_active_awarded)
     test_create_cancellation_in_qualification_complaint_period = snitch(
         create_cancellation_in_qualification_complaint_period

@@ -582,7 +582,7 @@ class TenderNegotiationLimitedResourceTest(TenderLimitedResourceTestBase):
 
         tender = response.json["data"]
         self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.set_status("active")
 
         #### Adding supplier information
@@ -789,7 +789,7 @@ class TenderNegotiationLimitedResourceTest(TenderLimitedResourceTestBase):
 
         tender = response.json["data"]
         self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.set_status("active")
 
         award_negotiation["lotID"] = self.initial_lots[0]["id"]
@@ -917,7 +917,7 @@ class TenderNegotiationLimitedResourceTest(TenderLimitedResourceTestBase):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         # add lots
         with open(TARGET_DIR + "multiple_lots_tutorial/tender-add-lot.http", "w") as self.app.file_obj:
@@ -1122,7 +1122,7 @@ class TenderNegotiationQuickLimitedResourceTest(TenderLimitedResourceTestBase):
 
         tender = response.json["data"]
         self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         with open(TARGET_DIR + "tutorial/activating-negotiation-quick-tender.http", "w") as self.app.file_obj:
             response = self.app.patch_json(

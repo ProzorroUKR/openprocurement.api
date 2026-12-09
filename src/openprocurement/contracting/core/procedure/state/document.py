@@ -45,8 +45,8 @@ class ContractDocumentState(BaseDocumentStateMixin, ContractState):
     patch_data_model = PatchDocument
     data_model = Document
 
-    document_post_owner_exempt_roles: tuple = ("admins",)
-    document_update_owner_exempt_roles: tuple = ("admins",)
+    document_post_owner_exempt_roles: tuple = ()
+    document_update_owner_exempt_roles: tuple = ()
     # buyerOnly documents are downloaded only by the contract owner (and sas)
     document_download_confidentiality_check = True
     # relatedItem of the item / change / lot documents is an object of the contract / tender

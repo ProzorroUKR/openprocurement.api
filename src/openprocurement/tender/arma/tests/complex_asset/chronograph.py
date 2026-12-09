@@ -18,15 +18,12 @@ from openprocurement.tender.open.tests.below_threshold.chronograph_blanks import
     switch_to_unsuccessful,
 )
 from openprocurement.tender.open.tests.above_threshold_ua.chronograph_blanks import (
-    set_auction_period_0bid as set_auction_period,
-)
-from openprocurement.tender.open.tests.above_threshold_ua.chronograph_blanks import (
     set_auction_period_lot_0bid as set_auction_period_lot,
 )
 
 
 class TenderSwitchPreQualificationResourceTest(BaseTenderContentWebTest):
-    initial_status = "active.pre-qualification"
+    initial_status = "active.tendering"
     initial_bids = test_tender_arma_bids
     initial_lots = test_tender_arma_lots
 
@@ -47,10 +44,6 @@ class TenderSwitchUnsuccessfulResourceTest(BaseTenderContentWebTest):
     initial_status = "active.tendering"
 
     test_switch_to_unsuccessful = snitch(switch_to_unsuccessful)
-
-
-class TenderLotSwitchPreQualificationResourceTest(TenderSwitchPreQualificationResourceTest):
-    pass
 
 
 class TenderLotSwitchPreQualificationUnsuccessfulTest(BaseTenderContentWebTest):
@@ -102,10 +95,7 @@ class TenderLotSwitchUnsuccessfulResourceTest(TenderSwitchUnsuccessfulResourceTe
     initial_lots = test_tender_arma_lots
 
 
-class TenderAuctionPeriodResourceTest(BaseTenderContentWebTest):
-    initial_status = "active.tendering"
-
-    test_set_auction_period = snitch(set_auction_period)
+# (the auction period of the lots: TenderLotAuctionPeriodResourceTest)
 
 
 class TenderLotAuctionPeriodResourceTest(BaseTenderContentWebTest):
@@ -120,13 +110,11 @@ def suite():
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderSwitchPreQualificationResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderSwitchAuctionResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderSwitchUnsuccessfulResourceTest))
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchPreQualificationResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchPreQualificationUnsuccessfulTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotUnsuccessfulTenderingTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderUnsuccessfulTenderingTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchAuctionResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchUnsuccessfulResourceTest))
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAuctionPeriodResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotAuctionPeriodResourceTest))
     return suite
 

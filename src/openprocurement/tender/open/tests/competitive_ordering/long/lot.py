@@ -170,9 +170,12 @@ class TenderLotFeatureBidderResourceTest(BaseTenderCOLongContentWebTest):
 )
 class TenderLotProcessTest(BaseTenderCOLongContentWebTest, TenderLotProcessTestMixin, TenderCOLotProcessTestMixin):
     initial_data = test_tender_co_long_data
+    initial_status = None  # (the tender of setUp isn't used)
 
     test_bids_data = test_tender_co_long_bids
     test_lots_data = test_tender_below_lots
+    # the tests create the lots of the tender by the API
+    lots_required = False
     test_features_tender_data = test_tender_co_long_features_data
     setUp = BaseTenderCOLongContentWebTest.setUp
 

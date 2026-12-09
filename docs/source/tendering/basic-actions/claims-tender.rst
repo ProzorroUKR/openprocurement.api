@@ -39,10 +39,3 @@
 
 .. http:example:: http/complaints/complaint-satisfy.http
    :code:
-
-
-Перетворення вимоги в скаргу
-----------------------------
-
-.. http:example:: http/complaints/complaint-escalate.http
-   :code:

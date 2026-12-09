@@ -1232,9 +1232,15 @@ def get_tender_lot_auction_features(self):
     )
 
     self.assertEqual(auction["bids"][0]["parameters"][0]["code"], self.initial_bids[0]["parameters"][0]["code"])
-    self.assertEqual(auction["bids"][0]["parameters"][0]["value"], self.initial_bids[0]["parameters"][0]["value"])
+    # (the auction view gives the decimal values as the strings)
+    self.assertEqual(
+        float(auction["bids"][0]["parameters"][0]["value"]), self.initial_bids[0]["parameters"][0]["value"]
+    )
     self.assertEqual(auction["bids"][0]["parameters"][1]["code"], self.initial_bids[0]["parameters"][1]["code"])
-    self.assertEqual(auction["bids"][0]["parameters"][1]["value"], self.initial_bids[0]["parameters"][1]["value"])
+    # (the auction view gives the decimal values as the strings)
+    self.assertEqual(
+        float(auction["bids"][0]["parameters"][1]["value"]), self.initial_bids[0]["parameters"][1]["value"]
+    )
     self.assertIn("features", auction)
     self.assertIn("parameters", auction["bids"][0])
 
@@ -1317,9 +1323,15 @@ def get_tender_lots_auction_features(self):
     )
 
     self.assertEqual(auction["bids"][0]["parameters"][0]["code"], self.initial_bids[0]["parameters"][0]["code"])
-    self.assertEqual(auction["bids"][0]["parameters"][0]["value"], self.initial_bids[0]["parameters"][0]["value"])
+    # (the auction view gives the decimal values as the strings)
+    self.assertEqual(
+        float(auction["bids"][0]["parameters"][0]["value"]), self.initial_bids[0]["parameters"][0]["value"]
+    )
     self.assertEqual(auction["bids"][0]["parameters"][1]["code"], self.initial_bids[0]["parameters"][1]["code"])
-    self.assertEqual(auction["bids"][0]["parameters"][1]["value"], self.initial_bids[0]["parameters"][1]["value"])
+    # (the auction view gives the decimal values as the strings)
+    self.assertEqual(
+        float(auction["bids"][0]["parameters"][1]["value"]), self.initial_bids[0]["parameters"][1]["value"]
+    )
     self.assertIn("features", auction)
     self.assertIn("parameters", auction["bids"][0])
 

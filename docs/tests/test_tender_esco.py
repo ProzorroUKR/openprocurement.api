@@ -2,6 +2,7 @@ import os
 from copy import deepcopy
 from datetime import timedelta
 
+from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.tests.criteria_utils import generate_responses
 from openprocurement.tender.core.tests.utils import (
@@ -118,7 +119,7 @@ class TenderResourceTest(BaseESCOWebTest, MockWebTestMixin, TenderConfigCSVMixin
             self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
         with open(TARGET_DIR + "blank-tender-view.http", "w") as self.app.file_obj:
@@ -311,6 +312,10 @@ class TenderResourceTest(BaseESCOWebTest, MockWebTestMixin, TenderConfigCSVMixin
             self.assertEqual(response.status, "200 OK")
 
         self.set_enquiry_period_end()
+        # the end of the tendering is close: the changes need the tender period to be extended
+        tender_doc = self.mongodb.tenders.get(self.tender_id)
+        self.travel_to_tender_date(tender_doc, parse_date(tender_doc["tenderPeriod"]["endDate"]) - timedelta(days=1))
+        self.tick()
         self.app.authorization = ("Basic", ("broker", ""))
 
         response = self.app.get("/tenders/{}?acc_token={}".format(tender["id"], owner_token))
@@ -629,7 +634,7 @@ class TenderResourceTest(BaseESCOWebTest, MockWebTestMixin, TenderConfigCSVMixin
 
         # Pre-qualification
 
-        self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         response = self.check_chronograph()
 
         with open(TARGET_DIR + "qualifications-listing.http", "w") as self.app.file_obj:
@@ -793,10 +798,8 @@ class TenderResourceTest(BaseESCOWebTest, MockWebTestMixin, TenderConfigCSVMixin
 
         self.tick()
 
-        tender = self.mongodb.tenders.get(self.tender_id)
-        for i in tender.get("awards", []):
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-        self.mongodb.tenders.save(tender)
+        # the complaint periods of the awards end
+        self.end_awards_complaint_periods()
 
         #### Preparing the cancellation request
 

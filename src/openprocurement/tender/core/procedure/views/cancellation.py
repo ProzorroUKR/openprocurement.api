@@ -1,6 +1,6 @@
 from logging import getLogger
 
-from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
+from pyramid.security import Allow, Everyone
 
 from openprocurement.api.database import atomic_transaction
 from openprocurement.api.procedure.utils import get_items, set_item
@@ -41,7 +41,6 @@ class BaseCancellationResource(TenderBaseResource):
             (Allow, Everyone, "view_tender"),
             (Allow, "g:brokers", "create_cancellation"),
             (Allow, "g:brokers", "edit_cancellation"),
-            (Allow, "g:admins", ALL_PERMISSIONS),
         ]
         return acl
 

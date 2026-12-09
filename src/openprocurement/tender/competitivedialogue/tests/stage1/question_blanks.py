@@ -234,7 +234,7 @@ def create_tender_question_eu(self):
     self.assertEqual(response.content_type, "application/json")
     self.assertEqual(response.json["errors"][0]["description"], "Can add question only in enquiryPeriod")
 
-    self.time_shift("active.pre-qualification")  # Shift time to status active.pre-qualification
+    self.set_status("active.tendering", startend="end")
     self.check_chronograph()
 
     # Try create question when tender in status active.pre-qualification
@@ -280,7 +280,7 @@ def get_tender_question_eu(self):
     question["answer"] = "answer"
     question["dateAnswered"] = response.json["data"]["dateAnswered"]
 
-    self.time_shift("active.pre-qualification")  # Shift time tender to status active.pre-qualification
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
 
     # Get question by token_id, and question_id
@@ -336,7 +336,7 @@ def get_tender_questions_eu(self):
     question["answer"] = "answer"
     question["dateAnswered"] = response.json["data"]["dateAnswered"]
 
-    self.time_shift("active.pre-qualification")  # Shift time to tender status active.pre-qualification
+    self.set_status("active.tendering", startend="end")
     self.check_chronograph()
 
     # Try get questions by tender_id

@@ -77,6 +77,7 @@ class TenderCancellationBidsAvailabilityTest(BaseESCOContentWebTest, TenderCance
         "id",
         "eligibilityDocuments",
         "lotValues",
+        "requirementResponses",  # (the responses to the criteria of the tender)
     ]
     doc_id_by_type = {}
     valid_bids = []

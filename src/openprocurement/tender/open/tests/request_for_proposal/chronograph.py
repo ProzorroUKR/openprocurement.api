@@ -16,17 +16,15 @@ from openprocurement.tender.open.tests.below_threshold.chronograph_blanks import
     switch_to_tendering_by_tender_period_start_date,
     switch_to_unsuccessful,
 )
-from openprocurement.tender.core.tests.utils import change_auth
 from openprocurement.tender.open.tests.request_for_proposal.base import (
     TenderContentWebTest,
     test_tender_rfp_bids,
     test_tender_rfp_lots,
-    test_tender_rfp_supplier,
 )
 
 
 class TenderSwitchTenderingResourceTest(TenderContentWebTest):
-    initial_status = "active.enquires"
+    initial_status = "active.enquiries"
     test_switch_to_tendering_by_tender_period_start_date = snitch(switch_to_tendering_by_tender_period_start_date)
 
 
@@ -38,7 +36,7 @@ class TenderSwitchQualificationResourceTest(TenderContentWebTest):
 
 
 class TenderSwitchQualificationOneBidResourceTest(TenderContentWebTest):
-    initial_status = "active.enquires"
+    initial_status = "active.enquiries"
     test_switch_to_qualification = snitch(switch_to_qualification_one_bid)
 
 
@@ -140,19 +138,13 @@ class TenderAwardComplaintSwitchResourceTest(TenderContentWebTest):
     def setUp(self):
         super().setUp()
         # Create award
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_rfp_supplier],
-                        "status": "pending",
-                        "bid_id": self.initial_bids[0]["id"],
-                    }
-                },
-            )
-            award = response.json["data"]
-            self.award_id = award["id"]
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(a["id"] for a in awards if a["status"] == "pending")
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
+        award = response.json["data"]
+        self.award_id = award["id"]
 
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
         response = self.app.patch_json(
@@ -175,20 +167,17 @@ class TenderLotAwardComplaintSwitchResourceTest(TenderAwardComplaintSwitchResour
     def setUp(self):
         super(TenderAwardComplaintSwitchResourceTest, self).setUp()
         # Create award
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_rfp_supplier],
-                        "status": "pending",
-                        "bid_id": self.initial_bids[0]["id"],
-                        "lotID": self.initial_bids[0]["lotValues"][0]["relatedLot"],
-                    }
-                },
-            )
-            award = response.json["data"]
-            self.award_id = award["id"]
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(
+            a["id"]
+            for a in awards
+            if a["status"] == "pending" and a.get("lotID") == self.initial_bids[0]["lotValues"][0]["relatedLot"]
+        )
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
+        award = response.json["data"]
+        self.award_id = award["id"]
 
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
         response = self.app.patch_json(

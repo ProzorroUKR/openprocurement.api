@@ -5,7 +5,6 @@ from uuid import uuid4
 from openprocurement.api.constants_env import (
     EST_VALUE_VAT_NOT_INCLUDED_VALIDATION_FROM,
 )
-from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_cancellation,
 )
@@ -295,6 +294,7 @@ def patch_tender_lot(self):
     lots[0]["minimalStep"] = new_lot_minimal_step
     del lots[0]["date"]
     del lots[0]["value"]
+    del lots[0]["auctionPeriod"]
     response = self.app.patch_json(
         "/tenders/{}?acc_token={}".format(self.tender_id, self.tender_token),
         {"data": {"lots": lots}},
@@ -613,7 +613,8 @@ def get_tender_lot(self):
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
     self.assertEqual(
-        set(response.json["data"]), {"id", "date", "title", "description", "minimalStep", "status", "value"}
+        set(response.json["data"]),
+        {"id", "date", "title", "description", "minimalStep", "status", "value", "auctionPeriod"},
     )
 
     self.set_status("active.qualification")
@@ -622,7 +623,9 @@ def get_tender_lot(self):
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
     data = response.json["data"]
-    data.pop("auctionPeriod")
+    # (the auction period of the lot changes)
+    data.pop("auctionPeriod", None)
+    lot.pop("auctionPeriod", None)
     self.assertEqual(data, lot)
 
     response = self.app.get("/tenders/{}/lots/some_id".format(self.tender_id), status=404)
@@ -646,7 +649,8 @@ def get_tender_lots(self):
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
     self.assertEqual(
-        set(response.json["data"][0]), {"id", "date", "title", "description", "status", "value", "minimalStep"}
+        set(response.json["data"][0]),
+        {"id", "date", "title", "description", "status", "value", "minimalStep", "auctionPeriod"},
     )
 
     self.set_status("active.qualification")
@@ -655,7 +659,9 @@ def get_tender_lots(self):
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
     data = response.json["data"][0]
-    data.pop("auctionPeriod")
+    # (the auction period of the lot changes)
+    data.pop("auctionPeriod", None)
+    lot.pop("auctionPeriod", None)
     self.assertEqual(data, lot)
 
     response = self.app.get("/tenders/some_id/lots", status=404)
@@ -743,7 +749,7 @@ def tender_lot_guarantee(self):
     response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
     tender = response.json["data"]
     self.tender_id = tender["id"]
-    tender_token = response.json["access"]["token"]
+    tender_token = self.tender_token = response.json["access"]["token"]
     self.assertEqual(response.status, "201 Created")
     self.assertIn("guarantee", response.json["data"])
     self.assertEqual(response.json["data"]["guarantee"]["amount"], 100)
@@ -1536,7 +1542,7 @@ def proc_1lot_0bid(self):
         milestone["relatedLot"] = lots[i % len(lots)]["id"]
     response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     # switch to active.enquiries
     self.set_status("active.enquiries")
 
@@ -1549,25 +1555,10 @@ def proc_1lot_0bid(self):
     )
     self.assertEqual(response.status, "200 OK")
     # switch to active.tendering
-    response = self.set_status(
-        "active.tendering",
-        {
-            "lots": [
-                {
-                    "auctionPeriod": {
-                        "startDate": calculate_date(
-                            get_now(), timedelta(days=self.days_till_auction_starts)
-                        ).isoformat()
-                    }
-                }
-            ]
-        },
-    )
+    response = self.set_status("active.tendering")
     self.assertIn("auctionPeriod", response.json["data"]["lots"][0])
     # switch to unsuccessful
-    response = self.set_status(
-        "active.auction", {"lots": [{"auctionPeriod": {"startDate": None}}], "status": "active.tendering"}
-    )
+    response = self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["lots"][0]["status"], "unsuccessful")
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -1589,7 +1580,7 @@ def proc_1lot_1bid(self):
         milestone["relatedLot"] = lots[i % len(lots)]["id"]
     response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     # switch to active.enquiries
     self.set_status("active.enquiries")
 
@@ -1602,20 +1593,7 @@ def proc_1lot_1bid(self):
     )
     self.assertEqual(response.status, "200 OK")
     # switch to active.tendering
-    response = self.set_status(
-        "active.tendering",
-        {
-            "lots": [
-                {
-                    "auctionPeriod": {
-                        "startDate": calculate_date(
-                            get_now(), timedelta(days=self.days_till_auction_starts)
-                        ).isoformat()
-                    }
-                }
-            ]
-        },
-    )
+    response = self.set_status("active.tendering")
     self.assertIn("auctionPeriod", response.json["data"]["lots"][0])
     # create bid
     self.app.authorization = ("Basic", ("broker", ""))
@@ -1625,7 +1603,7 @@ def proc_1lot_1bid(self):
     }
     _, bid_token = self.create_bid(tender_id, bid_data)
     # switch to active.qualification
-    response = self.set_status("active.tendering", start_end="end")
+    response = self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
 
     # get awards
@@ -1643,11 +1621,8 @@ def proc_1lot_1bid(self):
     contract = get_contract_data(self, tender_id)
     contract_id = contract["id"]
     contract_value = deepcopy(contract["value"])
-    # after stand slill period
-    self.set_status("active.awarded", start_end="end")
-    # time travel
-    tender = self.mongodb.tenders.get(tender_id)
-    self.mongodb.tenders.save(tender)
+    # the complaint periods of the awards end
+    self.end_awards_complaint_periods(tender_id)
     # sign contract
     self.app.authorization = ("Basic", ("broker", ""))
     contract_value["valueAddedTaxIncluded"] = False
@@ -1675,7 +1650,7 @@ def proc_1lot_2bid(self):
         milestone["relatedLot"] = lots[i % len(lots)]["id"]
     response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     # switch to active.enquiries
     self.set_status("active.enquiries")
     # add lot
@@ -1689,20 +1664,7 @@ def proc_1lot_2bid(self):
     )
     self.assertEqual(response.status, "200 OK")
     # switch to active.tendering
-    response = self.set_status(
-        "active.tendering",
-        {
-            "lots": [
-                {
-                    "auctionPeriod": {
-                        "startDate": calculate_date(
-                            get_now(), timedelta(days=self.days_till_auction_starts)
-                        ).isoformat()
-                    }
-                }
-            ]
-        },
-    )
+    response = self.set_status("active.tendering")
     self.assertIn("auctionPeriod", response.json["data"]["lots"][0])
     # create bid
     self.app.authorization = ("Basic", ("broker", ""))
@@ -1780,11 +1742,8 @@ def proc_1lot_2bid(self):
     contract = get_contract_data(self, tender_id)
     contract_id = contract["id"]
     contract_value = deepcopy(contract["value"])
-    # after stand slill period
-    self.set_status("active.awarded", start_end="end")
-    # time travel
-    tender = self.mongodb.tenders.get(tender_id)
-    self.mongodb.tenders.save(tender)
+    # the complaint periods of the awards end
+    self.end_awards_complaint_periods(tender_id)
     # sign contract
     self.app.authorization = ("Basic", ("broker", ""))
     contract_value["valueAddedTaxIncluded"] = False
@@ -1801,7 +1760,7 @@ def proc_2lot_0bid(self):
     # create tender
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     # switch to active.enquiries
     self.set_status("active.enquiries")
     lots = []
@@ -1827,26 +1786,10 @@ def proc_2lot_0bid(self):
     )
     self.assertEqual(response.status, "200 OK")
     # switch to active.tendering
-    response = self.set_status(
-        "active.tendering",
-        {
-            "lots": [
-                {
-                    "auctionPeriod": {
-                        "startDate": calculate_date(
-                            get_now(), timedelta(days=self.days_till_auction_starts)
-                        ).isoformat()
-                    }
-                }
-                for i in lots
-            ]
-        },
-    )
+    response = self.set_status("active.tendering")
     self.assertTrue(all("auctionPeriod" in i for i in response.json["data"]["lots"]))
     # switch to unsuccessful
-    response = self.set_status(
-        "active.auction", {"lots": [{"auctionPeriod": {"startDate": None}} for i in lots], "status": "active.tendering"}
-    )
+    response = self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertTrue(all(i["status"] == "unsuccessful" for i in response.json["data"]["lots"]))
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -1857,7 +1800,7 @@ def proc_2lot_2can(self):
     # create tender
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     # switch to active.enquiries
     self.set_status("active.enquiries")
     lots = []
@@ -1883,21 +1826,7 @@ def proc_2lot_2can(self):
     )
     self.assertEqual(response.status, "200 OK")
     # switch to active.tendering
-    response = self.set_status(
-        "active.tendering",
-        {
-            "lots": [
-                {
-                    "auctionPeriod": {
-                        "startDate": calculate_date(
-                            get_now(), timedelta(days=self.days_till_auction_starts)
-                        ).isoformat()
-                    }
-                }
-                for i in lots
-            ]
-        },
-    )
+    response = self.set_status("active.tendering")
     self.assertTrue(all("auctionPeriod" in i for i in response.json["data"]["lots"]))
     # cancel every lot
     for lot_id in lots:
@@ -1923,7 +1852,7 @@ def proc_2lot_2bid_0com_1can_before_auction(self):
     # create tender
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     # switch to active.enquiries
     self.set_status("active.enquiries")
     lots = []
@@ -1949,21 +1878,7 @@ def proc_2lot_2bid_0com_1can_before_auction(self):
     )
     self.assertEqual(response.status, "200 OK")
     # switch to active.tendering
-    response = self.set_status(
-        "active.tendering",
-        {
-            "lots": [
-                {
-                    "auctionPeriod": {
-                        "startDate": calculate_date(
-                            get_now(), timedelta(days=self.days_till_auction_starts)
-                        ).isoformat()
-                    }
-                }
-                for i in lots
-            ]
-        },
-    )
+    response = self.set_status("active.tendering")
     # create bid
     self.app.authorization = ("Basic", ("broker", ""))
     response = self.app.post_json(
@@ -2003,7 +1918,7 @@ def proc_2lot_2bid_0com_1can_before_auction(self):
         {"data": cancellation},
     )
     # switch to active.qualification
-    response = self.set_status("active.auction", {"status": "active.tendering"})
+    response = self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.qualification")
     # for second lot
@@ -2018,11 +1933,8 @@ def proc_2lot_2bid_0com_1can_before_auction(self):
         "/tenders/{}/awards/{}?acc_token={}".format(tender_id, award_id, owner_token),
         {"data": {"status": "unsuccessful", "qualified": False}},
     )
-    # after stand slill period
-    self.set_status("active.awarded", start_end="end")
-    # time travel
-    tender = self.mongodb.tenders.get(tender_id)
-    self.mongodb.tenders.save(tender)
+    # the complaint periods of the awards end
+    self.end_awards_complaint_periods(tender_id)
     # check tender status
     response = self.check_chronograph()
     # check status
@@ -2037,7 +1949,7 @@ def proc_2lot_1bid_0com_1can(self):
     # create tender
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     # switch to active.enquiries
     self.set_status("active.enquiries")
     lots = []
@@ -2063,21 +1975,7 @@ def proc_2lot_1bid_0com_1can(self):
     )
     self.assertEqual(response.status, "200 OK")
     # switch to active.tendering
-    response = self.set_status(
-        "active.tendering",
-        {
-            "lots": [
-                {
-                    "auctionPeriod": {
-                        "startDate": calculate_date(
-                            get_now(), timedelta(days=self.days_till_auction_starts)
-                        ).isoformat()
-                    }
-                }
-                for i in lots
-            ]
-        },
-    )
+    response = self.set_status("active.tendering")
     # create bid
     self.app.authorization = ("Basic", ("broker", ""))
     response = self.app.post_json(
@@ -2090,9 +1988,7 @@ def proc_2lot_1bid_0com_1can(self):
         },
     )
     # switch to active.qualification
-    response = self.set_status(
-        "active.auction", {"lots": [{"auctionPeriod": {"startDate": None}} for i in lots], "status": "active.tendering"}
-    )
+    response = self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     # for first lot
     lot_id = lots[0]
@@ -2122,11 +2018,8 @@ def proc_2lot_1bid_0com_1can(self):
         "/tenders/{}/awards/{}?acc_token={}".format(tender_id, award_id, owner_token),
         {"data": {"status": "unsuccessful", "qualified": False}},
     )
-    # after stand slill period
-    self.set_status("active.awarded", start_end="end")
-    # time travel
-    tender = self.mongodb.tenders.get(tender_id)
-    self.mongodb.tenders.save(tender)
+    # the complaint periods of the awards end
+    self.end_awards_complaint_periods(tender_id)
     # check tender status
     response = self.check_chronograph()
     # check status
@@ -2141,7 +2034,7 @@ def proc_2lot_1bid_2com_1win(self):
     # create tender
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     # switch to active.enquiries
     self.set_status("active.enquiries")
     lots = []
@@ -2167,21 +2060,7 @@ def proc_2lot_1bid_2com_1win(self):
     )
     self.assertEqual(response.status, "200 OK")
     # switch to active.tendering
-    response = self.set_status(
-        "active.tendering",
-        {
-            "lots": [
-                {
-                    "auctionPeriod": {
-                        "startDate": calculate_date(
-                            get_now(), timedelta(days=self.days_till_auction_starts)
-                        ).isoformat()
-                    }
-                }
-                for i in lots
-            ]
-        },
-    )
+    response = self.set_status("active.tendering")
     # create bid
     self.app.authorization = ("Basic", ("broker", ""))
     response = self.app.post_json(
@@ -2194,9 +2073,7 @@ def proc_2lot_1bid_2com_1win(self):
         },
     )
     # switch to active.qualification
-    response = self.set_status(
-        "active.auction", {"lots": [{"auctionPeriod": {"startDate": None}} for i in lots], "status": "active.tendering"}
-    )
+    response = self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     for lot_id in lots:
         # get awards
@@ -2214,11 +2091,8 @@ def proc_2lot_1bid_2com_1win(self):
         contract = response.json["data"]["contracts"][-1]
         contract_id = contract["id"]
         contract_value = deepcopy(contract["value"])
-        # after stand slill period
-        self.set_status("active.awarded", start_end="end")
-        # time travel
-        tender = self.mongodb.tenders.get(tender_id)
-        self.mongodb.tenders.save(tender)
+        # the complaint periods of the awards end
+        self.end_awards_complaint_periods(tender_id)
         # sign contract
         self.app.authorization = ("Basic", ("broker", ""))
         contract_value["valueAddedTaxIncluded"] = False
@@ -2238,7 +2112,7 @@ def proc_2lot_1bid_0com_0win(self):
     # create tender
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     # switch to active.enquiries
     self.set_status("active.enquiries")
     lots = []
@@ -2264,21 +2138,7 @@ def proc_2lot_1bid_0com_0win(self):
     )
     self.assertEqual(response.status, "200 OK")
     # switch to active.tendering
-    response = self.set_status(
-        "active.tendering",
-        {
-            "lots": [
-                {
-                    "auctionPeriod": {
-                        "startDate": calculate_date(
-                            get_now(), timedelta(days=self.days_till_auction_starts)
-                        ).isoformat()
-                    }
-                }
-                for i in lots
-            ]
-        },
-    )
+    response = self.set_status("active.tendering")
     # create bid
     self.app.authorization = ("Basic", ("broker", ""))
     response = self.app.post_json(
@@ -2291,9 +2151,7 @@ def proc_2lot_1bid_0com_0win(self):
         },
     )
     # switch to active.qualification
-    response = self.set_status(
-        "active.auction", {"lots": [{"auctionPeriod": {"startDate": None}} for i in lots], "status": "active.tendering"}
-    )
+    response = self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     # for every lot
     for lot_id in lots:
@@ -2307,13 +2165,10 @@ def proc_2lot_1bid_0com_0win(self):
             "/tenders/{}/awards/{}?acc_token={}".format(tender_id, award_id, owner_token),
             {"data": {"status": "unsuccessful", "qualified": False}},
         )
-        # after stand slill period
-        self.set_status("active.awarded", start_end="end")
-        # time travel
-        tender = self.mongodb.tenders.get(tender_id)
-        self.mongodb.tenders.save(tender)
+        # the complaint periods of the awards end
+        self.end_awards_complaint_periods(tender_id)
     # check tender status
-    self.set_status("active.awarded", start_end="end")
+    self.end_awards_complaint_periods(tender_id)
     response = self.check_chronograph()
     # check status
     self.app.authorization = ("Basic", ("broker", ""))
@@ -2327,7 +2182,7 @@ def proc_2lot_1bid_1com_1win(self):
     # create tender
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     # switch to active.enquiries
     self.set_status("active.enquiries")
     lots = []
@@ -2353,21 +2208,7 @@ def proc_2lot_1bid_1com_1win(self):
     )
     self.assertEqual(response.status, "200 OK")
     # switch to active.tendering
-    response = self.set_status(
-        "active.tendering",
-        {
-            "lots": [
-                {
-                    "auctionPeriod": {
-                        "startDate": calculate_date(
-                            get_now(), timedelta(days=self.days_till_auction_starts)
-                        ).isoformat()
-                    }
-                }
-                for i in lots
-            ]
-        },
-    )
+    response = self.set_status("active.tendering")
     # create bid
     self.app.authorization = ("Basic", ("broker", ""))
     response = self.app.post_json(
@@ -2380,9 +2221,7 @@ def proc_2lot_1bid_1com_1win(self):
         },
     )
     # switch to active.qualification
-    response = self.set_status(
-        "active.auction", {"lots": [{"auctionPeriod": {"startDate": None}} for i in lots], "status": "active.tendering"}
-    )
+    response = self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     # for first lot
     lot_id = lots[0]
@@ -2401,11 +2240,8 @@ def proc_2lot_1bid_1com_1win(self):
     contract = response.json["data"]["contracts"][-1]
     contract_id = contract["id"]
     contract_value = deepcopy(contract["value"])
-    # after stand slill period
-    self.set_status("active.awarded", start_end="end")
-    # time travel
-    tender = self.mongodb.tenders.get(tender_id)
-    self.mongodb.tenders.save(tender)
+    # the complaint periods of the awards end
+    self.end_awards_complaint_periods(tender_id)
     # sign contract
     self.app.authorization = ("Basic", ("broker", ""))
     contract_value["valueAddedTaxIncluded"] = False
@@ -2425,11 +2261,8 @@ def proc_2lot_1bid_1com_1win(self):
         "/tenders/{}/awards/{}?acc_token={}".format(tender_id, award_id, owner_token),
         {"data": {"status": "unsuccessful", "qualified": False}},
     )
-    # after stand slill period
-    self.set_status("active.awarded", start_end="end")
-    # time travel
-    tender = self.mongodb.tenders.get(tender_id)
-    self.mongodb.tenders.save(tender)
+    # the complaint periods of the awards end
+    self.end_awards_complaint_periods(tender_id)
     # check tender status
     response = self.check_chronograph()
     # check status
@@ -2444,7 +2277,7 @@ def proc_2lot_2bid_2com_2win(self):
     # create tender
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     # switch to active.enquiries
     self.set_status("active.enquiries")
     lots = []
@@ -2471,21 +2304,7 @@ def proc_2lot_2bid_2com_2win(self):
     )
     self.assertEqual(response.status, "200 OK")
     # switch to active.tendering
-    response = self.set_status(
-        "active.tendering",
-        {
-            "lots": [
-                {
-                    "auctionPeriod": {
-                        "startDate": calculate_date(
-                            get_now(), timedelta(days=self.days_till_auction_starts)
-                        ).isoformat()
-                    }
-                }
-                for i in lots
-            ]
-        },
-    )
+    response = self.set_status("active.tendering")
     # create bid
     self.app.authorization = ("Basic", ("broker", ""))
     response = self.app.post_json(
@@ -2562,11 +2381,8 @@ def proc_2lot_2bid_2com_2win(self):
     contract = response.json["data"]["contracts"][-1]
     contract_id = contract["id"]
     contract_value = deepcopy(contract["value"])
-    # after stand slill period
-    self.set_status("active.awarded", start_end="end")
-    # time travel
-    tender = self.mongodb.tenders.get(tender_id)
-    self.mongodb.tenders.save(tender)
+    # the complaint periods of the awards end
+    self.end_awards_complaint_periods(tender_id)
     # sign contract
     self.app.authorization = ("Basic", ("broker", ""))
     contract_value["valueAddedTaxIncluded"] = False
@@ -2601,11 +2417,8 @@ def proc_2lot_2bid_2com_2win(self):
     contract = response.json["data"]["contracts"][-1]
     contract_id = contract["id"]
     contract_value = deepcopy(contract["value"])
-    # after stand slill period
-    self.set_status("active.awarded", start_end="end")
-    # time travel
-    tender = self.mongodb.tenders.get(tender_id)
-    self.mongodb.tenders.save(tender)
+    # the complaint periods of the awards end
+    self.end_awards_complaint_periods(tender_id)
     # sign contract
     self.app.authorization = ("Basic", ("broker", ""))
     contract_value["valueAddedTaxIncluded"] = False
@@ -2625,7 +2438,7 @@ def proc_2lot_1feature_2bid_2com_2win(self):
     # create tender
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     # switch to active.enquiries
     self.set_status("active.enquiries")
     lots = []
@@ -2669,21 +2482,7 @@ def proc_2lot_1feature_2bid_2com_2win(self):
     )
     self.assertEqual(response.status, "200 OK")
     # switch to active.tendering
-    response = self.set_status(
-        "active.tendering",
-        {
-            "lots": [
-                {
-                    "auctionPeriod": {
-                        "startDate": calculate_date(
-                            get_now(), timedelta(days=self.days_till_auction_starts)
-                        ).isoformat()
-                    }
-                }
-                for i in lots
-            ]
-        },
-    )
+    response = self.set_status("active.tendering")
     # create bid
     self.app.authorization = ("Basic", ("broker", ""))
     response = self.app.post_json(
@@ -2708,7 +2507,7 @@ def proc_2lot_1feature_2bid_2com_2win(self):
         },
     )
     # switch to active.qualification
-    response = self.set_status("active.auction", {"status": "active.tendering"})
+    response = self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     # for first lot
     lot_id = lots[0]
@@ -2727,11 +2526,8 @@ def proc_2lot_1feature_2bid_2com_2win(self):
     contract = response.json["data"]["contracts"][-1]
     contract_id = contract["id"]
     contract_value = deepcopy(contract["value"])
-    # after stand slill period
-    self.set_status("active.awarded", start_end="end")
-    # time travel
-    tender = self.mongodb.tenders.get(tender_id)
-    self.mongodb.tenders.save(tender)
+    # the complaint periods of the awards end
+    self.end_awards_complaint_periods(tender_id)
     # sign contract
     self.app.authorization = ("Basic", ("broker", ""))
     contract_value["valueAddedTaxIncluded"] = False
@@ -2756,11 +2552,8 @@ def proc_2lot_1feature_2bid_2com_2win(self):
     contract = response.json["data"]["contracts"][-1]
     contract_id = contract["id"]
     contract_value = deepcopy(contract["value"])
-    # after stand slill period
-    self.set_status("active.awarded", start_end="end")
-    # time travel
-    tender = self.mongodb.tenders.get(tender_id)
-    self.mongodb.tenders.save(tender)
+    # the complaint periods of the awards end
+    self.end_awards_complaint_periods(tender_id)
     # sign contract
     self.app.authorization = ("Basic", ("broker", ""))
     contract_value["valueAddedTaxIncluded"] = False
@@ -2780,7 +2573,7 @@ def proc_2lot_2diff_bids_check_auction(self):
     # create tender
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     # switch to active.enquiries
     self.set_status("active.enquiries")
     lots = []
@@ -2807,21 +2600,7 @@ def proc_2lot_2diff_bids_check_auction(self):
     )
     self.assertEqual(response.status, "200 OK")
     # switch to active.tendering
-    response = self.set_status(
-        "active.tendering",
-        {
-            "lots": [
-                {
-                    "auctionPeriod": {
-                        "startDate": calculate_date(
-                            get_now(), timedelta(days=self.days_till_auction_starts)
-                        ).isoformat()
-                    }
-                }
-                for i in lots
-            ]
-        },
-    )
+    response = self.set_status("active.tendering")
     # create bid (for 2 lots)
     self.app.authorization = ("Basic", ("broker", ""))
     response = self.app.post_json(

@@ -1,7 +1,6 @@
 from copy import deepcopy
 from datetime import timedelta
 
-from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.utils import get_now
 from openprocurement.tender.core.tests.cancellation import (
     activate_cancellation_after_2020_04_19,
@@ -55,7 +54,7 @@ def add_two_lots(self, tender_id, owner_token):
 
 
 def switch_to_auction(self):
-    self.time_shift("active.auction")
+    self.set_status("active.tendering", startend="end")
     return self.check_chronograph()
 
 
@@ -148,7 +147,7 @@ def patch_tender_bidder(self):
     self.assertEqual(response.json["data"]["lotValues"][0]["value"]["amountPercentage"], 39)
     self.assertNotEqual(response.json["data"]["lotValues"][0]["date"], lot["date"])
 
-    self.time_shift("active.auction")
+    self.set_status("active.tendering", startend="end")
     self.check_chronograph()
 
     response = self.app.patch_json(
@@ -172,7 +171,7 @@ def one_lot_1bid(self):
     self.app.authorization = ("Basic", ("broker", ""))
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     tender_response = response.json
 
     lot = add_single_lot(self, tender_id, owner_token)
@@ -196,7 +195,7 @@ def one_lot_2bid(self):
     self.app.authorization = ("Basic", ("broker", ""))
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     tender_response = response.json
 
     lot = add_single_lot(self, tender_id, owner_token)
@@ -257,7 +256,7 @@ def one_lot_2bid(self):
 
     contract_id = activate_award_for_lot(self, tender_id, owner_token)
 
-    self.time_shift("complete")
+    self.set_status("active.awarded", startend="end")
     self.check_chronograph()
     expire_award_complaint_periods(self, tender_id)
 
@@ -273,7 +272,7 @@ def one_lot_3bid_1del(self):
     self.app.authorization = ("Basic", ("broker", ""))
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     tender_response = response.json
 
     lot = add_single_lot(self, tender_id, owner_token)
@@ -336,7 +335,7 @@ def one_lot_3bid_1del(self):
 
     contract_id = activate_award_for_lot(self, tender_id, owner_token)
 
-    self.time_shift("complete")
+    self.set_status("active.awarded", startend="end")
     self.check_chronograph()
     expire_award_complaint_periods(self, tender_id)
 
@@ -352,7 +351,7 @@ def two_lot_2bid_1can(self):
     self.app.authorization = ("Basic", ("broker", ""))
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     tender_response = response.json
 
     lots = add_two_lots(self, tender_id, owner_token)
@@ -370,8 +369,7 @@ def two_lot_2bid_1can(self):
         )
         self.create_bid(tender_id, bid_data, "pending")
 
-    if RELEASE_2020_04_19 < get_now():
-        self.set_complaint_period_end()
+    self.set_complaint_period_end()
 
     self.app.authorization = ("Basic", ("broker", ""))
     cancellation = deepcopy(test_tender_below_cancellation)
@@ -387,8 +385,7 @@ def two_lot_2bid_1can(self):
         {"data": cancellation},
     )
     cancellation_id = response.json["data"]["id"]
-    if RELEASE_2020_04_19 < get_now():
-        activate_cancellation_after_2020_04_19(self, cancellation_id, tender_id, owner_token)
+    activate_cancellation_after_2020_04_19(self, cancellation_id, tender_id, owner_token)
 
     response = self.app.get("/tenders/{}?acc_token={}".format(tender_id, owner_token))
     self.assertEqual(response.status, "200 OK")
@@ -404,7 +401,7 @@ def two_lot_2bid_2win(self):
     self.app.authorization = ("Basic", ("broker", ""))
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     tender_response = response.json
 
     lots = add_two_lots(self, tender_id, owner_token)
@@ -471,7 +468,7 @@ def two_lot_2bid_2win(self):
 
     contract_id = activate_award_for_lot(self, tender_id, owner_token, lots[1])
 
-    self.set_status("complete", {"status": "active.awarded"})
+    self.set_status("active.awarded", startend="end")
     expire_award_complaint_periods(self, tender_id)
 
     self.app.authorization = ("Basic", ("broker", ""))
@@ -486,7 +483,7 @@ def two_lot_3bid_1win_bug(self):
     self.app.authorization = ("Basic", ("broker", ""))
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     tender_response = response.json
 
     lots = add_two_lots(self, tender_id, owner_token)
@@ -558,7 +555,7 @@ def two_lot_3bid_1win_bug(self):
             {"data": {"status": "unsuccessful", "qualified": False, "eligible": False}},
         )
 
-    self.set_status("complete", {"status": "active.awarded"})
+    self.set_status("active.awarded", startend="end")
     expire_award_complaint_periods(self, tender_id)
     self.check_chronograph()
 
