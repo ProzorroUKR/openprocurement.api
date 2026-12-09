@@ -2,7 +2,7 @@ from logging import getLogger
 
 from openprocurement.api.constants_env import FAST_CATALOGUE_FLOW_FRAMEWORK_IDS
 from openprocurement.api.context import get_request, get_request_now
-from openprocurement.api.procedure.context import get_object
+from openprocurement.api.procedure.context import get_framework
 from openprocurement.api.procedure.state.base import BaseState, ConfigMixin
 from openprocurement.api.utils import (
     get_agreement_by_id,
@@ -32,7 +32,7 @@ class SubmissionConfigMixin(ConfigMixin):
         super().on_post(data)
 
     def validate_restricted_config(self, data):
-        framework = get_object("framework")
+        framework = get_framework()
         restricted = data["config"].get("restricted")
         restricted_derivatives = framework["config"]["restrictedDerivatives"]
         if restricted_derivatives is True and restricted is False:
@@ -85,7 +85,7 @@ class SubmissionState(SubmissionConfigMixin, BaseState):
         self.validate_submission_activation()
         self.validate_submission_period()
         self.validate_submission_framework_status()
-        self.validate_patch_data(self.get_data_model(), item_name="submission")
+        self.validate_patch_data(self.get_data_model(), item_name="submission", context={"root": get_framework()})
 
     def validate_submission_framework_id(self):
         """the framework of the posted submission must exist (request.validated["framework"])"""
@@ -212,7 +212,7 @@ class SubmissionState(SubmissionConfigMixin, BaseState):
         return after.get("status") == "active" and self.status_changed(before, after)
 
     def set_submission_data(self, data):
-        framework = get_object("framework")
+        framework = get_framework()
         data["submissionType"] = framework["frameworkType"]
         data["framework_owner"] = framework["owner"]
         data["framework_token"] = framework["owner_token"]
