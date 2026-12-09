@@ -4,10 +4,6 @@ from openprocurement.api.constants import ProcurementMethodType
 from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.context import get_tender
 from openprocurement.api.utils import raise_operation_error
-from openprocurement.tender.core.constants import (
-    PROCURING_ENTITY_EVIDENCE_DOCUMENT_RULES,
-    QUALIFICATION_ACTIVATION_BLOCKING_CRITERIA,
-)
 from openprocurement.tender.core.procedure.models.qualification import PatchQualification, Qualification
 from openprocurement.tender.core.procedure.state.rejection_reason import (
     RejectionReasonsMixin,
@@ -135,8 +131,3 @@ class QualificationState(RejectionReasonsMixin, QualificationRequirementResponse
                 tender_id=tender["_id"],
                 qualification_id=ids[0],
             )
-
-
-class Law4888QualificationState(QualificationState):
-    evidence_document_rules = PROCURING_ENTITY_EVIDENCE_DOCUMENT_RULES
-    activation_blocking_criteria = QUALIFICATION_ACTIVATION_BLOCKING_CRITERIA

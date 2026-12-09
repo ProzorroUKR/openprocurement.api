@@ -37,7 +37,10 @@ from openprocurement.tender.core.tests.base import (
 from openprocurement.tender.core.tests.cancellation import (
     activate_cancellation_after_2020_04_19,
 )
-from openprocurement.tender.core.tests.criteria_utils import add_criteria
+from openprocurement.tender.core.tests.criteria_utils import (
+    add_criteria,
+    build_missing_lot_selection_criteria,
+)
 from openprocurement.tender.core.tests.utils import (
     activate_contract,
     change_auth,
@@ -3910,6 +3913,8 @@ def tender_with_guarantee_multilot(self):
             criterion["relatesTo"] = "lot"
             criterion["relatedItem"] = related_lot_id
 
+    criteria.extend(build_missing_lot_selection_criteria(criteria, tender["lots"]))
+
     self.set_criteria_evidences_doc(criteria)
     self.app.post_json(
         "/tenders/{}/criteria?acc_token={}".format(self.tender_id, self.tender_token),
@@ -3988,6 +3993,8 @@ def activate_bid_guarantee_multilot(self):
         if criterion["classification"]["id"] == "CRITERION.OTHER.CONTRACT.GUARANTEE":
             criterion["relatesTo"] = "lot"
             criterion["relatedItem"] = related_lot_id
+
+    criteria.extend(build_missing_lot_selection_criteria(criteria, tender["lots"]))
 
     self.set_criteria_evidences_doc(criteria)
     self.app.post_json(

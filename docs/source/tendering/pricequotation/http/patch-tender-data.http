@@ -21,6 +21,22 @@ Content-Type: application/json
     "mainProcurementCategory": "goods",
     "status": "draft",
     "title": "Комп’ютерне обладнання",
+    "documents": [
+      {
+        "confidentiality": "public",
+        "documentType": "eligibilityCriteria",
+        "title": "eligibility_criteria.doc",
+        "format": "application/msword",
+        "language": "uk",
+        "id": "36eb3e84653748b8a12c6731da3ded51",
+        "datePublished": "2024-01-01T00:00:00+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/e0c4facd2ccf4da8b83d04b0beb94c85?Signature=EUuHrPRN9JfMPae13U5%2F40s%2BIyXR6rK%2B%2FbV%2BNAjT7qTELiXpBzWAmQWJ0Ro1cZ8cMcf0OoTowSQoK9IeRbpKBg%3D%3D&KeyID=a8968c46",
+        "documentOf": "tender",
+        "dateModified": "2024-01-01T00:00:00+02:00",
+        "author": "tender_owner"
+      }
+    ],
     "procurementMethod": "selective",
     "criteria": [
       {
@@ -275,6 +291,9 @@ Content-Type: application/json
                   {
                     "title": "Документальне підтвердження",
                     "type": "document",
+                    "relatedDocument": {
+                      "id": "36eb3e84653748b8a12c6731da3ded51"
+                    },
                     "id": "5e79dabd5fe0453f876abaa62e335b23"
                   }
                 ],

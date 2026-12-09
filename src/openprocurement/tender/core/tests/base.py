@@ -13,14 +13,17 @@ from nacl.encoding import HexEncoder
 from requests.models import Response
 from webtest import AppError
 
-from openprocurement.api.constants import SESSION, TZ
+from openprocurement.api.constants import ARTICLE_20, SESSION, TZ
 from openprocurement.api.constants_env import TWO_PHASE_COMMIT_FROM
 from openprocurement.api.context import set_request_now
 from openprocurement.api.procedure.models.document import TenderDocumentType
 from openprocurement.api.procedure.utils import apply_data_patch
 from openprocurement.api.tests.base import BaseWebTest as BaseApiWebTest
 from openprocurement.api.utils import get_now
-from openprocurement.tender.core.constants import CRITERION_EVIDENCE_DOCUMENT_TYPES
+from openprocurement.tender.core.constants import (
+    CRITERION_EVIDENCE_DOCUMENT_TYPES,
+    CRITERION_SUBCONTRACTING_PROPORTION,
+)
 from openprocurement.tender.core.procedure.models.qualification_milestone import QualificationMilestoneCode
 from openprocurement.tender.core.tests.utils import (
     change_auth,
@@ -80,6 +83,9 @@ test_criteria_article_16 = standards.load("criteria/article_16.json")
 test_criteria_article_17 = standards.load("criteria/article_17.json")
 test_article_20_criteria = standards.load("criteria/law_4888/tender/selection_criteria.json")
 test_article_21_criteria = standards.load("criteria/law_4888/tender/exclusion_criteria.json")
+test_criteria_other_law_4888 = standards.load("criteria/law_4888/tender/other_criteria.json")
+
+ARTICLE_20_EXCLUDING_SUBCONTRACTING = ARTICLE_20 - {CRITERION_SUBCONTRACTING_PROPORTION}
 
 test_criteria_decree_1178 = standards.load("criteria/decree_1178.json")
 test_criteria_lcc = standards.load("criteria/LCC.json")
@@ -90,7 +96,7 @@ test_criteria_all.extend(test_criteria_other)
 test_criteria_all.extend(test_criteria_article_17)
 
 test_criteria_all_law_4888 = []
-test_criteria_all_law_4888.extend(test_criteria_other)
+test_criteria_all_law_4888.extend(test_criteria_other_law_4888)
 test_criteria_all_law_4888.extend(test_article_21_criteria)
 test_criteria_all_law_4888.extend(test_article_20_criteria)
 

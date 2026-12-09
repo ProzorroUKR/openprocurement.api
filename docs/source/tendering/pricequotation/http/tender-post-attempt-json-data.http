@@ -327,13 +327,26 @@ Host: lb-api-sandbox.prozorro.gov.ua
                 "eligibleEvidences": [
                   {
                     "title": "Документальне підтвердження",
-                    "type": "document"
+                    "type": "document",
+                    "relatedDocument": {
+                      "id": "36eb3e84653748b8a12c6731da3ded51"
+                    }
                   }
                 ]
               }
             ]
           }
         ]
+      }
+    ],
+    "documents": [
+      {
+        "id": "36eb3e84653748b8a12c6731da3ded51",
+        "title": "eligibility_criteria.doc",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/e0c4facd2ccf4da8b83d04b0beb94c85?Signature=G8C7n0FWNNpni29AqbH80UtTkEUu3gu%2FxNqUI37ana6CeYzWWv7Kju2z4gHL57A8A1Z2x%2FBUk4VtDZsxYbgQDA%3D%3D&KeyID=a8968c46",
+        "hash": "md5:00000000000000000000000000000000",
+        "format": "application/msword",
+        "documentType": "eligibilityCriteria"
       }
     ]
   },
@@ -374,6 +387,22 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/34ea060f737748cb
     "mainProcurementCategory": "goods",
     "status": "draft",
     "title": "Комп’ютерне обладнання",
+    "documents": [
+      {
+        "confidentiality": "public",
+        "documentType": "eligibilityCriteria",
+        "title": "eligibility_criteria.doc",
+        "format": "application/msword",
+        "language": "uk",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/e0c4facd2ccf4da8b83d04b0beb94c85?Signature=EUuHrPRN9JfMPae13U5%2F40s%2BIyXR6rK%2B%2FbV%2BNAjT7qTELiXpBzWAmQWJ0Ro1cZ8cMcf0OoTowSQoK9IeRbpKBg%3D%3D&KeyID=a8968c46",
+        "documentOf": "tender",
+        "id": "36eb3e84653748b8a12c6731da3ded51",
+        "datePublished": "2024-01-01T00:00:00+02:00",
+        "dateModified": "2024-01-01T00:00:00+02:00",
+        "author": "tender_owner"
+      }
+    ],
     "procurementMethod": "selective",
     "milestones": [
       {
@@ -735,6 +764,9 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/34ea060f737748cb
                   {
                     "title": "Документальне підтвердження",
                     "type": "document",
+                    "relatedDocument": {
+                      "id": "36eb3e84653748b8a12c6731da3ded51"
+                    },
                     "id": "5e79dabd5fe0453f876abaa62e335b23"
                   }
                 ],

@@ -6,7 +6,12 @@ from openprocurement.tender.core.constants import (
     CRITERION_LOCALIZATION,
     CRITERION_TECHNICAL_FEATURES,
 )
-from openprocurement.tender.core.tests.base import test_default_criteria
+from openprocurement.tender.core.procedure.utils import is_law_4888_tender
+from openprocurement.tender.core.tests.base import (
+    ARTICLE_20_EXCLUDING_SUBCONTRACTING,
+    test_article_20_criteria,
+    test_default_criteria,
+)
 from openprocurement.tender.core.tests.utils import (
     set_bid_responses,
     set_tender_criteria,
@@ -18,6 +23,35 @@ TENDERS_WITHOUT_CRITERIA = [
     "negotiation",
     "negotiation.quick",
 ]
+
+
+def build_selection_criteria(self, tender):
+    if not getattr(self, "selection_criteria_required", False) or not is_law_4888_tender(tender):
+        return []
+    selection_criteria = deepcopy(getattr(self, "selection_criteria_data", test_article_20_criteria)[:1])
+    set_tender_criteria(selection_criteria, tender.get("lots", []), tender.get("items", []))
+    selection_criteria.extend(build_missing_lot_selection_criteria(selection_criteria, tender.get("lots") or []))
+    return selection_criteria
+
+
+def build_missing_lot_selection_criteria(criteria, lots):
+    selection_criteria = [
+        criterion
+        for criterion in criteria
+        if criterion["classification"]["id"] in ARTICLE_20_EXCLUDING_SUBCONTRACTING
+        and criterion.get("relatesTo") == "lot"
+    ]
+    if not selection_criteria:
+        return []
+
+    covered_lot_ids = {criterion.get("relatedItem") for criterion in selection_criteria}
+    missing = []
+    for lot in lots:
+        if lot["id"] not in covered_lot_ids:
+            criterion = deepcopy(selection_criteria[0])
+            criterion["relatedItem"] = lot["id"]
+            missing.append(criterion)
+    return missing
 
 
 def add_criteria(self, tender_id=None, tender_token=None, criteria=None):
@@ -63,6 +97,9 @@ def add_criteria(self, tender_id=None, tender_token=None, criteria=None):
 
     # Filter the criteria
     criteria = list(filter(should_keep_criterion, criteria))
+
+    if is_law_4888_tender(tender) and not tender.get("criteria"):
+        criteria.extend(build_missing_lot_selection_criteria(criteria, tender.get("lots") or []))
 
     if getattr(self, "should_add_criteria_doc", False):
         self.set_criteria_evidences_doc(criteria, tender_id, tender_token)

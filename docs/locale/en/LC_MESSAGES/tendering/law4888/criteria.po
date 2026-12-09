@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openprocurement.api 2.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 23:06+0200\n"
+"POT-Creation-Date: 2026-12-07 21:24+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.17.0\n"
 
 msgid "Критерії за Законом № 4888"
 msgstr "Criteria under Law No. 4888"
@@ -277,8 +277,41 @@ msgstr "Let's add a selection criterion to the first lot only and try to publish
 msgid "Додамо критерій відбору до другого лоту:"
 msgstr "Let's add a selection criterion to the second lot:"
 
+msgid "Групи вимог"
+msgstr "The requirement groups"
+
+msgid "Критерії 4888 замовник переносить із довідника повністю: кількість груп вимог (``requirementGroups``) критерію має збігатися з довідником ``criteria/law_4888`` у `standards <https://github.com/ProzorroUKR/standards/tree/master/criteria/law_4888>`__, тому викинути одну з них не можна."
+msgstr "The procuring entity copies the law 4888 criteria from the dictionary in full: the number of the requirement groups (``requirementGroups``) of a criterion must match the ``criteria/law_4888`` dictionary in `standards <https://github.com/ProzorroUKR/standards/tree/master/criteria/law_4888>`__, so one of them cannot be dropped."
+
+msgid "Більшість критеріїв мають одну групу вимог, але є критерії з двома взаємовиключними групами - наприклад, для резидента і нерезидента (``CRITERION.EXCLUSION.NATIONAL.OTHER``, ``CRITERION.EXCLUSION.NATIONAL.ANTI-CORRUPTION``) або за наявністю залучених спроможностей субпідрядника (``CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.MANAGEMENT.SUBCONTRACTING_PROPORTION``)."
+msgstr "Most of the criteria have a single requirement group, but there are criteria with two mutually exclusive groups - for example, for a resident and a non-resident (``CRITERION.EXCLUSION.NATIONAL.OTHER``, ``CRITERION.EXCLUSION.NATIONAL.ANTI-CORRUPTION``) or by the presence of the subcontractor capacities involved (``CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.MANAGEMENT.SUBCONTRACTING_PROPORTION``)."
+
+msgid "Перевірка виконується при оголошенні закупівлі, а не при створенні критерію, тому групи вимог можна додавати окремими запитами - крім критеріїв, ``classification.id`` яких починається з ``CRITERION.EXCLUSION``: вони після створення не змінюються. Групи, усі вимоги яких переведені у статус ``cancelled``, не враховуються."
+msgstr "The check is performed when the tender is published, not when the criterion is created, so the requirement groups can be added by separate requests - except for the criteria whose ``classification.id`` starts with ``CRITERION.EXCLUSION``: they are not changed after creation. The groups whose requirements are all in the ``cancelled`` status are not counted."
+
+msgid "Там само, при оголошенні закупівлі, перевіряється, що кожен критерій має хоча б одну групу вимог, а кожна група - хоча б одну вимогу (``requirements``)."
+msgstr "At the same point, when the tender is published, it is checked that every criterion has at least one requirement group and every group has at least one requirement (``requirements``)."
+
+msgid "Додамо критерій субпідряду до другого лоту лише з однією групою вимог - сам критерій створюється:"
+msgstr "Let's add the subcontracting criterion to the second lot with a single requirement group only - the criterion itself is created:"
+
+msgid "Але оголосити закупівлю з ним не вдасться:"
+msgstr "But the tender cannot be published with it:"
+
+msgid "Додамо групу вимог, якої бракує:"
+msgstr "Let's add the missing requirement group:"
+
 msgid "Тепер закупівлю можна оголосити:"
 msgstr "Now the tender can be published:"
+
+msgid "Поля критерію з довідника"
+msgstr "The criterion fields from the dictionary"
+
+msgid "Для частини критеріїв окремі поля мають збігатися з довідником ``criteria/law_4888`` у `standards <https://github.com/ProzorroUKR/standards/tree/master/criteria/law_4888>`__ і замовник не може задати їм власне значення. Зараз так перевіряється ``relatesTo`` критерію ``CRITERION.OTHER.BID.GUARANTEE``: забезпечення тендерної пропозиції встановлюється лоту, тому критерій створюється з ``relatesTo`` = ``lot`` та ``relatedItem`` = ``id`` лоту."
+msgstr "For some criteria, particular fields must match the ``criteria/law_4888`` dictionary in `standards <https://github.com/ProzorroUKR/standards/tree/master/criteria/law_4888>`__ and the procuring entity cannot set its own value for them. Currently ``relatesTo`` of the ``CRITERION.OTHER.BID.GUARANTEE`` criterion is checked this way: the bid security is set for a lot, so the criterion is created with ``relatesTo`` = ``lot`` and ``relatedItem`` = the ``id`` of the lot."
+
+msgid "Перевірка виконується у кожному запиті, який створює або змінює критерій, і стосується лише тих критеріїв, які передані в запиті:"
+msgstr "The check is performed in every request that creates or changes a criterion and applies only to the criteria passed in the request:"
 
 msgid "Прийнятні докази критеріїв"
 msgstr "Eligible evidences of criteria"
@@ -312,6 +345,24 @@ msgstr "the article 21 exclusion criteria"
 
 msgid "``eligibilityCriteria``"
 msgstr "``eligibilityCriteria``"
+
+msgid "``CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.LOCAL_ORIGIN_LEVEL``"
+msgstr "``CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.LOCAL_ORIGIN_LEVEL``"
+
+msgid "``CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES``"
+msgstr "``CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES``"
+
+msgid "``technicalSpecifications``"
+msgstr "``technicalSpecifications``"
+
+msgid "``CRITERION.OTHER.BID.VALIDITY_PERIOD``, ``CRITERION.OTHER.BID.GUARANTEE``, ``CRITERION.OTHER.CONTRACT.GUARANTEE``"
+msgstr "``CRITERION.OTHER.BID.VALIDITY_PERIOD``, ``CRITERION.OTHER.BID.GUARANTEE``, ``CRITERION.OTHER.CONTRACT.GUARANTEE``"
+
+msgid "``biddingDocuments``"
+msgstr "``biddingDocuments``"
+
+msgid "``CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES``"
+msgstr "``CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES``"
 
 msgid "Правила перевіряються в усіх запитах, які створюють або змінюють докази: POST та PATCH критеріїв, груп вимог, вимог і доказів, а також PUT вимоги у статусах ``active.enquiries`` та ``active.tendering``."
 msgstr "The rules are checked in all the requests that create or change evidences: POST and PATCH of criteria, requirement groups, requirements and evidences, as well as PUT of a requirement in the ``active.enquiries`` and ``active.tendering`` statuses."
@@ -355,8 +406,8 @@ msgstr "Object and document container"
 msgid "``documentType``"
 msgstr "``documentType``"
 
-msgid "``documents`` пропозиції"
-msgstr "``documents`` of the bid"
+msgid "``qualificationDocuments`` пропозиції"
+msgstr "``qualificationDocuments`` of the bid"
 
 msgid "``qualificationDocuments``"
 msgstr "``qualificationDocuments``"
@@ -373,11 +424,14 @@ msgstr "``eligibilityDocuments``"
 msgid "``...SUBCONTRACTING_PROPORTION``"
 msgstr "``...SUBCONTRACTING_PROPORTION``"
 
-msgid "``qualificationDocuments`` пропозиції"
-msgstr "``qualificationDocuments`` of the bid"
+msgid "``documents`` пропозиції"
+msgstr "``documents`` of the bid"
 
-msgid "критерії статті 21 з ``source`` ``procuringEntity``"
-msgstr "the article 21 criteria with ``source`` ``procuringEntity``"
+msgid "``CRITERION.OTHER.BID.VALIDITY_PERIOD``, ``CRITERION.OTHER.BID.GUARANTEE``, ``CRITERION.OTHER.CONTRACT.GUARANTEE``, ``CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES``"
+msgstr "``CRITERION.OTHER.BID.VALIDITY_PERIOD``, ``CRITERION.OTHER.BID.GUARANTEE``, ``CRITERION.OTHER.CONTRACT.GUARANTEE``, ``CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES``"
+
+msgid "критерії статті 21 з ``source`` ``procuringEntity`` та ``CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.LOCAL_ORIGIN_LEVEL``"
+msgstr "the article 21 criteria with ``source`` ``procuringEntity`` and ``CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.LOCAL_ORIGIN_LEVEL``"
 
 msgid "``documents`` рішення про визначення переможця або попередньої кваліфікації"
 msgstr "``documents`` of the award or the qualification"
@@ -385,14 +439,14 @@ msgstr "``documents`` of the award or the qualification"
 msgid "Документ з іншого контейнера для доказу не приймається. Якщо документ має кілька версій, перевіряється ``documentType`` останньої версії. У тексті помилки вказується ``id`` вимоги, доказ якої не пройшов перевірку."
 msgstr "A document from another container is not accepted as an evidence. If the document has several versions, the ``documentType`` of the latest version is checked. The error message contains the ``id`` of the requirement whose evidence has failed the check."
 
-msgid "Спроба подати доказ критерію відбору з документом пропозиції (``documentType`` = ``proposal``):"
-msgstr "An attempt to submit an evidence of a selection criterion with a proposal document (``documentType`` = ``proposal``):"
+msgid "Спроба подати доказ критерію відбору з документом із контейнера ``documents`` пропозиції:"
+msgstr "An attempt to submit an evidence of a selection criterion with a document from the ``documents`` container of the bid:"
 
-msgid "Завантажимо документ з ``documentType`` = ``qualificationDocuments``:"
-msgstr "Let's upload a document with ``documentType`` = ``qualificationDocuments``:"
+msgid "Завантажимо документ з ``documentType`` = ``qualificationDocuments`` у ``qualificationDocuments`` пропозиції:"
+msgstr "Let's upload a document with ``documentType`` = ``qualificationDocuments`` to ``qualificationDocuments`` of the bid:"
 
-msgid "Для критерію статті 21 цей документ не підходить - він лежить у ``documents``, а не в ``eligibilityDocuments``:"
-msgstr "This document does not fit an article 21 criterion - it is placed in ``documents``, not in ``eligibilityDocuments``:"
+msgid "Для критерію статті 21 цей документ не підходить - він лежить у ``qualificationDocuments``, а не в ``eligibilityDocuments``:"
+msgstr "This document does not fit an article 21 criterion - it is placed in ``qualificationDocuments``, not in ``eligibilityDocuments``:"
 
 msgid "Завантажимо документ у ``eligibilityDocuments``:"
 msgstr "Let's upload a document to ``eligibilityDocuments``:"
@@ -426,3 +480,4 @@ msgstr "After the procuring entity changes the answers to ``false``, the award c
 
 msgid "У закупівлях з попередньою кваліфікацією (``config.hasPrequalification`` = ``true``) ті самі перевірки діють і для об'єкта ``qualification``: позитивна відповідь на ці критерії не дозволяє перевести попередню кваліфікацію у статус ``active``."
 msgstr "In the tenders with the prequalification (``config.hasPrequalification`` = ``true``) the same checks apply to the ``qualification`` object as well: a positive answer to these criteria does not allow switching the prequalification to the ``active`` status."
+
