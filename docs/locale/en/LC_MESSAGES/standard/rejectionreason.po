@@ -24,11 +24,11 @@ msgstr "The procuring entity chooses the reason by its `code` and adds the expla
 msgid "Довідники `standards <https://github.com/ProzorroUKR/standards>`_:"
 msgstr "The dictionaries of `standards <https://github.com/ProzorroUKR/standards>`_:"
 
-msgid "`codelists/tender/rejection_reasons_4888.json` - підстави відхилення;"
-msgstr "`codelists/tender/rejection_reasons_4888.json` - the rejection reasons;"
+msgid "`codelists/tender/rejection_reasons/rejection_reasons_4888.json` - підстави відхилення;"
+msgstr "`codelists/tender/rejection_reasons/rejection_reasons_4888.json` - the rejection reasons;"
 
-msgid "`codelists/tender/rejection_reasons_rules.json` - коди підстав відхилення, доступні для процедури."
-msgstr "`codelists/tender/rejection_reasons_rules.json` - the codes of the rejection reasons available for the procedure."
+msgid "`codelists/tender/rejection_reasons/rejection_reasons_rules.json` - коди підстав відхилення, доступні для процедури."
+msgstr "`codelists/tender/rejection_reasons/rejection_reasons_rules.json` - the codes of the rejection reasons available for the procedure."
 
 msgid "Схема"
 msgstr "Schema"
