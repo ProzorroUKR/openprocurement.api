@@ -158,6 +158,7 @@ class Tender2LotQualificationResourceTest(TenderQualificationBaseTestCase):
     test_tender_qualification_cancelled = snitch(tender_qualification_cancelled)
     test_lot_patch_tender_qualifications_lots_none = snitch(lot_patch_tender_qualifications_lots_none)
     test_check_sign_doc_qualifications_before_stand_still = snitch(check_sign_doc_qualifications_before_stand_still)
+    test_switch_bid_status_unsuccessul_to_active = snitch(switch_bid_status_unsuccessul_to_active)
 
 
 class TenderQualificationDocumentResourceTest(TenderQualificationBaseTestCase):
@@ -183,10 +184,6 @@ class TenderQualificationDocumentResourceTest(TenderQualificationBaseTestCase):
     test_put_qualification_document_after_status_change = snitch(put_qualification_document_after_status_change)
 
     test_create_tender_qualifications_document_json_bulk = snitch(create_tender_qualifications_document_json_bulk)
-
-
-class TenderIssueCBD1713Test(Tender2LotQualificationResourceTest):
-    test_switch_bid_status_unsuccessul_to_active = snitch(switch_bid_status_unsuccessul_to_active)
 
 
 class TenderQualificationRequirementResponseResourceTest(

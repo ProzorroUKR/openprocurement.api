@@ -21,11 +21,6 @@ class TenderDocumentResourceTest(BaseTenderContentWebTest, TenderDocumentResourc
     should_add_contract_proforma_doc = False
 
 
-class TenderDraftDocumentResourceTest(TenderDocumentResourceTest):
-    initial_status = "draft"
-    initial_auth = ("Basic", ("broker", ""))
-
-
 class TenderPreQualificationDocumentResourceTest(BaseTenderContentWebTest):
     initial_status = "active.pre-qualification"
     initial_bids = test_tender_arma_bids
@@ -38,7 +33,6 @@ class TenderPreQualificationDocumentResourceTest(BaseTenderContentWebTest):
 def suite():
     suite = unittest.TestSuite()
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderDocumentResourceTest))
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderDraftDocumentResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderPreQualificationDocumentResourceTest))
     return suite
 

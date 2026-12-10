@@ -8,15 +8,15 @@ from openprocurement.tender.cfaua.tests.base import (
     test_tender_cfaua_features_data,
     test_tender_cfaua_lots,
 )
-from openprocurement.tender.cfaua.tests.chronograph_blanks import (  # TenderSwitchAuctionResourceTest; TenderSwitchPreQualificationResourceTest
+from openprocurement.tender.cfaua.tests.chronograph_blanks import (  # TenderSwitchAuctionResourceTest; TenderLotSwitchPreQualificationResourceTest
     active_tendering_to_pre_qual,
     next_check_field_in_active_qualification,
     pre_qual_switch_to_stand_still,
 )
 from openprocurement.tender.cfaua.tests.chronograph_blanks import (
-    set_auction_period_0bid as set_auction_period,  # TenderComplaintSwitchResourceTest; TenderSwitchAuctionResourceTest; TenderSwitchPreQualificationResourceTest; TenderSwitchPreQualificationStandStillResourceTest
+    set_auction_period_0bid as set_auction_period,  # TenderComplaintSwitchResourceTest; TenderSwitchAuctionResourceTest; TenderLotSwitchPreQualificationResourceTest; TenderSwitchPreQualificationStandStillResourceTest
 )
-from openprocurement.tender.cfaua.tests.chronograph_blanks import (  # TenderSwitchAuctionResourceTest; TenderSwitchPreQualificationResourceTest
+from openprocurement.tender.cfaua.tests.chronograph_blanks import (  # TenderSwitchAuctionResourceTest; TenderLotSwitchPreQualificationResourceTest
     switch_to_auction,
     switch_to_awarded,
     switch_to_unsuccessful,
@@ -27,7 +27,7 @@ from openprocurement.tender.open.tests.above_threshold_ua.chronograph_blanks imp
 )
 
 
-class TenderSwitchPreQualificationResourceTest(BaseTenderContentWebTest):
+class TenderLotSwitchPreQualificationResourceTest(BaseTenderContentWebTest):
     # the tendering ends: the tender switches to the pre-qualification
     initial_status = "active.tendering"
     initial_bids = test_tender_cfaua_bids
@@ -43,29 +43,19 @@ class TenderSwitchAuctionResourceTest(BaseTenderContentWebTest):
     test_switch_to_auction = snitch(switch_to_auction)
 
 
-class TenderSwitchUnsuccessfulResourceTest(BaseTenderContentWebTest):
+class TenderLotSwitchUnsuccessfulResourceTest(BaseTenderContentWebTest):
     initial_status = "active.tendering"
 
     test_switch_to_unsuccessful = snitch(switch_to_unsuccessful)
-
-
-class TenderLotSwitchPreQualificationResourceTest(TenderSwitchPreQualificationResourceTest):
-    initial_lots = test_tender_cfaua_lots
+    test_switch_to_unsuccessful_from_qualification_stand_still = snitch(
+        switch_to_unsuccessful_from_qualification_stand_still
+    )
 
 
 class TenderLotSwitchAuctionResourceTest(TenderSwitchAuctionResourceTest):
     initial_status = "active.tendering"
     initial_lots = test_tender_cfaua_lots
     initial_bids = test_tender_cfaua_bids
-
-
-class TenderLotSwitchUnsuccessfulResourceTest(TenderSwitchUnsuccessfulResourceTest):
-    initial_status = "active.tendering"
-    initial_lots = test_tender_cfaua_lots
-
-    test_switch_to_unsuccessful_from_qualification_stand_still = snitch(
-        switch_to_unsuccessful_from_qualification_stand_still
-    )
 
 
 class TenderAuctionPeriodResourceTest(BaseTenderContentWebTest):
@@ -88,7 +78,7 @@ class TenderSwitchStatusesForNextCheckResourceTest(BaseTenderContentWebTest):
     test_next_check_field_in_active_qualification = snitch(next_check_field_in_active_qualification)
 
 
-class TenderSwitchQualificationStandStillResourceTest(BaseTenderContentWebTest):
+class TenderLotSwitchQualificationStandStillResourceTest(BaseTenderContentWebTest):
     initial_data = test_tender_cfaua_features_data
     initial_status = "active.qualification.stand-still"
     initial_bids = deepcopy(test_tender_cfaua_bids)
@@ -101,20 +91,14 @@ class TenderSwitchQualificationStandStillResourceTest(BaseTenderContentWebTest):
     test_switch_to_awarded = snitch(switch_to_awarded)
 
 
-class TenderLotSwitchQualificationStandStillResourceTest(TenderSwitchQualificationStandStillResourceTest):
-    initial_lots = test_tender_cfaua_lots
-
-
 def suite():
     suite = unittest.TestSuite()
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderComplaintSwitchResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotComplaintSwitchResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchAuctionResourceTest))
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchUnsuccessfulResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderSwitchAuctionResourceTest))
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderSwitchQualificationStandStillResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchQualificationStandStillResourceTest))
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderSwitchUnsuccessfulResourceTest))
+    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchUnsuccessfulResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderSwitchStatusesForNextCheckResourceTest))
     return suite
 
