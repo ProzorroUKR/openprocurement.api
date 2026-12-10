@@ -63,8 +63,7 @@ class CancellationStateMixin:
     cancellation_deprecated_activation_without_active_award = False
 
     def validate_cancellation_post_request(self):
-        if self.request.authenticated_role != "admins":
-            self.validate_item_owner("tender")
+        self.validate_item_owner("tender")
         self.validate_input_data(self.get_post_data_model())
 
     def validate_cancellation_related_lot(self, cancellation):
@@ -73,8 +72,7 @@ class CancellationStateMixin:
             raise_operation_error(self.request, ["relatedLot should be one of lots"], status=422, name="relatedLot")
 
     def validate_cancellation_patch_request(self):
-        if self.request.authenticated_role != "admins":
-            self.validate_item_owner("tender")
+        self.validate_item_owner("tender")
         self.validate_patch_input_data(self.get_patch_data_model())
         self.validate_patch_data_simple(self.get_data_model(), "cancellation")
 

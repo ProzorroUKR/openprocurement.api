@@ -17,8 +17,8 @@ Content-Type: application/json
       "url": "http://public-docs-sandbox.prozorro.gov.ua/get/4b49141e9b54435fa839b33155b0ad4c?Signature=0m0bjjv%2FE4KW7WfTEwAg0WZoNillo4GBUkWt5RKqlgk%2BYSOP84wpxfeG%2FYW2m8Bhduo3epAux0lRCZmrIb38Ag%3D%3D&KeyID=a8968c46",
       "documentOf": "tender",
       "id": "9aaca6648b11450381b3ff6c5d8b655b",
-      "datePublished": "2027-01-01T00:00:00+02:00",
-      "dateModified": "2027-01-01T00:00:00+02:00"
+      "datePublished": "2027-03-09T00:00:01+02:00",
+      "dateModified": "2027-03-09T00:00:01+02:00"
     },
     {
       "confidentiality": "public",
@@ -29,8 +29,8 @@ Content-Type: application/json
       "url": "http://public-docs-sandbox.prozorro.gov.ua/get/4217b439967f4358be4477c7a01fcf02?Signature=fT10tQJXs1FqPvafKQ50cOalNgAZ5Eq7PM1jkms2BP%2B8nzo62zp66HanQtnT3m03cHXAvlliNN551YfKH%2FHACQ%3D%3D&KeyID=a8968c46",
       "documentOf": "tender",
       "id": "7f8c34ca1e95432e8cc90234454934c4",
-      "datePublished": "2027-01-01T00:00:00+02:00",
-      "dateModified": "2027-01-01T00:00:00+02:00"
+      "datePublished": "2027-03-09T00:00:01+02:00",
+      "dateModified": "2027-03-09T00:00:01+02:00"
     }
   ]
 }

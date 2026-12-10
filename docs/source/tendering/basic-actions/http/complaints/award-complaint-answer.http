@@ -19,7 +19,7 @@ Content-Type: application/json
   "data": {
     "id": "0be363e0eceb412889a04f3cd634abbc",
     "complaintID": "UA-2027-01-01-000001-a.a7",
-    "date": "2027-01-01T00:00:03+02:00",
+    "date": "2027-02-07T00:00:04+02:00",
     "author": {
       "name": "ДКП «Школяр»",
       "identifier": {
@@ -46,11 +46,11 @@ Content-Type: application/json
     "status": "answered",
     "resolution": "Умови виправлено, вибір переможня буде розгянуто повторно",
     "resolutionType": "resolved",
-    "dateSubmitted": "2027-01-01T00:00:03+02:00",
+    "dateSubmitted": "2027-02-07T00:00:04+02:00",
     "type": "claim",
-    "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-    "bid_id": "42c547954af24f6489d37fb74c980873",
-    "dateAnswered": "2027-01-01T00:00:03+02:00"
+    "relatedLot": "081106a172f74cf894b7251137ea101f",
+    "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
+    "dateAnswered": "2027-02-07T00:00:04+02:00"
   }
 }
 

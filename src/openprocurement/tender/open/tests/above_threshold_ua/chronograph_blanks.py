@@ -14,7 +14,7 @@ def set_auction_period_0bid(self):
 
 
 def switch_to_unsuccessful_1bid(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
     # minBidsNumber=1 (openTendering): the tender proceeds with the single bid
     expected_status = "unsuccessful" if self.initial_config["minBidsNumber"] > 1 else "active.qualification"
@@ -25,14 +25,12 @@ def switch_to_unsuccessful_1bid(self):
 
 
 def switch_to_unsuccessful(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
 
     self.app.authorization = ("Basic", ("auction", ""))
-    response = self.app.get("/tenders/{}/auction".format(self.tender_id))
-    response = self.app.post_json(
-        "/tenders/{}/auction".format(self.tender_id), {"data": {"bids": [{} for b in response.json["data"]["bids"]]}}
-    )
+    # the auction reports the results of the lots
+    response = self.set_status("active.qualification")
     self.assertEqual(response.json["data"]["status"], "active.qualification")
 
     self.app.authorization = ("Basic", ("broker", ""))
@@ -58,10 +56,7 @@ def switch_to_unsuccessful(self):
         {"data": self.get_rejection_data(patch_data)},
     )
 
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods()
 
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -71,7 +66,7 @@ def switch_to_unsuccessful(self):
 
 
 def switch_to_unsuccessful_lot_0bid(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
     self.assertEqual({i["status"] for i in response.json["data"]["lots"]}, {"unsuccessful"})
@@ -91,7 +86,7 @@ def set_auction_period_lot_0bid(self):
 
 
 def switch_to_unsuccessful_lot_1bid(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
     # minBidsNumber=1 (openTendering): the tender proceeds with the single bid
     expected_status = "unsuccessful" if self.initial_config["minBidsNumber"] > 1 else "active.qualification"
@@ -102,13 +97,13 @@ def switch_to_unsuccessful_lot_1bid(self):
 
 
 def switch_to_auction_lot(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
 
 
 def switch_to_unsuccessful_lot(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
 
     with change_auth(self.app, ("Basic", ("auction", ""))):
@@ -143,10 +138,7 @@ def switch_to_unsuccessful_lot(self):
         )
         response = self.app.get("/tenders/{}/awards".format(self.tender_id))
 
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods()
 
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "unsuccessful")

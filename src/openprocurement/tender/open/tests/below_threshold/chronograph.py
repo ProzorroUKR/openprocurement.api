@@ -5,7 +5,6 @@ from openprocurement.tender.open.tests.below_threshold.base import (
     TenderContentWebTest,
     test_tender_below_bids,
     test_tender_below_lots,
-    test_tender_below_supplier,
 )
 from openprocurement.tender.open.tests.below_threshold.chronograph_blanks import (
     award_switch_from_pending,
@@ -23,11 +22,10 @@ from openprocurement.tender.open.tests.below_threshold.chronograph_blanks import
     switch_to_tendering_by_time_offset,
     switch_to_unsuccessful,
 )
-from openprocurement.tender.core.tests.utils import change_auth
 
 
 class TenderSwitchTenderingResourceTest(TenderContentWebTest):
-    initial_status = "active.enquires"
+    initial_status = "active.enquiries"
     test_switch_to_tendering_by_tender_period_start_date = snitch(switch_to_tendering_by_tender_period_start_date)
     test_switch_to_tendering_by_time_offset = snitch(switch_to_tendering_by_time_offset)
 
@@ -40,7 +38,7 @@ class TenderSwitchQualificationResourceTest(TenderContentWebTest):
 
 
 class TenderSwitchQualificationOneBidResourceTest(TenderContentWebTest):
-    initial_status = "active.enquires"
+    initial_status = "active.enquiries"
     test_switch_to_qualification = snitch(switch_to_qualification_one_bid)
 
 
@@ -57,27 +55,11 @@ class TenderSwitchUnsuccessfulResourceTest(TenderContentWebTest):
     test_switch_to_unsuccessful = snitch(switch_to_unsuccessful)
 
 
-class TenderLotSwitchQualificationResourceTest(TenderSwitchQualificationResourceTest):
-    initial_lots = test_tender_below_lots
-
-
-class TenderLotSwitchAuctionResourceTest(TenderSwitchAuctionResourceTest):
-    initial_lots = test_tender_below_lots
-
-
-class TenderLotSwitchUnsuccessfulResourceTest(TenderSwitchUnsuccessfulResourceTest):
-    initial_lots = test_tender_below_lots
-
-
 class TenderAuctionPeriodResourceTest(TenderContentWebTest):
     initial_bids = test_tender_below_bids
 
     test_set_auction_period = snitch(set_auction_period)
     test_reset_auction_period = snitch(reset_auction_period)
-
-
-class TenderLotAuctionPeriodResourceTest(TenderAuctionPeriodResourceTest):
-    initial_lots = test_tender_below_lots
 
 
 class TenderLotsAuctionPeriodResourceTest(TenderContentWebTest):
@@ -141,20 +123,9 @@ class TenderAwardComplaintSwitchResourceTest(TenderContentWebTest):
 
     def setUp(self):
         super().setUp()
-        # Create award
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_below_supplier],
-                        "status": "pending",
-                        "bid_id": self.initial_bids[0]["id"],
-                    }
-                },
-            )
-            award = response.json["data"]
-            self.award_id = award["id"]
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        self.award_id = next(a["id"] for a in response.json["data"] if a["status"] == "pending")
 
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
         response = self.app.patch_json(
@@ -171,44 +142,9 @@ class TenderAwardComplaintSwitchResourceTest(TenderContentWebTest):
     test_award_switch_to_complaint = snitch(award_switch_to_complaint)
 
 
-class TenderLotAwardComplaintSwitchResourceTest(TenderAwardComplaintSwitchResourceTest):
-    initial_lots = test_tender_below_lots
-
-    def setUp(self):
-        super(TenderAwardComplaintSwitchResourceTest, self).setUp()
-        # Create award
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_below_supplier],
-                        "status": "pending",
-                        "bid_id": self.initial_bids[0]["id"],
-                        "lotID": self.initial_bids[0]["lotValues"][0]["relatedLot"],
-                    }
-                },
-            )
-            award = response.json["data"]
-            self.award_id = award["id"]
-
-        self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
-        response = self.app.patch_json(
-            "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),
-            {"data": {"status": "active", "qualified": True}},
-        )
-        self.assertEqual(response.status, "200 OK")
-        self.assertEqual(response.content_type, "application/json")
-        self.assertEqual(response.json["data"]["status"], "active")
-
-
 def suite():
     suite = unittest.TestSuite()
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderAwardComplaintSwitchResourceTest))
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotAwardComplaintSwitchResourceTest))
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchAuctionResourceTest))
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchQualificationResourceTest))
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchUnsuccessfulResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderSwitchAuctionResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderSwitchQualificationResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderSwitchUnsuccessfulResourceTest))

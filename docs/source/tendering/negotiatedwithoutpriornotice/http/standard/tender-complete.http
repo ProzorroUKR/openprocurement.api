@@ -16,8 +16,8 @@ Content-Type: application/json
     "description_en": "Services in school canteens",
     "description_ru": "Услуги школьных столовых",
     "procurementMethod": "limited",
-    "date": "2027-01-01T00:00:21+02:00",
-    "dateModified": "2027-01-01T00:00:21+02:00",
+    "date": "2027-01-12T00:00:01+02:00",
+    "dateModified": "2027-01-12T00:00:01+02:00",
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "tenderID": "UA-2027-01-01-000003-a",
     "owner": "broker",
@@ -26,7 +26,7 @@ Content-Type: application/json
     },
     "awards": [
       {
-        "id": "d79e878840fc41898559947ff94f2163",
+        "id": "4e20885912c64417b4209892fc64c984",
         "status": "active",
         "date": "2027-01-01T00:00:06+02:00",
         "value": {
@@ -101,7 +101,7 @@ Content-Type: application/json
         "description": "Найвигідніша пропозиція",
         "complaintPeriod": {
           "startDate": "2027-01-01T00:00:06+02:00",
-          "endDate": "2027-01-01T00:00:06+02:00"
+          "endDate": "2027-01-12T00:00:00+02:00"
         }
       },
       {
@@ -144,7 +144,7 @@ Content-Type: application/json
           }
         ],
         "lotID": "11111111111111111111111111111111",
-        "id": "557f8ce1e4f541aea87a84d4d0ad31a1",
+        "id": "a5a09195f2134d1d9bc05b436820a87b",
         "date": "2027-01-01T00:00:00+02:00",
         "documents": [
           {
@@ -164,7 +164,7 @@ Content-Type: application/json
         ]
       },
       {
-        "id": "49d420def96f4660b6d163eca931d19d",
+        "id": "6d2c6389af8846a695239fd13a689a8a",
         "status": "cancelled",
         "date": "2027-01-01T00:00:15+02:00",
         "value": {
@@ -207,7 +207,7 @@ Content-Type: application/json
         "lotID": "c6f009c8f6714f2ba2240b359f1ef893",
         "complaintPeriod": {
           "startDate": "2027-01-01T00:00:10+02:00",
-          "endDate": "2027-01-01T00:00:10+02:00"
+          "endDate": "2027-01-01T00:00:15+02:00"
         },
         "documents": [
           {
@@ -229,7 +229,7 @@ Content-Type: application/json
         "description": "Найвигідніша пропозиція"
       },
       {
-        "id": "d00695eca3fb453594b09441515024b5",
+        "id": "138be5ad928e4e308ef6605aa25eec6f",
         "status": "active",
         "date": "2027-01-01T00:00:21+02:00",
         "value": {
@@ -290,7 +290,7 @@ Content-Type: application/json
         "description": "Найвигідніша з решти пропозицій",
         "complaintPeriod": {
           "startDate": "2027-01-01T00:00:21+02:00",
-          "endDate": "2027-01-01T00:00:21+02:00"
+          "endDate": "2027-01-12T00:00:00+02:00"
         }
       }
     ],
@@ -298,8 +298,8 @@ Content-Type: application/json
       {
         "id": "dd47ee0316844392951ec2878de31afe",
         "status": "active",
-        "awardID": "d79e878840fc41898559947ff94f2163",
-        "date": "2027-01-01T00:00:21+02:00",
+        "awardID": "4e20885912c64417b4209892fc64c984",
+        "date": "2027-01-12T00:00:01+02:00",
         "contractID": "UA-2027-01-01-000003-a-a1",
         "title": "Лот №1",
         "description": "Опис Лот №1",
@@ -313,7 +313,7 @@ Content-Type: application/json
       {
         "id": "88323dd2b21d4c46a552a75473bb7013",
         "status": "cancelled",
-        "awardID": "49d420def96f4660b6d163eca931d19d",
+        "awardID": "6d2c6389af8846a695239fd13a689a8a",
         "date": "2027-01-01T00:00:15+02:00",
         "contractID": "UA-2027-01-01-000003-a-a2",
         "title": "Лот №2",
@@ -328,8 +328,8 @@ Content-Type: application/json
       {
         "id": "0ae05cedb81647ecb6dc964bc78e325e",
         "status": "active",
-        "awardID": "d00695eca3fb453594b09441515024b5",
-        "date": "2027-01-01T00:00:21+02:00",
+        "awardID": "138be5ad928e4e308ef6605aa25eec6f",
+        "date": "2027-01-12T00:00:01+02:00",
         "contractID": "UA-2027-01-01-000003-a-a3",
         "title": "Лот №2",
         "description": "Опис Лот №2",
@@ -595,7 +595,7 @@ Content-Type: application/json
     "lots": [
       {
         "id": "11111111111111111111111111111111",
-        "date": "2027-01-01T00:00:21+02:00",
+        "date": "2027-01-12T00:00:01+02:00",
         "title": "Лот №1",
         "description": "Опис Лот №1",
         "status": "complete",
@@ -607,7 +607,7 @@ Content-Type: application/json
       },
       {
         "id": "c6f009c8f6714f2ba2240b359f1ef893",
-        "date": "2027-01-01T00:00:21+02:00",
+        "date": "2027-01-12T00:00:01+02:00",
         "title": "Лот №2",
         "description": "Опис Лот №2",
         "status": "complete",

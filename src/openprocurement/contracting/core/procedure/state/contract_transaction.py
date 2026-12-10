@@ -14,7 +14,7 @@ class TransactionState(ContractRequestRulesMixin, BaseState):
     # --- request validation (called from the views) ---
 
     def validate_transaction_put_request(self):
-        if self.request.authenticated_role not in ("bots", "admins"):
+        if self.request.authenticated_role != "bots":
             self.validate_contract_owner()
         self.validate_input_data(self.get_post_data_model())
 

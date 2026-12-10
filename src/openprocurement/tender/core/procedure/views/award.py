@@ -5,7 +5,7 @@ from pyramid.security import Allow, Everyone
 
 from openprocurement.api.database import atomic_transaction
 from openprocurement.api.procedure.utils import get_items, set_item
-from openprocurement.api.utils import context_unpack, json_view, update_logging_context
+from openprocurement.api.utils import context_unpack, json_view
 from openprocurement.tender.core.procedure.contracting import (
     create_contracting_contracts,
     prepare_contracting_contracts_added,
@@ -21,7 +21,6 @@ from openprocurement.tender.core.procedure.state.award import AwardState
 from openprocurement.tender.core.procedure.utils import save_tender
 from openprocurement.tender.core.procedure.views.base import TenderBaseResource
 from openprocurement.tender.core.utils import (
-    ProcurementMethodTypePredicate,
     context_view,
 )
 
@@ -48,8 +47,6 @@ class TenderAwardResource(TenderBaseResource):
         acl = [
             (Allow, Everyone, "view_tender"),
             (Allow, "g:brokers", "edit_award"),
-            (Allow, "g:admins", "create_award"),
-            (Allow, "g:admins", "edit_award"),
         ]
         return acl
 
@@ -57,40 +54,6 @@ class TenderAwardResource(TenderBaseResource):
         super().__init__(request, context)
         if context and request.matchdict:
             resolve_award(request)
-
-    @json_view(
-        content_type="application/json",
-        permission="create_award",  # admins only
-    )
-    def collection_post(self):
-        self.state.validate_award_post_request()
-        update_logging_context(self.request, {"award_id": "__new__"})
-
-        tender = self.request.validated["tender"]
-        award = self.request.validated["data"]
-        self.state.award_on_post(award)
-
-        if "awards" not in tender:
-            tender["awards"] = []
-        tender["awards"].append(award)
-
-        if save_tender(self.request):
-            self.LOGGER.info(
-                f"Created tender award {award['id']}",
-                extra=context_unpack(
-                    self.request,
-                    {"MESSAGE_ID": "tender_award_create"},
-                    {"award_id": award["id"]},
-                ),
-            )
-            self.request.response.status = 201
-            route_prefix = ProcurementMethodTypePredicate.route_prefix(self.request)
-            self.request.response.headers["Location"] = self.request.route_url(
-                "{}:Tender Awards".format(route_prefix),
-                tender_id=tender["_id"],
-                award_id=award["id"],
-            )
-            return {"data": self.serializer_class(award, tender=tender).data}
 
     @json_view(
         permission="view_tender",
@@ -148,26 +111,3 @@ class TenderAwardResource(TenderBaseResource):
                     extra=context_unpack(self.request, {"MESSAGE_ID": "tender_award_patch"}),
                 )
                 return {"data": self.serializer_class(updated, tender=tender).data}
-
-    @json_view(
-        permission="delete_award",
-    )
-    def delete(self):
-        self.state.validate_award_delete_request()
-        tender = self.request.validated["tender"]
-        award = self.request.validated["award"]
-        self.state.validate_award_delete_allowed(award)
-
-        tender["awards"].remove(award)
-        if not tender["awards"]:
-            del tender["awards"]
-        self.state.always(tender)
-
-        saved = save_tender(self.request)
-
-        if saved:
-            self.LOGGER.info(
-                f"Deleted tender award {award['id']}",
-                extra=context_unpack(self.request, {"MESSAGE_ID": "tender_award_delete"}),
-            )
-            return {"data": self.serializer_class(award, tender=tender).data}

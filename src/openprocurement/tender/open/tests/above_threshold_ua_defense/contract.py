@@ -1,7 +1,6 @@
 import unittest
 
 from openprocurement.api.tests.base import snitch
-from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_supplier
 from openprocurement.tender.open.tests.below_threshold.contract_blanks import (
     patch_contract_multi_items_unit_value,
     patch_contract_single_item_unit_value,
@@ -24,18 +23,11 @@ class TenderContractResourceTest(BaseTenderUAContentWebTest):
         super().setUp()
         # Create award
         authorization = self.app.authorization
-        self.app.authorization = ("Basic", ("token", ""))
-        response = self.app.post_json(
-            f"/tenders/{self.tender_id}/awards",
-            {
-                "data": {
-                    "suppliers": [test_tender_below_supplier],
-                    "status": "pending",
-                    "bid_id": self.initial_bids[0]["id"],
-                    "value": self.initial_bids[0]["value"],
-                }
-            },
-        )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(a["id"] for a in awards if a["status"] == "pending")
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
         self.award_value = award["value"]
@@ -62,22 +54,11 @@ class TenderContractVATNotIncludedResourceTest(BaseTenderUAContentWebTest):
 
     def create_award(self):
         authorization = self.app.authorization
-        self.app.authorization = ("Basic", ("token", ""))
-        response = self.app.post_json(
-            "/tenders/{}/awards".format(self.tender_id),
-            {
-                "data": {
-                    "suppliers": [test_tender_below_supplier],
-                    "status": "pending",
-                    "bid_id": self.initial_bids[0]["id"],
-                    "value": {
-                        "amount": self.initial_bids[0]["value"]["amount"],
-                        "currency": self.initial_bids[0]["value"]["currency"],
-                        "valueAddedTaxIncluded": False,
-                    },
-                }
-            },
-        )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(a["id"] for a in awards if a["status"] == "pending")
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
         self.award_value = award["value"]

@@ -11,148 +11,37 @@ Content-Type: application/json
     "mainProcurementCategory": "goods",
     "status": "complete",
     "title": "Комп’ютерне обладнання",
+    "documents": [
+      {
+        "confidentiality": "public",
+        "documentType": "contractProforma",
+        "title": "name.doc",
+        "format": "application/msword",
+        "language": "uk",
+        "id": "cf856b6852054c9e8d317be90466be54",
+        "datePublished": "2027-01-01T00:00:00+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/aed2017ccdac495cbb31383fab9d83d6?Signature=QpyDrq5WlM7jw6uR5WRIBZzP%2Fed62xxox2%2BhaLcyDz23WhSEQBLK3bpuWQeaXhnnigNqLbO%2BDCf%2F7gcJmpp0DA%3D%3D&KeyID=a8968c46",
+        "documentOf": "tender",
+        "dateModified": "2027-01-01T00:00:00+02:00",
+        "author": "tender_owner"
+      },
+      {
+        "confidentiality": "public",
+        "documentType": "notice",
+        "title": "sign.p7s",
+        "format": "application/pkcs7-signature",
+        "language": "uk",
+        "id": "5e544127808946549711ee55eec88684",
+        "datePublished": "2027-01-01T00:00:00+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/ade753f3ed934c319583448b9efdb28e?Signature=LcBI9M2aKZ3Xr6ln1OKRweaES3u8RX40TRhEdcUfSASZrZo6Y%2Bwn5KU6pBM0kwj0LsL9X7Rh6zM2BMLkklM3CA%3D%3D&KeyID=a8968c46",
+        "documentOf": "tender",
+        "dateModified": "2027-01-01T00:00:00+02:00",
+        "author": "tender_owner"
+      }
+    ],
     "procurementMethod": "selective",
-    "milestones": [
-      {
-        "id": "cccccccccccccccccccccccccccccccc",
-        "title": "signingTheContract",
-        "type": "delivery",
-        "code": "standard",
-        "percentage": 100.0,
-        "duration": {
-          "days": 2,
-          "type": "calendar"
-        },
-        "sequenceNumber": 1
-      },
-      {
-        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-        "title": "signingTheContract",
-        "type": "financing",
-        "code": "prepayment",
-        "percentage": 45.55,
-        "duration": {
-          "days": 2,
-          "type": "calendar"
-        },
-        "sequenceNumber": 2
-      },
-      {
-        "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-        "title": "deliveryOfGoods",
-        "type": "financing",
-        "code": "postpayment",
-        "percentage": 54.45,
-        "duration": {
-          "days": 900,
-          "type": "calendar"
-        },
-        "sequenceNumber": 3
-      }
-    ],
-    "items": [
-      {
-        "id": "5b122642e8964f00a1535be1d2b2270a",
-        "description": "Комп’ютерне обладнання",
-        "unit": {
-          "name": "кг",
-          "code": "KGM"
-        },
-        "quantity": 10.0,
-        "classification": {
-          "scheme": "ДК021",
-          "id": "44617100-9",
-          "description": "Cartons"
-        },
-        "additionalClassifications": [
-          {
-            "scheme": "INN",
-            "id": "17.21.1",
-            "description": "папір і картон гофровані, паперова й картонна тара"
-          }
-        ],
-        "deliveryDate": {
-          "startDate": "2027-01-03T00:00:00+02:00",
-          "endDate": "2027-01-06T00:00:00+02:00"
-        },
-        "deliveryAddress": {
-          "streetAddress": "вул. Банкова 1",
-          "locality": "м. Київ",
-          "region": "м. Київ",
-          "postalCode": "79000",
-          "countryName": "Україна"
-        },
-        "profile": "655360-30230000-889652-40000777",
-        "category": "655360-30230000-889652"
-      },
-      {
-        "id": "ce44a97bd43a49069c1cb60ef789199e",
-        "description": "Комп’ютерне обладнання",
-        "unit": {
-          "name": "кг",
-          "code": "KGM"
-        },
-        "quantity": 5.0,
-        "classification": {
-          "scheme": "ДК021",
-          "id": "44617100-9",
-          "description": "Cartons"
-        },
-        "additionalClassifications": [
-          {
-            "scheme": "INN",
-            "id": "17.21.1",
-            "description": "папір і картон гофровані, паперова й картонна тара"
-          }
-        ],
-        "deliveryDate": {
-          "startDate": "2027-01-03T00:00:00+02:00",
-          "endDate": "2027-01-06T00:00:00+02:00"
-        },
-        "deliveryAddress": {
-          "streetAddress": "вул. Банкова 1",
-          "locality": "м. Київ",
-          "region": "м. Київ",
-          "postalCode": "79000",
-          "countryName": "Україна"
-        },
-        "profile": "655360-30230000-889652-40000777",
-        "category": "655360-30230000-889652"
-      }
-    ],
-    "tenderPeriod": {
-      "endDate": "2026-12-31T00:00:00+02:00",
-      "startDate": "2026-12-22T00:00:00+02:00"
-    },
-    "procurementMethodType": "priceQuotation",
-    "agreement": {
-      "id": "2e14a78a2074952d5a2d256c3c004dda"
-    },
-    "value": {
-      "amount": 22000.0,
-      "currency": "UAH",
-      "valueAddedTaxIncluded": false
-    },
-    "procuringEntity": {
-      "name": "Державне управління справами",
-      "identifier": {
-        "scheme": "UA-IPN",
-        "id": "00037257",
-        "uri": "http://www.dus.gov.ua/"
-      },
-      "address": {
-        "streetAddress": "вул. Банкова, 11, корпус 1",
-        "locality": "м. Київ",
-        "region": "м. Київ",
-        "postalCode": "01220",
-        "countryName": "Україна"
-      },
-      "contactPoint": {
-        "name": "Державне управління справами",
-        "telephone": "+0440000000"
-      },
-      "kind": "general"
-    },
     "criteria": [
       {
         "title": "Форма випуску",
@@ -222,12 +111,190 @@ Content-Type: application/json
             "id": "b79d151fe4344fb9a2dad84e95c28ca5"
           }
         ]
+      },
+      {
+        "title": "Форма випуску",
+        "description": "Форма випуску",
+        "source": "tenderer",
+        "relatesTo": "item",
+        "relatedItem": "ce44a97bd43a49069c1cb60ef789199e",
+        "classification": {
+          "scheme": "ESPD211",
+          "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+        },
+        "id": "8935c50bb9d64a56af12f72c4b62ef49",
+        "legislation": [
+          {
+            "version": "2020-04-19",
+            "identifier": {
+              "id": "922-VIII",
+              "legalName": "Закон України \"Про публічні закупівлі\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/922-19"
+            },
+            "type": "NATIONAL_LEGISLATION"
+          }
+        ],
+        "requirementGroups": [
+          {
+            "description": "Форма випуску",
+            "requirements": [
+              {
+                "title": "Форма випуску",
+                "dataType": "string",
+                "status": "active",
+                "expectedValues": [
+                  "Розчин для інфузій"
+                ],
+                "expectedMinItems": 1,
+                "id": "e8e2d58179d2421b9f33babdc70bdb41",
+                "datePublished": "2027-01-01T00:00:00+02:00"
+              },
+              {
+                "title": "Доза діючої речовини",
+                "dataType": "integer",
+                "status": "active",
+                "unit": {
+                  "name": "кілограми",
+                  "code": "KGM"
+                },
+                "minValue": 5,
+                "id": "ab6b4b04e6b94f5fa90eb34c95374ce4",
+                "datePublished": "2027-01-01T00:00:00+02:00"
+              },
+              {
+                "title": "Форма випуску 1",
+                "dataType": "string",
+                "status": "active",
+                "expectedValues": [
+                  "Відповідь1",
+                  "Відповідь2",
+                  "Відповідь3",
+                  "Відповідь4"
+                ],
+                "expectedMinItems": 1,
+                "expectedMaxItems": 3,
+                "id": "9dd2fea03a4c43e4a8eec9447042190a",
+                "datePublished": "2027-01-01T00:00:00+02:00"
+              }
+            ],
+            "id": "15e61360b9b342cfa94056ba936d66ba"
+          }
+        ]
+      },
+      {
+        "title": "Вчинення правопорушень, повʼязаних із застосуванням санкцій",
+        "description": "Учасник процедури закупівлі є особою, до якої застосовано санкцію у виді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\"",
+        "source": "tenderer",
+        "relatesTo": "tender",
+        "classification": {
+          "scheme": "LAW922",
+          "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
+        },
+        "id": "0bc00f228b994f2f8ba149af0705ab1e",
+        "legislation": [
+          {
+            "version": "2025-10-31",
+            "identifier": {
+              "id": "922-VIII",
+              "legalName": "Закон України \"Про публічні закупівлі\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+            },
+            "type": "NATIONAL_LEGISLATION",
+            "article": "17.1.11"
+          },
+          {
+            "version": "2024-04-08",
+            "identifier": {
+              "id": "1644-VII",
+              "legalName": "Закон України \"Про санкції\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/1644-18"
+            },
+            "type": "NATIONAL_LEGISLATION"
+          }
+        ],
+        "requirementGroups": [
+          {
+            "description": "Підтверджується, що",
+            "requirements": [
+              {
+                "title": "Учасник процедури закупівлі не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\"",
+                "dataType": "boolean",
+                "status": "active",
+                "expectedValue": true,
+                "id": "f9f658b0a3494ec09e2aa25203913132",
+                "datePublished": "2027-01-01T00:00:00+02:00"
+              }
+            ],
+            "id": "247edfab147f4996b152565fc62c1a04"
+          }
+        ]
+      },
+      {
+        "title": "Наявність не виконаних зобов'язань за раніше укладеним договором",
+        "description": "Замовник може прийняти рішення про відмову учаснику в участі у процедурі закупівлі та може відхилити тендерну пропозицію учасника в разі, якщо учасник процедури закупівлі не виконав свої зобов’язання за раніше укладеним договором про закупівлю з цим самим замовником, що призвело до його дострокового розірвання, і було застосовано санкції у вигляді штрафів та/або відшкодування збитків - протягом трьох років з дати дострокового розірвання такого договору. Учасник процедури закупівлі, що перебуває в обставинах, зазначених у частині другій цієї статті, може надати підтвердження вжиття заходів для доведення своєї надійності, незважаючи на наявність відповідної підстави для відмови в участі у процедурі закупівлі. Для цього учасник (суб’єкт господарювання) повинен довести, що він сплатив або зобов’язався сплатити відповідні зобов’язання та відшкодування завданих збитків. Якщо замовник вважає таке підтвердження достатнім, учаснику не може бути відмовлено в участі в процедурі закупівлі",
+        "source": "winner",
+        "relatesTo": "tender",
+        "classification": {
+          "scheme": "LAW922",
+          "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
+        },
+        "id": "f99aab306c1740d4b683baf7dbb21e2f",
+        "legislation": [
+          {
+            "version": "2025-10-31",
+            "identifier": {
+              "id": "922-VIII",
+              "legalName": "Закон України \"Про публічні закупівлі\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1273"
+            },
+            "type": "NATIONAL_LEGISLATION",
+            "article": "17.2"
+          }
+        ],
+        "requirementGroups": [
+          {
+            "description": "При відсутності не виконаних зобов'язань за раніше укладеним договором підтверджується, що",
+            "requirements": [
+              {
+                "title": "Учасник процедури закупівлі не мав з цим самим замовником договору про закупівлю, який було достроково розірвано через невиконання учасником своїх зобов’язань із застосуванням санкцій у вигляді штрафів та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору",
+                "dataType": "boolean",
+                "status": "active",
+                "expectedValue": true,
+                "id": "4c0664d090034fde921092456313c265",
+                "datePublished": "2027-01-01T00:00:00+02:00"
+              }
+            ],
+            "id": "4bc42dd7203646cc8f2b328e44be3189"
+          },
+          {
+            "description": "При наявності не виконаних зобов'язань за раніше укладеним договором підтверджується, що",
+            "requirements": [
+              {
+                "title": "Учасник процедури закупівлі вжив заходів для доведення своєї надійності, а саме: сплатив або зобовʼязався сплатити відповідні зобовʼязання та відшкодування завданих збитків",
+                "dataType": "boolean",
+                "eligibleEvidences": [
+                  {
+                    "title": "Документальне підтвердження",
+                    "type": "document",
+                    "id": "ad251f9780004e09be500a6cf0740e83"
+                  }
+                ],
+                "status": "active",
+                "expectedValue": true,
+                "id": "dd097a60ec604c86a53eb4dba1fa46d1",
+                "datePublished": "2027-01-01T00:00:00+02:00"
+              }
+            ],
+            "id": "e671e38f10bf4220b5536850929a4619"
+          }
+        ]
       }
     ],
+    "date": "2027-01-15T00:00:01+02:00",
+    "dateModified": "2027-01-15T00:00:01+02:00",
+    "dateCreated": "2027-01-01T00:00:00+02:00",
     "tenderID": "UA-2027-01-01-000001-a",
     "owner": "broker",
-    "awardCriteria": "lowestCost",
-    "date": "2027-01-01T00:00:00+02:00",
     "contractChangeRationaleTypes": {
       "durationExtension": {
         "description_en": "Еxtension of the period of the procurement contract duration and the term of obligations fulfilment regarding the transfer of goods, implementation of works and provision of services in case of documented objective circumstances that led to such extension, including circumstances of force majeure, delays in funding of procuring entitys expenditures, provided that such changes will not increase the sum of money specified in the procurement contract",
@@ -350,11 +417,149 @@ Content-Type: application/json
         "scheme": "DECREE1178"
       }
     },
-    "dateCreated": "2027-01-01T00:00:00+02:00",
-    "dateModified": "2027-01-01T00:00:00+02:00",
-    "auctionPeriod": {
-      "startDate": "2027-01-11T00:00:00+02:00"
+    "milestones": [
+      {
+        "id": "cccccccccccccccccccccccccccccccc",
+        "title": "signingTheContract",
+        "type": "delivery",
+        "code": "standard",
+        "percentage": 100.0,
+        "duration": {
+          "days": 2,
+          "type": "calendar"
+        },
+        "sequenceNumber": 1
+      },
+      {
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "title": "signingTheContract",
+        "type": "financing",
+        "code": "prepayment",
+        "percentage": 45.55,
+        "duration": {
+          "days": 2,
+          "type": "calendar"
+        },
+        "sequenceNumber": 2
+      },
+      {
+        "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "title": "deliveryOfGoods",
+        "type": "financing",
+        "code": "postpayment",
+        "percentage": 54.45,
+        "duration": {
+          "days": 900,
+          "type": "calendar"
+        },
+        "sequenceNumber": 3
+      }
+    ],
+    "items": [
+      {
+        "id": "5b122642e8964f00a1535be1d2b2270a",
+        "description": "Комп’ютерне обладнання",
+        "unit": {
+          "name": "кг",
+          "code": "KGM"
+        },
+        "quantity": 10.0,
+        "classification": {
+          "scheme": "ДК021",
+          "id": "44617100-9",
+          "description": "Cartons"
+        },
+        "additionalClassifications": [
+          {
+            "scheme": "INN",
+            "id": "17.21.1",
+            "description": "папір і картон гофровані, паперова й картонна тара"
+          }
+        ],
+        "deliveryDate": {
+          "startDate": "2027-01-03T00:00:00+02:00",
+          "endDate": "2027-01-06T00:00:00+02:00"
+        },
+        "deliveryAddress": {
+          "streetAddress": "вул. Банкова 1",
+          "locality": "м. Київ",
+          "region": "м. Київ",
+          "postalCode": "79000",
+          "countryName": "Україна"
+        },
+        "profile": "655360-30230000-889652-40000777",
+        "category": "655360-30230000-889652"
+      },
+      {
+        "id": "ce44a97bd43a49069c1cb60ef789199e",
+        "description": "Комп’ютерне обладнання",
+        "unit": {
+          "name": "кг",
+          "code": "KGM"
+        },
+        "quantity": 5.0,
+        "classification": {
+          "scheme": "ДК021",
+          "id": "44617100-9",
+          "description": "Cartons"
+        },
+        "additionalClassifications": [
+          {
+            "scheme": "INN",
+            "id": "17.21.1",
+            "description": "папір і картон гофровані, паперова й картонна тара"
+          }
+        ],
+        "deliveryDate": {
+          "startDate": "2027-01-03T00:00:00+02:00",
+          "endDate": "2027-01-06T00:00:00+02:00"
+        },
+        "deliveryAddress": {
+          "streetAddress": "вул. Банкова 1",
+          "locality": "м. Київ",
+          "region": "м. Київ",
+          "postalCode": "79000",
+          "countryName": "Україна"
+        },
+        "profile": "655360-30230000-889652-40000777",
+        "category": "655360-30230000-889652"
+      }
+    ],
+    "tenderPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-01-15T00:00:00+02:00"
     },
+    "procurementMethodType": "priceQuotation",
+    "awardCriteria": "lowestCost",
+    "agreement": {
+      "id": "2e14a78a2074952d5a2d256c3c004dda"
+    },
+    "value": {
+      "amount": 22000.0,
+      "currency": "UAH",
+      "valueAddedTaxIncluded": false
+    },
+    "procuringEntity": {
+      "name": "Державне управління справами",
+      "identifier": {
+        "scheme": "UA-IPN",
+        "id": "00037257",
+        "uri": "http://www.dus.gov.ua/"
+      },
+      "address": {
+        "streetAddress": "вул. Банкова, 11, корпус 1",
+        "locality": "м. Київ",
+        "region": "м. Київ",
+        "postalCode": "01220",
+        "countryName": "Україна"
+      },
+      "contactPoint": {
+        "name": "Державне управління справами",
+        "telephone": "+0440000000"
+      },
+      "kind": "general"
+    },
+    "noticePublicationDate": "2027-01-01T00:00:00+02:00",
     "bids": [
       {
         "items": [
@@ -454,13 +659,80 @@ Content-Type: application/json
               "title": "Форма випуску 1"
             },
             "values": [
-              "Відповідь1",
-              "Відповідь2"
+              "Відповідь1"
             ],
             "id": "3c64754f608943778a16f2e74b85d79c",
             "classification": {
               "scheme": "ESPD211",
               "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+            }
+          },
+          {
+            "requirement": {
+              "id": "e8e2d58179d2421b9f33babdc70bdb41",
+              "title": "Форма випуску"
+            },
+            "values": [
+              "Розчин для інфузій"
+            ],
+            "id": "438d5ed6842b49c3b27f4f135a30d9ac",
+            "classification": {
+              "scheme": "ESPD211",
+              "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+            }
+          },
+          {
+            "requirement": {
+              "id": "ab6b4b04e6b94f5fa90eb34c95374ce4",
+              "title": "Доза діючої речовини"
+            },
+            "value": 5,
+            "id": "f601d66539f943b888a313f3dd1db959",
+            "unit": {
+              "name": "кілограми",
+              "code": "KGM"
+            },
+            "classification": {
+              "scheme": "ESPD211",
+              "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+            }
+          },
+          {
+            "requirement": {
+              "id": "9dd2fea03a4c43e4a8eec9447042190a",
+              "title": "Форма випуску 1"
+            },
+            "values": [
+              "Відповідь1"
+            ],
+            "id": "b335d83e740c41ccbaec7d9606abc09a",
+            "classification": {
+              "scheme": "ESPD211",
+              "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+            }
+          },
+          {
+            "requirement": {
+              "id": "f9f658b0a3494ec09e2aa25203913132",
+              "title": "Учасник процедури закупівлі не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\""
+            },
+            "value": true,
+            "id": "a95cef2f07a64c9da93738428f4c366f",
+            "classification": {
+              "scheme": "LAW922",
+              "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
+            }
+          },
+          {
+            "requirement": {
+              "id": "4c0664d090034fde921092456313c265",
+              "title": "Учасник процедури закупівлі не мав з цим самим замовником договору про закупівлю, який було достроково розірвано через невиконання учасником своїх зобов’язань із застосуванням санкцій у вигляді штрафів та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору"
+            },
+            "value": true,
+            "id": "9b6577204c8a4218b6ef4ab67d52cc1e",
+            "classification": {
+              "scheme": "LAW922",
+              "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
             }
           }
         ],
@@ -475,13 +747,13 @@ Content-Type: application/json
       }
     ],
     "awardPeriod": {
-      "startDate": "2027-01-01T00:00:00+02:00"
+      "startDate": "2027-01-15T00:00:01+02:00"
     },
     "awards": [
       {
-        "id": "765d1e83c038413ab7717ec5e820fdfd",
+        "id": "59820d4edd744c6bb817b9236250eb15",
         "status": "active",
-        "date": "2027-01-01T00:00:00+02:00",
+        "date": "2027-01-15T00:00:01+02:00",
         "value": {
           "amount": 500.0,
           "currency": "UAH",
@@ -518,20 +790,24 @@ Content-Type: application/json
             "format": "application/pkcs7-signature",
             "language": "uk",
             "id": "469027aa81c8425187f55316c9f27a53",
-            "datePublished": "2027-01-01T00:00:00+02:00",
+            "datePublished": "2027-01-15T00:00:01+02:00",
             "hash": "md5:00000000000000000000000000000000",
             "url": "http://public-docs-sandbox.prozorro.gov.ua/get/19490ea9427f4458b9607cd94d20b5e3?Signature=yCoELtqowpqESVTm03OLr9Gm%2B9kkSxZUiUcpD3rkM7e6gsTbJJd0t1YVxjXL3eWFweY%2B0Ocl48YHMi6cJCJPDQ%3D%3D&KeyID=a8968c46",
             "documentOf": "tender",
-            "dateModified": "2027-01-01T00:00:00+02:00",
+            "dateModified": "2027-01-15T00:00:01+02:00",
             "author": "tender_owner"
           }
         ],
+        "period": {
+          "startDate": "2027-01-15T00:00:01+02:00",
+          "endDate": "2027-01-20T00:00:00+02:00"
+        },
         "qualified": true
       },
       {
         "id": "e3b7e721e255409b936d189e2742bab9",
         "status": "pending",
-        "date": "2027-01-01T00:00:00+02:00",
+        "date": "2027-01-15T00:00:01+02:00",
         "value": {
           "amount": 500.0,
           "currency": "UAH",
@@ -561,8 +837,8 @@ Content-Type: application/json
         ],
         "bid_id": "c9402b2d260a488ca03e72fa715b41f2",
         "period": {
-          "startDate": "2027-01-01T00:00:00+02:00",
-          "endDate": "2027-01-05T00:00:00+02:00"
+          "startDate": "2027-01-15T00:00:01+02:00",
+          "endDate": "2027-01-20T00:00:00+02:00"
         }
       }
     ],
@@ -570,8 +846,8 @@ Content-Type: application/json
       {
         "id": "ecd25be608804fc085fc7377b63a88f4",
         "status": "active",
-        "awardID": "765d1e83c038413ab7717ec5e820fdfd",
-        "date": "2027-01-01T00:00:00+02:00",
+        "awardID": "59820d4edd744c6bb817b9236250eb15",
+        "date": "2027-01-15T00:00:01+02:00",
         "contractID": "UA-2027-01-01-000001-a-a1",
         "title": "Комп’ютерне обладнання",
         "value": {

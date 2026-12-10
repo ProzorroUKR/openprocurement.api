@@ -18,11 +18,11 @@ Content-Type: application/json
   "data": {
     "id": "f916ca314a3d4b0aa20669f559342000",
     "complaintID": "UA-2027-01-01-000001-a.a3",
-    "date": "2027-01-01T00:00:03+02:00",
+    "date": "2027-02-07T00:00:04+02:00",
     "status": "invalid",
     "type": "complaint",
-    "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-    "bid_id": "42c547954af24f6489d37fb74c980873",
+    "relatedLot": "081106a172f74cf894b7251137ea101f",
+    "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
     "author": {
       "name": "ДКП «Школяр»",
       "identifier": {
@@ -46,7 +46,7 @@ Content-Type: application/json
     },
     "title": "Недостатньо інформації",
     "description": "Умови виставлені замовником не містять достатньо інформації, щоб заявка мала сенс.",
-    "dateSubmitted": "2027-01-01T00:00:03+02:00",
+    "dateSubmitted": "2027-02-07T00:00:04+02:00",
     "objections": [
       {
         "id": "87428a6f3df14a05a423cee3e8fa36e8",
@@ -80,7 +80,7 @@ Content-Type: application/json
       "currency": "UAH"
     },
     "rejectReason": "alreadyExists",
-    "dateDecision": "2027-01-01T00:00:03+02:00",
+    "dateDecision": "2027-02-07T00:00:04+02:00",
     "acceptance": false
   }
 }

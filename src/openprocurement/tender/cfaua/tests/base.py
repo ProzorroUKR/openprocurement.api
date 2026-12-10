@@ -2,16 +2,13 @@ import json
 import os
 from copy import deepcopy
 from datetime import timedelta
-from uuid import uuid4
 
 from openprocurement.api.constants_env import (
-    RELEASE_2020_04_19,
     RELEASE_ECRITERIA_ARTICLE_17,
 )
-from openprocurement.api.procedure.utils import apply_data_patch
+from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import get_now
 from openprocurement.tender.cfaua.constants import CFA_UA_MIN_BIDS_NUMBER
-from openprocurement.tender.cfaua.tests.periods import PERIODS
 from openprocurement.tender.core.tests.base import (
     get_criteria_by_ids,
     test_criteria_all,
@@ -20,7 +17,6 @@ from openprocurement.tender.core.tests.cancellation import (
     activate_cancellation_with_complaints_after_2020_04_19,
 )
 from openprocurement.tender.core.tests.utils import set_bid_lotvalues, set_tender_lots, set_tender_periods
-from openprocurement.tender.core.utils import calculate_tender_full_date
 from openprocurement.tender.open.tests.above_threshold_ua.base import (
     BaseTenderUAWebTest as BaseBaseTenderWebTest,
 )
@@ -154,7 +150,10 @@ class BaseTenderWebTest(BaseBaseTenderWebTest):
     meta_initial_bids = deepcopy(test_tender_cfaua_bids)
     meta_initial_lots = deepcopy(test_tender_cfaua_lots)
 
-    periods = PERIODS
+    default_bids = test_tender_cfaua_bids
+    default_lots = test_tender_cfaua_lots
+    # the framework agreement is signed instead of the contracts
+    contract_proforma_required = False
 
     forbidden_agreement_document_modification_actions_status = (
         "unsuccessful"  # status, in which operations with tender's contract documents (adding, updating) are forbidden
@@ -190,439 +189,62 @@ class BaseTenderWebTest(BaseBaseTenderWebTest):
         for bid in bids:
             set_bid_lotvalues(bid, lots)
 
-    def set_enquiry_period_end(self):
-        self.set_status("active.tendering", startend="enquiry_end")
-
-    def set_complaint_period_end(self):
-        self.set_status("active.tendering", startend="end")
-
     def setUp(self):
         super(BaseBaseTenderWebTest, self).setUp()
         self.app.authorization = self.initial_auth or ("Basic", ("broker", ""))
 
+    def pass_active_qualification(self, tender):
+        super().pass_active_qualification(tender)
+        # the owner ends the qualification when all the awards are reviewed (the complaint periods of them start)
+        response = self.app.patch_json(
+            f"/tenders/{self.tender_id}?acc_token={self.tender_token}",
+            {"data": {"status": "active.qualification.stand-still"}},
+        )
+        self.assertEqual(response.status, "200 OK", response.json)
+
+    def pass_active_qualification_stand_still(self, tender):
+        self.review_award_complaints()
+        super().pass_active_qualification_stand_still(tender)
+
+    def pass_active_awarded(self, tender):
+        # the owner fills the unit prices of the contracts of the agreements and signs them
+        # after the clarifications period (contractPeriod.clarificationsUntil)
+        self.travel_to_tender_date(
+            tender, parse_date(tender["contractPeriod"]["clarificationsUntil"]) + timedelta(seconds=1)
+        )
+        for agreement in tender.get("agreements", []):
+            if agreement["status"] != "pending":
+                continue
+            agreement_url = f"/tenders/{self.tender_id}/agreements/{agreement['id']}"
+            for contract in agreement.get("contracts", []):
+                if contract["status"] != "active":
+                    continue
+                unit_prices = [
+                    {**unit_price, "value": {**unit_price["value"], "amount": 1}}
+                    for unit_price in contract.get("unitPrices", [])
+                ]
+                response = self.app.patch_json(
+                    f"{agreement_url}/contracts/{contract['id']}?acc_token={self.tender_token}",
+                    {"data": {"unitPrices": unit_prices}},
+                )
+                self.assertEqual(response.status, "200 OK", response.json)
+            response = self.app.patch_json(
+                f"{agreement_url}?acc_token={self.tender_token}",
+                {
+                    "data": {
+                        "status": "active",
+                        "period": {
+                            "startDate": get_now().isoformat(),
+                            "endDate": (get_now() + timedelta(days=4 * 365)).isoformat(),
+                        },
+                    }
+                },
+            )
+            self.assertEqual(response.status, "200 OK", response.json)
+
     def tearDown(self):
         super().tearDown()
         self.restore_pure_data()
-
-    def generate_bids(self, status, startend):
-        tenderPeriod_startDate = self.now + self.periods[status][startend]["tenderPeriod"]["startDate"]
-        bids = self.tender_document.get("bids", [])
-        lots = self.tender_document.get("lots", [])
-        numberOfBids = len(bids)
-        if not bids:
-            self.tender_document_patch["bids"] = []
-            if numberOfBids > 0:
-                self.tender_document_patch["bids"] = self.tender_document["bids"]
-            for position, meta_bid in enumerate(self.meta_initial_bids[numberOfBids:]):
-                bid = deepcopy(meta_bid)
-                if lots:
-                    value = bid.pop("value")
-                    bid["lotValues"] = [
-                        {
-                            "status": "pending",
-                            "value": value,
-                            "relatedLot": l["id"],
-                            "date": (tenderPeriod_startDate + timedelta(seconds=(position + 1))).isoformat(),
-                        }
-                        for l in lots
-                    ]
-                bid.update(
-                    {
-                        "id": uuid4().hex,
-                        "date": (tenderPeriod_startDate + timedelta(seconds=(position + 1))).isoformat(),
-                        "owner_token": uuid4().hex,
-                        "status": "pending",
-                        "owner": "broker",
-                    }
-                )
-                self.tender_document_patch["bids"].append(bid)
-            self.save_changes()
-
-    def generate_qualifications(self, status, startend):
-        bids = self.tender_document.get("bids", [])
-        lots = self.tender_document.get("lots", [])
-        qualificationPeriod_startDate = self.now + self.periods[status][startend]["qualificationPeriod"]["startDate"]
-        qualifications = self.tender_document.get("qualifications", [])
-        active_lots = [lot["id"] for lot in lots if lot["status"] == "active"]
-        active_bids = any(bid["status"] not in ["invalid", "deleted"] for bid in bids)
-        if not qualifications:
-            if active_bids:
-                self.tender_document_patch["qualifications"] = []
-                for bid in bids:
-                    if bid.get("status") not in ["invalid", "deleted"]:
-                        if lots:
-                            for lotValue in bid["lotValues"]:
-                                if (
-                                    lotValue.get("status", "pending") == "pending"
-                                    and lotValue["relatedLot"] in active_lots
-                                ):
-                                    self.tender_document_patch["qualifications"].append(
-                                        {
-                                            "id": uuid4().hex,
-                                            "bidID": bid["id"],
-                                            "status": "pending",
-                                            "lotID": lotValue["relatedLot"],
-                                            "date": qualificationPeriod_startDate.isoformat(),
-                                            "qualified": False,
-                                            "eligible": False,
-                                        }
-                                    )
-                        else:
-                            self.tender_document_patch["qualifications"].append(
-                                {
-                                    "id": uuid4().hex,
-                                    "bidID": bid["id"],
-                                    "status": "pending",
-                                    "date": qualificationPeriod_startDate.isoformat(),
-                                    "qualified": False,
-                                    "eligible": False,
-                                }
-                            )
-                self.save_changes()
-
-    def activate_qualifications(self):
-        qualifications = self.tender_document.get("qualifications", [])
-        bids = self.tender_document.get("bids", [])
-        lots = self.tender_document.get("lots", [])
-        if qualifications and bids:
-            self.tender_document_patch["bids"] = bids
-            for index, qualification in enumerate(qualifications):
-                if qualification["status"] == "pending":
-                    qualification.update({"status": "active", "qualified": True, "eligible": True})
-                    qualification["complaintPeriod"] = {
-                        "startDate": get_now().isoformat(),
-                        "endDate": calculate_tender_full_date(
-                            get_now(),
-                            timedelta(days=self.tender_document["config"]["qualificationComplainDuration"]),
-                            tender=self.tender_document,
-                        ).isoformat(),
-                    }
-                    for bid in self.tender_document_patch["bids"]:
-                        if bid["id"] == qualification["bidID"]:
-                            if lots:
-                                any_lotValue_is_active = False
-                                for lotValue in bid["lotValues"]:
-                                    if (
-                                        lotValue["status"] == "pending"
-                                        and lotValue["relatedLot"] == qualification["lotID"]
-                                    ):
-                                        lotValue["status"] = "active"
-                                        any_lotValue_is_active = True
-                                if any_lotValue_is_active:
-                                    bid["status"] = "active"
-                            else:
-                                bid["status"] = "active"
-            self.tender_document_patch["qualifications"] = qualifications
-            self.save_changes()
-
-        # if self.tender_document.get('bids', ''):
-        #     bids = self.tender_document['bids']
-        #     for bid in bids:
-        #         if bid['status'] == 'pending':
-        #             bid.update({'status': 'active'})
-        #     self.tender_document_patch.update({'bids': bids})
-
-    def generate_awards(self, status, startend):
-        maxAwards = self.tender_document.get("maxAwardsCount", 100000)
-        bids = self.tender_document.get("bids", []) or self.tender_document_patch.get("bids", [])
-        lots = self.tender_document.get("lots", []) or self.tender_document_patch.get("lots", [])
-        awardPeriod_startDate = (self.now + self.periods[status][startend]["awardPeriod"]["startDate"]).isoformat()
-        if "awards" not in self.tender_document:
-            self.tender_document_patch["awards"] = []
-            if lots:
-                active_lots = {lot["id"]: 0 for lot in lots if lot["status"] == "active"}
-                self.tender_document_patch["awards"] = []
-                for bid in bids:
-                    for lot_value in bid["lotValues"]:
-                        if lot_value["relatedLot"] in active_lots:
-                            if active_lots[lot_value["relatedLot"]] == maxAwards:
-                                continue
-                            award = {
-                                "status": "pending",
-                                "lotID": lot_value["relatedLot"],
-                                "suppliers": bid["tenderers"],
-                                "bid_id": bid["id"],
-                                "value": lot_value["value"],
-                                "date": awardPeriod_startDate,
-                                "id": uuid4().hex,
-                            }
-                            self.tender_document_patch["awards"].append(award)
-                            active_lots[lot_value["relatedLot"]] += 1
-
-            else:
-                for bid in bids:
-                    award = {
-                        "status": "pending",
-                        "suppliers": bid["tenderers"],
-                        "bid_id": bid["id"],
-                        "value": bid["value"],
-                        "date": awardPeriod_startDate,
-                        "id": uuid4().hex,
-                    }
-                    self.tender_document_patch["awards"].append(award)
-                    if len(self.tender_document_patch["awards"]) == maxAwards:
-                        break
-            self.save_changes()
-
-    def activate_awards(self):
-        awards = self.tender_document.get("awards", [])
-        if awards:
-            for award in awards:
-                if award["status"] == "pending":
-                    award.update({"status": "active"})
-            self.tender_document_patch.update({"awards": awards})
-            self.save_changes()
-
-    def update_awards_complaint_periods(self, status, startend):
-        AWARDS_COMPLAINTS_STATUSES = ("active.qualification.stand-still", "active.awarded", "complete")
-        awards = self.tender_document.get("awards", [])
-        awardPeriod = self.tender_document.get("awardPeriod", {})
-
-        if awards and awardPeriod and status in AWARDS_COMPLAINTS_STATUSES:
-            for award in awards:
-                if award["status"] in ("unsuccessful", "active"):
-                    award.update({"complaintPeriod": awardPeriod})
-            self.tender_document_patch.update({"awards": awards})
-            self.save_changes()
-
-    def generate_agreement_data(self, lot=None):
-        data = {
-            "id": uuid4().hex,
-            "items": (
-                self.tender_document["items"]
-                if not lot
-                else [i for i in self.tender_document["items"] if i["relatedLot"] == lot["id"]]
-            ),
-            "agreementID": "{}-{}{}".format(
-                self.tender_document["tenderID"], uuid4().hex, len(self.tender_document_patch["agreements"]) + 1
-            ),
-            "date": self.now.isoformat(),
-            "contracts": [],
-            "status": "pending",
-            "milestones": self.tender_document.get("milestones", []),
-        }
-        unit_prices = [
-            {
-                "relatedItem": item["id"],
-                "value": {
-                    "currency": self.tender_document["value"]["currency"],
-                    "valueAddedTaxIncluded": self.tender_document["value"]["valueAddedTaxIncluded"],
-                },
-            }
-            for item in data["items"]
-        ]
-        for award in self.tender_document["awards"]:
-            if lot and lot["id"] != award["lotID"]:
-                continue
-            if award["status"] != "active":
-                continue
-            suppliers = deepcopy(award["suppliers"])
-            for supplier in suppliers:
-                for field_name in ("signerInfo", "contract_owner"):
-                    supplier.pop(field_name, None)
-            data["contracts"].append(
-                {
-                    "id": uuid4().hex,
-                    "suppliers": suppliers,
-                    "awardID": award["id"],
-                    "bidID": award["bid_id"],
-                    "date": get_now().isoformat(),
-                    "unitPrices": unit_prices,
-                    "status": "active",
-                }
-            )
-        return data
-
-    def generate_agreements(self, status, startend):
-        if "agreements" not in self.tender_document:
-            lots = self.tender_document.get("lots", [])
-            awards = self.tender_document.get("awards", [])
-            self.tender_document_patch["agreements"] = []
-            if lots:
-                for lot in lots:
-                    if lot["status"] != "active":
-                        continue
-                    self.tender_document_patch["agreements"].append(self.generate_agreement_data(lot))
-            else:
-                self.tender_document_patch["agreements"].append(self.generate_agreement_data())
-            self.save_changes()
-
-    def activate_agreements(self, status, startend):
-        for agreement in self.tender_document["agreements"]:
-            self.tender_document_patch["agreements"] = []
-            if agreement["status"] == "pending":
-                for contract in agreement["contracts"]:
-                    for unit_prices in contract["unitPrices"]:
-                        unit_prices["value"]["amount"] = 93
-                agreement["status"] = "active"
-            self.tender_document_patch["agreements"].append(agreement)
-            self.save_changes()
-
-    def save_changes(self):
-        if self.tender_document_patch:
-            patch = apply_data_patch(self.tender_document, self.tender_document_patch)
-            self.tender_document.update(patch)
-            self.mongodb.tenders.save(self.tender_document)
-            self.tender_document = self.mongodb.tenders.get(self.tender_id)
-            self.tender_document_patch = {}
-
-    def get_tender(self, role="token"):
-        authorization = self.app.authorization
-        self.app.authorization = ("Basic", (role, ""))
-        response = self.app.get("/tenders/{}".format(self.tender_id))
-        self.app.authorization = authorization
-        self.assertEqual(response.status, "200 OK")
-        self.assertEqual(response.content_type, "application/json")
-        return response
-
-    def set_status(self, status, startend="start", extra=None):
-        self.now = get_now()
-        self.tender_document = self.mongodb.tenders.get(self.tender_id)
-        self.tender_document_patch = {"status": status}
-        self.save_changes()
-        if status == "active.tendering":
-            self.update_periods(status, startend)
-
-        elif status == "active.pre-qualification":
-            self.update_periods(status, startend)
-            # generate bids
-            self.generate_bids(status, startend)
-            # generate qualifications
-            self.generate_qualifications(status, startend)
-
-        elif status == "active.pre-qualification.stand-still":
-            self.update_periods(status, startend)
-            # generate bids
-            self.generate_bids(status, startend)
-            # generate qualifications
-            self.generate_qualifications(status, startend)
-            # activate qualifications and bids
-            self.activate_qualifications()
-
-            if startend == "end":
-                self.update_qualification_complaint_periods()
-
-        elif status == "active.auction":
-            self.update_periods(status, startend)
-            # generate bids
-            self.generate_bids(status, startend)
-            # generate qualifications
-            self.generate_qualifications(status, startend)
-            # activate qualifications and bids
-            self.activate_qualifications()
-            self.update_qualification_complaint_periods()
-
-        elif status == "active.qualification":
-            self.update_periods(status, startend)
-            # generate bids
-            self.generate_bids(status, startend)
-            # generate qualifications
-            self.generate_qualifications(status, startend)
-            # activate qualifications and bids
-            self.activate_qualifications()
-            # generate awards
-            self.generate_awards(status, startend)
-            self.update_qualification_complaint_periods()
-
-        elif status == "active.qualification.stand-still":
-            self.update_periods(status, startend)
-            # generate bids
-            self.generate_bids(status, startend)
-            # generate qualifications
-            self.generate_qualifications(status, startend)
-            # activate qualifications and bids
-            self.activate_qualifications()
-            # generate awards
-            self.generate_awards(status, startend)
-            self.activate_awards()
-            self.update_awards_complaint_periods(status, startend)
-            self.update_qualification_complaint_periods()
-
-        elif status == "active.awarded":
-            self.update_periods(status, startend)
-            # generate bids
-            self.generate_bids(status, startend)
-            # generate qualifications
-            self.generate_qualifications(status, startend)
-            # activate qualifications and bids
-            self.activate_qualifications()
-            # generate awards
-            self.generate_awards(status, startend)
-            self.activate_awards()
-            self.update_awards_complaint_periods(status, startend)
-            self.generate_agreements(status, startend)
-            self.update_qualification_complaint_periods()
-
-            # generate_agreements()
-        elif status == "complete":
-            self.update_periods(status, startend)
-            # generate bids
-            self.generate_bids(status, startend)
-            # generate qualifications
-            self.generate_qualifications(status, startend)
-            # activate qualifications and bids
-            self.activate_qualifications()
-            self.update_qualification_complaint_periods()
-            # generate awards
-            self.generate_awards(status, startend)
-            self.activate_awards()
-            self.update_awards_complaint_periods(status, startend)
-            self.generate_agreements(status, startend)
-            self.activate_agreements(status, startend)
-
-        self.save_changes()
-        return self.get_tender("chronograph")
-
-    def prepare_awards(self):
-        # switch to active.pre-qualification
-        self.set_status("active.pre-qualification", extra={"id": self.tender_id, "status": "active.tendering"})
-        response = self.check_chronograph()
-        self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
-
-        # qualify bids
-        response = self.app.get("/tenders/{}/qualifications".format(self.tender_id))
-        self.app.authorization = ("Basic", ("broker", ""))
-        for qualification in response.json["data"]:
-            response = self.app.patch_json(
-                "/tenders/{}/qualifications/{}?acc_token={}".format(
-                    self.tender_id, qualification["id"], self.tender_token
-                ),
-                {"data": {"status": "active", "qualified": True, "eligible": True}},
-            )
-            self.assertEqual(response.status, "200 OK")
-
-        # switch to active.pre-qualification.stand-still
-        response = self.app.patch_json(
-            "/tenders/{}?acc_token={}".format(self.tender_id, self.tender_token),
-            {"data": {"status": "active.pre-qualification.stand-still"}},
-        )
-        self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
-
-        # switch to active.auction
-        self.set_status(
-            "active.auction", extra={"id": self.tender_id, "status": "active.pre-qualification.stand-still"}
-        )
-        response = self.check_chronograph()
-        self.assertEqual(response.json["data"]["status"], "active.auction")
-
-        self.app.authorization = ("Basic", ("auction", ""))
-        response = self.app.get("/tenders/{}/auction".format(self.tender_id))
-        auction_bids_data = response.json["data"]["bids"]
-        for b in auction_bids_data:
-            b.pop("status", None)
-        if self.initial_lots:
-            for lot_id in self.initial_lots:
-                response = self.app.post_json(
-                    "/tenders/{}/auction/{}".format(self.tender_id, lot_id["id"]), {"data": {"bids": auction_bids_data}}
-                )
-        else:
-            response = self.app.post_json(
-                "/tenders/{}/auction".format(self.tender_id), {"data": {"bids": auction_bids_data}}
-            )
-        self.assertEqual(response.status, "200 OK")
-        self.assertEqual(response.content_type, "application/json")
-        response = self.app.get("/tenders/{}".format(self.tender_id))
-        self.assertEqual(response.json["data"]["status"], "active.qualification")
 
     def cancel_tender(self, lot_id=None):
         """
@@ -644,11 +266,8 @@ class BaseTenderWebTest(BaseBaseTenderWebTest):
         self.assertEqual(response.status, "201 Created")
         cancellation = response.json["data"]
 
-        if get_now() < RELEASE_2020_04_19:
-            self.assertEqual(cancellation["status"], "active")
-        else:
-            self.assertEqual(cancellation["status"], "draft")
-            activate_cancellation_with_complaints_after_2020_04_19(self, cancellation["id"])
+        self.assertEqual(cancellation["status"], "draft")
+        activate_cancellation_with_complaints_after_2020_04_19(self, cancellation["id"])
 
         response = self.app.get("/tenders/{}".format(self.tender_id))
         tender = response.json["data"]

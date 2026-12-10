@@ -335,7 +335,8 @@ def check_sign_doc_qualifications_before_stand_still(self):
     self.assertEqual(response.status, "201 Created")
 
     # try to add doc with another documentType in pre-qualification
-    sign_doc["documentType"] = "notice"
+    # (not the notice: the active tender has it already, it's the only one)
+    sign_doc["documentType"] = "technicalSpecifications"
     response = self.app.post_json(
         f"/tenders/{self.tender_id}/documents?acc_token={self.tender_token}",
         {"data": sign_doc},

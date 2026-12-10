@@ -80,22 +80,6 @@ class TenderBidFeaturesResourceTest(TenderContentWebTest):
     test_features_bid_invalid = snitch(features_bid_invalid)
     test_patch_features_bid_invalid = snitch(patch_features_bid_invalid)
 
-    def setUp(self):
-        super().setUp()
-        tender = self.mongodb.tenders.get(self.tender_id)
-        agreement = deepcopy(test_tender_cfaselectionua_agreement_features)
-        agreement["contracts"][0]["parameters"] = [
-            {"code": "OCDS-123454-AIR-INTAKE", "value": 0.1},
-            {"code": "OCDS-123454-YEARS", "value": 0.1},
-        ]
-        agreement["contracts"][1]["parameters"] = [
-            {"code": "OCDS-123454-AIR-INTAKE", "value": 0.15},
-            {"code": "OCDS-123454-YEARS", "value": 0.15},
-        ]
-        agreement["id"] = tender["agreements"][0]["id"]
-        tender["agreements"] = [agreement]
-        self.mongodb.tenders.save(tender)
-
 
 class TenderBidDocumentResourceTest(TenderContentWebTest):
     initial_status = "active.tendering"
@@ -105,18 +89,14 @@ class TenderBidDocumentResourceTest(TenderContentWebTest):
         super().setUp()
         bid_data = {
             "tenderers": [test_tender_cfaselectionua_supplier],
-            "lotValues": [{"value": {"amount": 500}, "relatedLot": self.initial_lots[0]["id"]}],
+            # (the bid wins the auction with the bid of the competitor)
+            "lotValues": [{"value": {"amount": 400}, "relatedLot": self.initial_lots[0]["id"]}],
         }
         set_bid_items(self, bid_data)
 
-        # Create bid
-        response = self.app.post_json(
-            "/tenders/{}/bids".format(self.tender_id),
-            {"data": bid_data},
-        )
-        bid = response.json["data"]
+        # Create bid (the bidder submits it)
+        bid, self.bid_token = self.create_bid(self.tender_id, bid_data)
         self.bid_id = bid["id"]
-        self.bid_token = response.json["access"]["token"]
 
     test_not_found = snitch(not_found)
     test_create_tender_bid_document_json = snitch(create_tender_bid_document_json)

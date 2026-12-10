@@ -264,6 +264,8 @@ class TenderBidDocumentResourceTest(CreateBidMixin, TenderBidDocumentResourceTes
     initial_status = "active.tendering"
     initial_lots = test_tender_below_lots
     test_bids_data = test_tender_open_bids
+    # the bid of the competitor: it's submitted earlier with the same value, it wins the award
+    initial_bids = test_tender_open_bids[:1]
     author_data = test_tender_below_author
 
     test_not_found = snitch(not_found)

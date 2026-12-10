@@ -1,8 +1,7 @@
-from openprocurement.api.constants import FrameworkType
-from openprocurement.api.constants import ProcurementMethodType
 import copy
 import os
 
+from openprocurement.api.constants import FrameworkType, ProcurementMethodType
 from openprocurement.api.constants_env import RELEASE_ECRITERIA_ARTICLE_17
 from openprocurement.api.tests.base import BaseWebTest
 from openprocurement.api.utils import get_now
@@ -11,7 +10,6 @@ from openprocurement.tender.arma.tests.complex_asset.base import (
     test_tender_arma_procuring_entity,
     test_tender_arma_supplier,
 )
-from openprocurement.tender.arma.tests.simple_asset.periods import PERIODS
 from openprocurement.tender.core.tests.base import (
     get_criteria_by_ids,
     test_article_16_criteria,
@@ -56,10 +54,13 @@ test_tender_arma_simple_data["procurementMethodType"] = ProcurementMethodType.SI
 test_tender_arma_simple_data.pop("enquiryPeriod", None)
 set_tender_periods(test_tender_arma_simple_data, start=now)
 
+test_tender_arma_simple_lot_base = {
+    "title": "lot title",
+    "description": "lot description",
+}
 test_tender_arma_simple_lots = [
     {
-        "title": "lot title",
-        "description": "lot description",
+        **test_tender_arma_simple_lot_base,
         "value": {"amountPercentage": 50},
         "minimalStep": {"amountPercentage": 1},
         "minExpectedIncome": {"amount": 100000.00, "currency": "UAH", "valueAddedTaxIncluded": True},
@@ -135,7 +136,9 @@ class BaseTenderSimpleAssetWebTest(BaseTenderUAWebTest):
     initial_config = test_tender_arma_simple_config
     initial_status = "active.tendering"
     initial_bids = None
+    default_bids = test_tender_arma_simple_bids
     initial_lots = None
+    default_lots = test_tender_arma_simple_lots
     initial_criteria = None
     initial_auth = None
 
@@ -143,7 +146,6 @@ class BaseTenderSimpleAssetWebTest(BaseTenderUAWebTest):
     agreement_id = initial_agreement_data["_id"]
 
     enquiry_period_allowed = False
-    periods = PERIODS
 
     def setUp(self):
         super(BaseTenderUAWebTest, self).setUp()
@@ -155,14 +157,8 @@ class BaseTenderSimpleAssetWebTest(BaseTenderUAWebTest):
         self.delete_agreement()
         super().tearDown()
 
-    def set_enquiry_period_end(self):
-        self.set_status("active.tendering", startend="enquiry_end")
-
-    def set_complaint_period_end(self):
-        self.set_status("active.tendering", startend="complaint_end")
-
     def prepare_award(self):
-        self.set_status("active.auction", {"id": self.tender_id, "status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.json["data"]["status"], "active.auction")
 

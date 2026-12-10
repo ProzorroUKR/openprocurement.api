@@ -103,7 +103,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/313df00d45504a3b
           "amountPercentage": 50.0
         },
         "relatedLot": "e213c834ada84d04a1da0e74dd81125d",
-        "date": "2027-01-01T00:03:00+02:00"
+        "date": "2027-01-29T00:03:01+02:00"
       }
     ],
     "tenderers": [
@@ -132,7 +132,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/313df00d45504a3b
     ],
     "status": "draft",
     "id": "a22c734d6e654852af9603ca04b1b8e4",
-    "date": "2027-01-01T00:03:00+02:00"
+    "date": "2027-01-29T00:03:01+02:00"
   },
   "access": {
     "token": "f681b01feae345daa0a5107f0b1dd701",

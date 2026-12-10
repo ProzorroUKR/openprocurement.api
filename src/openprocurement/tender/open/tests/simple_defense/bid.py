@@ -15,7 +15,7 @@ from openprocurement.tender.open.tests.below_threshold.bid_blanks import (  # Te
     patch_tender_bid_with_exceeded_lot_values,
     post_tender_bid_with_exceeded_lot_values,
 )
-from openprocurement.tender.core.tests.utils import set_bid_lotvalues
+from openprocurement.tender.core.tests.utils import set_bid_items, set_bid_lotvalues
 from openprocurement.tender.open.tests.above_threshold_ua.bid import (
     TenderBidDocumentResourceTestMixin,
     TenderBidRequirementResponseEvidenceTestMixin,
@@ -38,6 +38,8 @@ class CreateBidMixin:
         super().setUp()
         bid_data = deepcopy(test_tender_simpledefense_bids[0])
         bid_data["status"] = self.base_bid_status
+        set_bid_lotvalues(bid_data, self.initial_lots)
+        set_bid_items(self, bid_data)
 
         # Create bid
         response = self.app.post_json(
@@ -90,12 +92,17 @@ class TenderBidDocumentResourceTest(BaseSimpleDefContentWebTest, TenderBidDocume
     initial_status = "active.tendering"
     test_bids_data = test_tender_simpledefense_bids
     author_data = test_tender_below_author
+    # the bid of the competitor: it's submitted earlier with the same value, it wins the award
+    initial_bids = test_tender_simpledefense_bids[:1]
 
     def setUp(self):
         super().setUp()
 
         bid_data = deepcopy(self.test_bids_data[0])
         bid_data["value"] = {"amount": 500}
+        bid_data["status"] = "pending"
+        set_bid_lotvalues(bid_data, self.initial_lots)
+        set_bid_items(self, bid_data)
         # Create bid
         response = self.app.post_json(
             "/tenders/{}/bids".format(self.tender_id),
@@ -110,6 +117,9 @@ class TenderBidDocumentResourceTest(BaseSimpleDefContentWebTest, TenderBidDocume
     def test_create_tender_bidder_document_nopending(self):
         bid_data = deepcopy(self.test_bids_data[0])
         bid_data["value"] = {"amount": 500}
+        bid_data["status"] = "pending"
+        set_bid_lotvalues(bid_data, self.initial_lots)
+        set_bid_items(self, bid_data)
 
         response = self.app.post_json(
             "/tenders/{}/bids".format(self.tender_id),
@@ -135,6 +145,8 @@ class TenderBidDocumentResourceTest(BaseSimpleDefContentWebTest, TenderBidDocume
         doc_id = response.json["data"]["id"]
         self.assertIn(doc_id, response.headers["Location"])
 
+        # the document invalidated the bid: the bidder submits it again
+        self.submit_bid(self.tender_id, bid_id, bid_token)
         self.set_status("active.qualification")
 
         response = self.app.patch_json(

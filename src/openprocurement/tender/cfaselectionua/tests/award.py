@@ -2,13 +2,10 @@ import unittest
 from copy import deepcopy
 
 from openprocurement.api.tests.base import snitch
-from openprocurement.tender.cfaselectionua.tests.award_blanks import (  # TenderAwardResourceTest; TenderLotAwardCheckResourceTest; TenderLotAwardResourceTest; Tender2LotAwardResourceTest; TenderAwardDocumentResourceTest; Tender2LotAwardDocumentResourceTest
+from openprocurement.tender.cfaselectionua.tests.award_blanks import (
     check_tender_award,
     create_award_document_bot,
     create_tender_award_document,
-    create_tender_award_invalid,
-    create_tender_lot_award,
-    create_tender_lots_award,
     create_tender_lots_award_document,
     get_tender_award,
     not_found_award_document,
@@ -36,7 +33,6 @@ skip_multi_lots = True
 
 
 class TenderAwardResourceTestMixin:
-    test_create_tender_award_invalid = snitch(create_tender_award_invalid)
     test_get_tender_award = snitch(get_tender_award)
     test_patch_tender_award_Administrator_change = snitch(patch_tender_award_Administrator_change)
 
@@ -100,7 +96,6 @@ class TenderLotAwardResourceTest(TenderContentWebTest):
     initial_lots = test_tender_cfaselectionua_lots
     initial_bids = test_tender_cfaselectionua_bids
 
-    test_create_tender_lot_award = snitch(create_tender_lot_award)
     test_patch_tender_lot_award = snitch(patch_tender_lot_award)
     test_patch_tender_lot_award_unsuccessful = snitch(patch_tender_lot_award_unsuccessful)
     test_patch_tender_lot_award_lots_none = snitch(patch_tender_lot_award_lots_none)
@@ -116,7 +111,6 @@ class Tender2LotAwardResourceTest(TenderContentWebTest):
     initial_lots = 2 * test_tender_cfaselectionua_lots
     initial_bids = test_tender_cfaselectionua_bids
 
-    test_create_tender_lots_award = snitch(create_tender_lots_award)
     test_patch_tender_lots_award = snitch(patch_tender_lots_award)
 
 

@@ -6,11 +6,11 @@ from uuid import uuid4
 
 from openprocurement.api.tests.base import snitch
 from openprocurement.api.utils import calculate_date, get_now
-from openprocurement.tender.open.tests.below_threshold.lot_blanks import tender_value
 from openprocurement.tender.competitivedialogue.tests.base import (
     BaseCompetitiveDialogEUStage2ContentWebTest,
     BaseCompetitiveDialogEUStage2WebTest,
     BaseCompetitiveDialogUAStage2ContentWebTest,
+    create_dialogue_stage2,
     test_tender_cd_author,
     test_tender_cdeu_stage2_data,
     test_tender_cdua_stage2_data,
@@ -54,13 +54,13 @@ from openprocurement.tender.competitivedialogue.tests.stage2.lot_blanks import (
     two_lot_2bid_2com_2win_ua,
     two_lot_2can,
 )
-from openprocurement.tender.core.tests.criteria_utils import add_criteria
 from openprocurement.tender.open.tests.above_threshold_eu.base import (
     test_tender_openeu_bids,
     test_tender_openeu_data,
     test_tender_openeu_lots,
 )
 from openprocurement.tender.open.tests.above_threshold_eu.lot import TenderLotEdgeCasesTestMixin
+from openprocurement.tender.open.tests.below_threshold.lot_blanks import tender_value
 
 
 class TenderStage2EULotResourceTest(BaseCompetitiveDialogEUStage2ContentWebTest):
@@ -171,6 +171,8 @@ class TenderStage2EULotFeatureBidderResourceTest(BaseCompetitiveDialogEUStage2Co
 class TenderStage2EULotProcessTest(BaseCompetitiveDialogEUStage2WebTest):
     initial_data = test_tender_cdeu_stage2_data
     test_lots_data = test_tender_openeu_lots  # TODO: change attribute identifier
+    # the tests create the lots of the tender by the API
+    lots_required = False
     test_bids_data = test_tender_openeu_bids  # TODO: change attribute identifier
 
     def setUp(self):
@@ -189,9 +191,8 @@ class TenderStage2EULotProcessTest(BaseCompetitiveDialogEUStage2WebTest):
 
     def create_tender(self, initial_lots, features=None):
         auth = self.app.authorization
-        self.app.authorization = ("Basic", ("token", ""))
+        self.app.authorization = ("Basic", ("broker", ""))
         data = deepcopy(self.initial_data)
-        config = deepcopy(self.initial_config)
         if initial_lots:
             lots = []
             for i in initial_lots:
@@ -212,20 +213,13 @@ class TenderStage2EULotProcessTest(BaseCompetitiveDialogEUStage2WebTest):
                 if feature["featureOf"] == "item":
                     feature["relatedItem"] = data["items"][0]["id"]
             data["features"] = self.features = features
-        response = self.app.post_json("/tenders", {"data": data, "config": config})
+        response = create_dialogue_stage2(self, data)
         tender = response.json["data"]
         self.tender = tender
         self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
-        self.set_status("draft.stage2")
-
-        add_criteria(self)
-
-        self.app.authorization = ("Basic", ("broker", ""))
-        self.app.patch_json(
-            "/tenders/{id}?acc_token={token}".format(id=self.tender_id, token=self.tender_token),
-            {"data": {"status": "active.tendering"}},
-        )
+        # the owner activates the second stage
+        self.set_status("active.tendering")
         self.app.authorization = auth
 
     test_1lot_0bid = snitch(one_lot_0bid)
@@ -340,7 +334,10 @@ class TenderStage2UALotFeatureBidderResourceTest(BaseCompetitiveDialogUAStage2Co
 
 class TenderStage2UALotProcessTest(BaseCompetitiveDialogUAStage2ContentWebTest):
     initial_data = test_tender_cdua_stage2_data
+    initial_status = None  # (the tender of setUp isn't used)
     test_lots_data = test_tender_openeu_lots  # TODO: change attribute identifier
+    # the tests create the lots of the tender by the API
+    lots_required = False
     test_bids_data = test_tender_openeu_bids  # TODO: change attribute identifier
 
     def setUp(self):
@@ -359,9 +356,8 @@ class TenderStage2UALotProcessTest(BaseCompetitiveDialogUAStage2ContentWebTest):
 
     def create_tender(self, initial_lots, features=None):
         auth = self.app.authorization
-        self.app.authorization = ("Basic", ("token", ""))
+        self.app.authorization = ("Basic", ("broker", ""))
         data = deepcopy(self.initial_data)
-        config = deepcopy(self.initial_config)
         if initial_lots:
             lots = []
             for i in initial_lots:
@@ -384,19 +380,13 @@ class TenderStage2UALotProcessTest(BaseCompetitiveDialogUAStage2ContentWebTest):
                 if feature["featureOf"] == "item":
                     feature["relatedItem"] = data["items"][0]["id"]
             data["features"] = self.features = features
-        response = self.app.post_json("/tenders", {"data": data, "config": config})
+        response = create_dialogue_stage2(self, data)
         tender = response.json["data"]
         self.tender = tender
         self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
-        self.set_status("draft.stage2")
-
-        add_criteria(self)
-        self.app.authorization = ("Basic", ("broker", ""))
-        self.app.patch_json(
-            "/tenders/{id}?acc_token={token}".format(id=self.tender_id, token=self.tender_token),
-            {"data": {"status": "active.tendering"}},
-        )
+        # the owner activates the second stage
+        self.set_status("active.tendering")
         self.app.authorization = auth
 
     test_1lot_0bid = snitch(one_lot_0bid_ua)

@@ -21,7 +21,7 @@ class ContractTransactionDocumentState(ContractDocumentState):
     # --- request validation (called from the views) ---
 
     def validate_transaction_document_post_request(self):
-        if self.request.authenticated_role not in ("bots", "admins"):
+        if self.request.authenticated_role != "bots":
             self.validate_contract_owner()
         self.validate_input_data(self.transaction_document_post_data_model, allow_bulk=True)
 

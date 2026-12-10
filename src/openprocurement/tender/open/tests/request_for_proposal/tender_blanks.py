@@ -5,7 +5,6 @@ from unittest import mock
 from freezegun import freeze_time
 
 from openprocurement.api.constants import TZ
-from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.procedure.utils import dt_from_iso
@@ -22,7 +21,7 @@ from openprocurement.tender.open.tests.request_for_proposal.base import (
 
 
 @mock.patch(
-    "openprocurement.tender.core.procedure.utils.RELEASE_2020_04_19", calculate_date(get_now(), timedelta(days=1))
+    "openprocurement.tender.core.procedure.utils.RELEASE_2020_04_19", calculate_date(get_now(), timedelta(days=365))
 )
 def create_tender_invalid(self):
     request_path = "/tenders"
@@ -506,12 +505,13 @@ def tender_with_main_procurement_category(self):
     self.assertEqual(response.json["data"]["mainProcurementCategory"], "goods")
 
     tender = response.json["data"]
-    token = response.json["access"]["token"]
+    token = self.tender_token = response.json["access"]["token"]
     self.tender_id = tender["id"]
 
     # test success update tender in active.enquiries status
     response = self.app.patch_json(
-        "/tenders/{}?acc_token={}".format(tender["id"], token), {"data": {"mainProcurementCategory": "services"}}
+        "/tenders/{}?acc_token={}".format(tender["id"], token),
+        {"data": {"mainProcurementCategory": "services"}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertIn("mainProcurementCategory", response.json["data"])
@@ -627,34 +627,33 @@ def patch_enquiry_tender_periods(self):
     tender_p = tender["tenderPeriod"]
 
     # check enquiryPeriod:endDate>= enquiryPeriod.startDate + 3 робочі дні
-    if get_now() > RELEASE_2020_04_19:
-        end_data = calculate_tender_full_date(
-            parse_date(enq_p["startDate"], TZ),
-            timedelta(days=2),
-            tender=tender,
-        )
-        response = self.app.patch_json(
-            "/tenders/{}?acc_token={}".format(self.tender_id, self.tender_token),
+    end_data = calculate_tender_full_date(
+        parse_date(enq_p["startDate"], TZ),
+        timedelta(days=2),
+        tender=tender,
+    )
+    response = self.app.patch_json(
+        "/tenders/{}?acc_token={}".format(self.tender_id, self.tender_token),
+        {
+            "data": {
+                "enquiryPeriod": {
+                    "startDate": enq_p["startDate"],
+                    "endDate": end_data.isoformat(),
+                }
+            }
+        },
+        status=422,
+    )
+    self.assertEqual(
+        response.json["errors"],
+        [
             {
-                "data": {
-                    "enquiryPeriod": {
-                        "startDate": enq_p["startDate"],
-                        "endDate": end_data.isoformat(),
-                    }
-                }
-            },
-            status=422,
-        )
-        self.assertEqual(
-            response.json["errors"],
-            [
-                {
-                    "location": "body",
-                    "name": "enquiryPeriod",
-                    "description": ["the enquiryPeriod cannot end earlier than 3 full calendar days after the start"],
-                }
-            ],
-        )
+                "location": "body",
+                "name": "enquiryPeriod",
+                "description": ["the enquiryPeriod cannot end earlier than 3 full calendar days after the start"],
+            }
+        ],
+    )
 
     # check tenderPeriod:startDate більше ніж enquiryPeriod:endDate
     end_data = calculate_tender_full_date(parse_date(enq_p["startDate"], TZ), timedelta(days=10), tender=tender)
@@ -676,33 +675,32 @@ def patch_enquiry_tender_periods(self):
     )
 
     # tenderPeriod:endDate>= tenderPeriod.startDate + 2 робочі дні
-    if get_now() > RELEASE_2020_04_19:
-        response = self.app.patch_json(
-            "/tenders/{}?acc_token={}".format(self.tender_id, self.tender_token),
+    response = self.app.patch_json(
+        "/tenders/{}?acc_token={}".format(self.tender_id, self.tender_token),
+        {
+            "data": {
+                "enquiryPeriod": {
+                    "startDate": enq_p["startDate"],
+                    "endDate": end_data.isoformat(),
+                },
+                "tenderPeriod": {
+                    "startDate": end_data.isoformat(),
+                    "endDate": end_data.isoformat(),
+                },
+            }
+        },
+        status=422,
+    )
+    self.assertEqual(
+        response.json["errors"],
+        [
             {
-                "data": {
-                    "enquiryPeriod": {
-                        "startDate": enq_p["startDate"],
-                        "endDate": end_data.isoformat(),
-                    },
-                    "tenderPeriod": {
-                        "startDate": end_data.isoformat(),
-                        "endDate": end_data.isoformat(),
-                    },
-                }
-            },
-            status=422,
-        )
-        self.assertEqual(
-            response.json["errors"],
-            [
-                {
-                    "location": "body",
-                    "name": "tenderPeriod",
-                    "description": ["tenderPeriod must be at least 4 full calendar days long"],
-                }
-            ],
-        )
+                "location": "body",
+                "name": "tenderPeriod",
+                "description": ["tenderPeriod must be at least 4 full calendar days long"],
+            }
+        ],
+    )
 
     # all fine
     tender_end = calculate_tender_full_date(end_data, timedelta(days=4), tender=tender)
@@ -967,7 +965,7 @@ def patch_tender_active_tendering(self):
     self.assertEqual(response.status, "201 Created")
 
     tender = response.json["data"]
-    token = response.json["access"]["token"]
+    token = self.tender_token = response.json["access"]["token"]
     self.assertNotIn("invalidationDate", tender["enquiryPeriod"])
     self.tender_id = tender["id"]
     self.set_status("active.tendering")
@@ -1010,7 +1008,8 @@ def patch_tender_active_tendering(self):
     # patch tenderPeriod
     end_date = calculate_tender_full_date(get_now(), timedelta(days=16), tender={}, working_days=True)
     response = self.app.patch_json(
-        f"/tenders/{self.tender_id}?acc_token={token}", {"data": {"tenderPeriod": {"endDate": end_date.isoformat()}}}
+        f"/tenders/{self.tender_id}?acc_token={token}",
+        {"data": {"tenderPeriod": {"endDate": end_date.isoformat()}}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertNotEqual(response.json["data"]["tenderPeriod"]["endDate"], tender["tenderPeriod"]["endDate"])
@@ -1395,7 +1394,7 @@ def tender_finance_milestones(self):
             set(milestone.keys()), {"id", "code", "duration", "percentage", "type", "sequenceNumber", "title"}
         )
     self.assertEqual(data["milestones"][0]["id"], tender["milestones"][0]["id"])
-    token = response.json["access"]["token"]
+    token = self.tender_token = response.json["access"]["token"]
     self.tender_id = tender["id"]
 
     # test success update tender in active.enquiries status
@@ -1428,7 +1427,7 @@ def block_switch_to_pre_qualification_when_disabled(self):
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.json["config"]["hasPrequalification"], False)
-    token = response.json["access"]["token"]
+    token = self.tender_token = response.json["access"]["token"]
     self.tender_id = response.json["data"]["id"]
     self.set_status("active.enquiries")
 
@@ -1461,7 +1460,7 @@ def block_switch_to_pre_qualification_when_enabled(self):
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": config})
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.json["config"]["hasPrequalification"], True)
-    token = response.json["access"]["token"]
+    token = self.tender_token = response.json["access"]["token"]
     self.tender_id = response.json["data"]["id"]
     self.set_status("active.enquiries")
 
@@ -1483,7 +1482,9 @@ def block_switch_to_pre_qualification_when_enabled(self):
     self.assertEqual(response.json["errors"], expected_errors)
 
     # and when both periods are already over as well
-    self.set_status("active.pre-qualification", extra={"status": "active.enquiries"})
+    # (the chronograph hasn't switched the tender yet)
+    tender = self.mongodb.tenders.get(self.tender_id)
+    self.travel_to_tender_date(tender, parse_date(tender["tenderPeriod"]["endDate"]) + timedelta(seconds=1))
 
     response = self.app.patch_json(
         f"/tenders/{self.tender_id}?acc_token={token}",

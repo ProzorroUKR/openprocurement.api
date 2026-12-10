@@ -16,61 +16,6 @@ from openprocurement.tender.open.tests.below_threshold.base import (
 
 now = get_now()
 
-PERIODS = {
-    "active.tendering": {
-        "start": {
-            "tenderPeriod": {"startDate": -timedelta(), "endDate": timedelta(days=8)},
-        },
-        "end": {
-            "tenderPeriod": {"startDate": -timedelta(days=8), "endDate": timedelta()},
-        },
-    },
-    "active.qualification": {
-        "start": {
-            "tenderPeriod": {
-                "startDate": -timedelta(days=10),
-                "endDate": -timedelta(days=1),
-            },
-            "awardPeriod": {"startDate": timedelta()},
-        },
-        "end": {
-            "tenderPeriod": {
-                "startDate": -timedelta(days=10),
-                "endDate": -timedelta(days=1),
-            },
-            "awardPeriod": {"startDate": timedelta()},
-        },
-    },
-    "active.awarded": {
-        "start": {
-            "tenderPeriod": {
-                "startDate": -timedelta(days=10),
-                "endDate": -timedelta(days=1),
-            },
-            "awardPeriod": {"startDate": timedelta(), "endDate": timedelta()},
-        },
-        "end": {
-            "tenderPeriod": {
-                "startDate": -timedelta(days=10),
-                "endDate": -timedelta(days=2),
-            },
-            "awardPeriod": {
-                "startDate": -timedelta(days=1),
-                "endDate": -timedelta(days=1),
-            },
-        },
-    },
-    "complete": {
-        "start": {
-            "tenderPeriod": {"startDate": -timedelta(days=10), "endDate": -timedelta(days=1)},
-            "awardPeriod": {
-                "startDate": -timedelta(days=1),
-                "endDate": -timedelta(),
-            },
-        }
-    },
-}
-
 test_tender_pq_base_organization = {
     "name": "Державне управління справами",
     "identifier": {"scheme": "UA-IPN", "id": "00037256", "uri": "http://www.dus.gov.ua/"},

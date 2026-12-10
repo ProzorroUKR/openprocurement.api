@@ -17,15 +17,12 @@ from openprocurement.tender.limited.tests.lot_blanks import (  # TenderLotNegoti
     cancel_lot_after_sing_contract,
     cancel_lot_with_complaint,
     cancel_lots_check_awards,
-    create_cancelled_tender_lot,
     create_complete_tender_lot,
     create_tender_lot,
     create_tender_lot_invalid,
-    create_unsuccessful_tender_lot,
     delete_complete_tender_lot,
     delete_lot_after_first_award,
     delete_tender_lot,
-    delete_unsuccessful_tender_lot,
     last_lot_complete,
     patch_lot_with_cancellation,
     patch_tender_currency,
@@ -45,6 +42,7 @@ from openprocurement.tender.limited.tests.lot_blanks import (  # TenderLotNegoti
 class TenderLotNegotiationResourceTest(BaseTenderContentWebTest):
     initial_status = "active"
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
     initial_bids = None  # test_bids
     test_lots_data = test_lots  # TODO: change attribute identifier
@@ -52,12 +50,9 @@ class TenderLotNegotiationResourceTest(BaseTenderContentWebTest):
     test_create_tender_lot_invalid = snitch(create_tender_lot_invalid)
     test_create_tender_lot = snitch(create_tender_lot)
     test_create_complete_tender_lot = snitch(create_complete_tender_lot)
-    test_create_cancelled_tender_lot = snitch(create_cancelled_tender_lot)
-    test_create_unsuccessful_tender_lot = snitch(create_unsuccessful_tender_lot)
     test_patch_tender_lot = snitch(patch_tender_lot)
     test_patch_tender_currency = snitch(patch_tender_currency)
     test_patch_tender_vat = snitch(patch_tender_vat)
-    test_delete_unsuccessful_tender_lot = snitch(delete_unsuccessful_tender_lot)
     test_delete_tender_lot = snitch(delete_tender_lot)
     test_delete_complete_tender_lot = snitch(delete_complete_tender_lot)
     test_cancel_lot_after_sing_contract = snitch(cancel_lot_after_sing_contract)
@@ -76,4 +71,5 @@ class TenderLotNegotiationResourceTest(BaseTenderContentWebTest):
 )
 class TenderLotNegotiationQuickResourceTest(TenderLotNegotiationResourceTest):
     initial_data = test_tender_negotiation_quick_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config

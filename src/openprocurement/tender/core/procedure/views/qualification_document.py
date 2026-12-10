@@ -27,8 +27,6 @@ class BaseQualificationDocumentResource(BaseDocumentResource):
             (Allow, "g:bots", "edit_qualification_documents"),
             (Allow, "g:brokers", "upload_qualification_documents"),
             (Allow, "g:brokers", "edit_qualification_documents"),
-            (Allow, "g:admins", "upload_qualification_documents"),
-            (Allow, "g:admins", "edit_qualification_documents"),
         ]
         return acl
 

@@ -31,7 +31,7 @@ class ClaimStateMixin(BaseComplaintStateMixin):
     complaint_documents_route_key = "claim_id"
     complaint_default_type = "claim"
     complaint_patch_owner_item_names = ("claim", "tender")
-    complaint_patch_owner_exempt_roles = ("admins",)
+    complaint_patch_owner_exempt_roles = ()
     tender_claim_submit_time = timedelta(days=3)
     complaint_post_allowed_tender_statuses = ()
     complaint_patch_allowed_tender_statuses = (

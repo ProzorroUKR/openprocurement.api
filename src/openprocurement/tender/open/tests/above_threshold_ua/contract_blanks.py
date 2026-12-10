@@ -7,12 +7,7 @@ def patch_tender_contract_datesigned(self):
     response = self.app.get(f"/tenders/{self.tender_id}/contracts")
     contract = response.json["data"][0]
 
-    self.set_status("complete", {"status": "active.awarded"})
-
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.set_status("active.awarded", startend="end")
 
     value = contract["value"]
     value["valueAddedTaxIncluded"] = True
@@ -70,7 +65,7 @@ def patch_tender_contract(self):
     self.assertEqual(response.content_type, "application/json")
     self.assertIn("Can't sign contract before stand-still period end (", response.json["errors"][0]["description"])
 
-    self.set_status("complete", {"status": "active.awarded"})
+    self.set_status("active.awarded", startend="end")
 
     tender = self.mongodb.tenders.get(self.tender_id)
 

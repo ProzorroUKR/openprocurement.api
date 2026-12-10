@@ -44,7 +44,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "value": {
           "amount": 500
         },
-        "relatedLot": "14ae740609aa41bfb9d84f47f93f3853"
+        "relatedLot": "b8576ae878f64f03a1a79e8f49676d16"
       }
     ],
     "items": [
@@ -63,7 +63,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           }
         },
         "quantity": 5.0,
-        "relatedLot": "14ae740609aa41bfb9d84f47f93f3853",
+        "relatedLot": "b8576ae878f64f03a1a79e8f49676d16",
         "product": "11111111111111111111111111111111"
       }
     ]

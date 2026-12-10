@@ -13,14 +13,14 @@ Content-Type: application/json
         {
           "id": "587df902b0354605bdaa851d4ea9824a",
           "code": "extensionPeriod",
-          "dueDate": "2027-01-29T00:00:00+02:00",
+          "dueDate": "2027-03-06T00:00:00+02:00",
           "description": "Обгрунтування продовження строків розгляду",
-          "date": "2027-01-01T00:00:00+02:00"
+          "date": "2027-02-07T00:00:01+02:00"
         }
       ],
       "id": "949fc27b31214287b05b9c03ec314eee",
       "status": "unsuccessful",
-      "date": "2027-01-01T00:00:00+02:00",
+      "date": "2027-02-07T00:00:01+02:00",
       "value": {
         "amount": 499.0,
         "currency": "UAH",
@@ -59,7 +59,7 @@ Content-Type: application/json
         }
       ],
       "bid_id": "08abd5abc6c841388b5740f60931c799",
-      "lotID": "787e6d22991746dab84ea4e9658f38ff",
+      "lotID": "081106a172f74cf894b7251137ea101f",
       "documents": [
         {
           "confidentiality": "public",
@@ -68,11 +68,11 @@ Content-Type: application/json
           "format": "application/pkcs7-signature",
           "language": "uk",
           "id": "95602b1a6835485aa50e2e8eb6a3a14b",
-          "datePublished": "2027-01-01T00:00:00+02:00",
+          "datePublished": "2027-02-07T00:00:01+02:00",
           "hash": "md5:00000000000000000000000000000000",
           "url": "http://public-docs-sandbox.prozorro.gov.ua/get/9e73f25e6c244dedb63b178e39850910?Signature=BgUR7Gc5BoDndGmHyDa8gtnPb9KrDGv5MHpcJJWgl5wLcMbCUXLpoWVBt%2B%2FZSCiSD7y6YyiwBhz46%2ByzW1QKDA%3D%3D&KeyID=a8968c46",
           "documentOf": "tender",
-          "dateModified": "2027-01-01T00:00:00+02:00",
+          "dateModified": "2027-02-07T00:00:01+02:00",
           "author": "tender_owner"
         },
         {
@@ -81,11 +81,11 @@ Content-Type: application/json
           "format": "application/pdf",
           "language": "uk",
           "id": "423d304053344ef18453063aefe2a92b",
-          "datePublished": "2027-01-01T00:00:00+02:00",
+          "datePublished": "2027-02-07T00:00:01+02:00",
           "hash": "md5:00000000000000000000000000000000",
           "url": "http://public-docs-sandbox.prozorro.gov.ua/get/4a2c835c20234675996acdb75895c85d?Signature=iHxmOhpjYq6HoLfeXXW9NG0%2Bj8YcKzwiehIwB6tN80u9XbtRgHkyE0rU82W0sRHgSnMD%2BE1lqCGU%2F%2BdGqAHlAA%3D%3D&KeyID=a8968c46",
           "documentOf": "tender",
-          "dateModified": "2027-01-01T00:00:00+02:00",
+          "dateModified": "2027-02-07T00:00:01+02:00",
           "author": "tender_owner"
         },
         {
@@ -95,23 +95,23 @@ Content-Type: application/json
           "format": "application/pkcs7-signature",
           "language": "uk",
           "id": "b714881116d4415fb0836bd6bccf69f5",
-          "datePublished": "2027-01-01T00:00:00+02:00",
+          "datePublished": "2027-02-07T00:00:01+02:00",
           "hash": "md5:00000000000000000000000000000000",
           "url": "http://public-docs-sandbox.prozorro.gov.ua/get/b2a756363fa944d0a1f114ad61596941?Signature=8cPgccCsJm9usNSCzp3G3yLxIDRxzosP%2F0%2FvDRibTxJqlosOS4hYfXzGUP6CYl7yLbNABiFw9HaA4fv4HnOeDA%3D%3D&KeyID=a8968c46",
           "documentOf": "tender",
-          "dateModified": "2027-01-01T00:00:00+02:00",
+          "dateModified": "2027-02-07T00:00:01+02:00",
           "author": "tender_owner"
         }
       ],
       "period": {
-        "startDate": "2027-01-01T00:00:00+02:00",
-        "endDate": "2027-01-29T00:00:00+02:00"
+        "startDate": "2027-02-07T00:00:01+02:00",
+        "endDate": "2027-03-06T00:00:00+02:00"
       },
       "qualified": false,
       "eligible": false,
       "complaintPeriod": {
-        "startDate": "2027-01-01T00:00:00+02:00",
-        "endDate": "2027-01-11T00:00:00+02:00"
+        "startDate": "2027-02-07T00:00:01+02:00",
+        "endDate": "2027-02-18T00:00:00+02:00"
       },
       "complaints": [
         {
@@ -169,10 +169,10 @@ Content-Type: application/json
             }
           ],
           "id": "06a430fe7f054c3e9bdb785cf503a9a9",
-          "date": "2027-01-01T00:00:00+02:00",
+          "date": "2027-02-07T00:00:01+02:00",
           "bid_id": "08abd5abc6c841388b5740f60931c799",
           "complaintID": "UA-2027-01-01-000001-a.a1",
-          "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
+          "relatedLot": "081106a172f74cf894b7251137ea101f",
           "value": {
             "amount": 3000,
             "currency": "UAH"
@@ -183,7 +183,7 @@ Content-Type: application/json
     {
       "id": "2b1388cd30294b51845bb4e0fc36305b",
       "status": "cancelled",
-      "date": "2027-01-01T00:00:03+02:00",
+      "date": "2027-02-07T00:00:04+02:00",
       "value": {
         "amount": 500.0,
         "currency": "UAH",
@@ -221,17 +221,17 @@ Content-Type: application/json
           }
         }
       ],
-      "bid_id": "42c547954af24f6489d37fb74c980873",
-      "lotID": "787e6d22991746dab84ea4e9658f38ff",
+      "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
+      "lotID": "081106a172f74cf894b7251137ea101f",
       "complaintPeriod": {
-        "startDate": "2027-01-01T00:00:00+02:00",
-        "endDate": "2027-01-01T00:00:03+02:00"
+        "startDate": "2027-02-07T00:00:01+02:00",
+        "endDate": "2027-02-07T00:00:04+02:00"
       },
       "complaints": [
         {
           "id": "aa0280db5ad3442a8860d0986efd392a",
           "complaintID": "UA-2027-01-01-000001-a.a2",
-          "date": "2027-01-01T00:00:03+02:00",
+          "date": "2027-02-07T00:00:04+02:00",
           "status": "resolved",
           "documents": [
             {
@@ -240,11 +240,11 @@ Content-Type: application/json
               "format": "application/pdf",
               "language": "uk",
               "id": "17784a2d441b419180baf416da3dd7e9",
-              "datePublished": "2027-01-01T00:00:03+02:00",
+              "datePublished": "2027-02-07T00:00:04+02:00",
               "hash": "md5:00000000000000000000000000000000",
               "url": "http://public-docs-sandbox.prozorro.gov.ua/get/387779db79c3467fa8b929a750b5dbc6?Signature=%2B61%2FzHlwM2Do1rNjoS4OBZ2LnROIdHfx8JQuqiiwO%2FJNdUgC7MihOoc4rOQr7yJi7Ik%2BME2t4mPeEsuBYZRKCg%3D%3D&KeyID=a8968c46",
               "documentOf": "tender",
-              "dateModified": "2027-01-01T00:00:03+02:00",
+              "dateModified": "2027-02-07T00:00:04+02:00",
               "author": "complaint_owner"
             },
             {
@@ -253,17 +253,17 @@ Content-Type: application/json
               "format": "application/pdf",
               "language": "uk",
               "id": "a9b059487d0549b099bda980f5a95a00",
-              "datePublished": "2027-01-01T00:00:03+02:00",
+              "datePublished": "2027-02-07T00:00:04+02:00",
               "hash": "md5:00000000000000000000000000000000",
               "url": "http://public-docs-sandbox.prozorro.gov.ua/get/0907c76b4dbe46c79c1f0b9e752f1e49?Signature=7npSXwqz4bLWUO4uIv6FF2Tob%2FAPHc82WdB0mbzSOxF0RSKTA7cgmMqqNJ%2FAzR2CQmxeQnyRU4cKw2WbZ6XBBQ%3D%3D&KeyID=a8968c46",
               "documentOf": "tender",
-              "dateModified": "2027-01-01T00:00:03+02:00",
+              "dateModified": "2027-02-07T00:00:04+02:00",
               "author": "aboveThresholdReviewers"
             }
           ],
           "type": "complaint",
-          "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-          "bid_id": "42c547954af24f6489d37fb74c980873",
+          "relatedLot": "081106a172f74cf894b7251137ea101f",
+          "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
           "author": {
             "name": "ДКП «Школяр»",
             "identifier": {
@@ -287,7 +287,7 @@ Content-Type: application/json
           },
           "title": "Недостатньо інформації",
           "description": "Умови виставлені замовником не містять достатньо інформації, щоб заявка мала сенс.",
-          "dateSubmitted": "2027-01-01T00:00:03+02:00",
+          "dateSubmitted": "2027-02-07T00:00:04+02:00",
           "objections": [
             {
               "id": "e362f7ff680a4d5bacabf69d692a3ec6",
@@ -317,25 +317,25 @@ Content-Type: application/json
             }
           ],
           "tendererAction": "Умови виправлено, вибір переможня буде розгянуто повторно",
-          "dateDecision": "2027-01-01T00:00:03+02:00",
+          "dateDecision": "2027-02-07T00:00:04+02:00",
           "acceptance": true,
-          "dateAccepted": "2027-01-01T00:00:03+02:00",
-          "reviewDate": "2027-01-01T00:00:03+02:00",
+          "dateAccepted": "2027-02-07T00:00:04+02:00",
+          "reviewDate": "2027-02-07T00:00:04+02:00",
           "reviewPlace": "Place of review",
           "value": {
             "amount": 3000.0,
             "currency": "UAH"
           },
-          "tendererActionDate": "2027-01-01T00:00:03+02:00"
+          "tendererActionDate": "2027-02-07T00:00:04+02:00"
         },
         {
           "id": "f916ca314a3d4b0aa20669f559342000",
           "complaintID": "UA-2027-01-01-000001-a.a3",
-          "date": "2027-01-01T00:00:03+02:00",
+          "date": "2027-02-07T00:00:04+02:00",
           "status": "invalid",
           "type": "complaint",
-          "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-          "bid_id": "42c547954af24f6489d37fb74c980873",
+          "relatedLot": "081106a172f74cf894b7251137ea101f",
+          "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
           "author": {
             "name": "ДКП «Школяр»",
             "identifier": {
@@ -359,7 +359,7 @@ Content-Type: application/json
           },
           "title": "Недостатньо інформації",
           "description": "Умови виставлені замовником не містять достатньо інформації, щоб заявка мала сенс.",
-          "dateSubmitted": "2027-01-01T00:00:03+02:00",
+          "dateSubmitted": "2027-02-07T00:00:04+02:00",
           "objections": [
             {
               "id": "87428a6f3df14a05a423cee3e8fa36e8",
@@ -393,17 +393,17 @@ Content-Type: application/json
             "currency": "UAH"
           },
           "rejectReason": "alreadyExists",
-          "dateDecision": "2027-01-01T00:00:03+02:00",
+          "dateDecision": "2027-02-07T00:00:04+02:00",
           "acceptance": false
         },
         {
           "id": "c75d938f549242d1b5c2f62f16da9eb6",
           "complaintID": "UA-2027-01-01-000001-a.a4",
-          "date": "2027-01-01T00:00:03+02:00",
+          "date": "2027-02-07T00:00:04+02:00",
           "status": "declined",
           "type": "complaint",
-          "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-          "bid_id": "42c547954af24f6489d37fb74c980873",
+          "relatedLot": "081106a172f74cf894b7251137ea101f",
+          "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
           "author": {
             "name": "ДКП «Школяр»",
             "identifier": {
@@ -427,7 +427,7 @@ Content-Type: application/json
           },
           "title": "Недостатньо інформації",
           "description": "Умови виставлені замовником не містять достатньо інформації, щоб заявка мала сенс.",
-          "dateSubmitted": "2027-01-01T00:00:03+02:00",
+          "dateSubmitted": "2027-02-07T00:00:04+02:00",
           "objections": [
             {
               "id": "0f74bb03e74f4cb1a9be9d44d206d278",
@@ -457,23 +457,23 @@ Content-Type: application/json
             }
           ],
           "acceptance": true,
-          "dateAccepted": "2027-01-01T00:00:03+02:00",
-          "reviewDate": "2027-01-01T00:00:03+02:00",
+          "dateAccepted": "2027-02-07T00:00:04+02:00",
+          "reviewDate": "2027-02-07T00:00:04+02:00",
           "reviewPlace": "Place of review",
           "value": {
             "amount": 3000.0,
             "currency": "UAH"
           },
-          "dateDecision": "2027-01-01T00:00:03+02:00"
+          "dateDecision": "2027-02-07T00:00:04+02:00"
         },
         {
           "id": "9d85b86605a645248ae13bce3d927bcf",
           "complaintID": "UA-2027-01-01-000001-a.a5",
-          "date": "2027-01-01T00:00:03+02:00",
+          "date": "2027-02-07T00:00:04+02:00",
           "status": "declined",
           "type": "complaint",
-          "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-          "bid_id": "42c547954af24f6489d37fb74c980873",
+          "relatedLot": "081106a172f74cf894b7251137ea101f",
+          "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
           "author": {
             "name": "ДКП «Школяр»",
             "identifier": {
@@ -497,7 +497,7 @@ Content-Type: application/json
           },
           "title": "Недостатньо інформації",
           "description": "Умови виставлені замовником не містять достатньо інформації, щоб заявка мала сенс.",
-          "dateSubmitted": "2027-01-01T00:00:03+02:00",
+          "dateSubmitted": "2027-02-07T00:00:04+02:00",
           "objections": [
             {
               "id": "04b2f230f22e458b9de5cc6acb1d1940",
@@ -527,24 +527,24 @@ Content-Type: application/json
             }
           ],
           "acceptance": true,
-          "dateAccepted": "2027-01-01T00:00:03+02:00",
-          "reviewDate": "2027-01-01T00:00:03+02:00",
+          "dateAccepted": "2027-02-07T00:00:04+02:00",
+          "reviewDate": "2027-02-07T00:00:04+02:00",
           "reviewPlace": "Place of review",
           "value": {
             "amount": 3000.0,
             "currency": "UAH"
           },
           "rejectReason": "tenderCancelled",
-          "dateDecision": "2027-01-01T00:00:03+02:00"
+          "dateDecision": "2027-02-07T00:00:04+02:00"
         },
         {
           "id": "195653d3bccc4357bc27e91b3fb2323e",
           "complaintID": "UA-2027-01-01-000001-a.a6",
-          "date": "2027-01-01T00:00:03+02:00",
+          "date": "2027-02-07T00:00:04+02:00",
           "status": "stopped",
           "type": "complaint",
-          "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-          "bid_id": "42c547954af24f6489d37fb74c980873",
+          "relatedLot": "081106a172f74cf894b7251137ea101f",
+          "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
           "author": {
             "name": "ДКП «Школяр»",
             "identifier": {
@@ -568,7 +568,7 @@ Content-Type: application/json
           },
           "title": "Недостатньо інформації",
           "description": "Умови виставлені замовником не містять достатньо інформації, щоб заявка мала сенс.",
-          "dateSubmitted": "2027-01-01T00:00:03+02:00",
+          "dateSubmitted": "2027-02-07T00:00:04+02:00",
           "objections": [
             {
               "id": "03d598c02c4c440c888999802b134afe",
@@ -599,21 +599,21 @@ Content-Type: application/json
           ],
           "decision": "Тендер скасовується замовником",
           "acceptance": true,
-          "dateAccepted": "2027-01-01T00:00:03+02:00",
-          "reviewDate": "2027-01-01T00:00:03+02:00",
+          "dateAccepted": "2027-02-07T00:00:04+02:00",
+          "reviewDate": "2027-02-07T00:00:04+02:00",
           "reviewPlace": "Place of review",
           "value": {
             "amount": 3000.0,
             "currency": "UAH"
           },
           "rejectReason": "tenderCancelled",
-          "dateDecision": "2027-01-01T00:00:03+02:00",
-          "dateCanceled": "2027-01-01T00:00:03+02:00"
+          "dateDecision": "2027-02-07T00:00:04+02:00",
+          "dateCanceled": "2027-02-07T00:00:04+02:00"
         },
         {
           "id": "0be363e0eceb412889a04f3cd634abbc",
           "complaintID": "UA-2027-01-01-000001-a.a7",
-          "date": "2027-01-01T00:00:03+02:00",
+          "date": "2027-02-07T00:00:04+02:00",
           "author": {
             "name": "ДКП «Школяр»",
             "identifier": {
@@ -640,17 +640,17 @@ Content-Type: application/json
           "status": "answered",
           "resolution": "Умови виправлено, вибір переможня буде розгянуто повторно",
           "resolutionType": "resolved",
-          "dateAnswered": "2027-01-01T00:00:03+02:00",
-          "dateSubmitted": "2027-01-01T00:00:03+02:00",
+          "dateAnswered": "2027-02-07T00:00:04+02:00",
+          "dateSubmitted": "2027-02-07T00:00:04+02:00",
           "satisfied": true,
           "type": "claim",
-          "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-          "bid_id": "42c547954af24f6489d37fb74c980873"
+          "relatedLot": "081106a172f74cf894b7251137ea101f",
+          "bid_id": "33f2614ec8f0483bbb68e929582fe4da"
         },
         {
           "id": "03619acaa9a34d0fa6f1d538b2513ef0",
           "complaintID": "UA-2027-01-01-000001-a.a8",
-          "date": "2027-01-01T00:00:03+02:00",
+          "date": "2027-02-07T00:00:04+02:00",
           "author": {
             "name": "ДКП «Школяр»",
             "identifier": {
@@ -677,21 +677,21 @@ Content-Type: application/json
           "status": "answered",
           "resolution": "Вимога не відповідає предмету закупівлі",
           "resolutionType": "invalid",
-          "dateAnswered": "2027-01-01T00:00:03+02:00",
-          "dateSubmitted": "2027-01-01T00:00:03+02:00",
+          "dateAnswered": "2027-02-07T00:00:04+02:00",
+          "dateSubmitted": "2027-02-07T00:00:04+02:00",
           "satisfied": false,
           "type": "claim",
-          "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-          "bid_id": "42c547954af24f6489d37fb74c980873"
+          "relatedLot": "081106a172f74cf894b7251137ea101f",
+          "bid_id": "33f2614ec8f0483bbb68e929582fe4da"
         },
         {
           "id": "b8899629f5ce4124b5adb9e622d8a251",
           "complaintID": "UA-2027-01-01-000001-a.a9",
-          "date": "2027-01-01T00:00:03+02:00",
+          "date": "2027-02-07T00:00:04+02:00",
           "status": "pending",
           "type": "complaint",
-          "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-          "bid_id": "42c547954af24f6489d37fb74c980873",
+          "relatedLot": "081106a172f74cf894b7251137ea101f",
+          "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
           "author": {
             "name": "ДКП «Школяр»",
             "identifier": {
@@ -747,7 +747,7 @@ Content-Type: application/json
             "amount": 3000.0,
             "currency": "UAH"
           },
-          "dateSubmitted": "2027-01-01T00:00:03+02:00",
+          "dateSubmitted": "2027-02-07T00:00:04+02:00",
           "posts": [
             {
               "title": "Уточнення по вимозі",
@@ -755,7 +755,7 @@ Content-Type: application/json
               "recipient": "complaint_owner",
               "relatedObjection": "1b1671357c5a45de8e8fb2246e8d748c",
               "id": "b6c140ea204d4659957048163ff44fa5",
-              "datePublished": "2027-01-01T00:00:03+02:00",
+              "datePublished": "2027-02-07T00:00:04+02:00",
               "author": "aboveThresholdReviewers"
             },
             {
@@ -765,7 +765,7 @@ Content-Type: application/json
               "relatedPost": "b6c140ea204d4659957048163ff44fa5",
               "relatedObjection": "1b1671357c5a45de8e8fb2246e8d748c",
               "id": "e63f2a1bbdac4ff296a9270ad2428833",
-              "datePublished": "2027-01-01T00:00:03+02:00",
+              "datePublished": "2027-02-07T00:00:04+02:00",
               "author": "complaint_owner"
             },
             {
@@ -774,7 +774,7 @@ Content-Type: application/json
               "recipient": "tender_owner",
               "relatedObjection": "1b1671357c5a45de8e8fb2246e8d748c",
               "id": "8d261d19d1c14704a5bdfd2e9a9f0719",
-              "datePublished": "2027-01-01T00:00:03+02:00",
+              "datePublished": "2027-02-07T00:00:04+02:00",
               "author": "aboveThresholdReviewers"
             },
             {
@@ -784,7 +784,7 @@ Content-Type: application/json
               "relatedPost": "8d261d19d1c14704a5bdfd2e9a9f0719",
               "relatedObjection": "1b1671357c5a45de8e8fb2246e8d748c",
               "id": "57de0397e0d84885981bfa595af7373a",
-              "datePublished": "2027-01-01T00:00:03+02:00",
+              "datePublished": "2027-02-07T00:00:04+02:00",
               "author": "tender_owner"
             },
             {
@@ -792,7 +792,7 @@ Content-Type: application/json
               "description": "Була така необхідність",
               "relatedObjection": "1b1671357c5a45de8e8fb2246e8d748c",
               "id": "68d39c9141ed41f6a919072e82ea36a2",
-              "datePublished": "2027-01-01T00:00:03+02:00",
+              "datePublished": "2027-02-07T00:00:04+02:00",
               "author": "tender_owner"
             }
           ],
@@ -807,8 +807,8 @@ Content-Type: application/json
               "url": "http://public-docs-sandbox.prozorro.gov.ua/get/7bceb3dcd0654ff78f3e340dcf560acd?Signature=ZXdIawKdRrq527SGraC6tfZnTHzMZJXce0DpWtcC0QrM8NpOiry9pITDrxvYGoUtgPn93228qwZcC9qy3O06Bg%3D%3D&KeyID=a8968c46",
               "documentOf": "post",
               "id": "dc7f18dc25b244bf91c9646a61e83c1f",
-              "datePublished": "2027-01-01T00:00:03+02:00",
-              "dateModified": "2027-01-01T00:00:03+02:00",
+              "datePublished": "2027-02-07T00:00:04+02:00",
+              "dateModified": "2027-02-07T00:00:04+02:00",
               "author": "tender_owner"
             }
           ]
@@ -816,7 +816,7 @@ Content-Type: application/json
         {
           "id": "75b6ee9433944f41929a33b7d2676edf",
           "complaintID": "UA-2027-01-01-000001-a.a10",
-          "date": "2027-01-01T00:00:03+02:00",
+          "date": "2027-02-07T00:00:04+02:00",
           "documents": [
             {
               "confidentiality": "public",
@@ -824,11 +824,11 @@ Content-Type: application/json
               "format": "application/pdf",
               "language": "uk",
               "id": "23cf9daba23b42168c1ee7a923b481b6",
-              "datePublished": "2027-01-01T00:00:03+02:00",
+              "datePublished": "2027-02-07T00:00:04+02:00",
               "hash": "md5:00000000000000000000000000000000",
               "url": "http://public-docs-sandbox.prozorro.gov.ua/get/63b4b2815fe645caa2df84462953d6c6?Signature=xLuRNc84UZJp3AGfGhgufLwoOawxeAAJ%2FXRIM1blUyCYvFxEbd%2Bv8EIEyg9FniPs6JkHb1FIEYs%2BrSUqEd%2FQDg%3D%3D&KeyID=a8968c46",
               "documentOf": "tender",
-              "dateModified": "2027-01-01T00:00:03+02:00",
+              "dateModified": "2027-02-07T00:00:04+02:00",
               "author": "complaint_owner"
             }
           ],
@@ -857,9 +857,9 @@ Content-Type: application/json
           "description": "Умови виставлені замовником не містять достатньо інформації, щоб заявка мала сенс.",
           "status": "claim",
           "type": "claim",
-          "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-          "bid_id": "42c547954af24f6489d37fb74c980873",
-          "dateSubmitted": "2027-01-01T00:00:03+02:00"
+          "relatedLot": "081106a172f74cf894b7251137ea101f",
+          "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
+          "dateSubmitted": "2027-02-07T00:00:04+02:00"
         }
       ],
       "documents": [
@@ -870,17 +870,17 @@ Content-Type: application/json
           "format": "application/pkcs7-signature",
           "language": "uk",
           "id": "62db8eca5a6d49718d721e5ce2c825d6",
-          "datePublished": "2027-01-01T00:00:00+02:00",
+          "datePublished": "2027-02-07T00:00:01+02:00",
           "hash": "md5:00000000000000000000000000000000",
           "url": "http://public-docs-sandbox.prozorro.gov.ua/get/47e460a9bd464a1d9c3f4145b7d055c7?Signature=G6TNHFcKK%2FgpgxkX%2FgaAiFWQ9DTj%2B%2ByIEMWx8n4VkRV7o0YOIUvcC7KooLwYlnNrS6eW3WR0Ictfg3COKwBbCQ%3D%3D&KeyID=a8968c46",
           "documentOf": "tender",
-          "dateModified": "2027-01-01T00:00:00+02:00",
+          "dateModified": "2027-02-07T00:00:01+02:00",
           "author": "tender_owner"
         }
       ],
       "period": {
-        "startDate": "2027-01-01T00:00:00+02:00",
-        "endDate": "2027-01-08T00:00:00+02:00"
+        "startDate": "2027-02-07T00:00:01+02:00",
+        "endDate": "2027-02-13T00:00:00+02:00"
       },
       "qualified": true,
       "eligible": true
@@ -888,7 +888,7 @@ Content-Type: application/json
     {
       "id": "20c455cf107f4fa29b5b8e13aecf449e",
       "status": "cancelled",
-      "date": "2027-01-01T00:00:03+02:00",
+      "date": "2027-02-07T00:00:04+02:00",
       "value": {
         "amount": 500.0,
         "currency": "UAH",
@@ -926,11 +926,11 @@ Content-Type: application/json
           }
         }
       ],
-      "bid_id": "42c547954af24f6489d37fb74c980873",
-      "lotID": "787e6d22991746dab84ea4e9658f38ff",
+      "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
+      "lotID": "081106a172f74cf894b7251137ea101f",
       "complaintPeriod": {
-        "startDate": "2027-01-01T00:00:03+02:00",
-        "endDate": "2027-01-01T00:00:03+02:00"
+        "startDate": "2027-02-07T00:00:04+02:00",
+        "endDate": "2027-02-07T00:00:04+02:00"
       },
       "complaints": [
         {
@@ -988,10 +988,10 @@ Content-Type: application/json
             }
           ],
           "id": "d5d5de38dbde43328e69774fe592d68e",
-          "date": "2027-01-01T00:00:03+02:00",
-          "bid_id": "42c547954af24f6489d37fb74c980873",
+          "date": "2027-02-07T00:00:04+02:00",
+          "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
           "complaintID": "UA-2027-01-01-000001-a.a11",
-          "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
+          "relatedLot": "081106a172f74cf894b7251137ea101f",
           "value": {
             "amount": 3000,
             "currency": "UAH"
@@ -1000,11 +1000,11 @@ Content-Type: application/json
         {
           "id": "fae78f06300c40ab8c265fa90bf7cc02",
           "complaintID": "UA-2027-01-01-000001-a.a12",
-          "date": "2027-01-01T00:00:03+02:00",
+          "date": "2027-02-07T00:00:04+02:00",
           "status": "mistaken",
           "type": "complaint",
-          "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-          "bid_id": "42c547954af24f6489d37fb74c980873",
+          "relatedLot": "081106a172f74cf894b7251137ea101f",
+          "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
           "author": {
             "name": "ДКП «Школяр»",
             "identifier": {
@@ -1071,17 +1071,17 @@ Content-Type: application/json
           "format": "application/pkcs7-signature",
           "language": "uk",
           "id": "7d75329a9de7421181b79148ba1d9ccb",
-          "datePublished": "2027-01-01T00:00:03+02:00",
+          "datePublished": "2027-02-07T00:00:04+02:00",
           "hash": "md5:00000000000000000000000000000000",
           "url": "http://public-docs-sandbox.prozorro.gov.ua/get/279112f8106a4601b7775f4630e91f34?Signature=1eX%2BsMr0dE7YzBIzXW0sy2DrCuxZUeAyNStlBqH0dMGF8Driq5Jp%2BErhA4H0sB2zwY%2Fm9WEvPZe0KdBJzutJAg%3D%3D&KeyID=a8968c46",
           "documentOf": "tender",
-          "dateModified": "2027-01-01T00:00:03+02:00",
+          "dateModified": "2027-02-07T00:00:04+02:00",
           "author": "tender_owner"
         }
       ],
       "period": {
-        "startDate": "2027-01-01T00:00:03+02:00",
-        "endDate": "2027-01-09T00:00:00+02:00"
+        "startDate": "2027-02-07T00:00:04+02:00",
+        "endDate": "2027-02-13T00:00:00+02:00"
       },
       "qualified": true,
       "eligible": true
@@ -1089,7 +1089,7 @@ Content-Type: application/json
     {
       "id": "4cfdb7350cf749428fde55fd17234586",
       "status": "cancelled",
-      "date": "2027-01-01T00:00:03+02:00",
+      "date": "2027-02-07T00:00:04+02:00",
       "value": {
         "amount": 500.0,
         "currency": "UAH",
@@ -1127,11 +1127,11 @@ Content-Type: application/json
           }
         }
       ],
-      "bid_id": "42c547954af24f6489d37fb74c980873",
-      "lotID": "787e6d22991746dab84ea4e9658f38ff",
+      "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
+      "lotID": "081106a172f74cf894b7251137ea101f",
       "complaintPeriod": {
-        "startDate": "2027-01-01T00:00:03+02:00",
-        "endDate": "2027-01-01T00:00:03+02:00"
+        "startDate": "2027-02-07T00:00:04+02:00",
+        "endDate": "2027-02-07T00:00:04+02:00"
       },
       "documents": [
         {
@@ -1140,11 +1140,11 @@ Content-Type: application/json
           "format": "application/pdf",
           "language": "uk",
           "id": "54f4546bb86746efadeec38bf2d5a220",
-          "datePublished": "2027-01-01T00:00:03+02:00",
+          "datePublished": "2027-02-07T00:00:04+02:00",
           "hash": "md5:00000000000000000000000000000000",
           "url": "http://public-docs-sandbox.prozorro.gov.ua/get/0a1912ec0ab04b13b593f622ca21c6e0?Signature=aibIcUvzqFttFkzpMAfJXaxbGu4kstLT4sFKg29J0eTepT9GIgJc%2FBheZ5SLw%2BZSBqCIQijOEuF5BZOI1CDWCg%3D%3D&KeyID=a8968c46",
           "documentOf": "tender",
-          "dateModified": "2027-01-01T00:00:03+02:00",
+          "dateModified": "2027-02-07T00:00:04+02:00",
           "author": "tender_owner"
         },
         {
@@ -1154,17 +1154,17 @@ Content-Type: application/json
           "format": "application/pkcs7-signature",
           "language": "uk",
           "id": "601a619e3b914469a92a2d23269c682f",
-          "datePublished": "2027-01-01T00:00:03+02:00",
+          "datePublished": "2027-02-07T00:00:04+02:00",
           "hash": "md5:00000000000000000000000000000000",
           "url": "http://public-docs-sandbox.prozorro.gov.ua/get/31ff10cfb82a4fe1a2b9c1e1ccb60d37?Signature=qIvpX2LTMdodYFh2pW5MLKe65GS1n%2FGCX10tQU%2BKYjohzhyLErDb9KwU9QGxmjWGhz2rxm2rlAzgzHForqexBw%3D%3D&KeyID=a8968c46",
           "documentOf": "tender",
-          "dateModified": "2027-01-01T00:00:03+02:00",
+          "dateModified": "2027-02-07T00:00:04+02:00",
           "author": "tender_owner"
         }
       ],
       "period": {
-        "startDate": "2027-01-01T00:00:03+02:00",
-        "endDate": "2027-01-09T00:00:00+02:00"
+        "startDate": "2027-02-07T00:00:04+02:00",
+        "endDate": "2027-02-13T00:00:00+02:00"
       },
       "qualified": false,
       "eligible": false
@@ -1172,7 +1172,7 @@ Content-Type: application/json
     {
       "id": "68e56d9065d04fd988a505ca2a1280f8",
       "status": "unsuccessful",
-      "date": "2027-01-01T00:00:03+02:00",
+      "date": "2027-02-07T00:00:04+02:00",
       "value": {
         "amount": 500.0,
         "currency": "UAH",
@@ -1210,8 +1210,8 @@ Content-Type: application/json
           }
         }
       ],
-      "bid_id": "42c547954af24f6489d37fb74c980873",
-      "lotID": "787e6d22991746dab84ea4e9658f38ff",
+      "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
+      "lotID": "081106a172f74cf894b7251137ea101f",
       "documents": [
         {
           "confidentiality": "public",
@@ -1220,23 +1220,23 @@ Content-Type: application/json
           "format": "application/pkcs7-signature",
           "language": "uk",
           "id": "a4986f9924794cb39d656a7fcf455bd7",
-          "datePublished": "2027-01-01T00:00:03+02:00",
+          "datePublished": "2027-02-07T00:00:04+02:00",
           "hash": "md5:00000000000000000000000000000000",
           "url": "http://public-docs-sandbox.prozorro.gov.ua/get/69792a2f4a604dc7a8d11f1e0fe45c7b?Signature=%2BMpzYdCTayd0Ash6kwB2Mf9fz7Tt6Na6vcaLZE6qvT7749fJk1yI4GldAQw1VJWL6RMDYDV1wYu10wzwGG0bDA%3D%3D&KeyID=a8968c46",
           "documentOf": "tender",
-          "dateModified": "2027-01-01T00:00:03+02:00",
+          "dateModified": "2027-02-07T00:00:04+02:00",
           "author": "tender_owner"
         }
       ],
       "period": {
-        "startDate": "2027-01-01T00:00:03+02:00",
-        "endDate": "2027-01-09T00:00:00+02:00"
+        "startDate": "2027-02-07T00:00:04+02:00",
+        "endDate": "2027-02-13T00:00:00+02:00"
       },
       "qualified": false,
       "eligible": false,
       "complaintPeriod": {
-        "startDate": "2027-01-01T00:00:03+02:00",
-        "endDate": "2027-01-12T00:00:00+02:00"
+        "startDate": "2027-02-07T00:00:04+02:00",
+        "endDate": "2027-02-18T00:00:00+02:00"
       }
     }
   ]

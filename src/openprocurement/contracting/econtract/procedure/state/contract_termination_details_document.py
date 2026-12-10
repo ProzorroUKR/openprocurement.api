@@ -41,7 +41,7 @@ class EContractTerminationDetailsDocumentState(ContractDocumentState):
 
     post_data_model = PostTerminationDetailsDocument
 
-    document_post_owner_exempt_roles: tuple = ("admins", "Administrator")
+    document_post_owner_exempt_roles: tuple = ("Administrator",)
     document_download_confidentiality_check = False
 
     # --- request validation (called from the views) ---
@@ -51,7 +51,7 @@ class EContractTerminationDetailsDocumentState(ContractDocumentState):
             self.validate_contract_buyer()
 
     def validate_document_operation_allowed(self):
-        if self.request.authenticated_role not in ("admins", "Administrator"):
+        if self.request.authenticated_role != "Administrator":
             self.validate_contract_status_active()
         status = self.request.validated["termination_details"].get("status")
         if status != "draft":

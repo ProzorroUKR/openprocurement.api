@@ -44,14 +44,14 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "amount": 500,
           "currency": "UAH"
         },
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       },
       {
         "value": {
           "amount": 500,
           "currency": "UAH"
         },
-        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
+        "relatedLot": "2672dd6712284300b2af487b1f9d0ac1"
       }
     ],
     "items": [
@@ -70,7 +70,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           }
         },
         "quantity": 5.0,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       }
     ]
   }
@@ -99,7 +99,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
           }
         },
         "quantity": 5.0,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       }
     ],
     "lotValues": [
@@ -110,8 +110,8 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6",
-        "date": "2027-01-01T00:00:00+02:00"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d",
+        "date": "2027-01-08T00:00:01+02:00"
       },
       {
         "status": "pending",
@@ -120,8 +120,8 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
-        "relatedLot": "6670a4933d854a00afa53a2979728a6d",
-        "date": "2027-01-01T00:00:00+02:00"
+        "relatedLot": "2672dd6712284300b2af487b1f9d0ac1",
+        "date": "2027-01-08T00:00:01+02:00"
       }
     ],
     "tenderers": [
@@ -158,11 +158,11 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/f5b264bbf8d94002
     ],
     "status": "draft",
     "id": "c74131bf656f484fb3f55b400c9554db",
-    "date": "2027-01-01T00:00:00+02:00"
+    "date": "2027-01-08T00:00:01+02:00"
   },
   "access": {
-    "token": "f18b8a8f5e9f49ab86d0c8257ad0d0b3",
-    "transfer": "b2d66e6f23e84c339949ab31df6919ac"
+    "token": "af1f946d1ab8441f9ec7d0324162df65",
+    "transfer": "bc450a6d43b14b4dad4c637a4249fa81"
   }
 }
 

@@ -119,10 +119,10 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
       }
     ],
     "id": "06a430fe7f054c3e9bdb785cf503a9a9",
-    "date": "2027-01-01T00:00:00+02:00",
+    "date": "2027-02-07T00:00:01+02:00",
     "bid_id": "08abd5abc6c841388b5740f60931c799",
     "complaintID": "UA-2027-01-01-000001-a.a1",
-    "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
+    "relatedLot": "081106a172f74cf894b7251137ea101f",
     "value": {
       "amount": 3000,
       "currency": "UAH"

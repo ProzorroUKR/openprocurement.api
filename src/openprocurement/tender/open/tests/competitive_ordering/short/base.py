@@ -20,7 +20,6 @@ from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_features_data,
     test_tender_below_supplier,
 )
-from openprocurement.tender.open.tests.competitive_ordering.short.periods import PERIODS
 
 now = get_now()
 
@@ -196,6 +195,7 @@ class BaseTenderCOShortWebTest(BaseTenderWebTest):
     initial_config = test_tender_co_short_config
     initial_status = "active.tendering"
     initial_bids = None
+    default_bids = test_tender_co_short_bids
     initial_lots = None
     initial_criteria = None
 
@@ -224,18 +224,10 @@ class BaseTenderCOShortWebTest(BaseTenderWebTest):
         "active.tendering"  # status, in which adding document to tender auction is forbidden
     )
 
-    periods = PERIODS
-
     def setUp(self):
         super().setUp()
         self.create_agreement()
         self.initial_data["agreements"] = [{"id": self.agreement_id}]
-
-    def set_enquiry_period_end(self):
-        self.set_status("active.tendering", startend="enquiry_end")
-
-    def set_complaint_period_end(self):
-        self.set_status("active.tendering", startend="complaint_end")
 
     def set_all_awards_complaint_period_end(self):
         now = get_now()

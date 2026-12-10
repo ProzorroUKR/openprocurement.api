@@ -49,6 +49,7 @@ class CreateActiveAwardMixin:
             f"/tenders/{self.tender_id}/awards?acc_token={self.tender_token}",
             {
                 "data": {
+                    **({"lotID": self.initial_lots[0]["id"]} if self.initial_lots else {}),
                     "suppliers": [test_tender_below_supplier],
                     "status": "pending",
                     "value": {"amount": 469, "currency": "UAH", "valueAddedTaxIncluded": vat_included},
@@ -75,6 +76,7 @@ class CreateActiveAwardMixin:
 class TenderContractResourceTest(BaseTenderContentWebTest, CreateActiveAwardMixin):
     initial_status = "active"
     initial_data = test_tender_reporting_data
+    lots_allowed = False
     initial_bids = None  # test_bids
 
     def setUp(self):
@@ -92,6 +94,7 @@ class TenderContractResourceTest(BaseTenderContentWebTest, CreateActiveAwardMixi
 class TenderContractVATNotIncludedResourceTest(BaseTenderContentWebTest):
     initial_status = "active"
     initial_data = test_tender_reporting_data
+    lots_allowed = False
     initial_bids = None
 
     def create_award(self):
@@ -99,6 +102,7 @@ class TenderContractVATNotIncludedResourceTest(BaseTenderContentWebTest):
             f"/tenders/{self.tender_id}/awards?acc_token={self.tender_token}",
             {
                 "data": {
+                    **({"lotID": self.initial_lots[0]["id"]} if self.initial_lots else {}),
                     "suppliers": [test_tender_below_supplier],
                     "status": "pending",
                     "qualified": True,
@@ -126,6 +130,7 @@ class TenderContractVATNotIncludedResourceTest(BaseTenderContentWebTest):
 
 class TenderNegotiationContractResourceTest(TenderContractResourceTest):
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     stand_still_period_days = 5
     initial_config = test_tender_negotiation_config
 
@@ -136,6 +141,7 @@ class TenderNegotiationContractResourceTest(TenderContractResourceTest):
 
 class TenderNegotiationContractVATNotIncludedResourceTest(TenderContractVATNotIncludedResourceTest):
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
 
     test_patch_tender_negotiation_contract_value_vat = snitch(patch_tender_negotiation_contract_value_vat)
@@ -174,6 +180,7 @@ class TenderNegotiationLotMixin:
 class TenderNegotiationLotContractResourceTest(TenderNegotiationLotMixin, TenderNegotiationContractResourceTest):
     initial_status = "active"
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
     stand_still_period_days = 5
     initial_lots = test_lots
@@ -183,6 +190,7 @@ class TenderNegotiationLotContractResourceTest(TenderNegotiationLotMixin, Tender
 
 class TenderNegotiationLot2ContractResourceTest(BaseTenderContentWebTest):
     initial_data = test_tender_negotiation_data_2items
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
     initial_lots = test_lots * 2
     stand_still_period_days = 10
@@ -248,6 +256,7 @@ class TenderNegotiationLot2ContractResourceTest(BaseTenderContentWebTest):
 
 class TenderNegotiationQuickContractResourceTest(TenderNegotiationContractResourceTest):
     initial_data = test_tender_negotiation_quick_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
     stand_still_period_days = 3
 
@@ -256,6 +265,7 @@ class TenderNegotiationQuickLotContractResourceTest(
     TenderNegotiationLotContractResourceTest, TenderNegotiationLotMixin
 ):
     initial_data = test_tender_negotiation_quick_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
     stand_still_period_days = 3
 
@@ -280,12 +290,14 @@ class TenderContractMultiBuyersResourceTest(BaseTenderContentWebTest):
 
 class TenderNegotiationMultiBuyersContractResourceTest(TenderContractMultiBuyersResourceTest):
     initial_data = test_tender_negotiation_data_multi_buyers
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
     stand_still_period_days = 10
 
 
 class TenderNegotiationQuickMultiBuyersContractResourceTest(TenderNegotiationMultiBuyersContractResourceTest):
     initial_data = test_tender_negotiation_quick_data_multi_buyers
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
     stand_still_period_days = 10
 
@@ -295,6 +307,7 @@ class TenderReportingEContractResourceTest(
 ):
     initial_status = "active"
     initial_data = test_tender_reporting_data
+    lots_allowed = False
     initial_bids = None
 
     def setUp(self):
@@ -304,6 +317,7 @@ class TenderReportingEContractResourceTest(
 
 class TenderNegotiationEContractResourceTest(TenderReportingEContractResourceTest):
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
     stand_still_period_days = 5
 
@@ -312,6 +326,7 @@ class TenderNegotiationEContractResourceTest(TenderReportingEContractResourceTes
 
 class TenderNegotiationQuickEContractResourceTest(TenderNegotiationEContractResourceTest):
     initial_data = test_tender_negotiation_quick_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
     stand_still_period_days = 3
 
@@ -331,11 +346,13 @@ class TenderReportingEContractMultiBuyersResourceTest(
 
 class TenderNegotiationEContractMultiBuyersResourceTest(TenderReportingEContractMultiBuyersResourceTest):
     initial_data = test_tender_negotiation_data_multi_buyers
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
 
 
 class TenderNegotiationQuickEContractMultiBuyersResourceTest(TenderReportingEContractMultiBuyersResourceTest):
     initial_data = test_tender_negotiation_quick_data_multi_buyers
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
 
 

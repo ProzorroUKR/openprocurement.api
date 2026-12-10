@@ -12,8 +12,7 @@ class SignatoryState(ContractState):
     # --- request validation (called from the views) ---
 
     def validate_signatory_post_request(self):
-        if self.request.authenticated_role != "admins":
-            self.validate_contract_participant()
+        self.validate_contract_participant()
         self.validate_contract_change_allowed()
         self.validate_contract_change_update_allowed()
         self.validate_input_data(self.get_post_data_model())

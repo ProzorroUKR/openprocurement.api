@@ -18,7 +18,7 @@ Content-Type: application/json
   "data": {
     "id": "7b171c5da9ec4adaa1b4b69343dccda1",
     "status": "active",
-    "date": "2027-01-01T00:01:00+02:00",
+    "date": "2027-01-16T00:00:11+02:00",
     "value": {
       "amount": 499.0,
       "currency": "UAH",
@@ -61,17 +61,17 @@ Content-Type: application/json
         "format": "application/pkcs7-signature",
         "language": "uk",
         "id": "fb9559d195ca49c989dda246d5cc7913",
-        "datePublished": "2027-01-01T00:01:00+02:00",
+        "datePublished": "2027-01-16T00:00:11+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/1cde1d1230724f8b85f3f49389aa119a?Signature=GIsI0QCfzUVpFAdXWyMtbIP4Neq%2BQVkRLlQJov1Se%2FfOubFnSa%2F7F7IDgBSkc%2FN52hlhyEZD6tHTbffHj2S3BQ%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:01:00+02:00",
+        "dateModified": "2027-01-16T00:00:11+02:00",
         "author": "tender_owner"
       }
     ],
     "period": {
-      "startDate": "2027-01-01T00:01:00+02:00",
-      "endDate": "2027-01-09T00:00:00+02:00"
+      "startDate": "2027-01-16T00:00:11+02:00",
+      "endDate": "2027-01-23T00:00:00+02:00"
     },
     "qualified": true
   }

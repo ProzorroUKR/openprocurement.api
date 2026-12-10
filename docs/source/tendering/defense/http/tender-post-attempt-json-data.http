@@ -6,7 +6,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 {
   "data": {
     "tenderPeriod": {
-      "endDate": "2027-01-27T00:00:00+02:00"
+      "endDate": "2027-03-02T00:00:03+02:00"
     },
     "title": "футляри до державних нагород",
     "minimalStep": {
@@ -150,7 +150,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/0e9f4e345d7845ee93f99ff1652da6db
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/3822adee8e2145fda1e7ad858d0c8ca1
 
 {
   "data": {
@@ -197,7 +197,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/0e9f4e345d7845ee
     ],
     "items": [
       {
-        "id": "e9b0e3ca1bf84cefb453ebe1b5e7d2f6",
+        "id": "61092da9f5da4597a8415b79e91edc3e",
         "description": "Послуги шкільних їдалень",
         "unit": {
           "name": "папір",
@@ -230,8 +230,8 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/0e9f4e345d7845ee
       }
     ],
     "tenderPeriod": {
-      "endDate": "2027-01-27T00:00:00+02:00",
-      "startDate": "2027-01-12T00:00:02+02:00"
+      "endDate": "2027-03-02T00:00:03+02:00",
+      "startDate": "2027-02-04T00:00:03+02:00"
     },
     "procurementMethodType": "aboveThresholdUA.defense",
     "procuringEntity": {
@@ -274,21 +274,21 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/0e9f4e345d7845ee
       "currency": "UAH",
       "valueAddedTaxIncluded": false
     },
-    "tenderID": "UA-2027-01-12-000001-a",
+    "tenderID": "UA-2027-02-04-000001-a",
     "owner": "broker",
     "awardCriteria": "lowestCost",
     "procurementMethod": "open",
     "submissionMethod": "electronicAuction",
     "enquiryPeriod": {
-      "startDate": "2027-01-12T00:00:02+02:00",
-      "endDate": "2027-01-22T00:00:00+02:00",
-      "clarificationsUntil": "2027-01-27T00:00:00+02:00"
+      "startDate": "2027-02-04T00:00:03+02:00",
+      "endDate": "2027-02-25T00:00:00+02:00",
+      "clarificationsUntil": "2027-03-02T00:00:00+02:00"
     },
     "complaintPeriod": {
-      "startDate": "2027-01-12T00:00:02+02:00",
-      "endDate": "2027-01-25T00:00:00+02:00"
+      "startDate": "2027-02-04T00:00:03+02:00",
+      "endDate": "2027-02-26T00:00:00+02:00"
     },
-    "date": "2027-01-12T00:00:02+02:00",
+    "date": "2027-02-04T00:00:03+02:00",
     "contractChangeRationaleTypes": {
       "durationExtension": {
         "description_en": "Extension of the period of the procurement contract duration and the term of obligations fulfilment regarding the transfer of goods, implementation of works and provision of services in case of documented objective circumstances that led to such extension, including circumstances of force majeure, delays in funding of procuring entitys expenditures, provided that such changes will not increase the sum of money specified in the procurement contract",
@@ -364,12 +364,12 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/0e9f4e345d7845ee
       }
     },
     "auctionPeriod": {
-      "shouldStartAfter": "2027-01-27T00:00:00+02:00",
-      "startDate": "2027-01-27T15:28:52.219000+02:00"
+      "shouldStartAfter": "2027-03-03T00:00:00+02:00",
+      "startDate": "2027-03-03T12:04:26.072000+02:00"
     },
-    "dateCreated": "2027-01-12T00:00:02+02:00",
-    "dateModified": "2027-01-12T00:00:02+02:00",
-    "id": "0e9f4e345d7845ee93f99ff1652da6db"
+    "dateCreated": "2027-02-04T00:00:03+02:00",
+    "dateModified": "2027-02-04T00:00:03+02:00",
+    "id": "3822adee8e2145fda1e7ad858d0c8ca1"
   },
   "config": {
     "hasAuction": true,
@@ -398,8 +398,8 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/0e9f4e345d7845ee
     "hasMultiSourcing": false
   },
   "access": {
-    "token": "5f9be0fafd594564880fe7d59bd678d3",
-    "transfer": "a16d08d55e98494e8d93d614910e4415"
+    "token": "dfd32ca5a6c64bb18efc0d0595312871",
+    "transfer": "604bb03770c3436abbb283201800f8e9"
   }
 }
 

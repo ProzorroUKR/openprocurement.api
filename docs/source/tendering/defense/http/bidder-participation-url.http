@@ -48,7 +48,7 @@ Content-Type: application/json
     "status": "active",
     "subcontractingDetails": "ДКП «Орфей», Україна",
     "id": "27856b0b8c2f475cb0aae80b3fdd1bab",
-    "date": "2027-01-01T00:00:01+02:00",
+    "date": "2027-01-16T00:00:01+02:00",
     "documents": [
       {
         "confidentiality": "public",
@@ -56,11 +56,11 @@ Content-Type: application/json
         "format": "application/pdf",
         "language": "uk",
         "id": "29b8e718bde746c9b1cb189f2331628d",
-        "datePublished": "2027-01-01T00:00:01+02:00",
+        "datePublished": "2027-01-16T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/3be837e3115f465aa712df8bcef14439?Signature=MI9PnY2SNEsdQCyz7pxKIZAs3mXQJ0Hz%2BZLPkgbTlgq2QhPIBWeixbkL1BjXHfmZh37uwWqvQ3BdV8J6DmLyAg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:01+02:00"
+        "dateModified": "2027-01-16T00:00:01+02:00"
       },
       {
         "confidentiality": "public",
@@ -69,15 +69,15 @@ Content-Type: application/json
         "format": "application/pkcs7-signature",
         "language": "uk",
         "id": "113d35f1b53449da99e3272efb3ecc77",
-        "datePublished": "2027-01-01T00:00:01+02:00",
+        "datePublished": "2027-01-16T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/9634883a9da24297a5a87fabf6979948?Signature=jed7W6fMpXckfllIJVX8SHRkYQyIssWl%2BW0EWjH95q6T0vg71OXCrYhuXCW%2B1%2B%2FawNGB0NlsBUvI3%2F7RjTxEBg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:01+02:00"
+        "dateModified": "2027-01-16T00:00:01+02:00"
       }
     ],
     "selfEligible": true,
-    "submissionDate": "2027-01-01T00:00:01+02:00",
+    "submissionDate": "2027-01-16T00:00:01+02:00",
     "initialValue": {
       "amount": 500.0,
       "currency": "UAH",

@@ -1,4 +1,5 @@
 from copy import deepcopy
+from uuid import uuid4
 
 from openprocurement.tender.cfaselectionua.tests.base import (
     test_tender_cfaselectionua_supplier,
@@ -392,6 +393,8 @@ def patch_tender_bid(self):
     bid_patch_data = {
         "tenderers": [tenderer],
         "subcontractingDetails": "test_details",
+        # (the values of the lots stay as they are)
+        "lotValues": lot_values,
     }
     set_bid_items(self, bid_patch_data)
 
@@ -620,13 +623,8 @@ def get_tender_tenderers(self):
     }
     set_bid_items(self, bid_data)
 
-    response = self.app.post_json(
-        "/tenders/{}/bids".format(self.tender_id),
-        {"data": bid_data},
-    )
-    self.assertEqual(response.status, "201 Created")
-    self.assertEqual(response.content_type, "application/json")
-    bid = response.json["data"]
+    # (the bidder submits the bid)
+    bid, _ = self.create_bid(self.tender_id, bid_data)
 
     response = self.app.get("/tenders/{}/bids".format(self.tender_id), status=403)
     self.assertEqual(response.status, "403 Forbidden")
@@ -640,7 +638,9 @@ def get_tender_tenderers(self):
     response = self.app.get("/tenders/{}/bids".format(self.tender_id))
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(response.json["data"][0], bid)
+    # the bids of the tenderers (the auction has updated the values of them)
+    bids = {b["id"]: b for b in response.json["data"]}
+    self.assertEqual(bids[bid["id"]]["tenderers"], bid["tenderers"])
 
     response = self.app.get("/tenders/some_id/bids", status=404)
     self.assertEqual(response.status, "404 Not Found")
@@ -728,17 +728,25 @@ def features_bid(self):
         bid["lotValues"][0].pop("status")
         bid.pop("items")
         i.pop("items")
+        # (the responses to the criteria of the tender)
+        bid.pop("requirementResponses", None)
+        i.pop("requirementResponses", None)
         self.assertEqual(bid.pop("documents", []), [])
         self.assertEqual(bid, i)
 
-    # create tender only with one feature
-    response = self.app.get("/tenders/{}".format(self.tender_id))
-
-    self.assertEqual((response.status, response.content_type), ("200 OK", "application/json"))
-    agreement = response.json["data"]["agreements"][0]
-    new_tender_features = agreement["features"][:1]  # only one feature
-
-    self.set_status("active.tendering", extra={"features": new_tender_features, "bids": []})
+    # create tender only with one feature (the features of the tender are the ones of its agreement)
+    agreement = self.mongodb.agreements.get(self.agreement_id)
+    agreement["features"] = agreement["features"][:1]  # only one feature
+    for contract in agreement["contracts"]:
+        if "parameters" in contract:
+            contract["parameters"] = contract["parameters"][:1]
+    agreement.pop("_rev", None)
+    self.agreement_id = agreement["_id"] = uuid4().hex
+    self.create_agreement(agreement)
+    self.initial_data["agreements"] = [{"id": self.agreement_id}]
+    self.create_tender()
+    response = self.get_tender()
+    self.assertEqual(len(response.json["data"]["features"]), 1)
     feat_bid = {
         "parameters": [{"code": i["code"], "value": 0.1} for i in self.initial_agreement["features"][:1]],
         "status": "pending",
@@ -757,6 +765,9 @@ def features_bid(self):
     bid.pop("submissionDate", None)
     bid.pop("items")
     feat_bid.pop("items")
+    # (the responses to the criteria of the tender)
+    bid.pop("requirementResponses")
+    feat_bid.pop("requirementResponses")
     bid["lotValues"][0].pop("date")
     bid["lotValues"][0].pop("status")
     self.assertEqual(bid.pop("documents", []), [])
@@ -860,6 +871,9 @@ def patch_features_bid_invalid(self):
     bid["lotValues"][0].pop("status")
     bid.pop("items")
     test_bid.pop("items")
+    # (the responses to the criteria of the tender)
+    bid.pop("requirementResponses")
+    test_bid.pop("requirementResponses")
     self.assertEqual(bid.pop("documents", []), [])
     self.assertEqual(bid, test_bid)
 
@@ -1062,6 +1076,8 @@ def patch_tender_bid_document(self):
     self.assertEqual(doc_id, response.json["data"]["id"])
     self.assertEqual("document description", response.json["data"]["description"])
 
+    # the bidder submits the changed bid again
+    self.activate_bid(self.tender_id, self.bid_id, self.bid_token)
     self.set_status("active.awarded")
 
     response = self.app.patch_json(
@@ -1265,6 +1281,8 @@ def create_tender_bid_document_json(self):
     self.assertIn(response.json["data"]["id"], response.headers["Location"])
     self.assertEqual("name.doc", response.json["data"]["title"])
 
+    # the bidder submits the changed bid again
+    self.activate_bid(self.tender_id, self.bid_id, self.bid_token)
     self.set_status("active.awarded")
 
     response = self.app.post_json(
@@ -1383,6 +1401,8 @@ def put_tender_bid_document_json(self):
     self.assertIn("KeyID=", response.location)
     self.assertIn("Expires=", response.location)
 
+    # the bidder submits the changed bid again
+    self.activate_bid(self.tender_id, self.bid_id, self.bid_token)
     self.set_status("active.awarded")
 
     response = self.app.put_json(

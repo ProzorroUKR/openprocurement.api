@@ -46,6 +46,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "startDate": "2027-01-03T00:00:00+02:00",
           "endDate": "2027-01-06T00:00:00+02:00"
         },
+        "relatedLot": "df9a7cf9680a4494850e3df29eed2475",
         "relatedBuyer": "22222222222222222222222222222222"
       },
       {
@@ -84,6 +85,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "startDate": "2027-01-03T00:00:00+02:00",
           "endDate": "2027-01-06T00:00:00+02:00"
         },
+        "relatedLot": "df9a7cf9680a4494850e3df29eed2475",
         "relatedBuyer": "22222222222222222222222222222222"
       }
     ]
@@ -97,11 +99,12 @@ Content-Type: application/json
 {
   "data": {
     "buyerID": "22222222222222222222222222222222",
-    "awardID": "1904e5ef174d4082837e1dfaa5adaaa7",
+    "awardID": "2312385c47084e56b425c12fc15e97a6",
     "contractID": "UA-2027-01-01-000001-a-a2",
-    "title": "футляри до державних нагород",
-    "dateModified": "2027-01-01T00:00:01+02:00",
-    "dateCreated": "2027-01-01T00:00:00+02:00",
+    "title": "lot title",
+    "description": "lot description",
+    "dateModified": "2027-01-20T00:00:02+02:00",
+    "dateCreated": "2027-01-15T00:00:01+02:00",
     "items": [
       {
         "id": "e1bf30a6ff6e454ea7e25452c4ff5f5d",
@@ -139,6 +142,7 @@ Content-Type: application/json
           "startDate": "2027-01-03T00:00:00+02:00",
           "endDate": "2027-01-06T00:00:00+02:00"
         },
+        "relatedLot": "df9a7cf9680a4494850e3df29eed2475",
         "relatedBuyer": "22222222222222222222222222222222"
       },
       {
@@ -177,6 +181,7 @@ Content-Type: application/json
           "startDate": "2027-01-03T00:00:00+02:00",
           "endDate": "2027-01-06T00:00:00+02:00"
         },
+        "relatedLot": "df9a7cf9680a4494850e3df29eed2475",
         "relatedBuyer": "22222222222222222222222222222222"
       }
     ],

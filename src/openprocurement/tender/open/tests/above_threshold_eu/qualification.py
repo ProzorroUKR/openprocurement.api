@@ -60,7 +60,6 @@ from openprocurement.tender.open.tests.above_threshold_eu.qualification_blanks i
     put_tender_qualification_complaint_document,
     review_tender_award_claim,
     review_tender_qualification_complaint,
-    review_tender_qualification_stopping_complaint,
     switch_bid_status_unsuccessul_to_active,
     switch_pre_qualif_stand_still_to_pre_qualif,
     tender_owner_create_qualification_document,
@@ -156,7 +155,7 @@ class TenderQualificationBaseTestCase(BaseTenderContentWebTest):
     def setUp(self):
         super().setUp()
         # update periods to have possibility to change tender status by chronograph
-        self.set_status("active.pre-qualification", extra={"status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
@@ -251,7 +250,6 @@ class TenderQualificationComplaintResourceTest(TenderQualificationBaseTestCase):
     test_create_tender_qualification_complaint = snitch(create_tender_qualification_complaint)
     test_patch_tender_qualification_complaint = snitch(patch_tender_qualification_complaint)
     test_review_tender_qualification_complaint = snitch(review_tender_qualification_complaint)
-    test_review_tender_qualification_stopping_complaint = snitch(review_tender_qualification_stopping_complaint)
     test_review_tender_award_claim = snitch(review_tender_award_claim)
     test_get_tender_qualification_complaint = snitch(get_tender_qualification_complaint)
     test_get_tender_qualification_complaints = snitch(get_tender_qualification_complaints)

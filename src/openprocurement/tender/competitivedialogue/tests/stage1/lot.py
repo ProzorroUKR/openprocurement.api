@@ -98,8 +98,11 @@ class CompetitiveDialogueEULotBidderResourceTest(BaseCompetitiveDialogEUContentW
 
 class CompetitiveDialogueEULotProcessTest(BaseCompetitiveDialogEUContentWebTest):
     initial_data = test_tender_cdeu_data
+    initial_status = None  # (the tender of setUp isn't used)
 
     initial_lots = test_lots_data = test_tender_cd_lots  # TODO: change attribute identifier
+    # the tests create the lots of the tender by the API
+    lots_required = False
     initial_bids = test_bids_data = test_tender_cd_stage1_bids  # TODO: change attribute identifier
 
     test_1lot_0bid = snitch(one_lot_0bid)
@@ -212,7 +215,10 @@ class CompetitiveDialogueUALotFeatureBidderResourceTest(BaseCompetitiveDialogUAC
 
 class CompetitiveDialogueUALotProcessTest(BaseCompetitiveDialogUAContentWebTest):
     initial_data = test_tender_cdua_data
+    # the tests create the lots of the tender by the API
+    initial_status = None  # (the tender of setUp isn't used)
     initial_lots = test_lots_data = test_tender_cd_lots  # TODO: change attribute identifier
+    lots_required = False
     iniitial_bids = test_bids_data = test_tender_cd_stage1_bids  # TODO: change attribute identifier
 
     test_1lot_0bid = snitch(one_lot_0bid)

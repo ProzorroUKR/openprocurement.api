@@ -1844,7 +1844,7 @@ def invalid_tender_conditions(self):
     # create tender
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     # switch to active.tendering
     self.set_status("active.tendering")
     # cancellation
@@ -1984,7 +1984,7 @@ def one_invalid_bid_tender(self):
         },
     )
     # switch to active.qualification
-    self.set_status("active.tendering", "end")
+    self.set_status("active.tendering", startend="end")
     resp = self.check_chronograph()
     self.assertEqual(resp.json["data"]["status"], "active.qualification")
     # get awards
@@ -2033,7 +2033,7 @@ def first_bid_tender(self):
         },
     )
     bid_2 = bid["id"]
-    self.set_status("active.tendering", "end")
+    self.set_status("active.tendering", startend="end")
     resp = self.check_chronograph()
     self.assertEqual(resp.json["data"]["status"], "active.qualification")
     # get awards
@@ -2101,7 +2101,7 @@ def lost_contract_for_active_award(self):
         },
     )
     # switch to active.qualification
-    self.set_status("active.tendering", "end")
+    self.set_status("active.tendering", startend="end")
     resp = self.check_chronograph().json
     self.assertEqual(resp["data"]["status"], "active.qualification")
 

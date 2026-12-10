@@ -6,7 +6,6 @@ from openprocurement.tender.open.tests.below_threshold.auction import (
     TenderAuctionResourceTestMixin,
     TenderMultipleLotAuctionResourceTestMixin,
 )
-from openprocurement.tender.core.tests.utils import change_auth
 from openprocurement.tender.esco.tests.auction_blanks import (  # TenderAuctionResourceTest; TenderMultipleLotAuctionResourceTest; TenderAuctionFieldsTest; TenderSameValueAuctionResourceTest
     auction_check_NBUdiscountRate,
     auction_check_noticePublicationDate,
@@ -31,7 +30,7 @@ def prepare_for_auction(self):
     """
 
     # switch to active.pre-qualification
-    self.time_shift("active.pre-qualification")
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
@@ -89,37 +88,6 @@ class TenderSameValueAuctionResourceTest(BaseESCOContentWebTest):
         self.initial_bids = [bid_data for i in range(3)]
 
         super().setUp()
-        # switch to active.pre-qualification
-        self.set_status("active.pre-qualification", {"status": "active.tendering"})
-        response = self.check_chronograph()
-        self.assertEqual(response.status, "200 OK")
-        self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
-
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.get("/tenders/{}/qualifications".format(self.tender_id))
-
-        for qualific in response.json["data"]:
-            response = self.app.patch_json(
-                "/tenders/{}/qualifications/{}".format(self.tender_id, qualific["id"]),
-                {"data": {"status": "active", "qualified": True, "eligible": True}},
-            )
-            self.assertEqual(response.status, "200 OK")
-
-        # switch to active.pre-qualification.stand-still
-        self.add_sign_doc(self.tender_id, self.tender_token, document_type="evaluationReports")
-        response = self.app.patch_json(
-            "/tenders/{}?acc_token={}".format(self.tender_id, self.tender_token),
-            {"data": {"status": "active.pre-qualification.stand-still"}},
-        )
-        self.assertEqual(response.status, "200 OK")
-        self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
-
-        # switch to active.auction
-        self.set_status("active.auction", {"status": "active.pre-qualification.stand-still"})
-        response = self.check_chronograph()
-        self.assertEqual(response.status, "200 OK")
-        self.assertEqual(response.json["data"]["status"], "active.auction")
-        # self.app.authorization = ('Basic', ('token', ''))
 
     test_post_tender_auction_not_changed = snitch(post_tender_auction_not_changed)
     test_post_tender_auction_reversed = snitch(post_tender_auction_reversed)

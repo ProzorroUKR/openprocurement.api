@@ -6,28 +6,10 @@ from unittest.mock import patch
 from openprocurement.api.constants_env import RELEASE_ECRITERIA_ARTICLE_17
 from openprocurement.api.tests.base import snitch
 from openprocurement.api.utils import calculate_date, get_now
-from openprocurement.tender.open.tests.below_threshold.base import (
-    test_tender_below_author,
-    test_tender_below_supplier,
-)
-from openprocurement.tender.open.tests.below_threshold.bid_blanks import (  # Tender2LotBidResourceTest
-    bid_proposal_doc,
-    create_tender_bid_document_json_bulk,
-    create_tender_bid_with_document,
-    create_tender_bid_with_document_invalid,
-    create_tender_bid_with_documents,
-    patch_pending_bid,
-    patch_tender_bid_with_exceeded_lot_values,
-    patch_tender_lot_values_any_order,
-    post_tender_bid_with_exceeded_lot_values,
-)
 from openprocurement.tender.core.tests.utils import set_bid_items, set_bid_lotvalues
-from openprocurement.tender.open.tests.open_tendering.eu.base import (
-    BaseTenderContentWebTest,
-    test_tender_open_tendering_eu_bids,
-    test_tender_open_tendering_eu_criteria,
-    test_tender_open_tendering_eu_features_data,
-    test_tender_open_tendering_eu_lots,
+from openprocurement.tender.open.tests.above_threshold.bid_blanks import (
+    features_bidder,
+    features_bidder_invalid,
 )
 from openprocurement.tender.open.tests.above_threshold_eu.bid_blanks import (
     bid_Administrator_change,
@@ -50,8 +32,6 @@ from openprocurement.tender.open.tests.above_threshold_eu.bid_blanks import (
     create_tender_bidder_document_nopending,
     delete_tender_bidder,
     download_tender_bidder_document,
-    features_bidder,
-    features_bidder_invalid,
     get_tender_bidder,
     get_tender_bidder_document,
     get_tender_bidder_document_ds,
@@ -65,13 +45,35 @@ from openprocurement.tender.open.tests.above_threshold_eu.bid_blanks import (
     put_tender_bidder_document,
     put_tender_bidder_document_private_json,
 )
-from openprocurement.tender.open.tests.open_tendering.ua.bid import (
-    TenderBidRequirementResponseEvidenceTestMixin,
-    TenderBidRequirementResponseTestMixin,
-)
 from openprocurement.tender.open.tests.above_threshold_ua.bid_blanks import (
     bids_related_product,
     patch_tender_with_bids_lots_none,
+)
+from openprocurement.tender.open.tests.below_threshold.base import (
+    test_tender_below_author,
+    test_tender_below_supplier,
+)
+from openprocurement.tender.open.tests.below_threshold.bid_blanks import (  # Tender2LotBidResourceTest
+    bid_proposal_doc,
+    create_tender_bid_document_json_bulk,
+    create_tender_bid_with_document,
+    create_tender_bid_with_document_invalid,
+    create_tender_bid_with_documents,
+    patch_pending_bid,
+    patch_tender_bid_with_exceeded_lot_values,
+    patch_tender_lot_values_any_order,
+    post_tender_bid_with_exceeded_lot_values,
+)
+from openprocurement.tender.open.tests.open_tendering.eu.base import (
+    BaseTenderContentWebTest,
+    test_tender_open_tendering_eu_bids,
+    test_tender_open_tendering_eu_criteria,
+    test_tender_open_tendering_eu_features_data,
+    test_tender_open_tendering_eu_lots,
+)
+from openprocurement.tender.open.tests.open_tendering.ua.bid import (
+    TenderBidRequirementResponseEvidenceTestMixin,
+    TenderBidRequirementResponseTestMixin,
 )
 
 

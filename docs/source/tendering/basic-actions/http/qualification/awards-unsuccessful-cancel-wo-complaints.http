@@ -18,7 +18,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
   "data": {
     "id": "4cfdb7350cf749428fde55fd17234586",
     "status": "cancelled",
-    "date": "2027-01-01T00:00:03+02:00",
+    "date": "2027-02-07T00:00:04+02:00",
     "value": {
       "amount": 500.0,
       "currency": "UAH",
@@ -56,11 +56,11 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         }
       }
     ],
-    "bid_id": "42c547954af24f6489d37fb74c980873",
-    "lotID": "787e6d22991746dab84ea4e9658f38ff",
+    "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
+    "lotID": "081106a172f74cf894b7251137ea101f",
     "complaintPeriod": {
-      "startDate": "2027-01-01T00:00:03+02:00",
-      "endDate": "2027-01-01T00:00:03+02:00"
+      "startDate": "2027-02-07T00:00:04+02:00",
+      "endDate": "2027-02-07T00:00:04+02:00"
     },
     "documents": [
       {
@@ -69,11 +69,11 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         "format": "application/pdf",
         "language": "uk",
         "id": "54f4546bb86746efadeec38bf2d5a220",
-        "datePublished": "2027-01-01T00:00:03+02:00",
+        "datePublished": "2027-02-07T00:00:04+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/0a1912ec0ab04b13b593f622ca21c6e0?Signature=aibIcUvzqFttFkzpMAfJXaxbGu4kstLT4sFKg29J0eTepT9GIgJc%2FBheZ5SLw%2BZSBqCIQijOEuF5BZOI1CDWCg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:03+02:00",
+        "dateModified": "2027-02-07T00:00:04+02:00",
         "author": "tender_owner"
       },
       {
@@ -83,17 +83,17 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         "format": "application/pkcs7-signature",
         "language": "uk",
         "id": "601a619e3b914469a92a2d23269c682f",
-        "datePublished": "2027-01-01T00:00:03+02:00",
+        "datePublished": "2027-02-07T00:00:04+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/31ff10cfb82a4fe1a2b9c1e1ccb60d37?Signature=qIvpX2LTMdodYFh2pW5MLKe65GS1n%2FGCX10tQU%2BKYjohzhyLErDb9KwU9QGxmjWGhz2rxm2rlAzgzHForqexBw%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:03+02:00",
+        "dateModified": "2027-02-07T00:00:04+02:00",
         "author": "tender_owner"
       }
     ],
     "period": {
-      "startDate": "2027-01-01T00:00:03+02:00",
-      "endDate": "2027-01-09T00:00:00+02:00"
+      "startDate": "2027-02-07T00:00:04+02:00",
+      "endDate": "2027-02-13T00:00:00+02:00"
     },
     "qualified": false,
     "eligible": false

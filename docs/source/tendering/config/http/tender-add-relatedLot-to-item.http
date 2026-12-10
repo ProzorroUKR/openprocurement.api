@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/f5e6a56428364271a817fe1c50c88b99?acc_token=bca86a8ecc4d4aa981506c9f90afa78a HTTP/1.0
+PATCH /api/2.5/tenders/f5e6a56428364271a817fe1c50c88b99?acc_token=32195d43ccb64b5eb29e82f0b6099ea5 HTTP/1.0
 Authorization: Bearer brokerr
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -14,7 +14,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           "code": "KGM"
         },
         "quantity": 1.0,
-        "relatedLot": "2b1b594948f547af9eff49515789e928",
+        "relatedLot": "7617d51c15154ebf916a047f62fbe2b9",
         "classification": {
           "scheme": "ДК021",
           "id": "03111600-8",
@@ -54,7 +54,7 @@ Content-Type: application/json
     "title": "футляри до державних нагород",
     "agreements": [
       {
-        "id": "120e2d279ef84f8db8c5a993a4e58137"
+        "id": "46869872f67449aabbe1a2bfe87200fb"
       }
     ],
     "milestones": [
@@ -69,7 +69,7 @@ Content-Type: application/json
           "type": "calendar"
         },
         "sequenceNumber": 1,
-        "relatedLot": "2b1b594948f547af9eff49515789e928"
+        "relatedLot": "7617d51c15154ebf916a047f62fbe2b9"
       },
       {
         "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -82,7 +82,7 @@ Content-Type: application/json
           "type": "calendar"
         },
         "sequenceNumber": 2,
-        "relatedLot": "2b1b594948f547af9eff49515789e928"
+        "relatedLot": "7617d51c15154ebf916a047f62fbe2b9"
       },
       {
         "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -95,7 +95,7 @@ Content-Type: application/json
           "type": "calendar"
         },
         "sequenceNumber": 3,
-        "relatedLot": "2b1b594948f547af9eff49515789e928"
+        "relatedLot": "7617d51c15154ebf916a047f62fbe2b9"
       }
     ],
     "items": [
@@ -107,7 +107,7 @@ Content-Type: application/json
           "code": "KGM"
         },
         "quantity": 1.0,
-        "relatedLot": "2b1b594948f547af9eff49515789e928",
+        "relatedLot": "7617d51c15154ebf916a047f62fbe2b9",
         "classification": {
           "scheme": "ДК021",
           "id": "03111600-8",
@@ -174,7 +174,7 @@ Content-Type: application/json
     },
     "lots": [
       {
-        "id": "2b1b594948f547af9eff49515789e928",
+        "id": "7617d51c15154ebf916a047f62fbe2b9",
         "title": "Лот №1",
         "description": "Опис Лот №1",
         "status": "active",

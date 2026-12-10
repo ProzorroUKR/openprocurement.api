@@ -2,9 +2,21 @@ import unittest
 from datetime import timedelta
 from unittest.mock import patch
 
-from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.tests.base import snitch
 from openprocurement.api.utils import get_now
+from openprocurement.tender.open.tests.above_threshold_ua.cancellation import (
+    TenderCancellationComplaintResourceTestMixin,
+    TenderCancellationResourceNewReleaseTestMixin,
+)
+from openprocurement.tender.open.tests.above_threshold_ua.cancellation_blanks import (
+    access_create_tender_cancellation_complaint,
+    activate_cancellation,
+    create_tender_cancellation_with_cancellation_lots,
+)
+from openprocurement.tender.open.tests.above_threshold_ua_defense.base import (
+    BaseTenderUAContentWebTest,
+    test_tender_openuadefense_bids,
+)
 from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_cancellation,
     test_tender_below_lots,
@@ -20,19 +32,6 @@ from openprocurement.tender.open.tests.below_threshold.cancellation_blanks impor
     patch_tender_cancellation,
     patch_tender_lot_cancellation,
     patch_tender_lots_cancellation,
-)
-from openprocurement.tender.open.tests.above_threshold_ua.cancellation import (
-    TenderCancellationComplaintResourceTestMixin,
-    TenderCancellationResourceNewReleaseTestMixin,
-)
-from openprocurement.tender.open.tests.above_threshold_ua.cancellation_blanks import (
-    access_create_tender_cancellation_complaint,
-    activate_cancellation,
-    create_tender_cancellation_with_cancellation_lots,
-)
-from openprocurement.tender.open.tests.above_threshold_ua_defense.base import (
-    BaseTenderUAContentWebTest,
-    test_tender_openuadefense_bids,
 )
 
 
@@ -89,8 +88,7 @@ class TenderCancellationDocumentResourceTest(BaseTenderUAContentWebTest, TenderC
     def setUp(self):
         super().setUp()
 
-        if RELEASE_2020_04_19 < get_now():
-            self.set_complaint_period_end()
+        self.set_complaint_period_end()
 
         # Create cancellation
         response = self.app.post_json(

@@ -41,7 +41,7 @@ Content-Type: application/json
           "valueAddedTaxIncluded": false
         },
         "relatedLot": "59ea8ef8a0ea4f3a9cd5243ccf6ad0db",
-        "date": "2027-01-07T00:14:06+02:00"
+        "date": "2027-01-14T00:04:02+02:00"
       }
     ],
     "tenderers": [
@@ -78,7 +78,7 @@ Content-Type: application/json
     ],
     "status": "pending",
     "id": "f071e9ee65b14c848aaaec68cba36417",
-    "date": "2027-01-07T00:14:06+02:00",
+    "date": "2027-01-14T00:04:02+02:00",
     "documents": [
       {
         "confidentiality": "public",
@@ -87,14 +87,14 @@ Content-Type: application/json
         "format": "sign/p7s",
         "language": "uk",
         "id": "31c3cb40636a4d92b99746f16a4e5adb",
-        "datePublished": "2027-01-07T00:14:06+02:00",
+        "datePublished": "2027-01-14T00:04:02+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/5c71e77b5c4344afa249eff83eb2046d?Signature=mWEqhX%2F7YsxhdfRWkHvHdwsFa%2B61jCZs1gVkMw8%2B92yOflmMhScqIZpGJFJkVNhT8LBti97QRNtFHRIMJ%2F2ECQ%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-07T00:14:06+02:00"
+        "dateModified": "2027-01-14T00:04:02+02:00"
       }
     ],
-    "submissionDate": "2027-01-07T00:14:06+02:00"
+    "submissionDate": "2027-01-14T00:04:02+02:00"
   }
 }
 

@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/330fa259f07b4806a57c8f07c5c61fd0/agreements/9ed77f9be3594c058f334504330db2a0?acc_token=2a6de43658e2421ebba95a5081d6b8e7 HTTP/1.0
+PATCH /api/2.5/tenders/330fa259f07b4806a57c8f07c5c61fd0/agreements/b7c2b4a9e4304c3aa6e01e109bd8efa7?acc_token=2a6de43658e2421ebba95a5081d6b8e7 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -7,8 +7,8 @@ Host: lb-api-sandbox.prozorro.gov.ua
   "data": {
     "status": "active",
     "period": {
-      "startDate": "2027-01-01T00:03:03+02:00",
-      "endDate": "2030-12-31T00:03:03+02:00"
+      "startDate": "2027-03-14T00:01:03+02:00",
+      "endDate": "2031-03-13T00:01:03+02:00"
     }
   }
 }
@@ -19,10 +19,10 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "9ed77f9be3594c058f334504330db2a0",
-    "agreementID": "UA-2027-01-01-000001-a-aca99b8fbaae4bd2bae56e4fda098aba1",
-    "date": "2027-01-01T00:02:01+02:00",
-    "dateSigned": "2027-01-01T00:03:03+02:00",
+    "id": "b7c2b4a9e4304c3aa6e01e109bd8efa7",
+    "agreementID": "UA-2027-01-01-000001-a-a1",
+    "date": "2027-03-08T00:00:01+02:00",
+    "dateSigned": "2027-03-14T00:01:03+02:00",
     "items": [
       {
         "id": "27ea84f36ee34993b129b03424047fee",
@@ -94,13 +94,13 @@ Content-Type: application/json
       }
     ],
     "period": {
-      "startDate": "2027-01-01T00:03:03+02:00",
-      "endDate": "2030-12-31T00:03:03+02:00"
+      "startDate": "2027-03-14T00:01:03+02:00",
+      "endDate": "2031-03-13T00:01:03+02:00"
     },
     "status": "active",
     "contracts": [
       {
-        "id": "435bc70b5c0741cc9c52222076226966",
+        "id": "746297b7f033413d9682364e1df376a8",
         "status": "active",
         "suppliers": [
           {
@@ -145,10 +145,10 @@ Content-Type: application/json
         ],
         "awardID": "4f4ef95d7899493a9350ed7082a266e7",
         "bidID": "7611a165c6024797afde1fbac883b81b",
-        "date": "2027-01-01T00:02:01+02:00"
+        "date": "2027-03-08T00:00:01+02:00"
       },
       {
-        "id": "cb426592555249f6b5d11db1dd95d037",
+        "id": "dde88a07d6ed404aab744ed1990fb60b",
         "status": "active",
         "suppliers": [
           {
@@ -194,10 +194,10 @@ Content-Type: application/json
         ],
         "awardID": "2494e5ad9b424a3094bfd9d57ae7cbef",
         "bidID": "06bbd4da25d045e589be3ff4a01112c2",
-        "date": "2027-01-01T00:02:01+02:00"
+        "date": "2027-03-08T00:00:01+02:00"
       },
       {
-        "id": "962f56827dfc4fefa1366e9451f2a0ba",
+        "id": "e1818863e6fa4fadabe001397d9231cc",
         "status": "active",
         "suppliers": [
           {
@@ -243,7 +243,7 @@ Content-Type: application/json
         ],
         "awardID": "38348aae9a9d4370ad9c3db460b124fa",
         "bidID": "4d89f440e15842aeb2c590148ac57730",
-        "date": "2027-01-01T00:02:01+02:00"
+        "date": "2027-03-08T00:00:01+02:00"
       }
     ],
     "milestones": [
@@ -282,8 +282,8 @@ Content-Type: application/json
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/40137a4b174840698ca8b3aaf28eeb5b?Signature=tCeyLe%2B3DjDDTG4vsAwydgsKxHNLxjB5dIhwG%2FonMKXaabEh2Q1Wv7BJgorwI%2BNr4GLZ2vQ3JJCzhznoFUT%2BAw%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
         "id": "efa0f75d33fb42c3a5c9c801533e6f2c",
-        "datePublished": "2027-01-01T00:02:01+02:00",
-        "dateModified": "2027-01-01T00:02:01+02:00"
+        "datePublished": "2027-03-14T00:00:01+02:00",
+        "dateModified": "2027-03-14T00:00:01+02:00"
       },
       {
         "confidentiality": "public",
@@ -293,11 +293,11 @@ Content-Type: application/json
         "format": "application/msdoc",
         "language": "en",
         "id": "d75d01092410487ab6167e6f06a6aedc",
-        "datePublished": "2027-01-01T00:02:01+02:00",
+        "datePublished": "2027-03-14T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/6b86c18d8ffe4836af041e14fe4337dd?Signature=OQ27UsW1yVx2dUOATRGqk5APhXGCyM3%2FBTwM%2BM72JoCkTDNlGuxjmz1DaQymNzGtEBCd6ZLr02Avrgpw5O4NCg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:02:01+02:00"
+        "dateModified": "2027-03-14T00:00:01+02:00"
       }
     ]
   }

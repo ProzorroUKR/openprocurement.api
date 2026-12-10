@@ -11,7 +11,7 @@ Content-Type: application/json
     {
       "id": "d5ba58c929524bd9a0b7f2fd2ab82a72",
       "status": "pending",
-      "date": "2024-01-01T00:00:01+02:00",
+      "date": "2024-01-16T00:00:12+02:00",
       "value": {
         "amount": 470.0,
         "currency": "UAH",
@@ -41,8 +41,8 @@ Content-Type: application/json
       ],
       "bid_id": "01ce0b2ebb6743fab10285590c7af958",
       "period": {
-        "startDate": "2024-01-01T00:00:01+02:00",
-        "endDate": "2024-01-04T00:00:00+02:00"
+        "startDate": "2024-01-16T00:00:12+02:00",
+        "endDate": "2024-01-19T00:00:00+02:00"
       }
     }
   ]

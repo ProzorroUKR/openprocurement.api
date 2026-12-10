@@ -25,7 +25,6 @@ from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_bids,
     test_tender_below_buyer,
 )
-from openprocurement.tender.open.tests.simple_defense.periods import PERIODS
 
 test_tender_simpledefense_data = test_tender_openuadefense_data.copy()
 test_tender_simpledefense_data["procurementMethodType"] = "simple.defense"
@@ -110,18 +109,11 @@ class BaseSimpleDefWebTest(BaseTenderWebTest):
     initial_config = test_tender_simpledefense_config
     initial_status = "active.tendering"
     initial_bids = None
+    default_bids = test_tender_simpledefense_bids
     initial_lots = None
     forbidden_lot_actions_status = (
         "active.auction"  # status, in which operations with tender lots (adding, updating, deleting) are forbidden
     )
-
-    periods = PERIODS
-
-    def set_enquiry_period_end(self):
-        self.set_status("active.tendering", startend="enquiry_end")
-
-    def set_complaint_period_end(self):
-        self.set_status("active.tendering", startend="complaint_end")
 
 
 class BaseSimpleDefContentWebTest(BaseSimpleDefWebTest):

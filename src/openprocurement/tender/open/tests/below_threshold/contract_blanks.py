@@ -4,9 +4,9 @@ from unittest import mock
 
 from openprocurement.api.utils import get_now
 from openprocurement.contracting.core.tests.data import test_signer_info
-from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_claim
 from openprocurement.tender.core.procedure.utils import prepare_tender_item_for_contract
 from openprocurement.tender.core.tests.utils import set_items_unit
+from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_claim
 
 
 def patch_tender_multi_contracts(self):
@@ -109,11 +109,7 @@ def patch_tender_multi_contracts(self):
     self.assertEqual(response.json["data"]["value"]["amountNet"], 185)
 
     # prepare contract for activating
-    doc = self.mongodb.tenders.get(self.tender_id)
-    for i in doc.get("awards", []):
-        if "complaintPeriod" in i:
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(doc)
+    self.end_awards_complaint_periods()
 
     if "contractTemplateName" in self.initial_data:
         # set signerInfo for buyer
@@ -284,11 +280,7 @@ def patch_tender_multi_contracts_cancelled_with_one_activated(self):
     self.assertEqual(response.json["data"]["value"]["amountNet"], 195)
 
     # prepare contract for activating
-    doc = self.mongodb.tenders.get(self.tender_id)
-    for i in doc.get("awards", []):
-        if "complaintPeriod" in i:
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(doc)
+    self.end_awards_complaint_periods()
 
     if "contractTemplateName" in self.initial_data:
         # set signerInfo for buyer
@@ -410,11 +402,7 @@ def patch_tender_multi_contracts_cancelled_validate_amount(self):
     self.assertEqual(response.json["data"]["value"]["amountNet"], 395)
 
     # prepare contract for activating
-    doc = self.mongodb.tenders.get(self.tender_id)
-    for i in doc.get("awards", []):
-        if "complaintPeriod" in i:
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(doc)
+    self.end_awards_complaint_periods()
 
     if "contractTemplateName" in self.initial_data:
         # set signerInfo for buyer
@@ -462,8 +450,6 @@ def patch_tender_contract(self):
     self.assertEqual(contract["value"]["amount"], contract["value"]["amountNet"])
 
     self.app.authorization = ("Basic", ("broker", ""))
-
-    self.set_status("complete", {"status": "active.awarded"})
 
     token = list(self.initial_bids_tokens.values())[0]
     response = self.app.post_json(
@@ -648,7 +634,7 @@ def patch_tender_contract_rationale_simple(self):
     doc["procurementMethodRationale"] = "simple"
     self.mongodb.tenders.save(doc)
 
-    self.app.authorization = ("Basic", ("token", ""))
+    self.app.authorization = ("Basic", ("broker", ""))
     response = self.app.get(f"/tenders/{self.tender_id}/contracts")
     contract = response.json["data"][0]
 
@@ -886,11 +872,7 @@ def patch_contract_single_item_unit_value(self):
     )
 
     # prepare contract
-    doc = self.mongodb.tenders.get(self.tender_id)
-    for i in doc.get("awards", []):
-        if "complaintPeriod" in i:
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(doc)
+    self.end_awards_complaint_periods()
 
     new_items = deepcopy(contract["items"])
     set_items_unit(new_items, contract["value"])
@@ -1001,11 +983,7 @@ def patch_contract_single_item_unit_value_with_status(self):
     self.assertEqual(response.json["data"]["items"][0]["unit"]["value"]["amount"], 2000.0)
 
     # prepare contract
-    doc = self.mongodb.tenders.get(self.tender_id)
-    for i in doc.get("awards", []):
-        if "complaintPeriod" in i:
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(doc)
+    self.end_awards_complaint_periods()
 
     response = self.app.patch_json(
         f"/contracts/{contract_id}?acc_token={self.tender_token}",
@@ -1098,11 +1076,7 @@ def patch_contract_single_item_unit_value_round(self):
         self.assertEqual(response.status, "200 OK")
 
     # prepare contract
-    doc = self.mongodb.tenders.get(self.tender_id)
-    for i in doc.get("awards", []):
-        if "complaintPeriod" in i:
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(doc)
+    self.end_awards_complaint_periods()
     doc = self.mongodb.contracts.get(contract_id)
     if doc["value"]["valueAddedTaxIncluded"]:
         doc["value"]["amountNet"] = str(float(doc["value"]["amount"]) - 1)
@@ -1161,15 +1135,8 @@ def patch_contract_multi_items_unit_value(self):
 
     contract_items = [prepare_tender_item_for_contract(i) for i in contract_items]
 
-    if self.initial_status != "active.awarded":
-        self.set_status("complete", {"status": "active.awarded"})
-
-    # prepare contract
-    doc = self.mongodb.tenders.get(self.tender_id)
-    for i in doc.get("awards", []):
-        if "complaintPeriod" in i:
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(doc)
+    # the complaint periods of the awards end
+    self.set_status("active.awarded", startend="end")
 
     self.app.authorization = auth
 
@@ -1423,11 +1390,7 @@ def cancelling_award_contract_sync(self):
     self.assertEqual(response.json["data"]["status"], "active")
 
     # prepare contract for activating
-    doc = self.mongodb.tenders.get(self.tender_id)
-    for i in doc.get("awards", []):
-        if "complaintPeriod" in i:
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(doc)
+    self.end_awards_complaint_periods()
 
     response = self.app.patch_json(
         f"/tenders/{self.tender_id}/awards/{self.award_id}?acc_token={self.tender_token}",
@@ -1542,11 +1505,7 @@ def patch_multiple_contracts_in_contracting(self):
     self.assertEqual(response.json["data"]["value"]["amountNet"], 185)
 
     # prepare contract for activating
-    doc = self.mongodb.tenders.get(self.tender_id)
-    for i in doc.get("awards", []):
-        if "complaintPeriod" in i:
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(doc)
+    self.end_awards_complaint_periods()
 
     for i in self.contracts_ids:
         response = self.app.put_json(
@@ -1729,6 +1688,7 @@ def contract_buyer_kind_details(self):
     CS-22928 contract.buyer inherits procuringEntity.kindDetails of the tender,
     it isn't inherited if the tender procuringEntity has only kind
     """
-    buyer = self.app.get(f"/contracts/{self.contracts_ids[0]}").json["data"]["buyer"]
+    response = self.app.get(f"/contracts/{self.contracts_ids[0]}")
+    buyer = response.json["data"]["buyer"]
     self.assertEqual(buyer["kind"], self.initial_data["procuringEntity"]["kind"])
     self.assertEqual(buyer.get("kindDetails"), self.initial_data["procuringEntity"].get("kindDetails"))

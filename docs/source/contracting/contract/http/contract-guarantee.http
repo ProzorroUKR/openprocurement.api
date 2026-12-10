@@ -7,9 +7,10 @@ Content-Type: application/json
 
 {
   "data": {
-    "awardID": "ca5bdad565254ae89040b4082c555c85",
+    "awardID": "4d397a18aced4120a426a0f80db4747a",
     "contractID": "UA-2027-01-01-000001-a-a1",
-    "title": "футляри до державних нагород",
+    "title": "lot title",
+    "description": "lot description",
     "value": {
       "amount": 500.0,
       "currency": "UAH",
@@ -25,6 +26,7 @@ Content-Type: application/json
       "size": {
         "value": 5.0,
         "unit": {
+          "name": "відсоток",
           "code": "P1"
         }
       },
@@ -32,6 +34,7 @@ Content-Type: application/json
       "duration": {
         "value": 30,
         "unit": {
+          "name": "день",
           "code": "DAY"
         }
       }
@@ -72,7 +75,8 @@ Content-Type: application/json
         "deliveryDate": {
           "startDate": "2027-01-03T00:00:00+02:00",
           "endDate": "2027-01-06T00:00:00+02:00"
-        }
+        },
+        "relatedLot": "9cce86d9f3db4fc085d505c3e8601903"
       }
     ],
     "buyer": {
@@ -231,8 +235,8 @@ Content-Type: application/json
       }
     },
     "status": "pending",
-    "dateCreated": "2027-01-01T00:00:00+02:00",
-    "dateModified": "2027-01-01T00:00:00+02:00",
+    "dateCreated": "2027-01-15T00:00:01+02:00",
+    "dateModified": "2027-01-15T00:00:01+02:00",
     "id": "32d702118e01479ebaecd7a448230280"
   },
   "config": {

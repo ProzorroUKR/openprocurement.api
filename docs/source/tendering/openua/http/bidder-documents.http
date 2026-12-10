@@ -15,11 +15,11 @@ Content-Type: application/json
       "format": "sign/p7s",
       "language": "uk",
       "id": "31daf2aa5bb543efb3cdab73357589de",
-      "datePublished": "2027-01-01T00:00:00+02:00",
+      "datePublished": "2027-01-16T00:00:01+02:00",
       "hash": "md5:00000000000000000000000000000000",
       "url": "http://public-docs-sandbox.prozorro.gov.ua/get/e98ff4ebc6424cfba4838b5e790e1366?Signature=fOkU3ELmyYVvsahAhcRBc7yC874TjzHPh5cYUAHPJd4t9ojzcEf%2FMi8YRSSL7rX%2BSaDC1SYS%2Bh7h%2FXQRDaHCAA%3D%3D&KeyID=a8968c46",
       "documentOf": "tender",
-      "dateModified": "2027-01-01T00:00:00+02:00"
+      "dateModified": "2027-01-16T00:00:01+02:00"
     }
   ]
 }

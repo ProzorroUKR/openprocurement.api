@@ -2,6 +2,7 @@ import os
 from copy import deepcopy
 from datetime import timedelta
 
+from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.tests.criteria_utils import generate_responses
 from openprocurement.tender.core.tests.utils import set_bid_items, set_tender_criteria
@@ -79,7 +80,7 @@ class TenderResourceTest(BaseTenderUAWebTest, MockWebTestMixin, TenderConfigCSVM
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         with open(TARGET_DIR + "blank-tender-view.http", "w") as self.app.file_obj:
             response = self.app.get("/tenders/{}".format(tender["id"]))
@@ -601,9 +602,10 @@ class TenderResourceTest(BaseTenderUAWebTest, MockWebTestMixin, TenderConfigCSVM
                 status=201,
             )
 
+        # the due date of the milestone of the award comes
         tender = self.mongodb.tenders.get(self.tender_id)
-        tender["awards"][0]["milestones"][0]["dueDate"] = (get_now() - timedelta(days=1)).isoformat()
-        self.mongodb.tenders.save(tender)
+        due_date = parse_date(tender["awards"][0]["milestones"][0]["dueDate"])
+        self.travel_to_tender_date(tender, due_date + timedelta(seconds=1))
 
         with open(TARGET_DIR + "unsuccessful-qualified-award.http", "w") as self.app.file_obj:
             self.app.patch_json(

@@ -9,7 +9,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
       "amount": 501.0
     },
     "tenderPeriod": {
-      "endDate": "2027-01-09T00:10:05+02:00"
+      "endDate": "2027-01-17T00:00:11+02:00"
     }
   }
 }

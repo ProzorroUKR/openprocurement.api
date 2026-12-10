@@ -44,7 +44,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "value": {
           "amount": 500
         },
-        "relatedLot": "14ae740609aa41bfb9d84f47f93f3853"
+        "relatedLot": "b8576ae878f64f03a1a79e8f49676d16"
       }
     ],
     "items": [
@@ -63,7 +63,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
           }
         },
         "quantity": 5.0,
-        "relatedLot": "14ae740609aa41bfb9d84f47f93f3853"
+        "relatedLot": "b8576ae878f64f03a1a79e8f49676d16"
       }
     ]
   }
@@ -91,7 +91,7 @@ Content-Type: application/json
           }
         },
         "quantity": 5.0,
-        "relatedLot": "14ae740609aa41bfb9d84f47f93f3853"
+        "relatedLot": "b8576ae878f64f03a1a79e8f49676d16"
       }
     ],
     "lotValues": [
@@ -102,8 +102,8 @@ Content-Type: application/json
           "currency": "UAH",
           "valueAddedTaxIncluded": false
         },
-        "relatedLot": "14ae740609aa41bfb9d84f47f93f3853",
-        "date": "2027-01-01T00:00:00+02:00"
+        "relatedLot": "b8576ae878f64f03a1a79e8f49676d16",
+        "date": "2027-01-10T00:00:01+02:00"
       }
     ],
     "tenderers": [
@@ -141,7 +141,7 @@ Content-Type: application/json
     "status": "draft",
     "subcontractingDetails": "ДКП «Орфей», Україна",
     "id": "b37d46314e43431a911c838fddcb6825",
-    "date": "2027-01-01T00:00:00+02:00"
+    "date": "2027-01-10T00:00:01+02:00"
   }
 }
 

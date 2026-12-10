@@ -55,6 +55,8 @@ class TenderCriteriaRGTestMixin(TenderCriteriaBaseTestMixin):
 
 
 class TenderCriteriaRGRequirementTestMixin(TenderCriteriaBaseTestMixin):
+    # the requirements and the evidences of the criteria are changed in the draft tender
+    initial_status = "draft"
     test_create_rg_requirement_valid = snitch(create_rg_requirement_valid)
     test_create_rg_requirement_invalid = snitch(create_rg_requirement_invalid)
     test_patch_rg_requirement = snitch(patch_rg_requirement)
@@ -72,6 +74,8 @@ class TenderCriteriaRGRequirementTestMixin(TenderCriteriaBaseTestMixin):
 
 
 class TenderCriteriaRGRequirementEvidenceTestMixin(TenderCriteriaBaseTestMixin):
+    # the requirements and the evidences of the criteria are changed in the draft tender
+    initial_status = "draft"
     test_create_requirement_evidence_valid = snitch(create_requirement_evidence_valid)
     test_create_requirement_evidence_invalid = snitch(create_requirement_evidence_invalid)
     test_patch_requirement_evidence = snitch(patch_requirement_evidence)

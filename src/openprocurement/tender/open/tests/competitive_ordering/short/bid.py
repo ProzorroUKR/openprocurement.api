@@ -255,6 +255,8 @@ class TenderBidDocumentResourceTest(
     initial_lots = test_tender_below_lots
     test_bids_data = test_tender_co_short_bids
     author_data = test_tender_below_author
+    # the bid of the competitor: it's submitted earlier with the same value, it wins the award
+    initial_bids = test_tender_co_short_bids[:1]
 
     test_not_found = snitch(not_found)
 

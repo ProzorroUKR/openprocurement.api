@@ -2,6 +2,10 @@ import unittest
 from copy import deepcopy
 
 from openprocurement.api.tests.base import snitch
+from openprocurement.tender.open.tests.above_threshold_eu.contract_blanks import patch_tender_contract
+from openprocurement.tender.open.tests.above_threshold_ua.contract_blanks import (
+    patch_tender_contract_datesigned,
+)
 from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_author,
     test_tender_below_supplier,
@@ -20,10 +24,6 @@ from openprocurement.tender.open.tests.open_tendering.eu.base import (
     test_tender_open_tendering_eu_bids,
     test_tender_open_tendering_eu_multi_buyers_data,
 )
-from openprocurement.tender.open.tests.above_threshold_eu.contract_blanks import patch_tender_contract
-from openprocurement.tender.open.tests.above_threshold_ua.contract_blanks import (
-    patch_tender_contract_datesigned,
-)
 
 
 class TenderContractResourceTest(BaseTenderContentWebTest):
@@ -34,19 +34,11 @@ class TenderContractResourceTest(BaseTenderContentWebTest):
 
     def create_award(self):
         self.supplier_info = deepcopy(test_tender_below_supplier)
-        self.app.authorization = ("Basic", ("token", ""))
-        response = self.app.post_json(
-            "/tenders/{}/awards".format(self.tender_id),
-            {
-                "data": {
-                    "suppliers": [self.supplier_info],
-                    "status": "pending",
-                    "bid_id": self.initial_bids[0]["id"],
-                    "value": self.initial_bids[0].get("value") or self.initial_bids[0].get("lotValues")[0].get("value"),
-                    "items": self.initial_data["items"],
-                }
-            },
-        )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(a["id"] for a in awards if a["status"] == "pending")
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
         self.award_value = award["value"]

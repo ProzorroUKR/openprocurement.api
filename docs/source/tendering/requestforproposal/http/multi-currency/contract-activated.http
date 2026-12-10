@@ -13,8 +13,8 @@ Content-Type: application/json
     "contractNumber": "contract #13111",
     "title": "Лот №1",
     "description": "Опис Лот №1",
-    "dateModified": "2027-01-31T00:00:00+02:00",
-    "dateCreated": "2027-01-31T00:00:00+02:00",
+    "dateModified": "2027-02-10T00:00:01+02:00",
+    "dateCreated": "2027-02-07T00:00:01+02:00",
     "items": [
       {
         "id": "1dee9be43fff488a9a0be67a35f40941",
@@ -236,8 +236,8 @@ Content-Type: application/json
         "status": "scheduled"
       }
     ],
-    "date": "2027-01-31T00:00:00+02:00",
-    "dateSigned": "2027-01-31T00:00:00+02:00",
+    "date": "2027-02-10T00:00:01+02:00",
+    "dateSigned": "2027-02-10T00:00:01+02:00",
     "id": "ed6f1505d3ac498289f59e7553c59c81"
   },
   "config": {

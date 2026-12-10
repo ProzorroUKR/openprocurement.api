@@ -1741,7 +1741,7 @@ class TenderCriteriaRulesMixin(BaseState):
     # allowed / default awardCriteria (None = the tender has no awardCriteria)
     award_criteria_choices: tuple | None = (AwardCriteria.LOWEST_COST, AwardCriteria.LIFE_CYCLE_COST)
     award_criteria_default: str | None = AwardCriteria.LOWEST_COST
-    # roles that may change the criteria without being the tender owner (competitiveDialogue stage 2: + admins)
+    # roles that may change the criteria without being the tender owner
     criterion_owner_exempt_roles: tuple = ("Administrator",)
     # priceQuotation criteria have no classification and relatesTo (former Criterion model validators)
     criterion_classification_required = True

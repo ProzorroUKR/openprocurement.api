@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/b04d835d8d4740308d3159c1b8c6ed19/awards/1904e5ef174d4082837e1dfaa5adaaa7?acc_token=f723af219b7c46d9b083d55edb6a8c19 HTTP/1.0
+PATCH /api/2.5/tenders/b04d835d8d4740308d3159c1b8c6ed19/awards/2312385c47084e56b425c12fc15e97a6?acc_token=f723af219b7c46d9b083d55edb6a8c19 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -16,9 +16,9 @@ Content-Type: application/json
 
 {
   "data": {
-    "id": "1904e5ef174d4082837e1dfaa5adaaa7",
+    "id": "2312385c47084e56b425c12fc15e97a6",
     "status": "active",
-    "date": "2027-01-01T00:00:00+02:00",
+    "date": "2027-01-15T00:00:01+02:00",
     "value": {
       "amount": 500.0,
       "currency": "UAH",
@@ -47,7 +47,8 @@ Content-Type: application/json
         "scale": "micro"
       }
     ],
-    "bid_id": "8226ed53b7da41a6aa67cfb010c2949d",
+    "bid_id": "105d1408a33f4d41a0129a7743b527b4",
+    "lotID": "df9a7cf9680a4494850e3df29eed2475",
     "documents": [
       {
         "confidentiality": "public",
@@ -56,22 +57,22 @@ Content-Type: application/json
         "format": "application/pkcs7-signature",
         "language": "uk",
         "id": "fb3c8da940a44cc3a573fbaf07cd982e",
-        "datePublished": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-01-15T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/9510b53f5dd74081b27efe3ab282827a?Signature=moE%2BdidrjsIRZCl20pGYWsIxkuqGVj1s9t06NnjCxPGmg0L38%2FFmWUu4vMdhQIEetzu9wDwRyTduzZlZFdeqCQ%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "dateModified": "2027-01-15T00:00:01+02:00",
         "author": "tender_owner"
       }
     ],
     "period": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-08T00:00:00+02:00"
+      "startDate": "2027-01-15T00:00:01+02:00",
+      "endDate": "2027-01-23T00:00:00+02:00"
     },
     "qualified": true,
     "complaintPeriod": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-05T00:00:00+02:00"
+      "startDate": "2027-01-15T00:00:01+02:00",
+      "endDate": "2027-01-20T00:00:00+02:00"
     }
   }
 }

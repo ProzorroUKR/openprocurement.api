@@ -21,7 +21,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/bbf02919d0af4549
     "reasonType": "noDemand",
     "reason": "cancellation reason",
     "id": "38513e69a8ae4c83a9718d39ddba4f04",
-    "date": "2027-01-01T00:03:00+02:00",
+    "date": "2027-03-23T00:00:01+02:00",
     "cancellationOf": "tender"
   }
 }

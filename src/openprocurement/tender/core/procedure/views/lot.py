@@ -1,7 +1,7 @@
 from logging import getLogger
 
 from pyramid.request import Request
-from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
+from pyramid.security import Allow, Everyone
 
 from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.utils import get_items, set_item
@@ -38,7 +38,6 @@ class TenderLotResource(TenderBaseResource):
             (Allow, "g:Administrator", "create_lot"),
             (Allow, "g:brokers", "edit_lot"),
             (Allow, "g:Administrator", "edit_lot"),
-            (Allow, "g:admins", ALL_PERMISSIONS),
         ]
 
     def __init__(self, request: Request, context=None):

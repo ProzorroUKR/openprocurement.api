@@ -860,7 +860,7 @@ Content-Type: application/json
     "owner": "brokerr",
     "agreements": [
       {
-        "id": "120e2d279ef84f8db8c5a993a4e58137"
+        "id": "46869872f67449aabbe1a2bfe87200fb"
       }
     ],
     "complaintPeriod": {
@@ -953,7 +953,7 @@ Content-Type: application/json
           "type": "calendar"
         },
         "sequenceNumber": 1,
-        "relatedLot": "2b1b594948f547af9eff49515789e928"
+        "relatedLot": "7617d51c15154ebf916a047f62fbe2b9"
       },
       {
         "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -966,7 +966,7 @@ Content-Type: application/json
           "type": "calendar"
         },
         "sequenceNumber": 2,
-        "relatedLot": "2b1b594948f547af9eff49515789e928"
+        "relatedLot": "7617d51c15154ebf916a047f62fbe2b9"
       },
       {
         "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -979,7 +979,7 @@ Content-Type: application/json
           "type": "calendar"
         },
         "sequenceNumber": 3,
-        "relatedLot": "2b1b594948f547af9eff49515789e928"
+        "relatedLot": "7617d51c15154ebf916a047f62fbe2b9"
       }
     ],
     "items": [
@@ -991,7 +991,7 @@ Content-Type: application/json
           "code": "KGM"
         },
         "quantity": 0.0,
-        "relatedLot": "2b1b594948f547af9eff49515789e928",
+        "relatedLot": "7617d51c15154ebf916a047f62fbe2b9",
         "classification": {
           "scheme": "ДК021",
           "id": "03111600-8",
@@ -1066,7 +1066,7 @@ Content-Type: application/json
     },
     "lots": [
       {
-        "id": "2b1b594948f547af9eff49515789e928",
+        "id": "7617d51c15154ebf916a047f62fbe2b9",
         "date": "2027-01-01T00:00:00+02:00",
         "title": "Лот №1",
         "description": "Опис Лот №1",

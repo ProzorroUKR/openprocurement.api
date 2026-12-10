@@ -1,7 +1,6 @@
 from openprocurement.api.constants import ProcurementMethodType
 from copy import deepcopy
 from datetime import timedelta
-from unittest import mock
 from uuid import uuid4
 
 from openprocurement.api.constants import TZ
@@ -357,7 +356,7 @@ def patch_tender(self):
 
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     self.assertEqual(response.status, "201 Created")
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     response = self.set_initial_status(response.json)
     tender = response.json["data"]
     item_id = tender["items"][0]["id"]
@@ -365,7 +364,8 @@ def patch_tender(self):
     dateModified = tender.pop("dateModified")
 
     response = self.app.patch_json(
-        "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"procurementMethodRationale": "Open"}}
+        "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
+        {"data": {"procurementMethodRationale": "Open"}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -513,11 +513,14 @@ def patch_tender(self):
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["guarantee"]["currency"], "USD")
 
-    self.set_status("active.stage2.waiting")
+    # the owner sends the dialogue to the second stage (the dialogue completes)
+    self.set_status("complete")
 
     # Can't set activate.action status anytime for dialog
     self.app.patch_json(
-        "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"status": "active.auction"}}, status=403
+        "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
+        {"data": {"status": "active.auction"}},
+        status=403,
     )
 
 
@@ -526,7 +529,7 @@ def multiple_bidders_tender_eu(self):
     self.app.authorization = ("Basic", ("broker", ""))
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    tender_owner_token = response.json["access"]["token"]
+    tender_owner_token = self.tender_token = response.json["access"]["token"]
     self.set_initial_status(response.json)
     # create bids
     bidder_data = deepcopy(test_tender_below_supplier)
@@ -542,7 +545,7 @@ def multiple_bidders_tender_eu(self):
     bidder_data["identifier"]["id"] = "00037259"
     self.create_bid(tender_id, bid_data, "pending")
     # switch to active.pre-qualification
-    self.set_status("active.pre-qualification", {"id": tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     # tender should switch to "active.pre-qualification"
     response = self.app.get("/tenders/{}".format(tender_id))
@@ -604,7 +607,7 @@ def multiple_bidders_tender_eu(self):
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
     # time traver
-    self.set_status("active.stage2.pending", {"id": tender_id, "status": "active.pre-qualification.stand-still"})
+    self.set_status("active.pre-qualification.stand-still", startend="end")
     # change tender state
     response = self.check_chronograph()
     self.assertEqual(response.status, "200 OK")
@@ -644,7 +647,7 @@ def stage2_items_with_different_cpv_eu(self):
     # create tender
     response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    tender_owner_token = response.json["access"]["token"]
+    tender_owner_token = self.tender_token = response.json["access"]["token"]
     self.set_initial_status(response.json)
 
     # create bids
@@ -659,7 +662,7 @@ def stage2_items_with_different_cpv_eu(self):
     self.create_bid(tender_id, bid_data, "pending")
 
     # switch to active.pre-qualification and approve all the bids
-    self.set_status("active.pre-qualification", {"id": tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     self.check_chronograph()
     response = self.app.get("/tenders/{}/qualifications".format(tender_id))
     qualifications = response.json["data"]
@@ -679,7 +682,7 @@ def stage2_items_with_different_cpv_eu(self):
     self.assertEqual(response.status, "200 OK")
 
     # time travel
-    self.set_status("active.stage2.pending", {"id": tender_id, "status": "active.pre-qualification.stand-still"})
+    self.set_status("active.pre-qualification.stand-still", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.stage2.pending")
 
@@ -706,7 +709,7 @@ def try_go_to_ready_stage_eu(self):
     self.app.authorization = ("Basic", ("broker", ""))
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    tender_owner_token = response.json["access"]["token"]
+    tender_owner_token = self.tender_token = response.json["access"]["token"]
     self.set_initial_status(response.json)
     # create bids
     bid_data = deepcopy(test_tender_cd_stage1_bids[0])
@@ -721,7 +724,7 @@ def try_go_to_ready_stage_eu(self):
     bidder_data["identifier"]["id"] = "00037258"
     self.create_bid(tender_id, bid_data, "pending")
     # switch to active.pre-qualification
-    self.set_status("active.pre-qualification", {"id": tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     # tender should switch to "active.pre-qualification"
     response = self.app.get("/tenders/{}".format(tender_id))
@@ -1132,7 +1135,7 @@ def patch_tender_1(self):
 
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     self.assertEqual(response.status, "201 Created")
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     response = self.set_initial_status(response.json)
     tender = response.json["data"]
     item_id = tender["items"][0]["id"]
@@ -1140,7 +1143,9 @@ def patch_tender_1(self):
     dateModified = tender.pop("dateModified")
 
     self.app.patch_json(
-        "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"status": "cancelled"}}, status=422
+        "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
+        {"data": {"status": "cancelled"}},
+        status=422,
     )
 
     pq_entity = deepcopy(tender["procuringEntity"])
@@ -1187,7 +1192,8 @@ def patch_tender_1(self):
     )
 
     response = self.app.patch_json(
-        "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"procurementMethodRationale": "Open"}}
+        "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
+        {"data": {"procurementMethodRationale": "Open"}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -1301,7 +1307,9 @@ def patch_tender_1(self):
 
     # Can't set activate.action status anytime for dialog
     response = self.app.patch_json(
-        "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"status": "active.auction"}}, status=403
+        "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
+        {"data": {"status": "active.auction"}},
+        status=403,
     )
     self.assertEqual(
         response.json["errors"][0]["description"],
@@ -1318,7 +1326,7 @@ def update_status_complete_owner_ua(self):
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
     tender = response.json["data"]
-    token = response.json["access"]["token"]
+    token = self.tender_token = response.json["access"]["token"]
     self.tender_id = tender["id"]
 
     self.set_status("complete")
@@ -1337,10 +1345,6 @@ def update_status_complete_owner_ua(self):
 
 
 # CompetitiveDialogEUResourceTest
-@mock.patch(
-    "openprocurement.tender.core.procedure.state.tender_details.get_criteria_rules",
-    mock.Mock(return_value={}),
-)
 def patch_tender_eu_ua(self):
     """
     Can't modify tender if tenderPeriod.endDate < 7 days, before action
@@ -1348,9 +1352,12 @@ def patch_tender_eu_ua(self):
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     self.assertEqual(response.status, "201 Created")
     tender = response.json["data"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     self.tender_id = tender["id"]
     self.set_enquiry_period_end()
+    # the end of the tendering is close: the changes need the tender period to be extended
+    tender_doc = self.mongodb.tenders.get(self.tender_id)
+    self.travel_to_tender_date(tender_doc, parse_date(tender_doc["tenderPeriod"]["endDate"]) - timedelta(days=1))
 
     response = self.app.patch_json(
         "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
@@ -1428,7 +1435,7 @@ def path_complete_tender(self):
     """
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender = response.json["data"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     self.tender_id = tender["id"]
     self.set_status("complete")
     response = self.app.patch_json(
@@ -1639,7 +1646,7 @@ def tender_with_main_procurement_category(self):
     self.set_initial_status(response.json)
 
     tender = response.json["data"]
-    token = response.json["access"]["token"]
+    token = self.tender_token = response.json["access"]["token"]
     self.tender_id = tender["id"]
 
     # test success update tender in active.tendering status

@@ -1,4 +1,4 @@
-from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
+from pyramid.security import Allow, Everyone
 
 from openprocurement.api.utils import json_view
 from openprocurement.tender.core.procedure.state.bid_document import (
@@ -23,7 +23,6 @@ class BaseTenderBidDocumentResource(BaseDocumentResource):
             (Allow, "g:brokers", "create_bid"),
             (Allow, "g:brokers", "edit_bid"),
             (Allow, "g:Administrator", "edit_bid"),  # wtf ???
-            (Allow, "g:admins", ALL_PERMISSIONS),  # some tests use this, idk why
         ]
         return acl
 

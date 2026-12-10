@@ -1,4 +1,4 @@
-from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
+from pyramid.security import Allow, Everyone
 
 from openprocurement.api.utils import request_init_plan
 from openprocurement.api.views.base import BaseResource
@@ -34,7 +34,6 @@ class PlanBaseResource(BaseResource):
             (Allow, "g:brokers", "update_milestone"),
             (Allow, "g:Administrator", "edit_plan"),
             (Allow, "g:Administrator", "revision_plan"),
-            (Allow, "g:admins", ALL_PERMISSIONS),
         ]
         return acl
 

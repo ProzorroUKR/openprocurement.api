@@ -4,6 +4,7 @@ from datetime import timedelta
 from unittest.mock import patch
 from uuid import uuid4
 
+from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now, raise_operation_error
 from openprocurement.tender.core.tests.criteria_utils import generate_responses
 from openprocurement.tender.core.tests.utils import (
@@ -80,7 +81,7 @@ class TenderUAResourceTest(BaseTenderUAWebTest, MockWebTestMixin, TenderConfigCS
             self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
         with open(TARGET_DIR + "blank-tender-view.http", "w") as self.app.file_obj:
@@ -268,6 +269,10 @@ class TenderUAResourceTest(BaseTenderUAWebTest, MockWebTestMixin, TenderConfigCS
             self.assertEqual(response.status, "200 OK")
 
         self.set_enquiry_period_end()
+        # the end of the tendering is close: the changes need the tender period to be extended
+        tender_doc = self.mongodb.tenders.get(self.tender_id)
+        self.travel_to_tender_date(tender_doc, parse_date(tender_doc["tenderPeriod"]["endDate"]) - timedelta(days=1))
+        self.tick()
         self.app.authorization = ("Basic", ("broker", ""))
 
         with open(TARGET_DIR + "update-tender-after-enqiery.http", "w") as self.app.file_obj:
@@ -543,9 +548,10 @@ class TenderUAResourceTest(BaseTenderUAWebTest, MockWebTestMixin, TenderConfigCS
                 status=201,
             )
 
+        # the due date of the milestone of the award comes
         tender = self.mongodb.tenders.get(self.tender_id)
-        tender["awards"][0]["milestones"][0]["dueDate"] = (get_now() - timedelta(days=1)).isoformat()
-        self.mongodb.tenders.save(tender)
+        due_date = parse_date(tender["awards"][0]["milestones"][0]["dueDate"])
+        self.travel_to_tender_date(tender, due_date + timedelta(seconds=1))
 
         with open(TARGET_DIR + "unsuccessful-qualified-award.http", "w") as self.app.file_obj:
             self.app.patch_json(
@@ -679,10 +685,11 @@ class TenderUAResourceTest(BaseTenderUAWebTest, MockWebTestMixin, TenderConfigCS
 
         #### Creating tender
 
+        # (the time has gone on: the tender period from now)
+        tender_data = deepcopy(test_tender_ua_data)
+        tender_data["tenderPeriod"] = {"endDate": calculate_date(get_now(), timedelta(days=16)).isoformat()}
         with open(TARGET_DIR + "tender-post-attempt-json-data.http", "w") as self.app.file_obj:
-            response = self.app.post_json(
-                "/tenders?opt_pretty=1", {"data": test_tender_ua_data, "config": self.initial_config}
-            )
+            response = self.app.post_json("/tenders?opt_pretty=1", {"data": tender_data, "config": self.initial_config})
 
             self.assertEqual(response.status, "201 Created")
 
@@ -792,34 +799,28 @@ class TenderConfidentialDocumentsTest(BaseTenderUAWebTest, MockWebTestMixin):
             status=201,
         )
 
-        # switch to active.qualification
-        tender = self.mongodb.tenders.get(tender_id)
-        tender["status"] = "active.qualification"
-        tender["awards"] = [
-            {
-                "id": "0" * 32,
-                "bid_id": bid_id,
-                "status": "pending",
-            }
-        ]
-        self.mongodb.tenders.save(tender)
+        # the bidder submits the bid, the tender goes to the qualification
+        self.submit_bid(tender_id, bid_id, bid_token)
+        self.set_status("active.qualification")
 
         # get list as tender owner
         with open(TARGET_DIR_DOCS + "document-list-private.http", "w") as self.app.file_obj:
             response = self.app.get(
                 "/tenders/{}/bids/{}/documents?acc_token={}".format(tender_id, bid_id, tender_token)
             )
-        self.assertEqual(len(response.json["data"]), 3)
+        # (the documents and the signed proposal)
+        self.assertEqual(len(response.json["data"]), 4)
         for index in range(len(response.json["data"])):
             self.assertIn("url", response.json["data"][index])
 
         # get list as public
         with open(TARGET_DIR_DOCS + "document-list-public.http", "w") as self.app.file_obj:
             response = self.app.get("/tenders/{}/bids/{}/documents".format(tender_id, bid_id))
-        self.assertEqual(len(response.json["data"]), 3)
+        self.assertEqual(len(response.json["data"]), 4)
         self.assertNotIn("url", response.json["data"][0])
         self.assertNotIn("url", response.json["data"][1])
         self.assertIn("url", response.json["data"][2])
+        self.assertIn("url", response.json["data"][3])
 
 
 TARGET_VALUE_DIR = "docs/source/tendering/basic-actions/http/complaints-value/"

@@ -1,4 +1,4 @@
-from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
+from pyramid.security import Allow, Everyone
 
 from openprocurement.api.utils import json_view
 from openprocurement.tender.core.procedure.state.cancellation_document import (
@@ -21,7 +21,6 @@ class CancellationDocumentResource(BaseDocumentResource):
         acl = [
             (Allow, Everyone, "view_tender"),
             (Allow, "g:brokers", "upload_cancellation_documents"),
-            (Allow, "g:admins", ALL_PERMISSIONS),
         ]
         return acl
 

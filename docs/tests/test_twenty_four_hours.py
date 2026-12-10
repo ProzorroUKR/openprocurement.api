@@ -2,13 +2,13 @@ import os
 from copy import deepcopy
 from datetime import timedelta
 
-from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.tests.criteria_utils import generate_responses
 from openprocurement.tender.core.tests.utils import (
     set_bid_items,
     set_bid_lotvalues,
     set_tender_criteria,
 )
+from openprocurement.tender.open.tests.above_threshold_eu.base import BaseTenderWebTest
 from openprocurement.tender.open.tests.above_threshold_ua.base import test_tender_openua_criteria
 from openprocurement.tender.open.tests.above_threshold_ua.tender import BaseTenderUAWebTest
 from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_lots
@@ -16,7 +16,9 @@ from tests.base.constants import AUCTIONS_URL, DOCS_URL
 from tests.base.data import (
     test_docs_bid2,
     test_docs_bid_draft,
+    test_docs_lots,
     test_docs_subcontracting,
+    test_docs_tender_openeu,
     test_docs_tender_openua,
 )
 from tests.base.test import DumpsWebTestApp, MockWebTestMixin
@@ -28,6 +30,12 @@ bid = deepcopy(test_docs_bid_draft)
 bid2 = deepcopy(test_docs_bid2)
 
 bid.update(test_docs_subcontracting)
+
+# the tender with the pre-qualification (the docs data: the dates of the mocked time)
+test_tender_eu_data = deepcopy(test_docs_tender_openeu)
+test_tender_eu_lots = deepcopy(test_docs_lots[:1])
+test_tender_eu_lots[0]["value"] = test_tender_eu_data["value"]
+test_tender_eu_lots[0]["minimalStep"] = {"amount": 5, "currency": "UAH"}
 
 
 class TenderAwardMilestoneResourceTest(BaseTenderUAWebTest, MockWebTestMixin):
@@ -54,7 +62,7 @@ class TenderAwardMilestoneResourceTest(BaseTenderUAWebTest, MockWebTestMixin):
         )
         self.assertEqual(response.status, "201 Created")
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
         # add lots
@@ -383,30 +391,34 @@ class TenderAwardMilestoneResourceTest(BaseTenderUAWebTest, MockWebTestMixin):
                 status=403,
             )
 
+
+class TenderQualificationMilestoneResourceTest(BaseTenderWebTest, MockWebTestMixin):
+    AppClass = DumpsWebTestApp
+    relative_to = os.path.dirname(__file__)
+    initial_data = test_tender_eu_data
+    initial_lots = test_tender_eu_lots
+    initial_status = "draft"
+    docservice_url = DOCS_URL
+    auctions_url = AUCTIONS_URL
+
+    def setUp(self):
+        self.setUpMock()
+        super().setUp()
+
+    def tearDown(self):
+        super().tearDown()
+        self.tearDownMock()
+
+    def test_milestone(self):
+        self.create_tender()
+        owner_token = self.tender_token
+        # the tendering ends, the bids are qualified
+        self.set_status("active.pre-qualification")
+        response = self.app.get(f"/tenders/{self.tender_id}/qualifications")
+        qualification_id = next(q["id"] for q in response.json["data"] if q["status"] == "pending")
+
         # qualification milestone creation
-        tender = self.mongodb.tenders.get(self.tender_id)
-        tender["procurementMethodType"] = "aboveThresholdEU"
-        tender["title_en"] = " "
-        tender["procuringEntity"]["name_en"] = " "
-        tender["procuringEntity"]["identifier"]["legalName_en"] = " "
-        tender["procuringEntity"]["contactPoint"]["name_en"] = " "
-        tender["status"] = "active.pre-qualification"
-        tender_end = calculate_date(get_now(), timedelta(days=30, seconds=10))
-        tender["tenderPeriod"]["endDate"] = tender_end.isoformat()
-        tender["awardPeriod"]["startDate"] = tender_end.isoformat()
-        qualification_id = "1234" * 8
-        tender["qualifications"] = [
-            {
-                "id": qualification_id,
-                "bidID": bid_id,
-                "status": "pending",
-            }
-        ]
-        del tender["awards"]
-        self.mongodb.tenders.save(tender)
-
-        self.tick()
-
+        request_data = {"code": "24h", "description": "One ring to bring them all and in the darkness bind them"}
         with open(TARGET_DIR + "24hours/qualification-milestone-post.http", "w") as self.app.file_obj:
             response = self.app.post_json(
                 "/tenders/{}/qualifications/{}/milestones?acc_token={}".format(
@@ -423,6 +435,13 @@ class TenderAwardMilestoneResourceTest(BaseTenderUAWebTest, MockWebTestMixin):
             )
 
         # signing qualification with milestone 24h
+        deviation_doc_data = {
+            "title": "sign.p7s",
+            "url": self.generate_docservice_url(),
+            "hash": "md5:" + "0" * 32,
+            "format": "application/pkcs7-signature",
+            "documentType": "deviationReport",
+        }
         with open(TARGET_DIR + "24hours/qualification-sign-milestone-24.http", "w") as self.app.file_obj:
             self.app.post_json(
                 f"/tenders/{self.tender_id}/qualifications/{qualification_id}/documents?acc_token={owner_token}",

@@ -70,14 +70,13 @@ class CancellationComplaintStateMixin(ComplaintStateMixin):
         if not self.cancellation_complaint_bid_owner_check:
             return
         request = self.request
-        if request.authenticated_role != "admins":
-            tender = get_tender()
-            if tender["status"] != "active.tendering":
-                for bid in tender.get("bids", ""):
-                    if is_item_owner(request, bid):
-                        break
-                else:
-                    raise_operation_error(request, "Forbidden", location="url", name="permission")
+        tender = get_tender()
+        if tender["status"] != "active.tendering":
+            for bid in tender.get("bids", ""):
+                if is_item_owner(request, bid):
+                    break
+            else:
+                raise_operation_error(request, "Forbidden", location="url", name="permission")
 
     def validate_complaint_on_patch(self, before, complaint):
         # self.validate_cancellation_complaint_resolved(complaint)

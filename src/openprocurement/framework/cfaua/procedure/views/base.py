@@ -1,4 +1,4 @@
-from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
+from pyramid.security import Allow, Everyone
 
 from openprocurement.api.context import set_request_time_offset
 from openprocurement.api.time_offset import get_agreement_time_offset
@@ -22,7 +22,6 @@ class AgreementBaseResource(BaseResource):
             (Allow, "g:contracting", "create_agreement"),
             (Allow, "g:Administrator", "edit_agreement"),
             (Allow, "g:brokers", "edit_agreement"),
-            (Allow, "g:admins", ALL_PERMISSIONS),
         ]
         return acl
 

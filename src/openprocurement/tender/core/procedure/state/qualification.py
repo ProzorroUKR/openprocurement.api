@@ -33,8 +33,7 @@ class QualificationState(RejectionReasonsMixin, QualificationRequirementResponse
         return get_tender()["procurementMethodType"] in self.rejection_reasons_procurement_method_types
 
     def validate_qualification_patch_request(self):
-        if self.request.authenticated_role != "admins":
-            self.validate_item_owner("tender")
+        self.validate_item_owner("tender")
         self.validate_patch_input_data(self.get_patch_data_model())
         self.validate_rejection_reasons_allowed()
         self.validate_patch_data(self.get_data_model(), "qualification")

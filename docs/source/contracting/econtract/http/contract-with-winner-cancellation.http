@@ -8,7 +8,7 @@ Content-Type: application/json
 
 {
   "data": {
-    "awardID": "f10947246ab44416ab8f1f75df484ded",
+    "awardID": "d91bd7cef7ea42e998e260e9490300ef",
     "contractID": "UA-2027-01-01-000002-a-a2",
     "title": "Комп’ютерне обладнання",
     "period": {
@@ -76,8 +76,7 @@ Content-Type: application/json
           {
             "name": "Форма випуску 1",
             "values": [
-              "Відповідь1",
-              "Відповідь2"
+              "Відповідь1"
             ]
           }
         ],
@@ -120,6 +119,28 @@ Content-Type: application/json
           "startDate": "2027-01-03T00:00:00+02:00",
           "endDate": "2027-01-06T00:00:00+02:00"
         },
+        "attributes": [
+          {
+            "name": "Форма випуску",
+            "values": [
+              "Розчин для інфузій"
+            ]
+          },
+          {
+            "name": "Доза діючої речовини",
+            "unit": {
+              "name": "кілограми",
+              "code": "KGM"
+            },
+            "value": 5
+          },
+          {
+            "name": "Форма випуску 1",
+            "values": [
+              "Відповідь1"
+            ]
+          }
+        ],
         "product": "11111111111111111111111111111111",
         "category": "655360-30230000-889652"
       }
@@ -346,7 +367,7 @@ Content-Type: application/json
     },
     "status": "cancelled",
     "author": "supplier",
-    "date": "2027-01-01T00:00:00+02:00",
+    "date": "2027-01-15T00:00:01+02:00",
     "documents": [
       {
         "confidentiality": "public",
@@ -356,19 +377,19 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/d71a69be5f1a437abf5134881f4c4b98/documents/41393dccdc514971bc8a71c600df60f6?download=acdee3c5fbb14da0b63000963dea8a81",
         "id": "41393dccdc514971bc8a71c600df60f6",
-        "datePublished": "2027-01-01T00:00:00+02:00",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-01-15T00:00:01+02:00",
+        "dateModified": "2027-01-15T00:00:01+02:00",
         "documentType": "contractNotice"
       }
     ],
-    "dateCreated": "2027-01-01T00:00:00+02:00",
-    "dateModified": "2027-01-01T00:00:00+02:00",
+    "dateCreated": "2027-01-15T00:00:01+02:00",
+    "dateModified": "2027-01-15T00:00:01+02:00",
     "cancellations": [
       {
         "reason": "want to quid",
         "reasonType": "signingRefusal",
         "id": "e26bd601296640ecb5a402fdf1e03e04",
-        "dateCreated": "2027-01-01T00:00:00+02:00",
+        "dateCreated": "2027-01-15T00:00:01+02:00",
         "status": "active",
         "author": "supplier"
       }

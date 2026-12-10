@@ -1,5 +1,5 @@
 from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_supplier
-from openprocurement.tender.core.tests.utils import set_bid_items
+from openprocurement.tender.core.tests.utils import set_bid_items, set_bid_lotvalues
 
 
 def create_document_active_tendering_status(self):
@@ -7,11 +7,11 @@ def create_document_active_tendering_status(self):
     bid_data = {
         "tenderers": [test_tender_below_supplier],
         "value": {"amount": 500},
-        "lotValues": None,
         "parameters": None,
         "documents": None,
         "subcontractingDetails": "test",
     }
+    set_bid_lotvalues(bid_data, self.initial_lots)
     set_bid_items(self, bid_data)
     response = self.app.post_json(
         f"/tenders/{self.tender_id}/bids",

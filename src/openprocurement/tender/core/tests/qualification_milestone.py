@@ -2,7 +2,6 @@ from copy import deepcopy
 from datetime import timedelta
 from unittest.mock import patch
 
-from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.constants import ALP_MILESTONE_REASONS
@@ -65,27 +64,20 @@ class BaseTenderMilestone24HMixin:
             {"data": {"code": "alp"}},
             status=422,
         )
-        if get_now() > RELEASE_2020_04_19:
-            milestones_codes = ["24h", "extensionPeriod"] if self.context_name == "award" else ["24h"]
-            self.assertEqual(
-                response.json,
-                {
-                    "status": "error",
-                    "errors": [
-                        {
-                            "location": "body",
-                            "name": "code",
-                            "description": [f"Value must be one of {milestones_codes}."],
-                        }
-                    ],
-                },
-            )
-        else:
-            self.assertEqual(
-                response.json,
-                {"status": "error", "errors": [{"location": "body", "name": "data", "description": "Forbidden"}]},
-            )
-            return
+        milestones_codes = ["24h", "extensionPeriod"] if self.context_name == "award" else ["24h"]
+        self.assertEqual(
+            response.json,
+            {
+                "status": "error",
+                "errors": [
+                    {
+                        "location": "body",
+                        "name": "code",
+                        "description": [f"Value must be one of {milestones_codes}."],
+                    }
+                ],
+            },
+        )
 
         # valid creation
         request_data = {
@@ -193,6 +185,9 @@ class BaseTenderMilestone24HMixin:
         # try upload documents
         self.assert_upload_docs_status(bid_id, winner_token)
 
+        if self.context_name == "award":
+            # the owner signs the decision on the award
+            self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.context_id}/documents")
         # wait until milestone dueDate ends
         with patch(
             "openprocurement.tender.core.procedure.state.tender.get_request_now",
@@ -334,6 +329,9 @@ class TenderAwardMilestone24HMixin(BaseTenderMilestone24HMixin):
             },
         )
 
+        if self.context_name == "award":
+            # the owner signs the decision on the award
+            self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.context_id}/documents")
         # wait until milestone dueDate ends
         with patch(
             "openprocurement.tender.core.procedure.state.tender.get_request_now",
@@ -406,6 +404,9 @@ class TenderAwardMilestone24HMixin(BaseTenderMilestone24HMixin):
         else:
             activation_data = {"status": "active", "qualified": True, "eligible": True}
 
+        if self.context_name == "award":
+            # the owner signs the decision on the award
+            self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.context_id}/documents")
         # wait until milestone dueDate ends
         with patch(
             "openprocurement.tender.core.procedure.state.tender.get_request_now",
@@ -588,9 +589,6 @@ class TenderAwardMilestoneALPMixin(BaseTenderAwardMilestoneALPMixin):
         bid_id = award["bid_id"]
         self.assertEqual(bid_id, auction_results[0]["id"])
 
-        if get_now() < RELEASE_2020_04_19:
-            return self.assertEqual(len(award.get("milestones", [])), 0)
-
         # check that a milestone's been created
         self.assertEqual(len(award.get("milestones", [])), 1)
         milestone = award["milestones"][0]
@@ -700,9 +698,6 @@ class TenderAwardMilestoneALPMixin(BaseTenderAwardMilestoneALPMixin):
         award = self.find_award(response.json["data"]["awards"], lot_id)
         bid_id = award["bid_id"]
 
-        if get_now() < RELEASE_2020_04_19:
-            self.assertEqual(len(award.get("milestones", [])), 0)
-            return
         self.assertEqual(len(award.get("milestones", [])), 1)
 
         self.wait_until_award_milestone_due_date()

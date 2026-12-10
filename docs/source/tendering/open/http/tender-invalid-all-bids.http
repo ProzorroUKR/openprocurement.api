@@ -35,8 +35,8 @@ Content-Type: application/json
       "valueAddedTaxIncluded": false
     },
     "auctionPeriod": {
-      "startDate": "2027-01-11T15:28:52.219000+02:00",
-      "shouldStartAfter": "2027-01-09T00:00:00+02:00"
+      "startDate": "2027-01-25T15:28:52.219000+02:00",
+      "shouldStartAfter": "2027-01-23T00:00:00+02:00"
     }
   }
 }

@@ -4,31 +4,20 @@ from openprocurement.contracting.core.tests.base import BaseContractWebTest
 from openprocurement.contracting.econtract.tests.data import (
     test_tender_pq_e_bids,
     test_tender_pq_e_data,
-    test_tender_pq_e_supplier,
 )
 
 
 class BaseEContractWebTest(BaseContractWebTest):
     initial_data = test_tender_pq_e_data
+    lots_allowed = False
     initial_bids = test_tender_pq_e_bids
     should_add_contract_proforma_doc = False
 
     def create_award(self):
-        auth = self.app.authorization
-        self.app.authorization = ("Basic", ("token", ""))
-        response = self.app.post_json(
-            f"/tenders/{self.tender_id}/awards",
-            {
-                "data": {
-                    "suppliers": [test_tender_pq_e_supplier],
-                    "status": "pending",
-                    "bid_id": self.initial_bids[0]["id"],
-                    "value": self.initial_bids[0].get("value") or self.initial_bids[0].get("lotValues")[0].get("value"),
-                }
-            },
-        )
-        self.app.authorization = auth
-        self.award = response.json["data"]
+        """the award of the qualification (the API generates it for the best bid)"""
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        self.award = next(a for a in awards if a["status"] == "pending")
         self.award_id = self.award["id"]
 
     def activate_award(self):

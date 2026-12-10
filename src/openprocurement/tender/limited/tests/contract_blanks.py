@@ -4,18 +4,17 @@ from datetime import timedelta
 from openprocurement.api.constants import (
     PROCUREMENT_METHOD_TYPE_TO_CAUSE_DETAILS_MAPPING,
 )
-from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import get_now
-from openprocurement.tender.open.tests.below_threshold.base import (
-    test_tender_below_cancellation,
-    test_tender_below_supplier,
-)
 from openprocurement.tender.core.tests.cancellation import (
     activate_cancellation_after_2020_04_19,
 )
 from openprocurement.tender.core.tests.utils import set_tender_lots
 from openprocurement.tender.limited.tests.base import test_lots
+from openprocurement.tender.open.tests.below_threshold.base import (
+    test_tender_below_cancellation,
+    test_tender_below_supplier,
+)
 
 # TenderContractResourceTes
 
@@ -124,6 +123,9 @@ def patch_tender_contract(self):
     self.assertEqual(response.json["data"]["status"], "active")
     self.assertIn("dateSigned", response.json["data"])
 
+    # (the tender of the contract: the test goes on with the other tender)
+    contract_tender_id = self.tender_id
+
     # at next steps we test to patch contract in 'cancelled' tender status
     response = self.app.post_json("/tenders?acc_token={}", {"data": self.initial_data, "config": self.initial_config})
     self.assertEqual(response.status, "201 Created")
@@ -162,8 +164,7 @@ def patch_tender_contract(self):
 
     cancellation_id = response.json["data"]["id"]
 
-    if get_now() > RELEASE_2020_04_19:
-        activate_cancellation_after_2020_04_19(self, cancellation_id, tender_id, tender_token)
+    activate_cancellation_after_2020_04_19(self, cancellation_id, tender_id, tender_token)
 
     response = self.app.get(f"/tenders/{tender_id}")
     self.assertEqual(response.status, "200 OK")
@@ -174,7 +175,7 @@ def patch_tender_contract(self):
     self.assertEqual(response.content_type, "application/json")
     self.assertEqual(response.json["data"]["status"], "active")
 
-    response = self.app.get(f"/tenders/{self.tender_id}/contracts/{self.contract_id}")
+    response = self.app.get(f"/tenders/{contract_tender_id}/contracts/{self.contract_id}")
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
     self.assertEqual(response.json["data"]["status"], "active")
@@ -277,10 +278,7 @@ def tender_negotiation_contract_signature_date(self):
     self.assertNotIn("dateSigned", contract)
     self.contract_id = contract["id"]
 
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods()
 
     value = contract["value"]
     value["valueAddedTaxIncluded"] = True
@@ -309,7 +307,9 @@ def tender_negotiation_contract_signature_date(self):
         ],
     )
 
-    before_stand_still = i["complaintPeriod"]["startDate"]
+    response = self.app.get(f"/tenders/{self.tender_id}/awards/{contract['awardID']}")
+    award = response.json["data"]
+    before_stand_still = award["complaintPeriod"]["startDate"]
     response = self.app.patch_json(
         f"/contracts/{self.contract_id}?acc_token={self.tender_token}",
         {"data": {"dateSigned": before_stand_still}},
@@ -321,7 +321,7 @@ def tender_negotiation_contract_signature_date(self):
         [
             {
                 "description": [
-                    f"Contract signature date should be after award complaint period end date ({i['complaintPeriod']['endDate']})"
+                    f"Contract signature date should be after award complaint period end date ({award['complaintPeriod']['endDate']})"
                 ],
                 "location": "body",
                 "name": "dateSigned",
@@ -376,32 +376,25 @@ def activate_contract_cancelled_lot(self):
     self.assertEqual(response.status, "201 Created")
     cancellation_id = response.json["data"]["id"]
 
-    if RELEASE_2020_04_19 > get_now():
-        self.assertEqual(response.json["data"]["status"], "pending")
-    else:
-        self.add_sign_doc(
-            self.tender_id,
-            self.tender_token,
-            docs_url=f"/cancellations/{cancellation_id}/documents",
-            document_type="cancellationReport",
-        )
+    self.add_sign_doc(
+        self.tender_id,
+        self.tender_token,
+        docs_url=f"/cancellations/{cancellation_id}/documents",
+        document_type="cancellationReport",
+    )
 
-        response = self.app.patch_json(
-            f"/tenders/{self.tender_id}/cancellations/{cancellation_id}?acc_token={self.tender_token}",
-            {"data": {"status": "pending"}},
-        )
-        self.assertEqual(response.status, "200 OK")
-        self.assertEqual(response.json["data"]["status"], "pending")
+    response = self.app.patch_json(
+        f"/tenders/{self.tender_id}/cancellations/{cancellation_id}?acc_token={self.tender_token}",
+        {"data": {"status": "pending"}},
+    )
+    self.assertEqual(response.status, "200 OK")
+    self.assertEqual(response.json["data"]["status"], "pending")
 
     response = self.app.get(f"/contracts/{self.contracts_ids[0]}")
     contract = response.json["data"]
 
     # time travel
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        if i.get("complaintPeriod", {}):  # reporting procedure does not have complaintPeriod
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods()
 
     value = contract["value"]
     value["valueAddedTaxIncluded"] = not value["valueAddedTaxIncluded"]
@@ -447,11 +440,7 @@ def sign_second_contract(self):
 
     # at next steps we test to create contract in 'complete' tender status
     # time travel
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        if i.get("complaintPeriod", {}):  # reporting procedure does not have complaintPeriod
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods()
 
     value2 = contract1["value"]
     value2["valueAddedTaxIncluded"] = True
@@ -554,10 +543,7 @@ def patch_tender_negotiation_econtract(self):
     self.assertEqual(delta.days, self.stand_still_period_days)
 
     # at next steps we test to patch contract in 'complete' tender status
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods()
 
     value = contract["value"]
     old_currency = value["currency"]

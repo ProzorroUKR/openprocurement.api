@@ -121,16 +121,10 @@ def tender_go_to_awarded_with_one_lot(self):
     self.app.authorization = ("Basic", ("auction", ""))
     response = self.app.get("/tenders/{}/auction".format(self.tender_id))
     auction_bids_data = response.json["data"]["bids"]
-    auction_lot_data = response.json["data"]["lots"]
-    if auction_lot_data:
-        for lot in auction_lot_data:
-            auction_bids_data = [{"lotValues": [{"value": b["lotValues"][0]["value"]}]} for b in auction_bids_data]
-            response = self.app.post_json(
-                "/tenders/{}/auction/{}".format(self.tender_id, lot["id"]), {"data": {"bids": auction_bids_data}}
-            )
-    else:  # this procedure has always one lot, wtf is this branch ?
+    for lot in response.json["data"]["lots"]:
+        auction_bids_data = [{"lotValues": [{"value": b["lotValues"][0]["value"]}]} for b in auction_bids_data]
         response = self.app.post_json(
-            "/tenders/{}/auction".format(self.tender_id), {"data": {"bids": auction_bids_data}}
+            "/tenders/{}/auction/{}".format(self.tender_id, lot["id"]), {"data": {"bids": auction_bids_data}}
         )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -174,102 +168,9 @@ def tender_go_to_awarded_with_one_lot(self):
     self.assertEqual(response.json["data"]["status"], "active.qualification.stand-still")
 
     # switch to active.awarded
-    self.set_status("active.qualification.stand-still", "end")
+    self.set_status("active.qualification.stand-still", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.awarded")
-
-
-def post_tender_auction(self):
-    self.app.authorization = ("Basic", ("auction", ""))
-    response = self.app.post_json("/tenders/{}/auction".format(self.tender_id), {"data": {}}, status=403)
-    self.assertEqual(response.status, "403 Forbidden")
-    self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(
-        response.json["errors"][0]["description"],
-        "Can't report auction results in current ({}) tender status".format(self.forbidden_auction_actions_status),
-    )
-
-    self.set_status("active.auction")
-
-    response = self.app.post_json(
-        "/tenders/{}/auction".format(self.tender_id),
-        {"data": {"bids": [{"invalid_field": "invalid_value"}]}},
-        status=422,
-    )
-    self.assertEqual(response.status, "422 Unprocessable Entity")
-    self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(
-        response.json["errors"],
-        [{"description": {"invalid_field": "Rogue field"}, "location": "body", "name": "bids"}],
-    )
-
-    patch_data = {
-        "bids": [
-            {
-                "id": self.initial_bids[-1]["id"],
-                "value": {"amount": 409, "currency": "UAH", "valueAddedTaxIncluded": True},
-            }
-        ]
-    }
-
-    response = self.app.post_json("/tenders/{}/auction".format(self.tender_id), {"data": patch_data}, status=422)
-    self.assertEqual(response.status, "422 Unprocessable Entity")
-    self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(
-        response.json["errors"][0]["description"], "Number of auction results did not match the number of tender bids"
-    )
-
-    update_patch_data(self, patch_data, key="value", start=-2, interval=-1)
-
-    patch_data["bids"][-1]["id"] = "some_id"
-
-    response = self.app.post_json("/tenders/{}/auction".format(self.tender_id), {"data": patch_data}, status=422)
-    self.assertEqual(response.status, "422 Unprocessable Entity")
-    self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(response.json["errors"][0]["description"], {"id": ["Hash value is wrong length."]})
-
-    patch_data["bids"][-1]["id"] = "00000000000000000000000000000000"
-
-    response = self.app.post_json("/tenders/{}/auction".format(self.tender_id), {"data": patch_data}, status=422)
-    self.assertEqual(response.status, "422 Unprocessable Entity")
-    self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(response.json["errors"][0]["description"], "Auction bids should be identical to the tender bids")
-
-    patch_data["bids"][-1]["id"] = self.initial_bids[0]["id"]
-
-    response = self.app.post_json("/tenders/{}/auction".format(self.tender_id), {"data": patch_data})
-    self.assertEqual(response.status, "200 OK")
-    self.assertEqual(response.content_type, "application/json")
-    tender = response.json["data"]
-    max_awards = tender["maxAwardsCount"]
-    self.assertNotEqual(tender["bids"][0]["value"]["amount"], self.initial_bids[0]["value"]["amount"])
-    self.assertNotEqual(tender["bids"][-1]["value"]["amount"], self.initial_bids[-1]["value"]["amount"])
-    self.assertEqual(tender["bids"][0]["value"]["amount"], patch_data["bids"][-1]["value"]["amount"])
-    self.assertEqual(tender["bids"][-1]["value"]["amount"], patch_data["bids"][0]["value"]["amount"])
-    self.assertEqual("active.qualification", tender["status"])
-    self.assertIn("tenderers", tender["bids"][0])
-    self.assertIn("name", tender["bids"][0]["tenderers"][0])
-
-    if len(self.initial_bids) > max_awards:
-        self.assertEqual(len(tender["awards"]), max_awards)
-    else:
-        self.assertLessEqual(len(tender["awards"]), max_awards)
-
-    for x in list(range(self.min_bids_number))[:max_awards]:
-        self.assertEqual(tender["awards"][x]["bid_id"], patch_data["bids"][x]["id"])
-        self.assertEqual(tender["awards"][x]["value"]["amount"], patch_data["bids"][x]["value"]["amount"])
-        self.assertEqual(tender["awards"][x]["suppliers"], self.initial_bids[x]["tenderers"])
-
-    response = self.app.post_json("/tenders/{}/auction".format(self.tender_id), {"data": patch_data}, status=403)
-    self.assertEqual(response.status, "403 Forbidden")
-    self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(
-        response.json["errors"][0]["description"],
-        "Can't report auction results in current (active.qualification) tender status",
-    )
-
-
-# TenderLotAuctionResourceTestMixin
 
 
 def post_tender_lot_auction(self):

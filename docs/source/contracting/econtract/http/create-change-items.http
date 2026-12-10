@@ -66,8 +66,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
             {
               "name": "Форма випуску 1",
               "values": [
-                "Відповідь1",
-                "Відповідь2"
+                "Відповідь1"
               ]
             }
           ],
@@ -110,6 +109,28 @@ Host: lb-api-sandbox.prozorro.gov.ua
             "startDate": "2027-01-03T00:00:00+02:00",
             "endDate": "2027-01-06T00:00:00+02:00"
           },
+          "attributes": [
+            {
+              "name": "Форма випуску",
+              "values": [
+                "Розчин для інфузій"
+              ]
+            },
+            {
+              "name": "Доза діючої речовини",
+              "unit": {
+                "name": "кілограми",
+                "code": "KGM"
+              },
+              "value": 5
+            },
+            {
+              "name": "Форма випуску 1",
+              "values": [
+                "Відповідь1"
+              ]
+            }
+          ],
           "product": "11111111111111111111111111111111",
           "category": "655360-30230000-889652"
         },
@@ -166,8 +187,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
             {
               "name": "Форма випуску 1",
               "values": [
-                "Відповідь1",
-                "Відповідь2"
+                "Відповідь1"
               ]
             }
           ],
@@ -246,8 +266,7 @@ Content-Type: application/json
             {
               "name": "Форма випуску 1",
               "values": [
-                "Відповідь1",
-                "Відповідь2"
+                "Відповідь1"
               ]
             }
           ],
@@ -290,6 +309,28 @@ Content-Type: application/json
             "startDate": "2027-01-03T00:00:00+02:00",
             "endDate": "2027-01-06T00:00:00+02:00"
           },
+          "attributes": [
+            {
+              "name": "Форма випуску",
+              "values": [
+                "Розчин для інфузій"
+              ]
+            },
+            {
+              "name": "Доза діючої речовини",
+              "unit": {
+                "name": "кілограми",
+                "code": "KGM"
+              },
+              "value": 5
+            },
+            {
+              "name": "Форма випуску 1",
+              "values": [
+                "Відповідь1"
+              ]
+            }
+          ],
           "product": "11111111111111111111111111111111",
           "category": "655360-30230000-889652"
         },
@@ -347,8 +388,7 @@ Content-Type: application/json
             {
               "name": "Форма випуску 1",
               "values": [
-                "Відповідь1",
-                "Відповідь2"
+                "Відповідь1"
               ]
             }
           ],
@@ -359,7 +399,7 @@ Content-Type: application/json
     },
     "id": "6e64c21516244d21a2126706154aa63c",
     "status": "pending",
-    "date": "2027-01-01T00:00:00+02:00",
+    "date": "2027-01-15T00:00:01+02:00",
     "author": "supplier",
     "documents": [
       {
@@ -370,8 +410,8 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/contracts/9747554b71504755b07fbc4dc78d9010/changes/6e64c21516244d21a2126706154aa63c/documents/917df58fef2e494c8bd5982227b98a79?download=33830e473a1348d6a5a7e4eb3379672d",
         "id": "917df58fef2e494c8bd5982227b98a79",
-        "datePublished": "2027-01-01T00:00:00+02:00",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-01-15T00:00:01+02:00",
+        "dateModified": "2027-01-15T00:00:01+02:00",
         "documentType": "contractNotice"
       }
     ]

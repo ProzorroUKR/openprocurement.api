@@ -134,11 +134,14 @@ class TenderLotFeatureBidderResourceTest(BaseSimpleDefContentWebTest):
 class TenderLotProcessTest(BaseSimpleDefContentWebTest, TenderLotProcessTestMixin, TenderUALotProcessTestMixin):
     setUp = BaseSimpleDefContentWebTest.setUp
     initial_data = test_tender_simpledefense_data
+    initial_status = None  # (the tender of setUp isn't used)
     test_bids_data = test_tender_simpledefense_bids
 
     days_till_auction_starts = 6
 
     test_lots_data = test_tender_below_lots  # TODO: change attribute identifier
+    # the tests create the lots of the tender by the API
+    lots_required = False
     test_1lot_1bid = snitch(one_lot_1bid)
     test_2lot_1bid_0com_1can = snitch(two_lot_1bid_0com_1can)
     test_2lot_1bid_2com_1win = snitch(two_lot_1bid_2com_1win)

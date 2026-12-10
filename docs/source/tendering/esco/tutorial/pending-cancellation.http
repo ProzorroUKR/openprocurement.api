@@ -17,7 +17,7 @@ Content-Type: application/json
   "data": {
     "id": "ae999d5a3b8c4d0cbcf27386c1e001db",
     "status": "pending",
-    "date": "2027-01-01T00:03:03+02:00",
+    "date": "2027-02-25T00:00:01+02:00",
     "reasonType": "expensesCut",
     "reason": "cancellation reason",
     "cancellationOf": "tender",
@@ -29,11 +29,11 @@ Content-Type: application/json
         "format": "application/pdf",
         "language": "uk",
         "id": "55adc58a0b46445f95c1386da5909a79",
-        "datePublished": "2027-01-01T00:03:03+02:00",
+        "datePublished": "2027-02-25T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/c8f1e0d6247c40238f6dbad245041fe6?Signature=O6wTguZ5JlpCspTU4gDVj2vT4oPXfsg%2F3ptOSAxHUZ0YjyC%2B9YoUXaY3YRIY6jMOdnwthV13bwFEaMDC0OAeCg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:03:03+02:00"
+        "dateModified": "2027-02-25T00:00:01+02:00"
       },
       {
         "confidentiality": "public",
@@ -42,11 +42,11 @@ Content-Type: application/json
         "format": "application/pdf",
         "language": "uk",
         "id": "55adc58a0b46445f95c1386da5909a79",
-        "datePublished": "2027-01-01T00:03:03+02:00",
+        "datePublished": "2027-02-25T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/5958093bdd14473681d7fe4e5701382b?Signature=8xXGOpJ743JOIylP7b9NtGTt3fsOXC8IQYZkUXFSqrQQXoWw%2BeQc20m1dXyorsPNyDlkFpYRad7lMEX1NoefDA%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:03:03+02:00"
+        "dateModified": "2027-02-25T00:00:01+02:00"
       },
       {
         "confidentiality": "public",
@@ -58,13 +58,13 @@ Content-Type: application/json
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/5fdb4c63419741eb8616b49f0479126c?Signature=fTqB8hOEZcjearXddaG3W3SWBmMNi0lCI8Ux6KaUthG7H6qhQhRuweQ9mmQfFCy1iq8j5EpDV9In3E1xmuHFCA%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
         "id": "faee65d4c3354338a260f6e609f4ede1",
-        "datePublished": "2027-01-01T00:03:03+02:00",
-        "dateModified": "2027-01-01T00:03:03+02:00"
+        "datePublished": "2027-02-25T00:00:01+02:00",
+        "dateModified": "2027-02-25T00:00:01+02:00"
       }
     ],
     "complaintPeriod": {
-      "startDate": "2027-01-01T00:03:03+02:00",
-      "endDate": "2027-01-12T00:00:00+02:00"
+      "startDate": "2027-02-25T00:00:01+02:00",
+      "endDate": "2027-03-08T00:00:00+02:00"
     }
   }
 }

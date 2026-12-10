@@ -17,17 +17,17 @@ Content-Type: application/json
       "amountNet": 200.0
     },
     "status": "draft",
-    "dateCreated": "2027-01-01T00:00:00+02:00"
+    "dateCreated": "2027-01-15T00:00:01+02:00"
   },
   "context": {
     "contract": {
       "awardID": "c4ac5b96bbdb4cd194e15e427f2d608f",
       "contractID": "UA-2027-01-01-000002-a-a3",
       "title": "Комп’ютерне обладнання",
-      "dateSigned": "2027-01-01T00:00:00+02:00",
-      "date": "2027-01-01T00:00:00+02:00",
-      "dateModified": "2027-01-01T00:00:00+02:00",
-      "dateCreated": "2027-01-01T00:00:00+02:00",
+      "dateSigned": "2027-01-15T00:00:01+02:00",
+      "date": "2027-01-15T00:00:01+02:00",
+      "dateModified": "2027-01-15T00:00:01+02:00",
+      "dateCreated": "2027-01-15T00:00:01+02:00",
       "items": [
         {
           "id": "29cbde01600848de837efe5448e726fb",
@@ -83,8 +83,7 @@ Content-Type: application/json
             {
               "name": "Форма випуску 1",
               "values": [
-                "Відповідь1",
-                "Відповідь2"
+                "Відповідь1"
               ]
             }
           ],
@@ -127,6 +126,28 @@ Content-Type: application/json
             "startDate": "2027-01-03T00:00:00+02:00",
             "endDate": "2027-01-06T00:00:00+02:00"
           },
+          "attributes": [
+            {
+              "name": "Форма випуску",
+              "values": [
+                "Розчин для інфузій"
+              ]
+            },
+            {
+              "name": "Доза діючої речовини",
+              "unit": {
+                "name": "кілограми",
+                "code": "KGM"
+              },
+              "value": 5
+            },
+            {
+              "name": "Форма випуску 1",
+              "values": [
+                "Відповідь1"
+              ]
+            }
+          ],
           "product": "11111111111111111111111111111111",
           "category": "655360-30230000-889652"
         }
@@ -137,7 +158,7 @@ Content-Type: application/json
       "owner": "broker",
       "status": "active",
       "period": {
-        "startDate": "2027-01-06T00:00:00+02:00",
+        "startDate": "2027-01-20T00:00:00+02:00",
         "endDate": "2027-12-31T23:59:59+02:00"
       },
       "buyer": {
@@ -202,8 +223,8 @@ Content-Type: application/json
           ],
           "id": "40c5b4ea9f0744eeb250396bedf42540",
           "status": "active",
-          "date": "2027-01-01T00:00:00+02:00",
-          "dateSigned": "2027-01-01T00:00:00+02:00",
+          "date": "2027-01-15T00:00:01+02:00",
+          "dateSigned": "2027-01-15T00:00:01+02:00",
           "modifications": {
             "value": {
               "amount": 450.0,
@@ -266,8 +287,7 @@ Content-Type: application/json
                   {
                     "name": "Форма випуску 1",
                     "values": [
-                      "Відповідь1",
-                      "Відповідь2"
+                      "Відповідь1"
                     ]
                   }
                 ],
@@ -310,6 +330,28 @@ Content-Type: application/json
                   "startDate": "2027-01-03T00:00:00+02:00",
                   "endDate": "2027-01-06T00:00:00+02:00"
                 },
+                "attributes": [
+                  {
+                    "name": "Форма випуску",
+                    "values": [
+                      "Розчин для інфузій"
+                    ]
+                  },
+                  {
+                    "name": "Доза діючої речовини",
+                    "unit": {
+                      "name": "кілограми",
+                      "code": "KGM"
+                    },
+                    "value": 5
+                  },
+                  {
+                    "name": "Форма випуску 1",
+                    "values": [
+                      "Відповідь1"
+                    ]
+                  }
+                ],
                 "product": "11111111111111111111111111111111",
                 "category": "655360-30230000-889652"
               }
@@ -325,8 +367,8 @@ Content-Type: application/json
               "id": "8c2217f581ac49e7b8f58f4a20dbd376",
               "hash": "md5:00000000000000000000000000000000",
               "url": "/contracts/9747554b71504755b07fbc4dc78d9010/changes/40c5b4ea9f0744eeb250396bedf42540/documents/8c2217f581ac49e7b8f58f4a20dbd376?download=33830e473a1348d6a5a7e4eb3379672d",
-              "datePublished": "2027-01-01T00:00:00+02:00",
-              "dateModified": "2027-01-01T00:00:00+02:00"
+              "datePublished": "2027-01-15T00:00:01+02:00",
+              "dateModified": "2027-01-15T00:00:01+02:00"
             },
             {
               "confidentiality": "public",
@@ -337,8 +379,8 @@ Content-Type: application/json
               "id": "6fee9963418e41f98ad8b596e3520781",
               "hash": "md5:00000000000000000000000000000000",
               "url": "/contracts/9747554b71504755b07fbc4dc78d9010/changes/40c5b4ea9f0744eeb250396bedf42540/documents/6fee9963418e41f98ad8b596e3520781?download=9dc6bfe4683b4e63a799bbe366ba9376",
-              "datePublished": "2027-01-01T00:00:00+02:00",
-              "dateModified": "2027-01-01T00:00:00+02:00",
+              "datePublished": "2027-01-15T00:00:01+02:00",
+              "dateModified": "2027-01-15T00:00:01+02:00",
               "author": "supplier"
             },
             {
@@ -350,8 +392,8 @@ Content-Type: application/json
               "id": "cd003ec6ea704d7491c8bc7d53ff6353",
               "hash": "md5:00000000000000000000000000000000",
               "url": "/contracts/9747554b71504755b07fbc4dc78d9010/changes/40c5b4ea9f0744eeb250396bedf42540/documents/cd003ec6ea704d7491c8bc7d53ff6353?download=9dc6bfe4683b4e63a799bbe366ba9376",
-              "datePublished": "2027-01-01T00:00:00+02:00",
-              "dateModified": "2027-01-01T00:00:00+02:00",
+              "datePublished": "2027-01-15T00:00:01+02:00",
+              "dateModified": "2027-01-15T00:00:01+02:00",
               "author": "supplier"
             },
             {
@@ -363,8 +405,8 @@ Content-Type: application/json
               "id": "ad785b41d9f14cf2b3792d7a2df8bed5",
               "hash": "md5:00000000000000000000000000000000",
               "url": "/contracts/9747554b71504755b07fbc4dc78d9010/changes/40c5b4ea9f0744eeb250396bedf42540/documents/ad785b41d9f14cf2b3792d7a2df8bed5?download=9dc6bfe4683b4e63a799bbe366ba9376",
-              "datePublished": "2027-01-01T00:00:00+02:00",
-              "dateModified": "2027-01-01T00:00:00+02:00",
+              "datePublished": "2027-01-15T00:00:01+02:00",
+              "dateModified": "2027-01-15T00:00:01+02:00",
               "author": "buyer"
             }
           ],
@@ -372,11 +414,11 @@ Content-Type: application/json
           "signatories": [
             {
               "role": "supplier",
-              "date": "2027-01-01T00:00:00+02:00"
+              "date": "2027-01-15T00:00:01+02:00"
             },
             {
               "role": "buyer",
-              "date": "2027-01-01T00:00:00+02:00"
+              "date": "2027-01-15T00:00:01+02:00"
             }
           ]
         },
@@ -388,11 +430,11 @@ Content-Type: application/json
           ],
           "id": "99fc04aa489147f3bbd1cc8cc7998d66",
           "status": "cancelled",
-          "date": "2027-01-01T00:00:00+02:00",
+          "date": "2027-01-15T00:00:01+02:00",
           "modifications": {
             "period": {
-              "startDate": "2027-01-06T00:00:00+02:00",
-              "endDate": "2028-01-01T00:00:00+02:00"
+              "startDate": "2027-01-20T00:00:00+02:00",
+              "endDate": "2028-01-15T00:00:01+02:00"
             }
           },
           "documents": [
@@ -405,8 +447,8 @@ Content-Type: application/json
               "id": "510e389b93e94dd29caa3a8eb2afa4e2",
               "hash": "md5:00000000000000000000000000000000",
               "url": "/contracts/9747554b71504755b07fbc4dc78d9010/changes/99fc04aa489147f3bbd1cc8cc7998d66/documents/510e389b93e94dd29caa3a8eb2afa4e2?download=33830e473a1348d6a5a7e4eb3379672d",
-              "datePublished": "2027-01-01T00:00:00+02:00",
-              "dateModified": "2027-01-01T00:00:00+02:00"
+              "datePublished": "2027-01-15T00:00:01+02:00",
+              "dateModified": "2027-01-15T00:00:01+02:00"
             }
           ],
           "cancellations": [
@@ -415,7 +457,7 @@ Content-Type: application/json
               "status": "active",
               "reason": "not actual change",
               "reasonType": "requiresChanges",
-              "dateCreated": "2027-01-01T00:00:00+02:00",
+              "dateCreated": "2027-01-15T00:00:01+02:00",
               "author": "supplier"
             }
           ],
@@ -429,7 +471,7 @@ Content-Type: application/json
           ],
           "id": "6e64c21516244d21a2126706154aa63c",
           "status": "cancelled",
-          "date": "2027-01-01T00:00:00+02:00",
+          "date": "2027-01-15T00:00:01+02:00",
           "modifications": {
             "items": [
               {
@@ -486,8 +528,7 @@ Content-Type: application/json
                   {
                     "name": "Форма випуску 1",
                     "values": [
-                      "Відповідь1",
-                      "Відповідь2"
+                      "Відповідь1"
                     ]
                   }
                 ],
@@ -530,6 +571,28 @@ Content-Type: application/json
                   "startDate": "2027-01-03T00:00:00+02:00",
                   "endDate": "2027-01-06T00:00:00+02:00"
                 },
+                "attributes": [
+                  {
+                    "name": "Форма випуску",
+                    "values": [
+                      "Розчин для інфузій"
+                    ]
+                  },
+                  {
+                    "name": "Доза діючої речовини",
+                    "unit": {
+                      "name": "кілограми",
+                      "code": "KGM"
+                    },
+                    "value": 5
+                  },
+                  {
+                    "name": "Форма випуску 1",
+                    "values": [
+                      "Відповідь1"
+                    ]
+                  }
+                ],
                 "product": "11111111111111111111111111111111",
                 "category": "655360-30230000-889652"
               },
@@ -587,8 +650,7 @@ Content-Type: application/json
                   {
                     "name": "Форма випуску 1",
                     "values": [
-                      "Відповідь1",
-                      "Відповідь2"
+                      "Відповідь1"
                     ]
                   }
                 ],
@@ -607,8 +669,8 @@ Content-Type: application/json
               "id": "917df58fef2e494c8bd5982227b98a79",
               "hash": "md5:00000000000000000000000000000000",
               "url": "/contracts/9747554b71504755b07fbc4dc78d9010/changes/6e64c21516244d21a2126706154aa63c/documents/917df58fef2e494c8bd5982227b98a79?download=33830e473a1348d6a5a7e4eb3379672d",
-              "datePublished": "2027-01-01T00:00:00+02:00",
-              "dateModified": "2027-01-01T00:00:00+02:00"
+              "datePublished": "2027-01-15T00:00:01+02:00",
+              "dateModified": "2027-01-15T00:00:01+02:00"
             }
           ],
           "cancellations": [
@@ -617,7 +679,7 @@ Content-Type: application/json
               "status": "active",
               "reason": "not actual change",
               "reasonType": "requiresChanges",
-              "dateCreated": "2027-01-01T00:00:00+02:00",
+              "dateCreated": "2027-01-15T00:00:01+02:00",
               "author": "supplier"
             }
           ],
@@ -634,7 +696,7 @@ Content-Type: application/json
           "amountNet": 200.0
         },
         "status": "draft",
-        "dateCreated": "2027-01-01T00:00:00+02:00"
+        "dateCreated": "2027-01-15T00:00:01+02:00"
       },
       "documents": [
         {
@@ -646,8 +708,8 @@ Content-Type: application/json
           "id": "ade5aa5239d34180b345d5f2e2c0ff89",
           "hash": "md5:00000000000000000000000000000000",
           "url": "/contracts/9747554b71504755b07fbc4dc78d9010/documents/ade5aa5239d34180b345d5f2e2c0ff89?download=acdee3c5fbb14da0b63000963dea8a81",
-          "datePublished": "2027-01-01T00:00:00+02:00",
-          "dateModified": "2027-01-01T00:00:00+02:00"
+          "datePublished": "2027-01-15T00:00:01+02:00",
+          "dateModified": "2027-01-15T00:00:01+02:00"
         },
         {
           "confidentiality": "public",
@@ -658,8 +720,8 @@ Content-Type: application/json
           "id": "bcb723bada64453ab96a539de51f566f",
           "hash": "md5:00000000000000000000000000000000",
           "url": "/contracts/9747554b71504755b07fbc4dc78d9010/documents/bcb723bada64453ab96a539de51f566f?download=9dc6bfe4683b4e63a799bbe366ba9376",
-          "datePublished": "2027-01-01T00:00:00+02:00",
-          "dateModified": "2027-01-01T00:00:00+02:00",
+          "datePublished": "2027-01-15T00:00:01+02:00",
+          "dateModified": "2027-01-15T00:00:01+02:00",
           "author": "supplier"
         },
         {
@@ -671,8 +733,8 @@ Content-Type: application/json
           "id": "39eedb49da2540db845961d7527ab692",
           "hash": "md5:00000000000000000000000000000000",
           "url": "/contracts/9747554b71504755b07fbc4dc78d9010/documents/39eedb49da2540db845961d7527ab692?download=9dc6bfe4683b4e63a799bbe366ba9376",
-          "datePublished": "2027-01-01T00:00:00+02:00",
-          "dateModified": "2027-01-01T00:00:00+02:00",
+          "datePublished": "2027-01-15T00:00:01+02:00",
+          "dateModified": "2027-01-15T00:00:01+02:00",
           "author": "supplier"
         },
         {
@@ -684,8 +746,8 @@ Content-Type: application/json
           "id": "5e96390daab4496bacab547c2bc7d4ea",
           "hash": "md5:00000000000000000000000000000000",
           "url": "/contracts/9747554b71504755b07fbc4dc78d9010/documents/5e96390daab4496bacab547c2bc7d4ea?download=9dc6bfe4683b4e63a799bbe366ba9376",
-          "datePublished": "2027-01-01T00:00:00+02:00",
-          "dateModified": "2027-01-01T00:00:00+02:00",
+          "datePublished": "2027-01-15T00:00:01+02:00",
+          "dateModified": "2027-01-15T00:00:01+02:00",
           "author": "buyer"
         }
       ],
@@ -861,11 +923,11 @@ Content-Type: application/json
       "signatories": [
         {
           "role": "supplier",
-          "date": "2027-01-01T00:00:00+02:00"
+          "date": "2027-01-15T00:00:01+02:00"
         },
         {
           "role": "buyer",
-          "date": "2027-01-01T00:00:00+02:00"
+          "date": "2027-01-15T00:00:01+02:00"
         }
       ],
       "id": "9747554b71504755b07fbc4dc78d9010"

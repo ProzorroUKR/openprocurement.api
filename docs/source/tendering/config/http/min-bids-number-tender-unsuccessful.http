@@ -21,7 +21,7 @@ Content-Type: application/json
         "id": "ff05f7224005443b854a8e5259c2303e",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/d3dec871b2a545fa9064f7f10d04e2db?Signature=wYHi3AdWs7j2Ms0RavGGktVzF4NLFlFb9d6RuKbOxaAyKDf%2Fs%2FLXgYxN%2FPTZWPkHVSHV%2FT5iqf0hA80YpDoICw%3D%3D&KeyID=a8968c46",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/4334e629929748428879b88ec6da0bab?Signature=stnMVw0LCVaifPnurvcwcOjpb8BN1IXo0JCOGSKTYMxK1ljMAfkdOaQwTjqNG1GR6IIg7GYR1Bc1b5RaYqIeAw%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
         "dateModified": "2027-01-01T00:00:00+02:00",
         "author": "tender_owner"
@@ -35,7 +35,7 @@ Content-Type: application/json
         "id": "15a809e272f24fa298cf2a8004301b09",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/bed2a0c68b0347dab30b439da99f00d8?Signature=CShmezH%2FLIYkzCCJFX14EUmE4Ch3EG3Q6MxF7Y9sWgfnGhmDNdINsIHAAhspO9KOVm8DnCtncxdMy3YMq6Z0AA%3D%3D&KeyID=a8968c46",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/857bf8327126450d82f8a82679f7c783?Signature=i6gtGGDKTmSVpdr%2BnhIf0IF%2FAoi2YJ0Sg3TzQFOfo67bb56mciRO4HjIF0IXu9pdn%2FTMaeASz30%2BgD9QUxiYAg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
         "dateModified": "2027-01-01T00:00:00+02:00",
         "author": "tender_owner"
@@ -1046,8 +1046,8 @@ Content-Type: application/json
         ]
       }
     ],
-    "date": "2027-01-31T00:00:00+02:00",
-    "dateModified": "2027-01-31T00:00:00+02:00",
+    "date": "2027-02-09T00:00:01+02:00",
+    "dateModified": "2027-02-09T00:00:01+02:00",
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "tenderID": "UA-2027-01-01-000001-a",
     "owner": "broker",
@@ -1137,7 +1137,7 @@ Content-Type: application/json
           "type": "calendar"
         },
         "sequenceNumber": 1,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       },
       {
         "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -1150,7 +1150,7 @@ Content-Type: application/json
           "type": "calendar"
         },
         "sequenceNumber": 2,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       },
       {
         "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -1163,7 +1163,7 @@ Content-Type: application/json
           "type": "calendar"
         },
         "sequenceNumber": 3,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d"
       }
     ],
     "items": [
@@ -1177,7 +1177,7 @@ Content-Type: application/json
           "code": "KGM"
         },
         "quantity": 5.0,
-        "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6",
+        "relatedLot": "6670a4933d854a00afa53a2979728a6d",
         "classification": {
           "scheme": "ДК021",
           "id": "44617100-9",
@@ -1194,12 +1194,12 @@ Content-Type: application/json
     ],
     "enquiryPeriod": {
       "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-06T00:00:00+02:00",
+      "endDate": "2027-01-10T00:00:00+02:00",
       "clarificationsUntil": "2027-01-14T00:00:00+02:00"
     },
     "tenderPeriod": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-17T00:00:00+02:00"
+      "startDate": "2027-01-10T00:00:00+02:00",
+      "endDate": "2027-01-20T00:00:00+02:00"
     },
     "submissionMethod": "electronicAuction",
     "procurementMethodType": "requestForProposal",
@@ -1239,8 +1239,8 @@ Content-Type: application/json
     },
     "lots": [
       {
-        "id": "d7afc0eb4f6d42549557d7b3226417e6",
-        "date": "2027-01-31T00:00:00+02:00",
+        "id": "6670a4933d854a00afa53a2979728a6d",
+        "date": "2027-02-09T00:00:01+02:00",
         "title": "Лот №1",
         "description": "Опис Лот №1",
         "status": "unsuccessful",
@@ -1261,7 +1261,7 @@ Content-Type: application/json
       {
         "id": "9c18a5e5e08d44bd936028a67881acdc",
         "author": {
-          "hash": "a982ed89e9643cfa85c688c3a7ec233d"
+          "hash": "e26122351be2c0e4bbca37a1391e043c"
         },
         "title": "Калорійність",
         "description": "Просимо додати таблицю потрібної калорійності харчування",
@@ -1289,13 +1289,13 @@ Content-Type: application/json
               }
             },
             "quantity": 5.0,
-            "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+            "relatedLot": "6670a4933d854a00afa53a2979728a6d"
           }
         ],
         "lotValues": [
           {
             "status": "unsuccessful",
-            "relatedLot": "d7afc0eb4f6d42549557d7b3226417e6"
+            "relatedLot": "6670a4933d854a00afa53a2979728a6d"
           }
         ],
         "tenderers": [
@@ -1533,7 +1533,7 @@ Content-Type: application/json
           }
         ],
         "id": "c64866c45b5d4d19955fcb8cae558a15",
-        "date": "2027-01-01T00:00:00+02:00",
+        "date": "2027-01-10T00:00:01+02:00",
         "documents": [
           {
             "confidentiality": "public",
@@ -1542,14 +1542,14 @@ Content-Type: application/json
             "format": "application/pkcs7-signature",
             "language": "uk",
             "id": "227c13bba7c0472e87d951163a7c205c",
-            "datePublished": "2027-01-01T00:00:00+02:00",
+            "datePublished": "2027-01-10T00:00:01+02:00",
             "hash": "md5:00000000000000000000000000000000",
-            "url": "http://public-docs-sandbox.prozorro.gov.ua/get/bc450a6d43b14b4dad4c637a4249fa81?Signature=qIPStyUKMYUE5z2SgR8BWM%2FdMNJ8agbOKr0I7g37Cxn7COPw5NFMYCuKruuSGoCummfqgDd0D3Fh2Dz2gWRLCQ%3D%3D&KeyID=a8968c46",
+            "url": "http://public-docs-sandbox.prozorro.gov.ua/get/0121857b699945f68148169bf6653022?Signature=uSnJ2NjcEb7DIwHulRIxFBHgxC7scOcASPouOdUwov%2BhFvsUbzlRbSFkF8gzrl%2FMpXCbka6QzriIbhWloh1QBg%3D%3D&KeyID=a8968c46",
             "documentOf": "tender",
-            "dateModified": "2027-01-01T00:00:00+02:00"
+            "dateModified": "2027-01-10T00:00:01+02:00"
           }
         ],
-        "submissionDate": "2027-01-01T00:00:00+02:00"
+        "submissionDate": "2027-01-10T00:00:01+02:00"
       }
     ],
     "id": "f5b264bbf8d9400290749cb89e5d1cb8"

@@ -19,7 +19,6 @@ from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_features_data,
     test_tender_below_supplier,
 )
-from openprocurement.tender.open.tests.open_tendering.ua.periods import PERIODS
 
 now = get_now()
 
@@ -151,6 +150,7 @@ class BaseTenderOpenTenderingUAWebTest(BaseTenderWebTest):
     initial_config = test_tender_open_tendering_ua_config
     initial_status = "active.tendering"
     initial_bids = None
+    default_bids = test_tender_open_tendering_ua_bids
     initial_lots = None
     initial_criteria = None
     should_add_criteria_doc = True
@@ -159,6 +159,8 @@ class BaseTenderOpenTenderingUAWebTest(BaseTenderWebTest):
     # a tenderer rejection reason is allowed for both the awards and the qualifications
     rejection_reason_code = "REJECTION.OTHER.TECHNICAL_SPECIFICATION_MISMATCH"
     primary_tender_status = "active.tendering"  # status, to which tender should be switched from 'draft'
+    # (the tendering ends when the questions are answered)
+    answer_questions_before_tendering_end = True
     question_claim_block_status = (
         "active.auction"  # status, tender cannot be switched to while it has questions/complaints related to its lot
     )
@@ -179,14 +181,6 @@ class BaseTenderOpenTenderingUAWebTest(BaseTenderWebTest):
     forbidden_auction_document_create_actions_status = (
         "active.tendering"  # status, in which adding document to tender auction is forbidden
     )
-
-    periods = PERIODS
-
-    def set_enquiry_period_end(self):
-        self.set_status("active.tendering", startend="enquiry_end")
-
-    def set_complaint_period_end(self):
-        self.set_status("active.tendering", startend="complaint_end")
 
     def set_all_awards_complaint_period_end(self):
         now = get_now()

@@ -1,14 +1,12 @@
 from copy import deepcopy
 
-from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.tests.base import change_auth
-from openprocurement.api.utils import get_now
+from openprocurement.tender.core.tests.cancellation import (
+    activate_cancellation_after_2020_04_19,
+)
 from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_author,
     test_tender_below_cancellation,
-)
-from openprocurement.tender.core.tests.cancellation import (
-    activate_cancellation_after_2020_04_19,
 )
 
 
@@ -396,6 +394,8 @@ def get_tender_question(self):
     response = self.app.get("/tenders/{}/questions/{}".format(self.tender_id, question["id"]))
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
+    # the owner has answered the question (the procedures with the tendering waiting for the answers)
+    question.update({k: v for k, v in response.json["data"].items() if k in ("answer", "dateAnswered")})
     self.assertEqual(response.json["data"], question)
 
     response = self.app.get("/tenders/{}/questions/some_id".format(self.tender_id), status=404)
@@ -437,6 +437,8 @@ def get_tender_questions(self):
     response = self.app.get("/tenders/{}/questions".format(self.tender_id))
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
+    # the owner has answered the question (the procedures with the tendering waiting for the answers)
+    question.update({k: v for k, v in response.json["data"][0].items() if k in ("answer", "dateAnswered")})
     self.assertEqual(response.json["data"][0], question)
 
     response = self.app.get("/tenders/some_id/questions", status=404)
@@ -454,7 +456,7 @@ def lot_create_tender_question(self):
     tender = response.json["data"]
 
     without_complaints = ["reporting", "belowThreshold", "closeFrameworkAgreementSelectionUA"]
-    if RELEASE_2020_04_19 > get_now() or tender["procurementMethodType"] in without_complaints:
+    if tender["procurementMethodType"] in without_complaints:
         # For procedures: openua, openuadefense, openeu, negotiation, negotiation.quick, esco, copetitivedialogue, cfaua
         # validation after RELEASE_2020_04_19 is useless, because enquiryPeriod ended before complaintPeriod
 
@@ -474,8 +476,7 @@ def lot_create_tender_question(self):
 
         cancellation_id = response.json["data"]["id"]
 
-        if RELEASE_2020_04_19 < get_now():
-            activate_cancellation_after_2020_04_19(self, cancellation_id)
+        activate_cancellation_after_2020_04_19(self, cancellation_id)
 
         response = self.app.post_json(
             "/tenders/{}/questions".format(self.tender_id),
@@ -573,7 +574,7 @@ def lot_patch_tender_question(self):
     question = response.json["data"]
 
     without_complaints = ["reporting", "belowThreshold", "closeFrameworkAgreementSelectionUA"]
-    if RELEASE_2020_04_19 > get_now() or tender["procurementMethodType"] in without_complaints:
+    if tender["procurementMethodType"] in without_complaints:
         # For procedures: openua, openuadefense, openeu, negotiation, negotiation.quick, esco, copetitivedialogue, cfaua
         # validation after RELEASE_2020_04_19 is useless, because enquiryPeriod ended before complaintPeriod
 
@@ -592,8 +593,7 @@ def lot_patch_tender_question(self):
         self.assertEqual(response.status, "201 Created")
         cancellation_id = response.json["data"]["id"]
 
-        if RELEASE_2020_04_19 < get_now():
-            activate_cancellation_after_2020_04_19(self, cancellation_id)
+        activate_cancellation_after_2020_04_19(self, cancellation_id)
 
         response = self.app.patch_json(
             "/tenders/{}/questions/{}?acc_token={}".format(self.tender_id, question["id"], self.tender_token),

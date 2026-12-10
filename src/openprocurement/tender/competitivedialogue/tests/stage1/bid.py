@@ -1,6 +1,5 @@
 import unittest
 from copy import deepcopy
-from unittest import mock
 
 from openprocurement.api.tests.base import snitch
 from openprocurement.tender.competitivedialogue.tests.base import (
@@ -46,10 +45,6 @@ from openprocurement.tender.open.tests.above_threshold_ua.bid import (
 from openprocurement.tender.open.tests.above_threshold_ua.bid_blanks import bids_related_product
 
 
-@mock.patch(
-    "openprocurement.tender.core.procedure.state.tender_details.get_criteria_rules",
-    mock.Mock(return_value={}),
-)
 class CompetitiveDialogEUBidResourceTest(BaseCompetitiveDialogEUContentWebTest):
     initial_status = "active.tendering"
     initial_auth = ("Basic", ("broker", ""))
@@ -97,10 +92,6 @@ class CompetitiveDialogEUBidFeaturesResourceTest(BaseCompetitiveDialogEUContentW
     test_features_bidder_invalid = snitch(features_bidder_invalid)
 
 
-@mock.patch(
-    "openprocurement.tender.core.procedure.state.tender_details.get_criteria_rules",
-    mock.Mock(return_value={}),
-)
 class CompetitiveDialogEUBidDocumentResourceTest(BaseCompetitiveDialogEUContentWebTest):
     initial_auth = ("Basic", ("broker", ""))
     initial_status = "active.tendering"

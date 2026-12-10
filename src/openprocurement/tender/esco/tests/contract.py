@@ -1,15 +1,11 @@
 import unittest
-from copy import deepcopy
 from decimal import Decimal
 
 from esculator import escp, npv
 
 from openprocurement.api.tests.base import snitch
 from openprocurement.api.utils import get_now
-from openprocurement.tender.open.tests.below_threshold.base import (
-    test_tender_below_author,
-    test_tender_below_supplier,
-)
+from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_author
 from openprocurement.tender.core.procedure.utils import (
     fraction_to_decimal,
 )
@@ -31,7 +27,6 @@ from openprocurement.tender.esco.tests.contract_blanks import (  # TenderContrac
     put_tender_contract_document,
     put_tender_contract_document_by_others,
 )
-from openprocurement.tender.open.tests.above_threshold_eu.base import test_tender_openeu_data
 
 amount_precision = 2
 
@@ -70,23 +65,13 @@ class TenderContractDocumentResourceTestMixin:
 
 class CreateAwardMixin:
     def create_award(self):
-        self.supplier_info = deepcopy(test_tender_below_supplier)
-        self.app.authorization = ("Basic", ("token", ""))
-        response = self.app.post_json(
-            "/tenders/{}/awards".format(self.tender_id),
-            {
-                "data": {
-                    "suppliers": [self.supplier_info],
-                    "status": "pending",
-                    "bid_id": self.initial_bids[0]["id"],
-                    "value": self.initial_bids[0]["value"],
-                    "items": test_tender_openeu_data["items"],
-                }
-            },
-        )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(a["id"] for a in awards if a["status"] == "pending")
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
-        self.app.authorization = ("Basic", ("broker", ""))
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
         response = self.app.patch_json(
             "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),
@@ -124,15 +109,13 @@ class TenderContractDocumentResourceTest(BaseESCOContentWebTest, TenderContractD
     def setUp(self):
         super().setUp()
         # Create award
-        supplier_info = deepcopy(test_tender_below_supplier)
-        self.app.authorization = ("Basic", ("token", ""))
-        response = self.app.post_json(
-            "/tenders/{}/awards".format(self.tender_id),
-            {"data": {"suppliers": [supplier_info], "status": "pending", "bid_id": self.initial_bids[0]["id"]}},
-        )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(a["id"] for a in awards if a["status"] == "pending")
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
-        self.app.authorization = ("Basic", ("broker", ""))
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
         response = self.app.patch_json(
             "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),

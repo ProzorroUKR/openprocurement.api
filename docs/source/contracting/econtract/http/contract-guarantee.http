@@ -8,11 +8,11 @@ Content-Type: application/json
 
 {
   "data": {
-    "awardID": "53e821e116684d23a12a96253f67ce8e",
+    "awardID": "8d15b37498ce4fc4bf643bc165e84817",
     "contractID": "UA-2027-01-01-000001-a-a1",
     "title": "Комп’ютерне обладнання",
     "period": {
-      "startDate": "2027-01-06T00:00:00+02:00",
+      "startDate": "2027-01-20T00:00:00+02:00",
       "endDate": "2027-12-31T23:59:59+02:00"
     },
     "value": {
@@ -28,8 +28,9 @@ Content-Type: application/json
         "name_en": "Cash deposit"
       },
       "size": {
-        "value": 10.0,
+        "value": 5.0,
         "unit": {
+          "name": "відсоток",
           "code": "P1"
         }
       },
@@ -90,8 +91,7 @@ Content-Type: application/json
           {
             "name": "Форма випуску 1",
             "values": [
-              "Відповідь1",
-              "Відповідь2"
+              "Відповідь1"
             ]
           }
         ],
@@ -134,6 +134,28 @@ Content-Type: application/json
           "startDate": "2027-01-03T00:00:00+02:00",
           "endDate": "2027-01-06T00:00:00+02:00"
         },
+        "attributes": [
+          {
+            "name": "Форма випуску",
+            "values": [
+              "Розчин для інфузій"
+            ]
+          },
+          {
+            "name": "Доза діючої речовини",
+            "unit": {
+              "name": "кілограми",
+              "code": "KGM"
+            },
+            "value": 5
+          },
+          {
+            "name": "Форма випуску 1",
+            "values": [
+              "Відповідь1"
+            ]
+          }
+        ],
         "product": "11111111111111111111111111111111",
         "category": "655360-30230000-889652"
       }
@@ -368,13 +390,13 @@ Content-Type: application/json
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/contracts/4ef653b37c6d408ca587464bbd66ba7e/documents/0a3eb4108f6f40438707458b34f4eacb?download=e033bf66d23a48b5b908cfa10352f379",
         "id": "0a3eb4108f6f40438707458b34f4eacb",
-        "datePublished": "2027-01-01T00:00:00+02:00",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-01-15T00:00:01+02:00",
+        "dateModified": "2027-01-15T00:00:01+02:00",
         "documentType": "contractNotice"
       }
     ],
-    "dateCreated": "2027-01-01T00:00:00+02:00",
-    "dateModified": "2027-01-01T00:00:00+02:00",
+    "dateCreated": "2027-01-15T00:00:01+02:00",
+    "dateModified": "2027-01-15T00:00:01+02:00",
     "id": "4ef653b37c6d408ca587464bbd66ba7e"
   },
   "config": {

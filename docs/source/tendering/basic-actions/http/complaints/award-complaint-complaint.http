@@ -17,7 +17,7 @@ Content-Type: application/json
   "data": {
     "id": "aa0280db5ad3442a8860d0986efd392a",
     "complaintID": "UA-2027-01-01-000001-a.a2",
-    "date": "2027-01-01T00:00:03+02:00",
+    "date": "2027-02-07T00:00:04+02:00",
     "status": "pending",
     "documents": [
       {
@@ -26,17 +26,17 @@ Content-Type: application/json
         "format": "application/pdf",
         "language": "uk",
         "id": "17784a2d441b419180baf416da3dd7e9",
-        "datePublished": "2027-01-01T00:00:03+02:00",
+        "datePublished": "2027-02-07T00:00:04+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/387779db79c3467fa8b929a750b5dbc6?Signature=%2B61%2FzHlwM2Do1rNjoS4OBZ2LnROIdHfx8JQuqiiwO%2FJNdUgC7MihOoc4rOQr7yJi7Ik%2BME2t4mPeEsuBYZRKCg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:03+02:00",
+        "dateModified": "2027-02-07T00:00:04+02:00",
         "author": "complaint_owner"
       }
     ],
     "type": "complaint",
-    "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-    "bid_id": "42c547954af24f6489d37fb74c980873",
+    "relatedLot": "081106a172f74cf894b7251137ea101f",
+    "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
     "author": {
       "name": "ДКП «Школяр»",
       "identifier": {
@@ -92,7 +92,7 @@ Content-Type: application/json
       "amount": 3000.0,
       "currency": "UAH"
     },
-    "dateSubmitted": "2027-01-01T00:00:03+02:00"
+    "dateSubmitted": "2027-02-07T00:00:04+02:00"
   }
 }
 

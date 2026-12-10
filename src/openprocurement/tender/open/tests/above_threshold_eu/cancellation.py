@@ -3,21 +3,8 @@ from copy import deepcopy
 from datetime import timedelta
 from unittest.mock import patch
 
-from openprocurement.api.constants_env import RELEASE_2020_04_19
 from openprocurement.api.tests.base import snitch
 from openprocurement.api.utils import get_now
-from openprocurement.tender.open.tests.below_threshold.base import (
-    test_tender_below_cancellation,
-)
-from openprocurement.tender.open.tests.below_threshold.cancellation import (
-    TenderCancellationDocumentResourceTestMixin,
-    TenderCancellationResourceTestMixin,
-)
-from openprocurement.tender.open.tests.below_threshold.cancellation_blanks import (
-    create_tender_lot_cancellation,
-    create_tender_lots_cancellation,
-    patch_tender_lot_cancellation,
-)
 from openprocurement.tender.core.tests.cancellation import (
     activate_cancellation_with_complaints_after_2020_04_19,
 )
@@ -56,6 +43,18 @@ from openprocurement.tender.open.tests.above_threshold_ua.cancellation_blanks im
     create_tender_cancellation,
     create_tender_cancellation_with_cancellation_lots,
     patch_tender_cancellation,
+)
+from openprocurement.tender.open.tests.below_threshold.base import (
+    test_tender_below_cancellation,
+)
+from openprocurement.tender.open.tests.below_threshold.cancellation import (
+    TenderCancellationDocumentResourceTestMixin,
+    TenderCancellationResourceTestMixin,
+)
+from openprocurement.tender.open.tests.below_threshold.cancellation_blanks import (
+    create_tender_lot_cancellation,
+    create_tender_lots_cancellation,
+    patch_tender_lot_cancellation,
 )
 
 
@@ -114,11 +113,8 @@ class TenderCancellationBidsAvailabilityUtils:
         self.assertEqual(response.status, "201 Created")
         cancellation = response.json["data"]
         cancellation_id = cancellation["id"]
-        if get_now() < RELEASE_2020_04_19:
-            self.assertEqual(cancellation["status"], "active")
-        else:
-            self.assertEqual(cancellation["status"], "draft")
-            activate_cancellation_with_complaints_after_2020_04_19(self, cancellation_id)
+        self.assertEqual(cancellation["status"], "draft")
+        activate_cancellation_with_complaints_after_2020_04_19(self, cancellation_id)
 
         response = self.app.get("/tenders/{}".format(self.tender_id))
         tender = response.json["data"]
@@ -294,6 +290,7 @@ class TenderCancellationBidsAvailabilityTest(BaseTenderContentWebTest, TenderCan
         "id",
         "eligibilityDocuments",
         "lotValues",
+        "requirementResponses",  # (the responses to the criteria of the tender)
     ]
     doc_id_by_type = {}
     valid_bids = []
@@ -384,8 +381,7 @@ class TenderCancellationDocumentResourceTest(BaseTenderContentWebTest, TenderCan
     def setUp(self):
         super().setUp()
 
-        if RELEASE_2020_04_19 < get_now():
-            self.set_complaint_period_end()
+        self.set_complaint_period_end()
 
         # Create cancellation
         response = self.app.post_json(

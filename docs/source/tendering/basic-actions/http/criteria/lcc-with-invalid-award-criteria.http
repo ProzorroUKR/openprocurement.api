@@ -13,7 +13,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "scheme": "LCC",
         "id": "CRITERION.OTHER.LIFE_CYCLE_COST.COST_OF_USE"
       },
-      "relatesTo": "tender",
+      "relatesTo": "lot",
       "legislation": [
         {
           "version": "2020-09-28",
@@ -41,7 +41,8 @@ Host: lb-api-sandbox.prozorro.gov.ua
             }
           ]
         }
-      ]
+      ],
+      "relatedItem": "b8576ae878f64f03a1a79e8f49676d16"
     },
     {
       "title": "Витрати, пов’язані з обслуговуванням, грн.",
@@ -51,7 +52,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "scheme": "LCC",
         "id": "CRITERION.OTHER.LIFE_CYCLE_COST.MAINTENANCE_COST"
       },
-      "relatesTo": "tender",
+      "relatesTo": "lot",
       "legislation": [
         {
           "version": "2020-09-28",
@@ -79,7 +80,8 @@ Host: lb-api-sandbox.prozorro.gov.ua
             }
           ]
         }
-      ]
+      ],
+      "relatedItem": "b8576ae878f64f03a1a79e8f49676d16"
     },
     {
       "title": "Витрати, пов’язані з завершенням користування, грн.",
@@ -89,7 +91,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "scheme": "LCC",
         "id": "CRITERION.OTHER.LIFE_CYCLE_COST.END_OF_LIFE_COST"
       },
-      "relatesTo": "tender",
+      "relatesTo": "lot",
       "legislation": [
         {
           "version": "2020-09-28",
@@ -117,7 +119,8 @@ Host: lb-api-sandbox.prozorro.gov.ua
             }
           ]
         }
-      ]
+      ],
+      "relatedItem": "b8576ae878f64f03a1a79e8f49676d16"
     },
     {
       "title": "Витрати, пов’язані з захистом навколишнього середовища, грн.",
@@ -127,7 +130,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "scheme": "LCC",
         "id": "CRITERION.OTHER.LIFE_CYCLE_COST.ECOLOGICAL_COST"
       },
-      "relatesTo": "tender",
+      "relatesTo": "lot",
       "legislation": [
         {
           "version": "2020-09-28",
@@ -155,7 +158,8 @@ Host: lb-api-sandbox.prozorro.gov.ua
             }
           ]
         }
-      ]
+      ],
+      "relatedItem": "b8576ae878f64f03a1a79e8f49676d16"
     }
   ]
 }

@@ -57,7 +57,7 @@ Content-Type: application/json
                 },
                 "minValue": 90,
                 "id": "e4cb889383124e32a072beffc4f47e31",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "a62d886baa5a42b18f6e40520855eb0a"
@@ -103,7 +103,7 @@ Content-Type: application/json
                 ],
                 "expectedMinItems": 1,
                 "id": "0966c61237c047699124a0d654902001",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "aef49c3d0aab41289d26e170986dae01"
@@ -148,7 +148,7 @@ Content-Type: application/json
                 ],
                 "status": "active",
                 "id": "b6fbf6f2ce9c4b1e89379091c3daf5f9",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "057401dcf3704a3e94d70fbd0b200581"
@@ -204,7 +204,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "73331f2144a54d8bad56fa062e0450d5",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               },
               {
                 "title": "Службову (посадову) особу учасника процедури закупівлі, яку уповноважено учасником представляти його інтереси під час проведення процедури закупівлі, не було притягнуто згідно із законом до відповідальності за вчинення корупційного правопорушення або правопорушення, пов'язаного з корупцією",
@@ -219,7 +219,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "d0a5615644ec4f6e909623e3910025d2",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "acdbe30c973f4a44bfc5e51c7eb66d6d"
@@ -240,7 +240,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "22a443b7a8ed49d29a35e999fe67fa28",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "0b033e993ed048df940f588a0efcae45"
@@ -299,7 +299,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "f764e42d5f8444349f7bedfcc19a7e37",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "da73c83bb5c142939c66da972c3ae826"
@@ -355,7 +355,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "9fd88895b5b94aab800ebdf3720d2c3b",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "6fa752ed73b24098a518019d33be4f43"
@@ -376,7 +376,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "265b1f732ab14cf6823e59a98eb69821",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "73ba013b4c8b4d1daabb7224f0db391f"
@@ -421,7 +421,7 @@ Content-Type: application/json
                 ],
                 "status": "active",
                 "id": "87ae95e7c4744b47a41d9304a5529278",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "947aad74aaf34fd3b8d638731d0f06b3"
@@ -467,7 +467,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "699c743e98344dcab20d338c022c6cce",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "59e3943aee264570932e50c12dea8c93"
@@ -515,7 +515,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "4e804eee9f8d4d06a00854c6758ff821",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "9ab2421cb5694e36b70458e840d39217"
@@ -561,7 +561,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "ca6d7a8e3956456fa32f6dcc0ad598c4",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "a49c1570932e4600a620440763ac4221"
@@ -582,7 +582,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "05f39803ef3a4069ae3400702ee51e07",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "f7e843a027a54faa96757d3758b2e76a"
@@ -628,7 +628,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "79ad0105ac8346e28f61f582e57002bc",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "211071f636bb4459863c6d79810b18e6"
@@ -649,7 +649,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "c5151742fe0d4741896f44673f0544e3",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               },
               {
                 "title": "Характер та причина існуючої заборгованості",
@@ -663,7 +663,7 @@ Content-Type: application/json
                 ],
                 "expectedMinItems": 1,
                 "id": "768918e491cc43bf8f77cd3b7df4f5d1",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               },
               {
                 "title": "Сума існуючої заборгованості, грн.",
@@ -675,7 +675,7 @@ Content-Type: application/json
                 },
                 "minValue": 0.0,
                 "id": "68ae32c81ea9445a9ad169dd7e85a5f2",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "ef28b83af6954b488dcb4870296c5701"
@@ -714,7 +714,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "126672894fae462e8560ccc2e8123c54",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "15e37ffc1a4c4234bae32b25ccbfe5f3"
@@ -735,7 +735,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "f2e0c3f75ece4fea94a3444c3821b92f",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "5ee7562c1d5649a684adb8ac579696ee"
@@ -784,7 +784,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "d1402ebaac2a4edaa7d9f0ae33b47e54",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "db130e64754d4ef09f460a797e4ec770"
@@ -798,7 +798,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "333ca803d83d46608da50910e2351d3f",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "37ae12365e9b46de898ad67e8f38b05e"
@@ -847,7 +847,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "abbd74d4befa42e9a302d5ac9bf1fe6f",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "e6c01308c20b4c8ab5ac459dcbfed3c9"
@@ -868,7 +868,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "80e47819704744a18cbcbd916474867e",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "c114a8edc2df40dabd045580c0dda631"
@@ -924,7 +924,7 @@ Content-Type: application/json
                 "status": "active",
                 "expectedValue": true,
                 "id": "af280006f47843b8917758fee16e49bc",
-                "datePublished": "2027-01-01T00:01:00+02:00"
+                "datePublished": "2027-02-07T00:00:01+02:00"
               }
             ],
             "id": "b66f4ddc6c504ad29a1715c374ce191a"
@@ -932,18 +932,18 @@ Content-Type: application/json
         ]
       }
     ],
-    "date": "2027-01-01T00:01:00+02:00",
-    "dateModified": "2027-01-01T00:01:00+02:00",
-    "dateCreated": "2027-01-01T00:01:00+02:00",
+    "date": "2027-02-07T00:00:01+02:00",
+    "dateModified": "2027-02-07T00:00:01+02:00",
+    "dateCreated": "2027-02-07T00:00:01+02:00",
     "tenderID": "UA-2027-01-01-000001-a.2",
     "owner": "broker",
     "qualificationPeriod": {
-      "startDate": "2027-02-01T00:00:00+02:00",
-      "endDate": "2027-02-27T00:00:00+02:00"
+      "startDate": "2027-03-10T00:00:00+02:00",
+      "endDate": "2027-04-07T00:00:00+03:00"
     },
     "complaintPeriod": {
-      "startDate": "2027-01-01T00:01:00+02:00",
-      "endDate": "2027-01-28T00:00:00+02:00"
+      "startDate": "2027-02-07T00:00:01+02:00",
+      "endDate": "2027-03-06T00:00:00+02:00"
     },
     "contractChangeRationaleTypes": {
       "durationExtension": {
@@ -1128,14 +1128,14 @@ Content-Type: application/json
       }
     ],
     "enquiryPeriod": {
-      "startDate": "2027-01-01T00:01:00+02:00",
-      "endDate": "2027-01-22T00:00:00+02:00",
-      "clarificationsUntil": "2027-01-27T00:00:00+02:00",
-      "invalidationDate": "2027-01-01T00:01:00+02:00"
+      "startDate": "2027-02-07T00:00:01+02:00",
+      "endDate": "2027-02-28T00:00:00+02:00",
+      "clarificationsUntil": "2027-03-04T00:00:00+02:00",
+      "invalidationDate": "2027-02-07T00:00:01+02:00"
     },
     "tenderPeriod": {
-      "startDate": "2027-01-01T00:01:00+02:00",
-      "endDate": "2027-02-01T00:00:00+02:00"
+      "startDate": "2027-02-07T00:00:01+02:00",
+      "endDate": "2027-03-10T00:00:00+02:00"
     },
     "submissionMethod": "electronicAuction",
     "procurementMethodType": "competitiveDialogueEU.stage2",
@@ -1181,7 +1181,7 @@ Content-Type: application/json
     "lots": [
       {
         "id": "d73b42fe5f1d474b991c7edaf6a76268",
-        "date": "2027-01-01T00:01:00+02:00",
+        "date": "2027-02-07T00:00:01+02:00",
         "title": "Лот №1",
         "description": "Опис Лот №1",
         "status": "active",
@@ -1196,13 +1196,13 @@ Content-Type: application/json
           "valueAddedTaxIncluded": false
         },
         "auctionPeriod": {
-          "startDate": "2027-03-01T13:09:55.701000+02:00",
-          "shouldStartAfter": "2027-02-27T00:00:00+02:00"
+          "startDate": "2027-04-07T13:09:55.701000+03:00",
+          "shouldStartAfter": "2027-04-07T00:00:00+03:00"
         }
       },
       {
         "id": "06402d1ec468456aa885fd8a2f7e7767",
-        "date": "2027-01-01T00:01:00+02:00",
+        "date": "2027-02-07T00:00:01+02:00",
         "title": "Лот №2",
         "description": "Опис Лот №2",
         "status": "active",
@@ -1217,8 +1217,8 @@ Content-Type: application/json
           "valueAddedTaxIncluded": false
         },
         "auctionPeriod": {
-          "startDate": "2027-03-01T12:22:15.236000+02:00",
-          "shouldStartAfter": "2027-02-27T00:00:00+02:00"
+          "startDate": "2027-04-07T12:22:15.236000+03:00",
+          "shouldStartAfter": "2027-04-07T00:00:00+03:00"
         }
       }
     ],
@@ -1285,7 +1285,7 @@ Content-Type: application/json
         ]
       }
     ],
-    "next_check": "2027-02-01T00:00:00+02:00",
+    "next_check": "2027-03-10T00:00:00+02:00",
     "id": "e82c612ee00b40c8aae3fd288cd697b6"
   },
   "config": {

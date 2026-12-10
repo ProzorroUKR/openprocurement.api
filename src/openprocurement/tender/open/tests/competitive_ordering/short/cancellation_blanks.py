@@ -1,13 +1,11 @@
 from copy import deepcopy
 
-from openprocurement.api.constants_env import RELEASE_2020_04_19
-from openprocurement.api.utils import get_now
+from openprocurement.tender.core.tests.cancellation import (
+    activate_cancellation_after_2020_04_19,
+)
 from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_cancellation,
     test_tender_below_complaint,
-)
-from openprocurement.tender.core.tests.cancellation import (
-    activate_cancellation_after_2020_04_19,
 )
 
 
@@ -74,16 +72,7 @@ def patch_tender_co_lot_cancellation(self):
     self.assertEqual(response.content_type, "application/json")
     cancellation = response.json["data"]
 
-    if RELEASE_2020_04_19 > get_now():
-        response = self.app.patch_json(
-            "/tenders/{}/cancellations/{}?acc_token={}".format(self.tender_id, cancellation["id"], self.tender_token),
-            {"data": {"status": "active"}},
-        )
-        self.assertEqual(response.status, "200 OK")
-        self.assertEqual(response.content_type, "application/json")
-        self.assertEqual(response.json["data"]["status"], "active")
-    else:
-        activate_cancellation_after_2020_04_19(self, cancellation["id"])
+    activate_cancellation_after_2020_04_19(self, cancellation["id"])
 
     response = self.app.get("/tenders/{}".format(self.tender_id))
     self.assertEqual(response.status, "200 OK")

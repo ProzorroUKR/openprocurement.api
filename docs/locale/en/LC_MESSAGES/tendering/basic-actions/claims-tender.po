@@ -1,15 +1,16 @@
+
 msgid ""
 msgstr ""
 "Project-Id-Version: openprocurement.api 2.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-01-31 17:29+0100\n"
+"POT-Creation-Date: 2026-12-09 23:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.10.1\n"
+"Generated-By: Babel 2.17.0\n"
 
 msgid "Отримання інформації про вимоги/скарги"
 msgstr "Claim/Complaint Retrieval"
@@ -41,6 +42,6 @@ msgstr "Satisfied Claim"
 msgid "Рішення про задовільнення вимоги"
 msgstr "Satisfying resolution"
 
-msgid "Перетворення вимоги в скаргу"
-msgstr "Escalate claim to complaint"
+#~ msgid "Перетворення вимоги в скаргу"
+#~ msgstr "Escalate claim to complaint"
 

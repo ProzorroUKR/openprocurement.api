@@ -27,8 +27,8 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/330fa259f07b4806
     "url": "http://public-docs-sandbox.prozorro.gov.ua/get/8ce7189cc6ed46b29851ba6da3f88e95?Signature=Bk0kjouFNblkDYUzSsbTvEi5jaIYOxpxCijWMMDauvRQirmdfhHgrVP%2B8fA9C8yIvC66cZ8KzyJOPAj39FDcDA%3D%3D&KeyID=a8968c46",
     "documentOf": "tender",
     "id": "e158811e2aa345eb9641445354be3165",
-    "datePublished": "2027-01-01T00:00:00+02:00",
-    "dateModified": "2027-01-01T00:00:00+02:00",
+    "datePublished": "2027-01-22T00:00:01+02:00",
+    "dateModified": "2027-01-22T00:00:01+02:00",
     "author": "tender_owner"
   }
 }

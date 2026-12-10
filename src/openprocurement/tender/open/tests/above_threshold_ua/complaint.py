@@ -5,7 +5,6 @@ from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_author,
     test_tender_below_draft_complaint,
     test_tender_below_lots,
-    test_tender_below_supplier,
 )
 from openprocurement.tender.open.tests.below_threshold.complaint_blanks import (  # TenderComplaintDocumentResourceTest
     create_tender_complaint_document,
@@ -22,7 +21,7 @@ from openprocurement.tender.open.tests.above_threshold_ua.base import (
     BaseTenderUAContentWebTest,
     test_tender_openua_bids,
 )
-from openprocurement.tender.open.tests.above_threshold_ua.complaint_blanks import (  # TenderComplaintResourceTest; TenderComplaintDocumentResourceTest; TenderLotAwardComplaintResourceTest
+from openprocurement.tender.open.tests.above_threshold_ua.complaint_blanks import (
     bot_patch_tender_complaint,
     bot_patch_tender_complaint_forbidden,
     bot_patch_tender_complaint_mistaken,
@@ -32,7 +31,6 @@ from openprocurement.tender.open.tests.above_threshold_ua.complaint_blanks impor
     patch_tender_complaint_document,
     put_tender_complaint_document,
     review_tender_complaint,
-    review_tender_stopping_complaint,
 )
 
 
@@ -40,7 +38,6 @@ class TenderUAComplaintResourceTestMixin:
     test_create_tender_complaint = snitch(create_tender_complaint)
     test_patch_tender_complaint = snitch(patch_tender_complaint)
     test_review_tender_complaint = snitch(review_tender_complaint)
-    test_review_tender_stopping_complaint = snitch(review_tender_stopping_complaint)
     test_mistaken_status_tender_complaint = snitch(mistaken_status_tender_complaint)
     test_bot_patch_tender_complaint = snitch(bot_patch_tender_complaint)
     test_bot_patch_tender_complaint_mistaken = snitch(bot_patch_tender_complaint_mistaken)
@@ -77,29 +74,24 @@ class CreateAwardComplaintMixin:
 
     def create_award(self):
         # Create award
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                f"/tenders/{self.tender_id}/awards",
-                {
-                    "data": {
-                        "suppliers": [test_tender_below_supplier],
-                        "status": "pending",
-                        "bid_id": self.initial_bids[0]["id"],
-                        "lotID": self.initial_lots[0]["id"],
-                    }
-                },
-            )
+        # the award of the qualification (the API generates it for the best bid of the lot)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(
+            a["id"] for a in awards if a["status"] == "pending" and a.get("lotID") == self.initial_lots[0]["id"]
+        )
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
 
         award = response.json["data"]
         self.award_id = award["id"]
         self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{self.award_id}/documents")
 
-        with change_auth(self.app, ("Basic", ("token", ""))):
+        with change_auth(self.app, ("Basic", ("broker", ""))):
             patch_data = {"status": "active", "qualified": True}
             if self.initial_data["procurementMethodType"] != "simple.defense":
                 patch_data["eligible"] = True
             self.app.patch_json(
-                f"/tenders/{self.tender_id}/awards/{self.award_id}",
+                f"/tenders/{self.tender_id}/awards/{self.award_id}?acc_token={self.tender_token}",
                 {"data": patch_data},
             )
 

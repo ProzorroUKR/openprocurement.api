@@ -18,5 +18,5 @@ def answering_question(self):
     question["answer"] = "answer"
     question["dateAnswered"] = response.json["data"]["dateAnswered"]
 
-    self.time_shift("active.pre-qualification")
+    self.set_status("active.tendering", startend="end")
     self.check_chronograph()

@@ -1,12 +1,15 @@
+from copy import deepcopy
 from datetime import datetime, timedelta
 from uuid import uuid4
 
 from isodate import duration_isoformat
 
 from openprocurement.api.constants import TZ
-from openprocurement.tender.cfaua.constants import CFA_UA_CLARIFICATIONS_UNTIL_PERIOD, CFA_UA_MAX_AGREEMENT_PERIOD
+from openprocurement.api.procedure.utils import parse_date
+from openprocurement.tender.cfaua.constants import CFA_UA_MAX_AGREEMENT_PERIOD
 from openprocurement.tender.cfaua.procedure.models.agreement import CFAAgreement
 from openprocurement.tender.cfaua.tests.base import test_tender_cfaua_agreement_period
+from openprocurement.tender.core.tests.utils import set_bid_lotvalues, set_tender_periods
 
 # TenderAgreementResourceTest
 
@@ -188,12 +191,11 @@ def patch_tender_agreement_datesigned(self):
         ],
     )
 
+    # the clarifications period ends
     tender = self.mongodb.tenders.get(self.tender_id)
-    tender["contractPeriod"]["startDate"] = (
-        datetime.now() - CFA_UA_CLARIFICATIONS_UNTIL_PERIOD - timedelta(days=1)
-    ).isoformat()
-    tender["contractPeriod"]["clarificationsUntil"] = (datetime.now() - timedelta(days=1)).isoformat()
-    self.mongodb.tenders.save(tender)
+    self.travel_to_tender_date(
+        tender, parse_date(tender["contractPeriod"]["clarificationsUntil"]) + timedelta(seconds=1)
+    )
 
     response = self.app.patch_json(
         "/tenders/{}/agreements/{}?acc_token={}".format(self.tender_id, self.agreement_id, self.tender_token),
@@ -650,12 +652,11 @@ def patch_tender_agreement(self):
         ],
     )
 
+    # the clarifications period ends
     tender = self.mongodb.tenders.get(self.tender_id)
-    tender["contractPeriod"]["startDate"] = (
-        datetime.now() - CFA_UA_CLARIFICATIONS_UNTIL_PERIOD - timedelta(days=1)
-    ).isoformat()
-    tender["contractPeriod"]["clarificationsUntil"] = (datetime.now() - timedelta(days=1)).isoformat()
-    self.mongodb.tenders.save(tender)
+    self.travel_to_tender_date(
+        tender, parse_date(tender["contractPeriod"]["clarificationsUntil"]) + timedelta(seconds=1)
+    )
 
     response = self.app.patch_json(
         "/tenders/{}/agreements/{}?acc_token={}".format(self.tender_id, self.agreement_id, self.tender_token),
@@ -1058,18 +1059,26 @@ def patch_tender_agreement_contract(self):
 
 
 def patch_lots_agreement_contract_unit_prices(self):
-    self.tender_document_patch["agreements"] = self.tender_document["agreements"]
-    self.tender_document_patch["agreements"][0]["items"][0]["quantity"] = 320000.0
-    self.tender_document_patch["bids"] = self.tender_document["bids"]
-    for bid in self.tender_document_patch["bids"]:
-        bid["lotValues"][0]["value"]["amount"] = 25590000.0
-    self.save_changes()
+    # the tender of the item quantity 320000 and the bids of 25590000 (the unit price is at most 79.96875)
+    # (the periods of the new tender: the time of the tender has passed)
+    self.initial_data = deepcopy(self.initial_data)
+    set_tender_periods(self.initial_data)
+    self.initial_data["items"][0]["quantity"] = 320000
+    for lot in self.initial_data["lots"]:
+        lot["value"]["amount"] = 26000000
+        lot["minimalStep"]["amount"] = 260000
+    self.initial_bids = deepcopy(type(self).initial_bids)
+    for bid in self.initial_bids:
+        bid["value"]["amount"] = 25590000
+        set_bid_lotvalues(bid, self.initial_data["lots"])
+    self.create_tender()
+    self.set_status("active.awarded")
 
     response = self.app.get("/tenders/{}".format(self.tender_id))
     bid_id = response.json["data"]["bids"][-1]["id"]
     bid_value = response.json["data"]["bids"][-1]["lotValues"][0]["value"]["amount"]
+    self.assertEqual(bid_value, 25590000)
 
-    self.set_status("active.awarded")
     response = self.app.get("/tenders/{}/agreements".format(self.tender_id))
     agreement = response.json["data"][0]
     contract = [c for c in agreement["contracts"] if c["bidID"] == bid_id][0]
@@ -1077,7 +1086,7 @@ def patch_lots_agreement_contract_unit_prices(self):
 
     response = self.app.patch_json(
         "/tenders/{}/agreements/{}/contracts/{}?acc_token={}".format(
-            self.tender_id, self.agreement_id, self.contract_id, self.tender_token
+            self.tender_id, agreement["id"], contract["id"], self.tender_token
         ),
         {
             "data": {
@@ -1162,12 +1171,11 @@ def four_contracts_one_unsuccessful(self):
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
 
+    # the clarifications period ends
     tender = self.mongodb.tenders.get(self.tender_id)
-    tender["contractPeriod"]["startDate"] = (
-        datetime.now() - CFA_UA_CLARIFICATIONS_UNTIL_PERIOD - timedelta(days=1)
-    ).isoformat()
-    tender["contractPeriod"]["clarificationsUntil"] = (datetime.now() - timedelta(days=1)).isoformat()
-    self.mongodb.tenders.save(tender)
+    self.travel_to_tender_date(
+        tender, parse_date(tender["contractPeriod"]["clarificationsUntil"]) + timedelta(seconds=1)
+    )
 
     response = self.app.patch_json(
         "/tenders/{}/agreements/{}?acc_token={}".format(self.tender_id, self.agreement_id, self.tender_token),
@@ -1198,12 +1206,11 @@ def agreement_kind_details(self):
             {"data": {"unitPrices": unit_prices}},
         )
 
+    # the clarifications period ends
     tender = self.mongodb.tenders.get(self.tender_id)
-    tender["contractPeriod"]["startDate"] = (
-        datetime.now() - CFA_UA_CLARIFICATIONS_UNTIL_PERIOD - timedelta(days=1)
-    ).isoformat()
-    tender["contractPeriod"]["clarificationsUntil"] = (datetime.now() - timedelta(days=1)).isoformat()
-    self.mongodb.tenders.save(tender)
+    self.travel_to_tender_date(
+        tender, parse_date(tender["contractPeriod"]["clarificationsUntil"]) + timedelta(seconds=1)
+    )
 
     response = self.app.patch_json(
         f"/tenders/{self.tender_id}/agreements/{self.agreement_id}?acc_token={self.tender_token}",
@@ -1211,6 +1218,7 @@ def agreement_kind_details(self):
     )
     self.assertEqual(response.json["data"]["status"], "active")
 
-    procuring_entity = self.app.get(f"/agreements/{self.agreement_id}").json["data"]["procuringEntity"]
+    response = self.app.get(f"/agreements/{self.agreement_id}")
+    procuring_entity = response.json["data"]["procuringEntity"]
     self.assertEqual(procuring_entity["kind"], self.initial_data["procuringEntity"]["kind"])
     self.assertEqual(procuring_entity["kindDetails"], self.initial_data["procuringEntity"]["kindDetails"])

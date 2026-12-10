@@ -1,4 +1,4 @@
-from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
+from pyramid.security import Allow, Everyone
 
 from openprocurement.api.procedure.utils import get_items, set_item
 from openprocurement.api.utils import (
@@ -36,7 +36,6 @@ class BaseComplaintResource(TenderBaseResource):
             (Allow, "g:aboveThresholdReviewers", "edit_complaint"),
             # reviewers once where used in belowThreshold, when complaints were allowed
             # (Allow, "g:reviewers", "edit_complaint"),
-            (Allow, "g:admins", ALL_PERMISSIONS),
         ]
         return acl
 

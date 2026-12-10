@@ -587,10 +587,10 @@ class LimitedContractStateMixing:
             elif last_award["status"] == "unsuccessful":
                 self.set_object_status(lot, "unsuccessful")
                 continue
-            elif any(
-                contract["status"] == "active" and contract.get("awardID") in winner_award_ids
-                for contract in tender.get("contracts", [])
+            elif contracts_allow_to_complete(
+                [contract for contract in tender.get("contracts", []) if contract.get("awardID") in winner_award_ids]
             ):
+                # all the contracts of the winners are signed (a multi buyers award has a contract per buyer)
                 self.set_object_status(lot, "complete")
         statuses = {lot["status"] for lot in tender.get("lots", [])}
 
@@ -730,7 +730,7 @@ class ContractState(
     # --- request validation (called from the views) ---
 
     def validate_contract_patch_request(self):
-        exempt = self.request.authenticated_role in ("admins", "Administrator")
+        exempt = self.request.authenticated_role == "Administrator"
         if not exempt:
             self.validate_contract_owner()
         self.validate_patch_input_data(self.get_contract_patch_data_model())
@@ -769,8 +769,7 @@ class ContractState(
         return PatchContract
 
     def validate_credentials_patch_request(self):
-        if self.request.authenticated_role != "admins":
-            self.validate_contract_tender_owner()
+        self.validate_contract_tender_owner()
         status = self.request.validated["contract"]["status"]
         if status not in ("pending", "active"):
             raise_operation_error(self.request, f"Can't generate credentials in current ({status}) contract status")

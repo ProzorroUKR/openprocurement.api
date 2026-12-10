@@ -105,7 +105,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/e58cb468c8e04a62
       {
         "relatedLot": "40c91430f85c437aa76e4e13b7ab7fa7",
         "status": "pending",
-        "date": "2027-01-01T00:03:00+02:00"
+        "date": "2027-01-31T00:03:00+02:00"
       }
     ],
     "tenderers": [
@@ -142,7 +142,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/e58cb468c8e04a62
     ],
     "status": "draft",
     "id": "a05e49c4d7454e2f834657f43a59575f",
-    "date": "2027-01-01T00:03:00+02:00"
+    "date": "2027-01-31T00:03:00+02:00"
   },
   "access": {
     "token": "a7fb47afda2b4773a2936b2f18d519e1",

@@ -86,12 +86,14 @@ from openprocurement.tender.open.tests.below_threshold.tender_blanks import (
 
 class AccreditationTenderTest(BaseTenderWebTest):
     initial_data = test_tender_reporting_data
+    lots_allowed = False
 
     test_create_tender_accreditation = snitch(create_tender_accreditation)
 
 
 class TenderTest(BaseTenderWebTest):
     initial_data = test_tender_reporting_data
+    lots_allowed = False
     test_tender_set_fund_organizations = snitch(tender_set_fund_organizations)
     test_tender_cause = snitch(tender_cause_reporting)
     test_reporting_contract_template_name_forbid = snitch(reporting_contract_template_name_forbid)
@@ -102,6 +104,7 @@ class TenderTest(BaseTenderWebTest):
 
 class TenderResourceTest(BaseTenderWebTest):
     initial_data = test_tender_reporting_data
+    lots_allowed = False
     allowed_proc_entity_kinds = KIND_PROCUREMENT_METHOD_TYPE_MAPPING["reporting"]
 
     test_empty_listing = snitch(empty_listing)
@@ -136,6 +139,7 @@ class TenderResourceTest(BaseTenderWebTest):
 
 class TenderNegotiationResourceTest(TenderResourceTest):
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_lots = test_lots_data = test_lots
     initial_config = test_tender_negotiation_config
     allowed_proc_entity_kinds = KIND_PROCUREMENT_METHOD_TYPE_MAPPING["negotiation"]
@@ -153,6 +157,7 @@ class TenderNegotiationResourceTest(TenderResourceTest):
 
 class TenderNegotiationQuickResourceTest(TenderNegotiationResourceTest):
     initial_data = test_tender_negotiation_quick_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
     allowed_proc_entity_kinds = KIND_PROCUREMENT_METHOD_TYPE_MAPPING["negotiation.quick"]
 
@@ -168,6 +173,7 @@ class TenderProcessTest(BaseTenderWebTest):
 
 class TenderNegotiationProcessTest(TenderProcessTest):
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_lots = test_lots
     initial_config = test_tender_negotiation_config
 
@@ -180,6 +186,7 @@ class TenderNegotiationProcessTest(TenderProcessTest):
 
 class TenderNegotiationQuickProcessTest(TenderNegotiationProcessTest):
     initial_data = test_tender_negotiation_quick_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
 
     test_tender_cause = snitch(tender_cause_quick)

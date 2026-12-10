@@ -18,34 +18,34 @@ Content-Type: application/json
   "data": {
     "id": "8f5d6066f1a34194a105beff3473d617",
     "status": "active",
-    "date": "2027-01-07T00:15:06+02:00",
+    "date": "2027-01-20T00:00:12+02:00",
     "value": {
-      "amount": 500.0,
+      "amount": 499.0,
       "currency": "UAH",
       "valueAddedTaxIncluded": false
     },
     "suppliers": [
       {
-        "name": "Школяр",
+        "name": "ДКП «Книга»",
         "identifier": {
-          "scheme": "UA-EDR",
-          "id": "00137256",
-          "legalName": "Державне комунальне підприємство громадського харчування «Школяр»",
+          "scheme": "UA-IPN",
+          "id": "12345678",
+          "legalName": "Державне комунальне підприємство громадського харчування «Школяр 2»",
           "uri": "http://www.sc.gov.ua/"
         },
         "address": {
-          "streetAddress": "вул. Островського, 33",
-          "locality": "м. Вінниця",
-          "region": "Вінницька область",
-          "postalCode": "21100",
+          "streetAddress": "вул. Островського, 34",
+          "locality": "м. Львів",
+          "region": "Львівська область",
+          "postalCode": "79013",
           "countryName": "Україна"
         },
         "contactPoint": {
-          "name": "Сергій Олексюк",
-          "email": "soleksuk@gmail.com",
-          "telephone": "+380432216930"
+          "name": "Андрій Олексюк",
+          "email": "aagt@gmail.com",
+          "telephone": "+380322916930"
         },
-        "scale": "micro",
+        "scale": "sme",
         "signerInfo": {
           "name": "Test Testovich",
           "email": "example@email.com",
@@ -56,16 +56,16 @@ Content-Type: application/json
         }
       }
     ],
-    "bid_id": "f071e9ee65b14c848aaaec68cba36417",
+    "bid_id": "78c2cc6f7a8045e5aae5790c0860b973",
     "lotID": "59ea8ef8a0ea4f3a9cd5243ccf6ad0db",
     "period": {
-      "startDate": "2027-01-07T00:15:06+02:00",
-      "endDate": "2027-01-15T00:00:00+02:00"
+      "startDate": "2027-01-20T00:00:12+02:00",
+      "endDate": "2027-01-28T00:00:00+02:00"
     },
     "qualified": true,
     "complaintPeriod": {
-      "startDate": "2027-01-07T00:15:06+02:00",
-      "endDate": "2027-01-12T00:00:00+02:00"
+      "startDate": "2027-01-20T00:00:12+02:00",
+      "endDate": "2027-01-23T00:00:00+02:00"
     }
   }
 }

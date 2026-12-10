@@ -1,12 +1,10 @@
 from copy import deepcopy
 
-from openprocurement.api.constants_env import RELEASE_2020_04_19
-from openprocurement.api.utils import get_now
-from openprocurement.tender.open.tests.below_threshold.base import (
-    test_tender_below_cancellation,
-)
 from openprocurement.tender.core.tests.cancellation import (
     activate_cancellation_with_complaints_after_2020_04_19,
+)
+from openprocurement.tender.open.tests.below_threshold.base import (
+    test_tender_below_cancellation,
 )
 
 
@@ -34,7 +32,7 @@ def cancellation_active_qualification_j1427(self):
     self.initial_bids.append(bid)
     bid_ids.append(bid["id"])
 
-    self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
@@ -69,8 +67,7 @@ def cancellation_active_qualification_j1427(self):
     self.assertEqual(response.content_type, "application/json")
     cancellation_id = response.json["data"]["id"]
 
-    if RELEASE_2020_04_19 < get_now():
-        activate_cancellation_with_complaints_after_2020_04_19(self, cancellation_id)
+    activate_cancellation_with_complaints_after_2020_04_19(self, cancellation_id)
 
     response = self.app.get("/tenders/{}/bids/{}".format(self.tender_id, bid_ids[0]))
     self.assertEqual(response.status, "200 OK")

@@ -113,15 +113,6 @@ def unless_administrator(*validations):
     return decorated
 
 
-def unless_admins(*validations):
-    def decorated(request, **_):
-        if request.authenticated_role != "admins":
-            for validation in validations:
-                validation(request)
-
-    return decorated
-
-
 def unless_bots(*validations):
     def decorated(request, **_):
         if request.authenticated_role != "bots":

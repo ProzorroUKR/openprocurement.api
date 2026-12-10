@@ -38,6 +38,7 @@ from openprocurement.tender.pricequotation.tests.bid_blanks import (
     requirement_response_value_validation_for_expected_values,
 )
 from openprocurement.tender.pricequotation.tests.data import (
+    test_agreement_pq_data,
     test_tender_pq_bids,
     test_tender_pq_criteria,
     test_tender_pq_criteria_1,
@@ -79,7 +80,13 @@ class TenderBidRelatedProductResourceTest(TenderContentWebTest):
 class TenderBidCriteriaTest(MockMarketMixin, TenderContentWebTest):
     initial_status = "active.tendering"
     initial_criteria = criteria_drop_uuids(deepcopy(test_tender_pq_criteria_1))
-    initial_profile = {"id": "1" * 32, "relatedCategory": "655360-30230000-889652", "criteria": initial_criteria}
+    initial_profile = {
+        "id": "1" * 32,
+        "relatedCategory": "655360-30230000-889652",
+        "criteria": initial_criteria,
+        # (the activation of the tender checks the agreement of the profile)
+        "agreementID": test_agreement_pq_data["_id"],
+    }
 
     test_multiple_requirements = snitch(requirement_response_validation_multiple_requirements)
     test_expected_values_format = snitch(requirement_response_value_validation_for_expected_values)
@@ -92,7 +99,13 @@ class TenderBidCriteriaTest(MockMarketMixin, TenderContentWebTest):
 class TenderBidCriteriaGroupTest(TenderContentWebTest):
     initial_status = "active.tendering"
     initial_criteria = criteria_drop_uuids(deepcopy(test_tender_pq_criteria_2))
-    initial_profile = {"id": "1" * 32, "relatedCategory": "655360-30230000-889652", "criteria": initial_criteria}
+    initial_profile = {
+        "id": "1" * 32,
+        "relatedCategory": "655360-30230000-889652",
+        "criteria": initial_criteria,
+        # (the activation of the tender checks the agreement of the profile)
+        "agreementID": test_agreement_pq_data["_id"],
+    }
 
     test_multiple_groups = snitch(requirement_response_validation_multiple_groups)
 
@@ -100,7 +113,13 @@ class TenderBidCriteriaGroupTest(TenderContentWebTest):
 class TenderBidCriteriaMultipleGroupTest(TenderContentWebTest):
     initial_status = "active.tendering"
     initial_criteria = criteria_drop_uuids(deepcopy(test_tender_pq_criteria_3))
-    initial_profile = {"id": "1" * 32, "relatedCategory": "655360-30230000-889652", "criteria": initial_criteria}
+    initial_profile = {
+        "id": "1" * 32,
+        "relatedCategory": "655360-30230000-889652",
+        "criteria": initial_criteria,
+        # (the activation of the tender checks the agreement of the profile)
+        "agreementID": test_agreement_pq_data["_id"],
+    }
 
     test_multiple_groups_multiple_requirements = snitch(
         requirement_response_validation_multiple_groups_multiple_requirements
@@ -110,7 +129,13 @@ class TenderBidCriteriaMultipleGroupTest(TenderContentWebTest):
 class TenderBidCriteriaDictionaryExtraValueTest(MockMarketMixin, MockCriteriaIDMixin, TenderContentWebTest):
     initial_status = "active.tendering"
     initial_criteria = criteria_drop_uuids(deepcopy(test_tender_pq_criteria_dictionary_ab))
-    initial_profile = {"id": "1" * 32, "relatedCategory": "655360-30230000-889652", "criteria": initial_criteria}
+    initial_profile = {
+        "id": "1" * 32,
+        "relatedCategory": "655360-30230000-889652",
+        "criteria": initial_criteria,
+        # (the activation of the tender checks the agreement of the profile)
+        "agreementID": test_agreement_pq_data["_id"],
+    }
 
     test_extra_value_exceeds_max = snitch(requirement_response_dictionary_extra_value_exceeds_max)
 
@@ -118,7 +143,13 @@ class TenderBidCriteriaDictionaryExtraValueTest(MockMarketMixin, MockCriteriaIDM
 class TenderBidCriteriaOneGroupMultipleRequirementsTest(MockMarketMixin, TenderContentWebTest):
     initial_status = "active.tendering"
     initial_criteria = criteria_drop_uuids(deepcopy(test_tender_pq_criteria_4))
-    initial_profile = {"id": "1" * 32, "relatedCategory": "655360-30230000-889652", "criteria": initial_criteria}
+    initial_profile = {
+        "id": "1" * 32,
+        "relatedCategory": "655360-30230000-889652",
+        "criteria": initial_criteria,
+        # (the activation of the tender checks the agreement of the profile)
+        "agreementID": test_agreement_pq_data["_id"],
+    }
 
     test_multiple_groups_multiple_requirements = snitch(requirement_response_validation_one_group_multiple_requirements)
 
@@ -132,9 +163,10 @@ class TenderBidDocumentResourceTest(MockMarketMixin, TenderContentWebTest):
         response = self.app.get(f"/tenders/{self.tender_id}")
         tender = response.json["data"]
 
-        # Create bid
+        # Create bid (submitted by a member of the agreement: the tests go on after the tendering)
         bid_data = {
-            "tenderers": [test_tender_pq_supplier],
+            "status": "pending",
+            "tenderers": test_tender_pq_bids[0]["tenderers"],
             "value": {"amount": 500},
             "requirementResponses": set_bid_responses(tender["criteria"]),
         }

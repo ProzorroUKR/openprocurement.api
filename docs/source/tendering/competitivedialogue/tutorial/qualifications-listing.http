@@ -15,7 +15,7 @@ Content-Type: application/json
       "id": "c246be4c0915405ca04dc69ba22d6a87",
       "bidID": "34236c9dd08e4e4f918cef129f2acab2",
       "lotID": "40c91430f85c437aa76e4e13b7ab7fa7",
-      "date": "2027-01-01T00:03:00+02:00"
+      "date": "2027-02-08T00:00:01+02:00"
     },
     {
       "status": "pending",
@@ -24,7 +24,7 @@ Content-Type: application/json
       "id": "5bb104b1fe6844a7be7efdb900564f99",
       "bidID": "a05e49c4d7454e2f834657f43a59575f",
       "lotID": "40c91430f85c437aa76e4e13b7ab7fa7",
-      "date": "2027-01-01T00:03:00+02:00"
+      "date": "2027-02-08T00:00:01+02:00"
     },
     {
       "status": "pending",
@@ -33,7 +33,7 @@ Content-Type: application/json
       "id": "175948fed59b45b3803e78c7c27897ca",
       "bidID": "3c0da95f3c0e4395b9007e9f3b66dfc4",
       "lotID": "40c91430f85c437aa76e4e13b7ab7fa7",
-      "date": "2027-01-01T00:03:00+02:00"
+      "date": "2027-02-08T00:00:01+02:00"
     },
     {
       "status": "pending",
@@ -42,7 +42,7 @@ Content-Type: application/json
       "id": "31af43dd04024b3ca5fbd01d4b8ccbdb",
       "bidID": "c17c941ec522462f88f1bc46e69ea4f4",
       "lotID": "40c91430f85c437aa76e4e13b7ab7fa7",
-      "date": "2027-01-01T00:03:00+02:00"
+      "date": "2027-02-08T00:00:01+02:00"
     }
   ]
 }

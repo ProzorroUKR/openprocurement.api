@@ -13,14 +13,14 @@ from openprocurement.tender.open.tests.above_threshold_ua.chronograph_blanks imp
 
 # TenderSwitchAuctionResourceTest
 def switch_to_auction(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
 
 
 # TenderLotSwitch1BidResourceTest
 def switch_to_qualification(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.qualification")
 
@@ -111,17 +111,15 @@ def switch_to_unsuccessful_after_new(self):
     calculate_date(get_now(), timedelta(days=1)),
 )
 def switch_to_unsuccessful_new(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     self.check_chronograph()
 
     self.app.authorization = ("Basic", ("auction", ""))
-    response = self.app.get("/tenders/{}/auction".format(self.tender_id))
-    response = self.app.post_json(
-        "/tenders/{}/auction".format(self.tender_id), {"data": {"bids": [{} for b in response.json["data"]["bids"]]}}
-    )
+    # the auction reports the results of the lots
+    response = self.set_status("active.qualification")
     self.assertEqual(response.json["data"]["status"], "active.qualification")
 
-    self.app.authorization = ("Basic", ("token", ""))
+    self.app.authorization = ("Basic", ("broker", ""))
 
     response = self.app.get("/tenders/{}/awards".format(self.tender_id))
     award_id = [i["id"] for i in response.json["data"] if i["status"] == "pending"][0]
@@ -129,22 +127,18 @@ def switch_to_unsuccessful_new(self):
     if self.initial_data["procurementMethodType"] != "simple.defense":
         patch_data["eligible"] = False
     response = self.app.patch_json(
-        "/tenders/{}/awards/{}".format(self.tender_id, award_id),
+        "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
         {"data": patch_data},
     )
 
     response = self.app.get("/tenders/{}/awards".format(self.tender_id))
     award_id = [i["id"] for i in response.json["data"] if i["status"] == "pending"][0]
     response = self.app.patch_json(
-        "/tenders/{}/awards/{}".format(self.tender_id, award_id),
+        "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
         {"data": patch_data},
     )
 
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        if i["status"] != "cancelled" and i.get("complaintPeriod", None):
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods()
 
     response = self.app.get("/tenders/{}".format(self.tender_id))
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -178,17 +172,15 @@ def switch_to_unsuccessful_new(self):
     calculate_date(get_now(), timedelta(days=1)),
 )
 def switch_to_active_to_unsuccessful(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     self.check_chronograph()
 
     self.app.authorization = ("Basic", ("auction", ""))
-    response = self.app.get("/tenders/{}/auction".format(self.tender_id))
-    response = self.app.post_json(
-        "/tenders/{}/auction".format(self.tender_id), {"data": {"bids": [{} for b in response.json["data"]["bids"]]}}
-    )
+    # the auction reports the results of the lots
+    response = self.set_status("active.qualification")
     self.assertEqual(response.json["data"]["status"], "active.qualification")
 
-    self.app.authorization = ("Basic", ("token", ""))
+    self.app.authorization = ("Basic", ("broker", ""))
 
     response = self.app.get("/tenders/{}/awards".format(self.tender_id))
     award_id = [i["id"] for i in response.json["data"] if i["status"] == "pending"][0]
@@ -197,7 +189,7 @@ def switch_to_active_to_unsuccessful(self):
         patch_data["eligible"] = False
 
     response = self.app.patch_json(
-        "/tenders/{}/awards/{}".format(self.tender_id, award_id),
+        "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
         {"data": patch_data},
     )
 
@@ -207,12 +199,13 @@ def switch_to_active_to_unsuccessful(self):
     if self.initial_data["procurementMethodType"] != "simple.defense":
         patch_data["eligible"] = True
     response = self.app.patch_json(
-        "/tenders/{}/awards/{}".format(self.tender_id, award_id),
+        "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
         {"data": patch_data},
     )
 
     response = self.app.patch_json(
-        "/tenders/{}/awards/{}".format(self.tender_id, award_id), {"data": {"status": "cancelled"}}
+        "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
+        {"data": {"status": "cancelled"}},
     )
 
     response = self.app.get("/tenders/{}/awards".format(self.tender_id))
@@ -221,15 +214,11 @@ def switch_to_active_to_unsuccessful(self):
     if self.initial_data["procurementMethodType"] != "simple.defense":
         patch_data["eligible"] = False
     response = self.app.patch_json(
-        "/tenders/{}/awards/{}".format(self.tender_id, award_id),
+        "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
         {"data": patch_data},
     )
 
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        if i["status"] != "cancelled" and i.get("complaintPeriod", None):
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods()
 
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -321,7 +310,7 @@ def switch_to_unsuccessful_lot_after_new(self):
     calculate_date(get_now(), timedelta(days=1)),
 )
 def switch_to_unsuccessful_lot_new(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
 
     with change_auth(self.app, ("Basic", ("auction", ""))):
@@ -343,7 +332,7 @@ def switch_to_unsuccessful_lot_new(self):
 
     self.assertEqual(response.json["data"]["status"], "active.qualification")
 
-    with change_auth(self.app, ("Basic", ("token", ""))):
+    with change_auth(self.app, ("Basic", ("broker", ""))):
         response = self.app.get("/tenders/{}/awards".format(self.tender_id))
         while any(i["status"] == "pending" for i in response.json["data"]):
             award_id = [i["id"] for i in response.json["data"] if i["status"] == "pending"][0]
@@ -351,16 +340,12 @@ def switch_to_unsuccessful_lot_new(self):
             if self.initial_data["procurementMethodType"] != "simple.defense":
                 patch_data["eligible"] = False
             self.app.patch_json(
-                "/tenders/{}/awards/{}".format(self.tender_id, award_id),
+                "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
                 {"data": patch_data},
             )
             response = self.app.get("/tenders/{}/awards".format(self.tender_id))
 
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        if i.get("complaintPeriod", None):
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods()
 
     response = self.app.get("/tenders/{}".format(self.tender_id))
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -394,7 +379,7 @@ def switch_to_unsuccessful_lot_new(self):
     calculate_date(get_now(), timedelta(days=1)),
 )
 def switch_to_active_to_unsuccessful_lot(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
 
     with change_auth(self.app, ("Basic", ("auction", ""))):
@@ -416,7 +401,7 @@ def switch_to_active_to_unsuccessful_lot(self):
 
     self.assertEqual(response.json["data"]["status"], "active.qualification")
 
-    with change_auth(self.app, ("Basic", ("token", ""))):
+    with change_auth(self.app, ("Basic", ("broker", ""))):
         response = self.app.get("/tenders/{}/awards".format(self.tender_id))
         award_ids = [i["id"] for i in response.json["data"] if i["status"] == "pending"]
         for award_id in award_ids:
@@ -424,7 +409,7 @@ def switch_to_active_to_unsuccessful_lot(self):
             if self.initial_data["procurementMethodType"] != "simple.defense":
                 patch_data["eligible"] = False
             response = self.app.patch_json(
-                "/tenders/{}/awards/{}".format(self.tender_id, award_id),
+                "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
                 {"data": patch_data},
             )
 
@@ -435,11 +420,12 @@ def switch_to_active_to_unsuccessful_lot(self):
             if self.initial_data["procurementMethodType"] != "simple.defense":
                 patch_data["eligible"] = True
             response = self.app.patch_json(
-                "/tenders/{}/awards/{}".format(self.tender_id, award_id),
+                "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
                 {"data": patch_data},
             )
             response = self.app.patch_json(
-                "/tenders/{}/awards/{}".format(self.tender_id, award_id), {"data": {"status": "cancelled"}}
+                "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
+                {"data": {"status": "cancelled"}},
             )
 
         response = self.app.get("/tenders/{}/awards".format(self.tender_id))
@@ -449,16 +435,12 @@ def switch_to_active_to_unsuccessful_lot(self):
             if self.initial_data["procurementMethodType"] != "simple.defense":
                 patch_data["eligible"] = False
             self.app.patch_json(
-                "/tenders/{}/awards/{}".format(self.tender_id, award_id),
+                "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
                 {"data": patch_data},
             )
             response = self.app.get("/tenders/{}/awards".format(self.tender_id))
 
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        if i.get("complaintPeriod", None):
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods()
 
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "unsuccessful")

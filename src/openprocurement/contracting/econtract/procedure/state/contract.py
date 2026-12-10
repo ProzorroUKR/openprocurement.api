@@ -37,7 +37,7 @@ class EContractState(ContractState):
         )
 
     def validate_termination_details_access(self):
-        exempt = self.request.authenticated_role in ("admins", "Administrator")
+        exempt = self.request.authenticated_role == "Administrator"
         if not exempt:
             self.validate_contract_buyer()
             self.validate_contract_status_active()

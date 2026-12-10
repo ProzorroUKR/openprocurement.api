@@ -15,7 +15,7 @@ def patch_tender_contract(self):
     response = self.app.get(f"/contracts/{contract['id']}")
     contract = response.json["data"]
 
-    self.set_status("active.awarded", start_end="end")
+    self.end_awards_complaint_periods()
 
     response = self.app.post_json(
         f"/tenders/{self.tender_id}/awards/{self.award_id}/complaints?acc_token={self.tender_token}",
@@ -172,11 +172,7 @@ def patch_contract_single_item_unit_value(self):
     self.assertEqual(response.json["data"]["items"][0]["unit"]["value"]["currency"], "UAH")
 
     # prepare contract
-    doc = self.mongodb.tenders.get(self.tender_id)
-    for i in doc.get("awards", []):
-        if "complaintPeriod" in i:
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(doc)
+    self.end_awards_complaint_periods()
     response = self.app.patch_json(
         f"/contracts/{contract_id}?acc_token={self.tender_token}",
         {
@@ -257,7 +253,7 @@ def lot2_patch_tender_contract(self):
     self.assertEqual(response.content_type, "application/json")
     self.assertIn("Can't sign contract before stand-still period end (", response.json["errors"][0]["description"])
 
-    self.set_status("active.awarded", start_end="end")
+    self.end_awards_complaint_periods()
 
     cancellation = deepcopy(test_tender_below_cancellation)
     cancellation.update(

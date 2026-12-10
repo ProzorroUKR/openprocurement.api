@@ -9,7 +9,8 @@ from openprocurement.tender.open.tests.below_threshold.document import (
 
 
 class TenderDocumentResourceTest(BaseTenderSimpleAssetContentWebTest, TenderDocumentResourceTestMixin):
-    initial_status = "active.tendering"
+    # the documents of the draft tender (the active one has the notice document already)
+    initial_status = "draft"
     initial_auth = ("Basic", ("broker", ""))
     should_add_contract_proforma_doc = False
 

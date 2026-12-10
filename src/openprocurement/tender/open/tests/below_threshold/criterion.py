@@ -58,7 +58,7 @@ class TenderCriteriaRGRequirementEvidenceTest(
 ):
     initial_data = test_tender_below_data
     test_lots_data = test_tender_below_lots
-    initial_status = "active.enquiries"
+    initial_status = "draft"
 
     test_create_patch_delete_evidences_from_requirement = snitch(create_patch_delete_evidences_from_requirement)
     test_delete_requirement_evidence = snitch(delete_requirement_evidence)

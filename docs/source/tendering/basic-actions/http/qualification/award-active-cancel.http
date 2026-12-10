@@ -18,7 +18,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
   "data": {
     "id": "20c455cf107f4fa29b5b8e13aecf449e",
     "status": "cancelled",
-    "date": "2027-01-01T00:00:03+02:00",
+    "date": "2027-02-07T00:00:04+02:00",
     "value": {
       "amount": 500.0,
       "currency": "UAH",
@@ -56,11 +56,11 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         }
       }
     ],
-    "bid_id": "42c547954af24f6489d37fb74c980873",
-    "lotID": "787e6d22991746dab84ea4e9658f38ff",
+    "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
+    "lotID": "081106a172f74cf894b7251137ea101f",
     "complaintPeriod": {
-      "startDate": "2027-01-01T00:00:03+02:00",
-      "endDate": "2027-01-01T00:00:03+02:00"
+      "startDate": "2027-02-07T00:00:04+02:00",
+      "endDate": "2027-02-07T00:00:04+02:00"
     },
     "complaints": [
       {
@@ -118,10 +118,10 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
           }
         ],
         "id": "d5d5de38dbde43328e69774fe592d68e",
-        "date": "2027-01-01T00:00:03+02:00",
-        "bid_id": "42c547954af24f6489d37fb74c980873",
+        "date": "2027-02-07T00:00:04+02:00",
+        "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
         "complaintID": "UA-2027-01-01-000001-a.a11",
-        "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
+        "relatedLot": "081106a172f74cf894b7251137ea101f",
         "value": {
           "amount": 3000,
           "currency": "UAH"
@@ -130,11 +130,11 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
       {
         "id": "fae78f06300c40ab8c265fa90bf7cc02",
         "complaintID": "UA-2027-01-01-000001-a.a12",
-        "date": "2027-01-01T00:00:03+02:00",
+        "date": "2027-02-07T00:00:04+02:00",
         "status": "mistaken",
         "type": "complaint",
-        "relatedLot": "787e6d22991746dab84ea4e9658f38ff",
-        "bid_id": "42c547954af24f6489d37fb74c980873",
+        "relatedLot": "081106a172f74cf894b7251137ea101f",
+        "bid_id": "33f2614ec8f0483bbb68e929582fe4da",
         "author": {
           "name": "ДКП «Школяр»",
           "identifier": {
@@ -201,17 +201,17 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/edf727f6342f4783
         "format": "application/pkcs7-signature",
         "language": "uk",
         "id": "7d75329a9de7421181b79148ba1d9ccb",
-        "datePublished": "2027-01-01T00:00:03+02:00",
+        "datePublished": "2027-02-07T00:00:04+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/279112f8106a4601b7775f4630e91f34?Signature=1eX%2BsMr0dE7YzBIzXW0sy2DrCuxZUeAyNStlBqH0dMGF8Driq5Jp%2BErhA4H0sB2zwY%2Fm9WEvPZe0KdBJzutJAg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:03+02:00",
+        "dateModified": "2027-02-07T00:00:04+02:00",
         "author": "tender_owner"
       }
     ],
     "period": {
-      "startDate": "2027-01-01T00:00:03+02:00",
-      "endDate": "2027-01-09T00:00:00+02:00"
+      "startDate": "2027-02-07T00:00:04+02:00",
+      "endDate": "2027-02-13T00:00:00+02:00"
     },
     "qualified": true,
     "eligible": true

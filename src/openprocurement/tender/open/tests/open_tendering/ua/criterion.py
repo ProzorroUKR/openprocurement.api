@@ -2,27 +2,10 @@ import unittest
 from copy import deepcopy
 
 from openprocurement.api.tests.base import snitch
-from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_lots
 from openprocurement.tender.core.tests.base import (
     test_article_20_criteria,
-    test_main_criteria,
 )
 from openprocurement.tender.core.tests.utils import set_tender_criteria
-from openprocurement.tender.open.tests.open_tendering.ua.criterion_blanks import (
-    activate_tender_with_cancelled_selection_criterion_requirements,
-    activate_tender_with_empty_requirement_group,
-    activate_tender_with_invalid_criterion_requirement_groups,
-    activate_tender_with_selection_criteria_per_lot,
-    criterion_evidence_document_type,
-    criterion_evidence_title_required,
-    criterion_from_market_category_value_range,
-    criterion_standards_fields,
-)
-from openprocurement.tender.open.tests.open_tendering.ua.base import (
-    BaseTenderOpenTenderingUAContentWebTest,
-    test_tender_open_tendering_ua_data,
-    test_tender_open_tendering_ua_required_criteria_ids,
-)
 from openprocurement.tender.open.tests.above_threshold_ua.criterion_blanks import (  # RequirementGroup; Requirement; Evidence
     activate_tender,
     activate_tender_with_tech_item,
@@ -59,6 +42,22 @@ from openprocurement.tender.open.tests.above_threshold_ua.criterion_blanks impor
     validate_rg_requirement_expected_items_not_zero,
     validate_rg_requirement_strict_rules,
 )
+from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_lots
+from openprocurement.tender.open.tests.open_tendering.ua.base import (
+    BaseTenderOpenTenderingUAContentWebTest,
+    test_tender_open_tendering_ua_data,
+    test_tender_open_tendering_ua_required_criteria_ids,
+)
+from openprocurement.tender.open.tests.open_tendering.ua.criterion_blanks import (
+    activate_tender_with_cancelled_selection_criterion_requirements,
+    activate_tender_with_empty_requirement_group,
+    activate_tender_with_invalid_criterion_requirement_groups,
+    activate_tender_with_selection_criteria_per_lot,
+    criterion_evidence_document_type,
+    criterion_evidence_title_required,
+    criterion_from_market_category_value_range,
+    criterion_standards_fields,
+)
 
 
 class TenderCriteriaBaseTestMixin:
@@ -70,8 +69,15 @@ class TenderCriteriaBaseTestMixin:
         super().setUp()
         tender = self.get_tender().json["data"]
 
-        criteria_data = deepcopy(test_main_criteria)
-        criteria_data = [c for c in criteria_data if c["classification"]["id"] not in self.required_criteria]
+        # the criteria of the procedure (Law 4888)
+        criteria_data = deepcopy(self.default_criteria)
+        # the criteria the tender has already (e.g. the ones required to activate it) aren't posted again
+        existing = {c["classification"]["id"] for c in tender.get("criteria", [])}
+        criteria_data = [
+            c
+            for c in criteria_data
+            if c["classification"]["id"] not in self.required_criteria and c["classification"]["id"] not in existing
+        ]
         set_tender_criteria(
             criteria_data,
             tender.get("lots", []),
@@ -83,11 +89,14 @@ class TenderCriteriaBaseTestMixin:
                 for req in rg["requirements"]:
                     req.pop("eligibleEvidences", None)
 
-        response = self.app.post_json(
-            "/tenders/{}/criteria?acc_token={}".format(self.tender_id, self.tender_token),
-            {"data": criteria_data},
-        )
-        for criterion in response.json["data"]:
+        if criteria_data:
+            self.app.post_json(
+                "/tenders/{}/criteria?acc_token={}".format(self.tender_id, self.tender_token),
+                {"data": criteria_data},
+            )
+        response = self.get_tender()
+        criteria = response.json["data"]["criteria"]
+        for criterion in criteria:
             if criterion["classification"]["id"].startswith("CRITERION.OTHER.BID.VALIDITY_PERIOD"):
                 self.other_criteria_classification_id = criterion["classification"]["id"]
                 self.criteria_id = criterion["id"]
@@ -116,6 +125,8 @@ class TenderCriteriaRGTestMixin(TenderCriteriaBaseTestMixin):
 
 
 class TenderCriteriaRGRequirementTestMixin(TenderCriteriaBaseTestMixin):
+    # the requirements and the evidences of the criteria are changed in the draft tender
+    initial_status = "draft"
     test_create_rg_requirement_valid = snitch(create_rg_requirement_valid)
     test_create_rg_requirement_invalid = snitch(create_rg_requirement_invalid)
     test_patch_rg_requirement = snitch(patch_rg_requirement)
@@ -137,6 +148,8 @@ class TenderCriteriaRGRequirementTestMixin(TenderCriteriaBaseTestMixin):
 
 
 class TenderCriteriaRGRequirementEvidenceTestMixin(TenderCriteriaBaseTestMixin):
+    # the requirements and the evidences of the criteria are changed in the draft tender
+    initial_status = "draft"
     test_create_requirement_evidence_valid = snitch(create_requirement_evidence_valid)
     test_create_requirement_evidence_invalid = snitch(create_requirement_evidence_invalid)
     test_patch_requirement_evidence = snitch(patch_requirement_evidence)

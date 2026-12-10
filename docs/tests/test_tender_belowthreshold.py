@@ -73,7 +73,7 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
 
         tender = response.json["data"]
         self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         # add lots
         response = self.app.post_json(
             "/tenders/{}/lots?acc_token={}".format(tender["id"], owner_token), {"data": test_tender_below_lots[0]}
@@ -116,7 +116,7 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
             self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
         with open(TARGET_DIR + "tutorial/blank-tender-view.http", "w") as self.app.file_obj:
@@ -572,6 +572,7 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
             bid2_id = response.json["data"]["id"]
             bids_access[bid2_id] = response.json["access"]["token"]
             self.assertEqual(response.status, "201 Created")
+        self.submit_bid(self.tender_id, bid2_id, bids_access[bid2_id])
 
         # Auction
 
@@ -787,7 +788,7 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
             )
             self.assertEqual(response.status, "201 Created")
             self.tender_id = tender_id = response.json["data"]["id"]
-            owner_token = response.json["access"]["token"]
+            owner_token = self.tender_token = response.json["access"]["token"]
             tender = response.json["data"]
 
         response = self.app.post_json(

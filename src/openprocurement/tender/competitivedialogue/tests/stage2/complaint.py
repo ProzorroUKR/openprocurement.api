@@ -121,7 +121,7 @@ class TenderCompetitiveDialogEUStage2AwardComplaintObjectionResourceTest(
     def setUp(self):
         super().setUp()
         # update periods to have possibility to change tender status by chronograph
-        self.set_status("active.pre-qualification", extra={"status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
 
         # simulate chronograph tick
         response = self.check_chronograph()

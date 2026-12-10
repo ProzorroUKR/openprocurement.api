@@ -20,7 +20,7 @@ Content-Type: application/json
       "location": "body",
       "name": "requirementResponses",
       "description": [
-        "Responses are required for all criteria with source tenderer/winner, failed for criteria 786751d9fdc940ee88a0d17768f5a0eb, c2ce2185fb084a40a8ef9cc851a99860, 78014896ce554e25ae77fb4926104b4d"
+        "Responses are required for all criteria with source tenderer/winner, failed for criteria 786751d9fdc940ee88a0d17768f5a0eb, c2ce2185fb084a40a8ef9cc851a99860, 78014896ce554e25ae77fb4926104b4d, efd07cabe5914d3798614da9c2cae1e6, 751fa830902f45a4bc89eedd85354be6, a342d488c8904d17bdfbae01db1f8b59, b08d211d43d74270a1c26fa9fce6bd4f, f838089b100c4074a298c47e40129173, b46f906d152b4c6da56326380f5b08d6, 44c7dec54e184a1cb09f947ab7d65551, 24a652f9688f46b9a98fcfc83cbbf705, 0be090aec08f48d78dcbb5fbb5e6a35c, 62b1708ed30f433baa73817017d4476e, cad1fda0533841e1990ecb7dd554d051"
       ]
     }
   ]

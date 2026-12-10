@@ -10,8 +10,8 @@ Content-Type: application/json
   "data": {
     "id": "ecd25be608804fc085fc7377b63a88f4",
     "status": "cancelled",
-    "awardID": "765d1e83c038413ab7717ec5e820fdfd",
-    "date": "2027-01-01T00:00:00+02:00",
+    "awardID": "59820d4edd744c6bb817b9236250eb15",
+    "date": "2027-01-15T00:00:01+02:00",
     "contractID": "UA-2027-01-01-000001-a-a1",
     "title": "Комп’ютерне обладнання",
     "value": {

@@ -22,6 +22,9 @@ def patch_tender_period(self):
 
     add_criteria(self)
     self.set_enquiry_period_end()  # sets tenderPeriod.startDate in the past, be careful
+    # the end of the tendering is close: the changes need the tender period to be extended
+    tender_doc = self.mongodb.tenders.get(self.tender_id)
+    self.travel_to_tender_date(tender_doc, parse_date(tender_doc["tenderPeriod"]["endDate"]) - timedelta(days=1))
     response = self.app.get(f"/tenders/{tender['id']}")
     tender = response.json["data"]
 
@@ -66,7 +69,7 @@ def patch_tender(self):
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     self.assertEqual(response.status, "201 Created")
     self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
 
     response = self.set_initial_status(response.json)
     tender = response.json["data"]
@@ -74,7 +77,9 @@ def patch_tender(self):
     dateModified = tender.pop("dateModified")
 
     self.app.patch_json(
-        "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"status": "cancelled"}}, status=422
+        "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
+        {"data": {"status": "cancelled"}},
+        status=422,
     )
 
     procuring_entity = deepcopy(tender["procuringEntity"])
@@ -115,7 +120,8 @@ def patch_tender(self):
         ],
     )
     response = self.app.patch_json(
-        "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"procurementMethodRationale": "Open"}}
+        "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
+        {"data": {"procurementMethodRationale": "Open"}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -311,7 +317,9 @@ def patch_tender(self):
     self.set_status("complete")
 
     response = self.app.patch_json(
-        "/tenders/{}?acc_token={}".format(tender["id"], owner_token), {"data": {"status": "active.auction"}}, status=403
+        "/tenders/{}?acc_token={}".format(tender["id"], owner_token),
+        {"data": {"status": "active.auction"}},
+        status=403,
     )
     self.assertEqual(response.status, "403 Forbidden")
     self.assertEqual(response.content_type, "application/json")

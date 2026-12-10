@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/3349cfcf103441a28cfba33011cd101c/qualifications/12341234123412341234123412341234/milestones?acc_token=6bf379ab31344578a733f0c0b5f772c5 HTTP/1.0
+POST /api/2.5/tenders/3727c48759ad41c1b80ba7ac5c4143f5/qualifications/95fc7e1876e2404a81061839cdf14591/milestones?acc_token=f44a51a6ad9d4cb3850c24ae88225f2e HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -13,15 +13,15 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/3349cfcf103441a28cfba33011cd101c/qualifications/12341234123412341234123412341234/milestones/884d5533a58649509fdd1b46c8bf0123
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/3727c48759ad41c1b80ba7ac5c4143f5/qualifications/95fc7e1876e2404a81061839cdf14591/milestones/884d5533a58649509fdd1b46c8bf0123
 
 {
   "data": {
     "code": "24h",
     "description": "One ring to bring them all and in the darkness bind them",
     "id": "884d5533a58649509fdd1b46c8bf0123",
-    "date": "2027-01-03T00:00:04+02:00",
-    "dueDate": "2027-01-04T00:00:04+02:00"
+    "date": "2027-02-01T00:00:01+02:00",
+    "dueDate": "2027-02-02T00:00:01+02:00"
   }
 }
 

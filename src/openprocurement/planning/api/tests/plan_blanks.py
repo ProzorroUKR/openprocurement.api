@@ -1573,7 +1573,7 @@ def patch_plan(self):
     self.assertEqual(revisions[-1]["changes"][0]["op"], "replace")
     self.assertEqual(revisions[-1]["changes"][0]["path"], "/budget/id")
 
-    with change_auth(self.app, ("Basic", ("token", ""))):
+    with change_auth(self.app, ("Basic", ("administrator", ""))):
         response = self.app.get("/plans/{}/revisions".format(plan["id"]))
         self.assertEqual(response.status, "200 OK")
         self.assertEqual(response.content_type, "application/json")

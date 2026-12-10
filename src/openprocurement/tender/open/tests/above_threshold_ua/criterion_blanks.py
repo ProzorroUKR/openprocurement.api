@@ -1,10 +1,10 @@
-from openprocurement.api.constants import ProcurementMethodType
+from openprocurement.api.utils import get_first_revision_date
 from copy import deepcopy
 from datetime import timedelta
 from unittest.mock import Mock, patch
 from uuid import uuid4
 
-from openprocurement.api.constants import ARTICLE_16
+from openprocurement.api.constants import ARTICLE_16, ProcurementMethodType
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.constants import (
     CRITERION_LOCALIZATION,
@@ -1447,7 +1447,6 @@ def validate_rg_requirement_expected_items_not_zero(self):
 
 
 def validate_rg_requirement_data_schema(self):
-    self.set_status("draft")
     request_path = "/tenders/{}/criteria/{}/requirement_groups/{}/requirements?acc_token={}".format(
         self.tender_id, self.criteria_id, self.rg_id, self.tender_token
     )
@@ -1534,7 +1533,6 @@ def validate_rg_requirement_data_schema(self):
 
 
 def patch_rg_requirement(self):
-    self.set_status("draft")
     response = self.app.post_json(
         "/tenders/{}/criteria/{}/requirement_groups/{}/requirements?acc_token={}".format(
             self.tender_id, self.criteria_id, self.rg_id, self.tender_token
@@ -1793,6 +1791,8 @@ def put_rg_requirement_valid(self):
     Mock(return_value={"id": "test", "status": "active"}),
 )
 def put_rg_requirement_valid_value_change(self):
+    # the requirements are changed by PUT in the active tender
+    self.set_status("active.tendering")
     post_url = "/tenders/{}/criteria/{}/requirement_groups/{}/requirements?acc_token={}"
     put_url = "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}?acc_token={}"
 
@@ -2067,7 +2067,6 @@ def get_rg_requirement(self):
 
 
 def create_requirement_evidence_valid(self):
-    self.set_status("draft")
     request_path = "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}/evidences?acc_token={}".format(
         self.tender_id, self.criteria_id, self.rg_id, self.requirement_id, self.tender_token
     )
@@ -2083,7 +2082,6 @@ def create_requirement_evidence_valid(self):
 
 
 def create_requirement_evidence_invalid(self):
-    self.set_status("draft")
     request_path = "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}/evidences?acc_token={}".format(
         self.tender_id, self.criteria_id, self.rg_id, self.requirement_id, self.tender_token
     )
@@ -2109,7 +2107,6 @@ def create_requirement_evidence_invalid(self):
 
 
 def patch_requirement_evidence(self):
-    self.set_status("draft")
     response = self.app.post_json(
         "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}/evidences?acc_token={}".format(
             self.tender_id, self.criteria_id, self.rg_id, self.requirement_id, self.tender_token
@@ -2141,7 +2138,6 @@ def patch_requirement_evidence(self):
 
 
 def create_patch_delete_evidences_from_requirement(self):
-    self.set_status("draft")
     request_path = "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}?acc_token={}".format(
         self.tender_id,
         self.exclusion_criteria_id,
@@ -2197,7 +2193,6 @@ def create_patch_delete_evidences_from_requirement(self):
 
 
 def delete_requirement_evidence(self):
-    self.set_status("draft")
     response = self.app.post_json(
         "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}/evidences?acc_token={}".format(
             self.tender_id, self.criteria_id, self.rg_id, self.requirement_id, self.tender_token
@@ -2288,7 +2283,8 @@ def delete_requirement_evidence(self):
 
     with patch(
         "openprocurement.tender.core.procedure.state.tender_details.CRITERION_REQUIREMENT_STATUSES_FROM",
-        get_now() - timedelta(days=1),
+        # before the creation of the tender (the date the rules of the tender are chosen by)
+        get_first_revision_date(self.mongodb.tenders.get(self.tender_id)) - timedelta(days=1),
     ):
         response = self.app.delete(
             "{}/{}?acc_token={}".format(base_request_path, evidence_id, self.tender_token),
@@ -2311,7 +2307,6 @@ def delete_requirement_evidence(self):
 
 
 def get_requirement_evidence(self):
-    self.set_status("draft")
     response = self.app.post_json(
         "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}/evidences?acc_token={}".format(
             self.tender_id, self.criteria_id, self.rg_id, self.requirement_id, self.tender_token
@@ -2350,7 +2345,6 @@ def get_requirement_evidence(self):
 
 
 def validate_requirement_evidence_document(self):
-    self.set_status("draft")
     response = self.app.post_json(
         "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}/evidences?acc_token={}".format(
             self.tender_id, self.criteria_id, self.rg_id, self.requirement_id, self.tender_token

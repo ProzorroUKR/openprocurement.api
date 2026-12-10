@@ -1,4 +1,4 @@
-from pyramid.security import ALL_PERMISSIONS, Allow, Everyone
+from pyramid.security import Allow, Everyone
 
 from openprocurement.api.utils import (
     request_fetch_tender,
@@ -23,7 +23,6 @@ class ContractBaseResource(BaseResource):
             (Allow, "g:brokers", "edit_contract_documents"),
             (Allow, "g:bots", "edit_contract_transactions"),
             (Allow, "g:brokers", "edit_contract_transactions"),
-            (Allow, "g:admins", ALL_PERMISSIONS),  # some tests use this, idk why
         ]
         return acl
 

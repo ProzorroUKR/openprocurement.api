@@ -1,7 +1,6 @@
 import os
 from copy import deepcopy
 
-from openprocurement.api.context import get_request_now
 from openprocurement.tender.core.tests.base import (
     get_criteria_by_ids,
     test_article_16_criteria,
@@ -109,18 +108,14 @@ class BaseESCOWebTest(BaseTenderWebTest):
     initial_config = test_tender_esco_config
     initial_status = "active.tendering"
     initial_bids = None
+    default_bids = test_tender_esco_bids
     initial_lots = None
+    default_lots = test_tender_esco_lots
     initial_auth = ("Basic", ("broker", ""))
 
-    # def time_shift(self, *args, **kwargs):
-    #     kwargs["extra"] = extra = kwargs.get("extra") or {}
-    #     extra["noticePublicationDate"] = get_now().isoformat()
-    #     super().time_shift(*args, **kwargs)
-
-    def set_status(self, status, extra=None, startend="start"):
-        extra = extra or {}
-        extra["noticePublicationDate"] = get_request_now().isoformat()
-        return super().set_status(status, extra, startend)
+    def auction_bid_value(self, value):
+        # the esco auction reports the yearly payments percentage and the contract duration
+        return {k: value[k] for k in ("yearlyPaymentsPercentage", "contractDuration") if k in value}
 
 
 class BaseESCOContentWebTest(BaseESCOWebTest):

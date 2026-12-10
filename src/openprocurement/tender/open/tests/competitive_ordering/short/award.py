@@ -22,7 +22,6 @@ from openprocurement.tender.open.tests.competitive_ordering.short.award_blanks i
 )
 from openprocurement.tender.open.tests.competitive_ordering.short.base import (
     BaseTenderCOShortContentWebTest,
-    test_tender_below_supplier,
     test_tender_co_short_bids,
     test_tender_co_short_criteria,
 )
@@ -32,11 +31,6 @@ from openprocurement.tender.open.tests.above_threshold.award_blanks import (
     check_tender_award_complaint_period_dates,
     create_award_requirement_response,
     create_award_requirement_response_evidence,
-    create_tender_award,
-    create_tender_award_invalid,
-    create_tender_award_no_scale_invalid,
-    create_tender_lot_award,
-    create_tender_lots_award,
     get_award_requirement_response,
     get_award_requirement_response_evidence,
     get_tender_award,
@@ -81,9 +75,6 @@ class TenderAwardResourceTest(BaseTenderCOShortContentWebTest):
     initial_lots = test_tender_below_lots
     initial_bids = test_tender_co_short_bids
 
-    test_create_tender_award = snitch(create_tender_award)
-    test_create_tender_award_invalid = snitch(create_tender_award_invalid)
-    test_create_tender_award_no_scale_invalid = snitch(create_tender_award_no_scale_invalid)
     test_get_tender_award = snitch(get_tender_award)
     test_check_tender_award_complaint_period_dates = snitch(check_tender_award_complaint_period_dates)
     test_patch_tender_award = snitch(patch_tender_award)
@@ -104,7 +95,6 @@ class TenderLotAwardResourceTest(BaseTenderCOShortContentWebTest):
     initial_lots = test_tender_below_lots
     initial_bids = test_tender_co_short_bids
 
-    test_create_lot_award = snitch(create_tender_lot_award)
     test_patch_tender_lot_award = snitch(patch_tender_lot_award)
     test_patch_tender_lot_award_unsuccessful = snitch(patch_tender_lot_award_unsuccessful)
     test_patch_tender_lot_award_lots_none = snitch(patch_tender_lot_award_lots_none)
@@ -119,7 +109,6 @@ class Tender2LotAwardResourceTest(BaseTenderCOShortContentWebTest):
     initial_lots = 2 * test_tender_below_lots
     initial_bids = test_tender_co_short_bids
 
-    test_create_tender_lots_award = snitch(create_tender_lots_award)
     test_patch_tender_lots_award = snitch(patch_tender_lots_award)
     test_qualified_eligible_awards = snitch(qualified_eligible_awards)
 
@@ -131,18 +120,11 @@ class TenderAwardPendingResourceTestCase(BaseTenderCOShortContentWebTest):
     def setUp(self):
         super().setUp()
         # Create award
-        with change_auth(self.app, ("Basic", ("token", ""))):
-            response = self.app.post_json(
-                "/tenders/{}/awards".format(self.tender_id),
-                {
-                    "data": {
-                        "suppliers": [test_tender_below_supplier],
-                        "status": "pending",
-                        "bid_id": self.initial_bids[0]["id"],
-                        "lotID": self.initial_bids[0]["lotValues"][0]["relatedLot"] if self.initial_lots else None,
-                    }
-                },
-            )
+        # the award of the qualification (generated for the winner of the auction)
+        response = self.app.get(f"/tenders/{self.tender_id}/awards")
+        awards = response.json["data"]
+        award_id = next(a["id"] for a in awards if a["status"] == "pending")
+        response = self.app.get(f"/tenders/{self.tender_id}/awards/{award_id}")
         award = response.json["data"]
         self.award_id = award["id"]
 

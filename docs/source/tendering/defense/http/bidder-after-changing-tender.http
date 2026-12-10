@@ -49,7 +49,7 @@ Content-Type: application/json
     "subcontractingDetails": "ДКП «Орфей», Україна",
     "selfEligible": true,
     "id": "27856b0b8c2f475cb0aae80b3fdd1bab",
-    "date": "2027-01-01T00:00:01+02:00",
+    "date": "2027-01-16T00:00:01+02:00",
     "documents": [
       {
         "confidentiality": "public",
@@ -60,8 +60,8 @@ Content-Type: application/json
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/3be837e3115f465aa712df8bcef14439?Signature=MI9PnY2SNEsdQCyz7pxKIZAs3mXQJ0Hz%2BZLPkgbTlgq2QhPIBWeixbkL1BjXHfmZh37uwWqvQ3BdV8J6DmLyAg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
         "id": "29b8e718bde746c9b1cb189f2331628d",
-        "datePublished": "2027-01-01T00:00:01+02:00",
-        "dateModified": "2027-01-01T00:00:01+02:00"
+        "datePublished": "2027-01-16T00:00:01+02:00",
+        "dateModified": "2027-01-16T00:00:01+02:00"
       }
     ]
   }

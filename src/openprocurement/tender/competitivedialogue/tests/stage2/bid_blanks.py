@@ -1,11 +1,9 @@
 from copy import deepcopy
 from datetime import timedelta
-from unittest import mock
 
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.tests.utils import set_bid_items, set_bid_lotvalues
 from openprocurement.tender.open.tests.below_threshold.base import (
-    now,
     test_tender_below_supplier,
 )
 
@@ -70,16 +68,16 @@ def delete_tender_bidder_eu(self):
     self.create_bid(self.tender_id, bid_data)
 
     # switch to active.pre-qualification
-    self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
     # qualify bids
     response = self.app.get("/tenders/{}/qualifications".format(self.tender_id))
-    self.app.authorization = ("Basic", ("token", ""))
+    self.app.authorization = ("Basic", ("broker", ""))
     for qualification in response.json["data"]:
         response = self.app.patch_json(
-            "/tenders/{}/qualifications/{}".format(self.tender_id, qualification["id"]),
+            "/tenders/{}/qualifications/{}?acc_token={}".format(self.tender_id, qualification["id"], self.tender_token),
             {"data": {"status": "active", "qualified": True, "eligible": True}},
         )
         self.assertEqual(response.status, "200 OK")
@@ -94,20 +92,14 @@ def delete_tender_bidder_eu(self):
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
 
     # switch to active.auction
-    self.set_status("active.auction", {"id": self.tender_id, "status": "active.pre-qualification.stand-still"})
+    self.set_status("active.pre-qualification.stand-still", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
 
     # switch to qualification
     self.app.authorization = ("Basic", ("auction", ""))
-    response = self.app.get("/tenders/{}/auction".format(self.tender_id))
-    auction_bids_data = response.json["data"]["bids"]
-    for b in auction_bids_data:
-        b.pop("status", None)
-    response = self.app.post_json(
-        "/tenders/{}/auction".format(self.tender_id), {"data": {"bids": [{"id": b["id"]} for b in auction_bids_data]}}
-    )
-    self.assertEqual(response.status, "200 OK")
+    # the auction reports the results of the lots
+    self.set_status("active.qualification")
     response = self.app.get("/tenders/{}".format(self.tender_id))
     self.assertEqual(response.json["data"]["status"], "active.qualification")
 
@@ -127,10 +119,7 @@ def delete_tender_bidder_eu(self):
     self.assertEqual(response.json["data"]["status"], "active.awarded")
 
     # time travel
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods()
 
     self.set_status("complete")
 
@@ -142,10 +131,6 @@ def delete_tender_bidder_eu(self):
     self.assertEqual(response.json["errors"], [{"description": "Not Found", "location": "url", "name": "bid_id"}])
 
 
-@mock.patch(
-    "openprocurement.tender.core.procedure.state.tender_details.get_criteria_rules",
-    mock.Mock(return_value={}),
-)
 def bids_invalidation_on_tender_change_eu(self):
     bids_access = {}
 
@@ -212,16 +197,16 @@ def bids_invalidation_on_tender_change_eu(self):
     self.create_bid(self.tender_id, test_bid)
 
     # switch to active.pre-qualification
-    self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
     # qualify bids
     response = self.app.get("/tenders/{}/qualifications".format(self.tender_id))
-    self.app.authorization = ("Basic", ("token", ""))
+    self.app.authorization = ("Basic", ("broker", ""))
     for qualification in response.json["data"]:
         response = self.app.patch_json(
-            "/tenders/{}/qualifications/{}".format(self.tender_id, qualification["id"]),
+            "/tenders/{}/qualifications/{}?acc_token={}".format(self.tender_id, qualification["id"], self.tender_token),
             {"data": {"status": "active", "qualified": True, "eligible": True}},
         )
         self.assertEqual(response.status, "200 OK")
@@ -238,7 +223,7 @@ def bids_invalidation_on_tender_change_eu(self):
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
 
     # switch to active.auction
-    self.set_status("active.auction", {"id": self.tender_id, "status": "active.pre-qualification.stand-still"})
+    self.set_status("active.pre-qualification.stand-still", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
 
@@ -393,6 +378,9 @@ def features_bidder_eu(self):
         i.pop("items")
         bid["lotValues"][0].pop("date")
         bid["lotValues"][0]["value"]["amount"] = int(bid["lotValues"][0]["value"]["amount"])
+        # (the responses to the criteria of the tender the bidder adds on the submission)
+        bid.pop("requirementResponses", None)
+        i.pop("requirementResponses", None)
         self.assertEqual(bid, i)
 
 
@@ -423,16 +411,16 @@ def create_tender_bidder_document_nopending_eu(self):
     self.assertIn(doc_id, response.headers["Location"])
 
     # switch to active.pre-qualification
-    self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
     # qualify bids
     response = self.app.get("/tenders/{}/qualifications".format(self.tender_id))
-    self.app.authorization = ("Basic", ("token", ""))
+    self.app.authorization = ("Basic", ("broker", ""))
     for qualification in response.json["data"]:
         response = self.app.patch_json(
-            "/tenders/{}/qualifications/{}".format(self.tender_id, qualification["id"]),
+            "/tenders/{}/qualifications/{}?acc_token={}".format(self.tender_id, qualification["id"], self.tender_token),
             {"data": {"status": "active", "qualified": True, "eligible": True}},
         )
         self.assertEqual(response.status, "200 OK")
@@ -447,7 +435,7 @@ def create_tender_bidder_document_nopending_eu(self):
     self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
 
     # switch to active.auction
-    self.set_status("active.auction", {"id": self.tender_id, "status": "active.pre-qualification.stand-still"})
+    self.set_status("active.pre-qualification.stand-still", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
 
@@ -764,13 +752,11 @@ def create_tender_bidder_ua(self):
     self.assertIn("id", bid)
     self.assertIn(bid["id"], response.headers["Location"])
 
-    # set tender period in future
-    tender = self.mongodb.tenders.get(self.tender_id)
-    tender["tenderPeriod"] = {
-        "startDate": calculate_date(now, timedelta(days=1)).isoformat(),
-        "endDate": calculate_date(now, timedelta(days=17)).isoformat(),
-    }
-    self.mongodb.tenders.save(tender)
+    # the bids are submitted (the auction takes place with 2 bids at least)
+    self.activate_bid(self.tender_id, bid["id"], response.json["access"]["token"])
+    self.create_bid(self.tender_id, bid_data)
+    # the tender period has ended (the chronograph hasn't switched the tender yet)
+    self.set_status("active.tendering", startend="end")
 
     response = self.app.post_json(
         "/tenders/{}/bids".format(self.tender_id),
@@ -793,10 +779,6 @@ def create_tender_bidder_ua(self):
     self.assertEqual(response.json["errors"][0]["description"], "Can't add bid in current (complete) tender status")
 
 
-@mock.patch(
-    "openprocurement.tender.core.procedure.state.tender_details.get_criteria_rules",
-    mock.Mock(return_value={}),
-)
 def bids_invalidation_on_tender_change_ua(self):
     bids_access = {}
 
@@ -836,12 +818,14 @@ def bids_invalidation_on_tender_change_ua(self):
     test_bid["tenderers"] = [self.test_bids_data[0]["tenderers"][0]]
     test_bid["lotValues"][0]["value"]["amount"] = 3000
 
-    # and submit valid bid
-    data = deepcopy(self.test_bids_data[0])
-    data["value"]["amount"] = 499
-    set_bid_lotvalues(data, self.initial_lots)
-    bid, bid_token = self.create_bid(self.tender_id, data)
-    valid_bid_id = bid["id"]
+    # and submit valid bids (the auction takes place with 2 bids at least)
+    valid_bid_ids = []
+    for _ in range(2):
+        data = deepcopy(self.test_bids_data[0])
+        data["value"]["amount"] = 499
+        set_bid_lotvalues(data, self.initial_lots)
+        bid, bid_token = self.create_bid(self.tender_id, data)
+        valid_bid_ids.append(bid["id"])
 
     # change tender status
     self.set_status("active.qualification")
@@ -851,7 +835,7 @@ def bids_invalidation_on_tender_change_ua(self):
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "active.qualification")
     # tender should display all bids
-    self.assertEqual(len(response.json["data"]["bids"]), 3)
+    self.assertEqual(len(response.json["data"]["bids"]), 4)
     # invalidated bids should show only 'id' and 'status' fields
     for bid in response.json["data"]["bids"]:
         if bid["status"] == "invalid":
@@ -872,20 +856,21 @@ def bids_invalidation_on_tender_change_ua(self):
         self.assertFalse("tenderers" in response.json["data"])
         self.assertFalse("date" in response.json["data"])
 
-    # and valid bid is not invalidated
-    response = self.app.get("/tenders/{}/bids/{}".format(self.tender_id, valid_bid_id))
-    self.assertEqual(response.status, "200 OK")
-    self.assertEqual(response.json["data"]["status"], "active")
-    # and displays all his data
-    self.assertTrue("value" in response.json["data"]["lotValues"][0])
-    self.assertTrue("tenderers" in response.json["data"])
-    self.assertTrue("date" in response.json["data"])
+    # and valid bids are not invalidated
+    for valid_bid_id in valid_bid_ids:
+        response = self.app.get("/tenders/{}/bids/{}".format(self.tender_id, valid_bid_id))
+        self.assertEqual(response.status, "200 OK")
+        self.assertEqual(response.json["data"]["status"], "active")
+        # and displays all his data
+        self.assertTrue("value" in response.json["data"]["lotValues"][0])
+        self.assertTrue("tenderers" in response.json["data"])
+        self.assertTrue("date" in response.json["data"])
 
     # check bids availability on finished tender
     self.set_status("complete")
     response = self.app.get("/tenders/{}".format(self.tender_id))
     self.assertEqual(response.status, "200 OK")
-    self.assertEqual(len(response.json["data"]["bids"]), 3)
+    self.assertEqual(len(response.json["data"]["bids"]), 4)
     for bid in response.json["data"]["bids"]:
         if bid["id"] in bids_access:  # previously invalidated bids
             self.assertEqual(bid["status"], "invalid")
@@ -981,6 +966,9 @@ def features_bidder_ua(self):
         i.pop("items")
         bid["lotValues"][0]["value"]["amount"] = int(bid["lotValues"][0]["value"]["amount"])
         bid["lotValues"][0].pop("date")
+        # (the responses to the criteria of the tender the bidder adds on the submission)
+        bid.pop("requirementResponses", None)
+        i.pop("requirementResponses", None)
         self.assertEqual(bid, i)
 
 

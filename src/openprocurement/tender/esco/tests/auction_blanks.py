@@ -5,6 +5,7 @@ from esculator import escp, npv
 
 from openprocurement.api.utils import get_now
 from openprocurement.tender.core.procedure.utils import (
+    dt_from_iso,
     fraction_to_decimal,
 )
 
@@ -151,6 +152,7 @@ def post_tender_auction(self):
         patch_data["bids"][1]["lotValues"][0]["value"]["contractDuration"]["years"],
     )
 
+    # (the values are calculated for the date of the publication of the tender)
     expected_amountPerformance = round(
         float(
             fraction_to_decimal(
@@ -159,7 +161,7 @@ def post_tender_auction(self):
                     tender["bids"][0]["lotValues"][0]["value"]["contractDuration"]["days"],
                     tender["bids"][0]["lotValues"][0]["value"]["yearlyPaymentsPercentage"],
                     tender["bids"][0]["lotValues"][0]["value"]["annualCostsReduction"],
-                    get_now(),
+                    dt_from_iso(tender["noticePublicationDate"]),
                     tender["NBUdiscountRate"],
                 )
             )
@@ -175,7 +177,7 @@ def post_tender_auction(self):
                     tender["bids"][0]["lotValues"][0]["value"]["contractDuration"]["days"],
                     tender["bids"][0]["lotValues"][0]["value"]["yearlyPaymentsPercentage"],
                     tender["bids"][0]["lotValues"][0]["value"]["annualCostsReduction"],
-                    get_now(),
+                    dt_from_iso(tender["noticePublicationDate"]),
                 )
             )
         ),
@@ -562,6 +564,7 @@ def post_tender_lots_auction(self):
         patch_data["bids"][1]["lotValues"][0]["value"]["contractDuration"]["years"],
     )
 
+    # (the values are calculated for the date of the publication of the tender)
     expected_amountPerformance = round(
         float(
             fraction_to_decimal(
@@ -570,7 +573,7 @@ def post_tender_lots_auction(self):
                     tender["bids"][0]["lotValues"][0]["value"]["contractDuration"]["days"],
                     tender["bids"][0]["lotValues"][0]["value"]["yearlyPaymentsPercentage"],
                     tender["bids"][0]["lotValues"][0]["value"]["annualCostsReduction"],
-                    get_now(),
+                    dt_from_iso(tender["noticePublicationDate"]),
                     tender["NBUdiscountRate"],
                 )
             )
@@ -586,7 +589,7 @@ def post_tender_lots_auction(self):
                     tender["bids"][0]["lotValues"][0]["value"]["contractDuration"]["days"],
                     tender["bids"][0]["lotValues"][0]["value"]["yearlyPaymentsPercentage"],
                     tender["bids"][0]["lotValues"][0]["value"]["annualCostsReduction"],
-                    get_now(),
+                    dt_from_iso(tender["noticePublicationDate"]),
                 )
             )
         ),

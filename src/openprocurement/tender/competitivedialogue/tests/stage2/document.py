@@ -19,6 +19,8 @@ class TenderStage2DocumentResourceTest(BaseCompetitiveDialogEUStage2ContentWebTe
     initial_auth = ("Basic", ("broker", ""))
     initial_lots = test_tender_cd_lots
     should_add_contract_proforma_doc = False
+    # the documents of the draft tender (the active one has the notice document already)
+    initial_status = "draft.stage2"
 
     test_put_tender_document = snitch(put_tender_document)
     test_patch_tender_document = snitch(patch_tender_document)
@@ -27,6 +29,8 @@ class TenderStage2DocumentResourceTest(BaseCompetitiveDialogEUStage2ContentWebTe
 class TenderStage2UADocumentResourceTest(BaseCompetitiveDialogUAStage2ContentWebTest, TenderDocumentResourceTestMixin):
     initial_lots = test_tender_cd_lots
     should_add_contract_proforma_doc = False
+    # the documents of the draft tender (the active one has the notice document already)
+    initial_status = "draft.stage2"
 
     test_put_tender_document = snitch(put_tender_document)
     test_patch_tender_document = snitch(patch_tender_document)

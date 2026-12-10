@@ -44,7 +44,6 @@ class CDStage2EUTenderDetailsState(TenderDetailsMixin, TenderState):
     kind_details_inherited = True
     tender_period_extra = CD_TENDERING_EXTRA_PERIOD
     tender_config_default = CD_STAGE_2_EU_DEFAULT_CONFIG
-    tender_patch_owner_check_exempt_roles = ("Administrator", "admins")
     tender_patch_allowed_statuses = (
         "draft.stage2",
         "active.tendering",
@@ -71,7 +70,6 @@ class CDStage2EUTenderDetailsState(TenderDetailsMixin, TenderState):
     item_profile_category_check_on_post = False
     # the stage 2 tender is validated while the stage 1 tender (hasAuction=False) is the request context
     minimal_step_regardless_of_auction = True
-    criterion_owner_exempt_roles = ("Administrator", "admins")
 
     def validate_tender_patch_request(self):
         role = self.request.authenticated_role

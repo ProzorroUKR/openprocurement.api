@@ -2,6 +2,7 @@ import os
 from copy import deepcopy
 from datetime import timedelta
 
+from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.tests.criteria_utils import generate_responses
 from openprocurement.tender.core.tests.utils import (
@@ -87,7 +88,7 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
             self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
         with open(TARGET_DIR + "blank-tender-view.http", "w") as self.app.file_obj:
@@ -277,6 +278,10 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
             self.assertEqual(response.status, "200 OK")
 
         self.set_enquiry_period_end()
+        # the end of the tendering is close: the changes need the tender period to be extended
+        tender_doc = self.mongodb.tenders.get(self.tender_id)
+        self.travel_to_tender_date(tender_doc, parse_date(tender_doc["tenderPeriod"]["endDate"]) - timedelta(days=1))
+        self.tick()
         self.app.authorization = ("Basic", ("broker", ""))
 
         response = self.app.get("/tenders/{}?acc_token={}".format(tender["id"], owner_token))
@@ -585,7 +590,7 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
 
         # Pre-qualification
 
-        self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         self.check_chronograph()
 
         with open(TARGET_DIR + "qualifications-listing.http", "w") as self.app.file_obj:
@@ -868,7 +873,7 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         # add lots
         with open(TARGET_DIR_MULTI + "tender-add-lot.http", "w") as self.app.file_obj:
@@ -1074,7 +1079,7 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
             )
             self.assertEqual(response.status, "200 OK")
         # switch to active.pre-qualification
-        self.time_shift("active.pre-qualification")
+        self.set_status("active.tendering", startend="end")
         self.check_chronograph()
 
         with open(TARGET_DIR_MULTI + "tender-view-pre-qualification.http", "w") as self.app.file_obj:

@@ -214,6 +214,64 @@ Host: lb-api-sandbox.prozorro.gov.ua
         ],
         "title": "Форма випуску",
         "relatedItem": "b7fa8976d57c48e9842ede4ef92ccbf3"
+      },
+      {
+        "description": "Форма випуску",
+        "source": "tenderer",
+        "relatesTo": "item",
+        "classification": {
+          "scheme": "ESPD211",
+          "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+        },
+        "legislation": [
+          {
+            "version": "2020-04-19",
+            "identifier": {
+              "id": "922-VIII",
+              "legalName": "Закон України \"Про публічні закупівлі\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/922-19"
+            },
+            "type": "NATIONAL_LEGISLATION"
+          }
+        ],
+        "requirementGroups": [
+          {
+            "description": "Форма випуску",
+            "requirements": [
+              {
+                "dataType": "string",
+                "expectedValues": [
+                  "Розчин для інфузій"
+                ],
+                "title": "Форма випуску",
+                "expectedMinItems": 1
+              },
+              {
+                "dataType": "integer",
+                "minValue": 5,
+                "title": "Доза діючої речовини",
+                "unit": {
+                  "code": "KGM",
+                  "name": "кілограми"
+                }
+              },
+              {
+                "dataType": "string",
+                "expectedValues": [
+                  "Відповідь1",
+                  "Відповідь2",
+                  "Відповідь3",
+                  "Відповідь4"
+                ],
+                "expectedMinItems": 1,
+                "expectedMaxItems": 3,
+                "title": "Форма випуску 1"
+              }
+            ]
+          }
+        ],
+        "title": "Форма випуску",
+        "relatedItem": "4a394e96ce404b50b469bc48dd41fbd9"
       }
     ],
     "contractTemplateName": "GENERAL.0001.01"
@@ -474,6 +532,75 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/af3af7a9e5b84079
               }
             ],
             "id": "5b5fad457bf54a6c9c1fa44eadc33978"
+          }
+        ]
+      },
+      {
+        "title": "Форма випуску",
+        "description": "Форма випуску",
+        "source": "tenderer",
+        "relatesTo": "item",
+        "relatedItem": "4a394e96ce404b50b469bc48dd41fbd9",
+        "classification": {
+          "scheme": "ESPD211",
+          "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
+        },
+        "id": "da53b8910c404f9b82295ff10293aa91",
+        "legislation": [
+          {
+            "version": "2020-04-19",
+            "identifier": {
+              "id": "922-VIII",
+              "legalName": "Закон України \"Про публічні закупівлі\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/922-19"
+            },
+            "type": "NATIONAL_LEGISLATION"
+          }
+        ],
+        "requirementGroups": [
+          {
+            "description": "Форма випуску",
+            "requirements": [
+              {
+                "title": "Форма випуску",
+                "dataType": "string",
+                "status": "active",
+                "expectedValues": [
+                  "Розчин для інфузій"
+                ],
+                "expectedMinItems": 1,
+                "id": "ace6e6d5c67c4bf48ce7356bb5de93c4",
+                "datePublished": "2027-01-01T00:00:00+02:00"
+              },
+              {
+                "title": "Доза діючої речовини",
+                "dataType": "integer",
+                "status": "active",
+                "unit": {
+                  "name": "кілограми",
+                  "code": "KGM"
+                },
+                "minValue": 5,
+                "id": "3550d793a45b402f85d3246e210cd477",
+                "datePublished": "2027-01-01T00:00:00+02:00"
+              },
+              {
+                "title": "Форма випуску 1",
+                "dataType": "string",
+                "status": "active",
+                "expectedValues": [
+                  "Відповідь1",
+                  "Відповідь2",
+                  "Відповідь3",
+                  "Відповідь4"
+                ],
+                "expectedMinItems": 1,
+                "expectedMaxItems": 3,
+                "id": "19fcb187c9e54f8fbc31c06eeb3cae9c",
+                "datePublished": "2027-01-01T00:00:00+02:00"
+              }
+            ],
+            "id": "82f87040b3184b29843fd32a80775fa6"
           }
         ]
       }

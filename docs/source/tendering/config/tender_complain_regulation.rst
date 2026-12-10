@@ -19,11 +19,6 @@ tenderComplainRegulation
 .. http:example:: http/tender-complain-regulation-tender-post-2.http
    :code:
 
-Потім додайте relatedLot для елемента:
-
-.. http:example:: http/tender-complain-regulation-tender-patch-2.http
-   :code:
-
 Тут ми можемо перевірити, що поле "complaintPeriod" відсутнє у відповіді.
 
 Тепер давайте створимо тендер `aboveThreshold`:

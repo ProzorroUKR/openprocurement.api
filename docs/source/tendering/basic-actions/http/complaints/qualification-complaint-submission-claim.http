@@ -1,4 +1,4 @@
-POST /api/2.5/tenders/e5fe65951d8043628d6d9ffa4136e1a1/qualifications/c2699ac735fd4e468ee272f2a9339462/complaints?acc_token=f13b58af0e8544f583b7db2c42a7d8d7 HTTP/1.0
+POST /api/2.5/tenders/e5fe65951d8043628d6d9ffa4136e1a1/qualifications/c2699ac735fd4e468ee272f2a9339462/complaints?acc_token=d882804fb87f49f4b4696ee725246b6e HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -45,11 +45,11 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/e5fe65951d804362
     "title": "Недостатньо інформації",
     "description": "Умови виставлені замовником не містять достатньо інформації, щоб заявка мала сенс.",
     "id": "4dad63b8ca5f40d388246ec22fe38a16",
-    "date": "2027-01-01T00:00:01+02:00",
-    "bid_id": "70f3a58f6f984e41a32fbcdc96170082",
+    "date": "2027-02-01T00:00:02+02:00",
+    "bid_id": "b2c83dd2fc4045d69108021d324a5589",
     "complaintID": "UA-2027-01-01-000001-a.a6",
-    "relatedLot": "1e0170a0cadb47dc90175c1ee4125341",
-    "dateSubmitted": "2027-01-01T00:00:01+02:00"
+    "relatedLot": "081106a172f74cf894b7251137ea101f",
+    "dateSubmitted": "2027-02-01T00:00:02+02:00"
   },
   "access": {
     "token": "9e3811694bd74cf19efaca62cd72e2af",

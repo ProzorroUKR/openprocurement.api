@@ -3,8 +3,8 @@ from copy import deepcopy
 from datetime import timedelta
 from uuid import uuid4
 
+from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
-from openprocurement.tender.cfaua.constants import CFA_UA_CLARIFICATIONS_UNTIL_PERIOD
 from openprocurement.tender.cfaua.tests.base import (
     test_tender_cfaua_criteria,
     test_tender_cfaua_data,
@@ -100,7 +100,7 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
             self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
         # add criteria
@@ -129,7 +129,7 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
             response = self.app.get(request_path)
             self.assertEqual(response.status, "200 OK")
 
-        self.set_status("active.tendering", startend="enquiry_end")
+        self.set_enquiry_period_end()
 
         with open(TARGET_DIR + "blank-tender-view.http", "w") as self.app.file_obj:
             response = self.app.get("/tenders/{}".format(tender["id"]))
@@ -885,11 +885,8 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
 
         # Time travel to agreement.contractPeriod.clarificationsUntil
         tender = self.mongodb.tenders.get(self.tender_id)
-        tender["contractPeriod"]["startDate"] = (
-            get_now() - CFA_UA_CLARIFICATIONS_UNTIL_PERIOD - timedelta(days=1)
-        ).isoformat()
-        tender["contractPeriod"]["clarificationsUntil"] = (get_now() - timedelta(days=1)).isoformat()
-        self.mongodb.tenders.save(tender)
+        clarifications_until = parse_date(tender["contractPeriod"]["clarificationsUntil"])
+        self.travel_to_tender_date(tender, clarifications_until + timedelta(seconds=1))
 
         # Uploading contract documentation
 
@@ -982,11 +979,15 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
         self.assertEqual(response.json["data"]["status"], "complete")
         # self.contract_id = response.json['data'][0]['id']
 
-        # Rollback agreement signing
-        tender = self.mongodb.tenders.get(self.tender_id)
-        tender["status"] = "active.tendering"
-        tender["agreements"][0]["status"] = "pending"
-        self.mongodb.tenders.save(tender)
+        # the cancellation: the other tender (in the tendering)
+        self.app.authorization = ("Basic", ("broker", ""))
+        tender_data = deepcopy(test_tender_cfaua_data)
+        tender_data["tenderPeriod"] = {"endDate": calculate_date(get_now(), timedelta(days=31)).isoformat()}
+        response = self.app.post_json("/tenders", {"data": tender_data, "config": self.initial_config})
+        self.assertEqual(response.status, "201 Created")
+        self.tender_id = response.json["data"]["id"]
+        owner_token = self.tender_token = response.json["access"]["token"]
+        self.set_status("active.tendering")
 
         # Preparing the cancellation request
         with open(TARGET_DIR + "prepare-cancellation.http", "w") as self.app.file_obj:
@@ -1081,12 +1082,17 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
             )
             self.assertEqual(response.status, "200 OK")
 
-        # transfer agreement to unsuccessful
-        tender = self.mongodb.tenders.get(self.tender_id)
-        tender["status"] = "active.awarded"
-        tender["agreements"][0]["status"] = "pending"
-        del tender["cancellations"]
-        self.mongodb.tenders.save(tender)
+        # the unsuccessful agreement: the other tender (awarded)
+        self.app.authorization = ("Basic", ("broker", ""))
+        tender_data = deepcopy(test_tender_cfaua_data)
+        tender_data["tenderPeriod"] = {"endDate": calculate_date(get_now(), timedelta(days=31)).isoformat()}
+        response = self.app.post_json("/tenders", {"data": tender_data, "config": self.initial_config})
+        self.assertEqual(response.status, "201 Created")
+        self.tender_id = response.json["data"]["id"]
+        owner_token = self.tender_token = response.json["access"]["token"]
+        response = self.set_status("active.awarded", startend="end")
+        tender = response.json["data"]
+        agreement_id = tender["agreements"][0]["id"]
 
         with open(TARGET_DIR + "agreement-unsuccessful.http", "w") as self.app.file_obj:
             response = self.app.patch_json(

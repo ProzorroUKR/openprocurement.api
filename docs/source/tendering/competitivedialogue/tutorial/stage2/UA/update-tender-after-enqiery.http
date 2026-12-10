@@ -30,7 +30,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         ],
         "deliveryDate": {
           "startDate": "2027-01-21T00:00:00+02:00",
-          "endDate": "2027-02-01T00:00:00+02:00"
+          "endDate": "2027-04-09T00:00:01+03:00"
         },
         "deliveryAddress": {
           "streetAddress": "вул. Банкова 1",

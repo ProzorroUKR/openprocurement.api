@@ -1192,7 +1192,7 @@ def put_milestone_document(self):
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
 
-    self.set_contract_status("terminated")
+    self.terminate_contract()
     response = self.app.put_json(
         f"/agreements/{self.agreement_id}/contracts/{self.contract_id}/milestones/{self.milestone_id}"
         f"/documents/{doc_id}?acc_token={self.framework_token}",

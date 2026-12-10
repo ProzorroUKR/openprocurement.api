@@ -360,6 +360,8 @@ class TestGetHistoricalData(BaseTenderWebTest):
         complete = self.app.get("/tenders/{}".format(tender["id"]))
         self.assertEqual(complete.status, "200 OK")
         self.assertEqual(complete.content_type, "application/json")
+        # the last version of the tender (the real processes of the API make the revisions)
+        last_version = complete_historical.headers[VERSION]
         complete_historical_bids = complete_historical.json["data"]["bids"]
         self.assertEqual(complete_historical_bids, complete.json["data"]["bids"])
         complete_historical = complete_historical.json["data"]
@@ -367,14 +369,16 @@ class TestGetHistoricalData(BaseTenderWebTest):
 
         self.assertEqual(complete_historical, complete)
 
-        response = self.app.get("/tenders/{}/historical".format(tender["id"]), headers={VERSION: "7"})
+        response = self.app.get("/tenders/{}/historical".format(tender["id"]), headers={VERSION: last_version})
         self.assertEqual(response.status, "200 OK")
         self.assertEqual(response.content_type, "application/json")
         self.assertEqual(complete_historical_bids, response.json["data"]["bids"])
         data = response.json["data"]
         self.assertEqual(complete_historical, data)
 
-        response = self.app.get("/tenders/{}/historical".format(tender["id"]), headers={VERSION: "100"}, status=404)
+        response = self.app.get(
+            "/tenders/{}/historical".format(tender["id"]), headers={VERSION: str(int(last_version) + 1)}, status=404
+        )
         self.assertEqual(response.status, "404 Not Found")
         self.assertEqual(response.content_type, "application/json")
         self.assertEqual(

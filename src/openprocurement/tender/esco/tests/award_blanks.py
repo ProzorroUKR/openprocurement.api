@@ -1,3 +1,8 @@
+from esculator import escp, npv
+
+from openprocurement.tender.core.procedure.utils import dt_from_iso, fraction_to_decimal
+
+
 def patch_tender_lot_award(self):
     response = self.app.patch_json(
         "/tenders/{}/awards/some_id".format(self.tender_id), {"data": {"status": "unsuccessful"}}, status=404
@@ -81,8 +86,29 @@ def patch_tender_lot_award(self):
     response = self.app.get("/tenders/{}/awards/{}".format(self.tender_id, self.award_id))
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
-    self.assertEqual(response.json["data"]["value"]["amountPerformance"], self.expected_award_amountPerformance)
-    self.assertEqual(response.json["data"]["value"]["amount"], self.expected_award_amount)
+    value = response.json["data"]["value"]
+    response = self.app.get(f"/tenders/{self.tender_id}")
+    tender = response.json["data"]
+    # (the values are calculated for the date of the publication of the tender)
+    publication_date = dt_from_iso(tender["noticePublicationDate"])
+    duration = value["contractDuration"]
+    expected_amount_performance = npv(
+        duration["years"],
+        duration["days"],
+        value["yearlyPaymentsPercentage"],
+        value["annualCostsReduction"],
+        publication_date,
+        tender["NBUdiscountRate"],
+    )
+    expected_amount = escp(
+        duration["years"],
+        duration["days"],
+        value["yearlyPaymentsPercentage"],
+        value["annualCostsReduction"],
+        publication_date,
+    )
+    self.assertEqual(value["amountPerformance"], round(float(fraction_to_decimal(expected_amount_performance)), 2))
+    self.assertEqual(value["amount"], round(float(fraction_to_decimal(expected_amount)), 2))
 
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),

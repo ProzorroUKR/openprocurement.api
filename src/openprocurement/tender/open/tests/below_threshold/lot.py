@@ -154,6 +154,8 @@ class TenderLotFeatureBidResourceTest(TenderContentWebTest):
 )
 class TenderLotProcessTest(BaseTenderWebTest, TenderLotProcessTestMixin):
     test_lots_data = test_tender_below_lots
+    # the tests create the lots of the tender by the API
+    lots_required = False
 
     days_till_auction_starts = 10
 

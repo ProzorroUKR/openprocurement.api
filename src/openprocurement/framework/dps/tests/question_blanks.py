@@ -2,8 +2,6 @@ from datetime import timedelta
 
 from freezegun import freeze_time
 
-from openprocurement.api.context import get_request_now
-from openprocurement.api.utils import calculate_date
 from openprocurement.framework.core.tests.base import test_question_data
 from openprocurement.framework.core.utils import calculate_framework_full_date
 from openprocurement.tender.core.procedure.utils import dt_from_iso
@@ -192,32 +190,11 @@ def create_question_check_enquiry_period(self):
         calculated_clarifications_until,
     )
 
-    self.framework_document = self.mongodb.frameworks.get(self.framework_id)
-    self.framework_document_patch = {"enquiryPeriod": {"endDate": (get_request_now() - timedelta(days=1)).isoformat()}}
-    self.save_changes()
+    # the enquiry period ends
+    framework = self.mongodb.frameworks.get(self.framework_id)
+    self.travel_to_framework_date(framework, dt_from_iso(end_date) + timedelta(seconds=1))
 
     request_path = f"/frameworks/{self.framework_id}/questions"
-    response = self.app.post_json(
-        request_path,
-        {"data": test_question_data},
-        status=403,
-    )
-    self.assertEqual(response.status, "403 Forbidden")
-    self.assertEqual(response.content_type, "application/json")
-    self.assertIn(
-        "Question can be add only during the enquiry period",
-        response.json["errors"][0]["description"],
-    )
-
-    self.framework_document = self.mongodb.frameworks.get(self.framework_id)
-    self.framework_document_patch = {
-        "enquiryPeriod": {
-            "startDate": calculate_date(get_request_now(), timedelta(days=1)).isoformat(),
-            "endDate": calculate_date(get_request_now(), timedelta(days=11)).isoformat(),
-        }
-    }
-    self.save_changes()
-
     response = self.app.post_json(
         request_path,
         {"data": test_question_data},

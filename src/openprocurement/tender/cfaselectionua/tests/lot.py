@@ -1,9 +1,13 @@
 import unittest
+from copy import deepcopy
+from datetime import timedelta
 
 from openprocurement.api.tests.base import snitch
+from openprocurement.api.constants_env import EST_VALUE_VAT_NOT_INCLUDED_VALIDATION_FROM
 from openprocurement.tender.cfaselectionua.tests.base import (
     BaseTenderWebTest,
     TenderContentWebTest,
+    test_tender_cfaselectionua_agreement,
     test_tender_cfaselectionua_lots,
 )
 from openprocurement.tender.cfaselectionua.tests.lot_blanks import (
@@ -132,6 +136,8 @@ class TenderLotFeatureBidResourceTest(TenderContentWebTest):
 class TenderLotProcessTest(BaseTenderWebTest, TenderLotProcessTestMixin):
     # initial_status = 'active.enquiries'
     test_lots_data = test_tender_cfaselectionua_lots
+    # the tests create the lots of the tender by the API
+    lots_required = False
     initial_lots = test_tender_cfaselectionua_lots
     days_till_auction_starts = 10
 
@@ -154,15 +160,19 @@ class TenderLotVATInheritedFromRootTenderTest(TenderContentWebTest):
     initial_status = "active.enquiries"
     initial_lots = test_tender_cfaselectionua_lots
 
-    def calculate_agreement_contracts_value_amount(self, agreement, items):
-        super().calculate_agreement_contracts_value_amount(agreement, items)
-        self.root_tender_id = agreement["tender_id"]
-        for contract in agreement["contracts"]:
-            contract["value"]["valueAddedTaxIncluded"] = True
+    initial_agreement = deepcopy(test_tender_cfaselectionua_agreement)
+    for _contract in initial_agreement["contracts"]:
+        for _unit_price in _contract["unitPrices"]:
+            _unit_price["value"]["valueAddedTaxIncluded"] = True
+
+    def create_tender(self, config=None):
+        # the agreement is signed on the pre-release cfaua tender
+        self.set_root_tender_created(EST_VALUE_VAT_NOT_INCLUDED_VALIDATION_FROM - timedelta(days=1))
+        super().create_tender(config=config)
 
     def set_root_tender_created(self, dt):
         self.mongodb.tenders.collection.update_one(
-            {"_id": self.root_tender_id},
+            {"_id": self.initial_agreement["tender_id"]},
             {"$set": {"revisions": [{"date": dt.isoformat()}]}},
             upsert=True,
         )

@@ -22,11 +22,11 @@ Content-Type: application/json
     "format": "application/pdf",
     "language": "uk",
     "id": "7e404c1608cc4a7fbfb58a70a4bd812f",
-    "datePublished": "2027-01-01T00:01:00+02:00",
+    "datePublished": "2027-01-31T00:01:00+02:00",
     "hash": "md5:00000000000000000000000000000000",
     "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/e58cb468c8e04a6298085903f29ecdef/bids/34236c9dd08e4e4f918cef129f2acab2/documents/7e404c1608cc4a7fbfb58a70a4bd812f?download=21c9ff3dd5e646208c8dd44b5853a9c0",
     "documentOf": "tender",
-    "dateModified": "2027-01-01T00:01:00+02:00",
+    "dateModified": "2027-01-31T00:01:00+02:00",
     "isDescriptionDecision": false
   }
 }

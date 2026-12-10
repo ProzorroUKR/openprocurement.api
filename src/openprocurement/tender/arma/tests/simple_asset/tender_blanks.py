@@ -151,6 +151,9 @@ def patch_tender_period(self):
 
     add_criteria(self)
     self.set_enquiry_period_end()
+    # the end of the tendering is close: the changes need the tender period to be extended
+    tender_doc = self.mongodb.tenders.get(self.tender_id)
+    self.travel_to_tender_date(tender_doc, parse_date(tender_doc["tenderPeriod"]["endDate"]) - timedelta(days=1))
     response = self.app.get(f"/tenders/{tender['id']}")
     tender = response.json["data"]
 
@@ -186,7 +189,7 @@ def patch_tender(self):
 
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     self.assertEqual(response.status, "201 Created")
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     response = self.set_initial_status(response.json)
     tender = response.json["data"]
     item_id = tender["items"][0]["id"]
@@ -283,7 +286,7 @@ def patch_tender(self):
 def lost_contract_for_active_award(self):
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     self.set_initial_status(response.json)
 
     bid_data = deepcopy(self.test_bids_data[0])
@@ -292,7 +295,7 @@ def lost_contract_for_active_award(self):
     _, bid1_token = self.create_bid(tender_id, bid_data, "pending")
     self.create_bid(tender_id, deepcopy(bid_data), "pending")
 
-    self.set_status("active.auction", {"id": tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
 
@@ -450,7 +453,7 @@ def one_bid_tender(self):
     set_bid_lotvalues(bid_data, response.json["data"]["lots"])
     self.create_bid(tender_id, bid_data, "pending")
 
-    self.set_status("active.auction", {"id": tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     self.check_chronograph()
 
     response = self.app.get("/tenders/{}".format(tender_id))
@@ -465,7 +468,7 @@ def first_bid_tender(self):
 
     response = self.app.post_json("/tenders", {"data": self.initial_data, "config": self.initial_config})
     tender_id = self.tender_id = response.json["data"]["id"]
-    owner_token = response.json["access"]["token"]
+    owner_token = self.tender_token = response.json["access"]["token"]
     self.set_initial_status(response.json)
 
     bid_data = deepcopy(self.test_bids_data[0])
@@ -474,7 +477,7 @@ def first_bid_tender(self):
     _, bid1_token = self.create_bid(tender_id, bid_data, "pending")
     self.create_bid(tender_id, deepcopy(bid_data), "pending")
 
-    self.set_status("active.auction", {"id": tender_id, "status": "active.tendering"})
+    self.set_status("active.tendering", startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
 

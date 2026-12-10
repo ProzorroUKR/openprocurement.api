@@ -138,7 +138,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/e5e0a58cc2f94fbe
           "valueAddedTaxIncluded": false
         },
         "relatedLot": "818fc708737841ba82c022377c044500",
-        "date": "2027-01-01T00:01:00+02:00"
+        "date": "2027-01-14T00:01:01+02:00"
       },
       {
         "status": "pending",
@@ -149,7 +149,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/e5e0a58cc2f94fbe
         },
         "relatedLot": "92793e8d6ba54d12a95b41cf7384cf07",
         "subcontractingDetails": "ДКП «Укр Прінт», Україна",
-        "date": "2027-01-01T00:01:00+02:00"
+        "date": "2027-01-14T00:01:01+02:00"
       }
     ],
     "tenderers": [
@@ -186,7 +186,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/e5e0a58cc2f94fbe
     ],
     "status": "draft",
     "id": "0fc7dcb76a1e41fa952c16e9695f093e",
-    "date": "2027-01-01T00:01:00+02:00"
+    "date": "2027-01-14T00:01:01+02:00"
   },
   "access": {
     "token": "c0f6f78632064f508e2d7e1220a7c1b3",

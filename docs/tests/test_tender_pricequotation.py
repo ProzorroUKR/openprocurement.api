@@ -378,7 +378,7 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
         agreement["contracts"][1]["status"] = "terminated"
         self.mongodb.agreements.save(agreement)
 
-        self.set_status("active.tendering", "end")
+        self.set_status("active.tendering", startend="end")
         self.check_chronograph()
 
         with open(TARGET_DIR + "active-tendering-end-bids.http", "w") as self.app.file_obj:

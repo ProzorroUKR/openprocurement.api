@@ -130,7 +130,7 @@ Content-Type: application/json
       {
         "relatedLot": "40c91430f85c437aa76e4e13b7ab7fa7",
         "status": "pending",
-        "date": "2027-01-01T00:00:00+02:00"
+        "date": "2027-01-31T00:00:00+02:00"
       }
     ],
     "tenderers": [
@@ -345,7 +345,7 @@ Content-Type: application/json
       }
     ],
     "id": "34236c9dd08e4e4f918cef129f2acab2",
-    "date": "2027-01-01T00:00:00+02:00"
+    "date": "2027-01-31T00:00:00+02:00"
   }
 }
 

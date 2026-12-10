@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/98f4e82ff4364015a6b1efa9cd55f7ae/bids/0a680b2871d84a22bfb447a5921ec2b3/requirement_responses/08cddc758aa84832bc77e5f9e5a9d9ff HTTP/1.0
+GET /api/2.5/tenders/98f4e82ff4364015a6b1efa9cd55f7ae/bids/0a680b2871d84a22bfb447a5921ec2b3/requirement_responses/fe041f772bc74a1da91156fa1eedf557 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -20,20 +20,20 @@ Content-Type: application/json
           "id": "b2689de3c25741149e19c837e7a2be90",
           "title": "name.doc"
         },
-        "id": "a48846f8b80042739f62c16624f4c813"
+        "id": "19557161e0f84b2cb114d381758d0d39"
       },
       {
-        "title": "Update evidence title",
+        "title": "Requirement response",
         "type": "document",
         "relatedDocument": {
           "id": "b2689de3c25741149e19c837e7a2be90",
           "title": "name.doc"
         },
-        "id": "4f1541026f414fd2b66c2f5305189418"
+        "id": "3184c8ba585744a5a4bba15998ddb3c8"
       }
     ],
-    "value": false,
-    "id": "08cddc758aa84832bc77e5f9e5a9d9ff",
+    "value": true,
+    "id": "fe041f772bc74a1da91156fa1eedf557",
     "classification": {
       "scheme": "LAW922",
       "id": "CRITERION.EXCLUSION.CONVICTIONS.FRAUD"

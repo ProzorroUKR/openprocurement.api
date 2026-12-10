@@ -20,8 +20,8 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/3349cfcf103441a2
     "code": "24h",
     "description": "One ring to bring them all and in the darkness bind them",
     "id": "41f30472278b478a860acc47e5945648",
-    "date": "2027-01-01T00:00:00+02:00",
-    "dueDate": "2027-01-02T00:00:00+02:00"
+    "date": "2027-02-01T00:00:01+02:00",
+    "dueDate": "2027-02-02T00:00:01+02:00"
   }
 }
 

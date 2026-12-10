@@ -92,7 +92,6 @@ from openprocurement.tender.open.constants import (
 from openprocurement.tender.open.tests.above_threshold.base import test_tender_open_config
 from openprocurement.tender.open.tests.above_threshold.tender import BaseTenderUAWebTest
 from openprocurement.tender.open.tests.above_threshold_eu.base import test_tender_openeu_config
-from openprocurement.tender.open.tests.above_threshold_eu.periods import PERIODS
 from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_config
 from openprocurement.tender.open.tests.competitive_ordering.long.base import (
     test_tender_co_long_config,
@@ -397,7 +396,7 @@ class HasAuctionTenderConfigTest(TenderConfigBaseTest):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         self.app.authorization = ("Basic", ("broker", ""))
 
@@ -556,7 +555,7 @@ class HasAuctionTenderConfigTest(TenderConfigBaseTest):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         self.app.authorization = ("Basic", ("broker", ""))
 
@@ -696,12 +695,8 @@ class HasAuctionTenderConfigTest(TenderConfigBaseTest):
             {"data": {"status": "active", "qualified": True, "eligible": True}},
         )
 
-        #### Bypass complaintPeriod
-        tender = self.mongodb.tenders.get(self.tender_id)
-        for i in tender.get("awards", []):
-            if "complaintPeriod" in i:
-                i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-        self.mongodb.tenders.save(tender)
+        # the complaint periods of the awards end
+        self.end_awards_complaint_periods()
 
         #### Activating contract
         response = self.app.get("/tenders/{}/contracts?acc_token={}".format(self.tender_id, owner_token))
@@ -789,7 +784,7 @@ class HasAwardingTenderConfigTest(TenderConfigBaseTest):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         self.app.authorization = ("Basic", ("broker", ""))
 
@@ -956,7 +951,7 @@ class HasAwardingTenderConfigTest(TenderConfigBaseTest):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         self.app.authorization = ("Basic", ("broker", ""))
 
@@ -1115,7 +1110,7 @@ class HasAwardingTenderConfigTest(TenderConfigBaseTest):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         lots = response.json["data"]["lots"]
         lot_id = lots[0]["id"]
 
@@ -1368,7 +1363,7 @@ class HasValueEstimationTenderConfigTest(TenderConfigBaseTest):
         test_lots[0]["value"] = test_tender_data["value"]
         test_lots[0]["minimalStep"] = {"amount": 5, "currency": "UAH"}
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         self.app.authorization = ("Basic", ("broker", ""))
 
@@ -1408,7 +1403,7 @@ class HasValueEstimationTenderConfigTest(TenderConfigBaseTest):
         test_lots[0]["value"] = test_tender_data["value"]
         test_lots[0]["minimalStep"] = {"amount": 5, "currency": "UAH"}
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         self.app.authorization = ("Basic", ("broker", ""))
 
@@ -1474,7 +1469,7 @@ class HasValueRestrictionTenderConfigTest(TenderConfigBaseTest):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         self.add_criteria(tender_id, owner_token)
 
@@ -1605,7 +1600,7 @@ class HasValueRestrictionTenderConfigTest(TenderConfigBaseTest):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         self.add_criteria(tender_id, owner_token)
 
@@ -1685,7 +1680,7 @@ class ValueCurrencyEqualityTenderConfigTest(TenderConfigBaseTest):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         self.add_criteria(tender_id, owner_token)
 
@@ -1824,7 +1819,7 @@ class ValueCurrencyEqualityTenderConfigTest(TenderConfigBaseTest):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         self.add_criteria(tender_id, owner_token)
 
@@ -1903,12 +1898,8 @@ class ValueCurrencyEqualityTenderConfigTest(TenderConfigBaseTest):
             {"data": {"status": "active", "qualified": True}},
         )
 
-        # Bypass complaintPeriod
-        tender = self.mongodb.tenders.get(self.tender_id)
-        for i in tender.get("awards", []):
-            if "complaintPeriod" in i:
-                i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-        self.mongodb.tenders.save(tender)
+        # the complaint periods of the awards end
+        self.end_awards_complaint_periods()
 
         # Activating contract
         response = self.app.get("/tenders/{}/contracts?acc_token={}".format(self.tender_id, owner_token))
@@ -2043,7 +2034,7 @@ class MinBidsNumberTenderConfigTest(TenderConfigBaseTest):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         self.add_criteria(tender_id, owner_token)
         self.activate_tender(tender_id, owner_token)
@@ -2071,28 +2062,12 @@ class MinBidsNumberTenderConfigTest(TenderConfigBaseTest):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         self.app.authorization = ("Basic", ("broker", ""))
 
-        # add lot
-        test_lot = deepcopy(test_docs_lots[0])
-        test_lot["value"] = self.initial_data["value"]
-        test_lot["minimalStep"] = {"amount": 15, "currency": "UAH"}
-        response = self.app.post_json(
-            "/tenders/{}/lots?acc_token={}".format(tender_id, owner_token), {"data": test_lot}
-        )
-        self.assertEqual(response.status, "201 Created")
-        lot = response.json["data"]
-        lot_id = lot["id"]
-
-        # add relatedLot for item
-        items = deepcopy(tender["items"])
-        items[0]["relatedLot"] = lot_id
-        response = self.app.patch_json(
-            "/tenders/{}?acc_token={}".format(tender_id, owner_token), {"data": {"items": items}}
-        )
-        self.assertEqual(response.status, "200 OK")
+        # the lot of the tender (the items are related to it)
+        lot_id = tender["lots"][0]["id"]
 
         self.add_criteria(tender_id, owner_token)
         self.activate_tender(tender_id, owner_token)
@@ -2138,7 +2113,7 @@ class MinBidsNumberTenderConfigTest(TenderConfigBaseTest):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         self.add_criteria(tender_id, owner_token)
         self.activate_tender(tender_id, owner_token)
@@ -2260,7 +2235,7 @@ class ComplainRegulationTenderConfigTest(TenderConfigBaseTest):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         self.app.authorization = ("Basic", ("broker", ""))
 
@@ -2297,34 +2272,7 @@ class ComplainRegulationTenderConfigTest(TenderConfigBaseTest):
                 {"data": self.initial_data, "config": config},
             )
             self.assertEqual(response.status, "201 Created")
-
-        tender = response.json["data"]
-        tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
-
-        self.app.authorization = ("Basic", ("broker", ""))
-
-        # add lot
-        test_lot = deepcopy(test_docs_lots[0])
-        test_lot["value"] = self.initial_data["value"]
-        test_lot["minimalStep"] = {"amount": 15, "currency": "UAH"}
-        response = self.app.post_json(
-            "/tenders/{}/lots?acc_token={}".format(tender_id, owner_token),
-            {"data": test_lot},
-        )
-        self.assertEqual(response.status, "201 Created")
-        lot = response.json["data"]
-        lot_id = lot["id"]
-
-        # add relatedLot for item
-        items = deepcopy(tender["items"])
-        items[0]["relatedLot"] = lot_id
-        with open(TARGET_DIR + "tender-complain-regulation-tender-patch-2.http", "w") as self.app.file_obj:
-            response = self.app.patch_json(
-                "/tenders/{}?acc_token={}".format(tender_id, owner_token),
-                {"data": {"items": items}},
-            )
-            self.assertEqual(response.status, "200 OK")
+            # the tender with the lot (its items are related to the lot) has no complaint period
             self.assertNotIn("complaintPeriod", response.json["data"])
 
 
@@ -2421,8 +2369,6 @@ class ComplaintsTenderConfigTest(TenderConfigBaseTest):
 
 
 class QualificationComplainDurationTenderConfigTest(TenderConfigBaseTest):
-    periods = PERIODS
-
     def test_docs_qualification_complain_duration_values_csv(self):
         self.write_config_values_csv(
             config_name="qualificationComplainDuration",
@@ -2477,7 +2423,7 @@ class QualificationComplainDurationTenderConfigTest(TenderConfigBaseTest):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         # add lots
         response = self.app.post_json(
@@ -2603,7 +2549,7 @@ class QualificationComplainDurationTenderConfigTest(TenderConfigBaseTest):
         )
         self.assertEqual(response.status, "200 OK")
         # switch to active.pre-qualification
-        self.time_shift("active.pre-qualification")
+        self.set_status("active.tendering", startend="end")
         self.check_chronograph()
         response = self.app.get("/tenders/{}".format(tender["id"]))
 
@@ -2640,8 +2586,6 @@ class QualificationComplainDurationTenderConfigTest(TenderConfigBaseTest):
 
 
 class QualificationDurationTenderConfigTest(TenderConfigBaseTest):
-    periods = PERIODS
-
     def test_docs_qualification_duration_values_csv(self):
         self.write_config_values_csv(
             config_name="qualificationDuration",
@@ -2664,7 +2608,7 @@ class QualificationDurationTenderConfigTest(TenderConfigBaseTest):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         # add lots
         response = self.app.post_json(
@@ -2790,7 +2734,7 @@ class QualificationDurationTenderConfigTest(TenderConfigBaseTest):
         )
         self.assertEqual(response.status, "200 OK")
         # switch to active.pre-qualification
-        self.time_shift("active.pre-qualification")
+        self.set_status("active.tendering", startend="end")
         self.check_chronograph()
 
         with open(TARGET_DIR + "qualification-duration-period-20-days.http", "w") as self.app.file_obj:
@@ -2900,7 +2844,7 @@ class RestrictedTenderConfigTest(TenderConfigBaseTest, FrameworkActionsTestMixin
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         # add relatedLot for item
         items = deepcopy(tender["items"])
@@ -2953,7 +2897,7 @@ class RestrictedTenderConfigTest(TenderConfigBaseTest, FrameworkActionsTestMixin
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         # add relatedLot for item
         items = deepcopy(tender["items"])
@@ -3086,7 +3030,7 @@ class AwardComplainDurationTenderConfigTest(TenderConfigBaseTest):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         lots = response.json["data"]["lots"]
         lot_id = lots[0]["id"]
 
@@ -3328,7 +3272,7 @@ class CancellationComplainDurationTenderConfigTest(TenderConfigBaseTest):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         self.app.authorization = ("Basic", ("broker", ""))
 
@@ -3393,7 +3337,6 @@ class CancellationComplainDurationTenderConfigTest(TenderConfigBaseTest):
 
     def test_docs_cancellation_complain_duration_complaint_period_dont_exist(self):
         config = deepcopy(self.initial_config)
-        test_tender_data = deepcopy(self.initial_data)
 
         # Create tender
         with open(TARGET_DIR + "cancellation-complain-duration-tender-post-2.http", "w") as self.app.file_obj:
@@ -3405,33 +3348,9 @@ class CancellationComplainDurationTenderConfigTest(TenderConfigBaseTest):
 
         tender = response.json["data"]
         tender_id = self.tender_id = tender["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
 
         self.app.authorization = ("Basic", ("broker", ""))
-
-        # add lots
-        test_lots = deepcopy(test_docs_lots)
-        test_lots[0]["value"] = test_tender_data["value"]
-        test_lots[0]["minimalStep"] = {"amount": 15, "currency": "UAH"}
-        test_lots[1]["value"] = test_tender_data["value"]
-        test_lots[1]["minimalStep"] = {"amount": 15, "currency": "UAH"}
-
-        response = self.app.post_json(
-            "/tenders/{}/lots?acc_token={}".format(tender_id, owner_token),
-            {"data": test_lots[0]},
-        )
-        self.assertEqual(response.status, "201 Created")
-        lot_id1 = response.json["data"]["id"]
-
-        # add relatedLot for item
-        items = deepcopy(tender["items"])
-        items[0]["relatedLot"] = lot_id1
-
-        response = self.app.patch_json(
-            "/tenders/{}?acc_token={}".format(tender_id, owner_token),
-            {"data": {"items": items}},
-        )
-        self.assertEqual(response.status, "200 OK")
 
         # add cancellation for item
         self.add_criteria(tender_id, owner_token)

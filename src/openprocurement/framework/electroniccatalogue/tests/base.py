@@ -1,8 +1,6 @@
 import os
-from copy import deepcopy
 from datetime import timedelta
 
-from openprocurement.api.procedure.utils import apply_data_patch
 from openprocurement.api.tests.base import BaseWebTest, change_auth
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.framework.core.tests.base import (
@@ -12,7 +10,6 @@ from openprocurement.framework.core.tests.base import (
 )
 from openprocurement.framework.electroniccatalogue.procedure.models.framework import Framework
 from openprocurement.framework.electroniccatalogue.procedure.models.organization import AUTHORIZED_CPB
-from openprocurement.framework.electroniccatalogue.tests.periods import PERIODS
 
 
 def get_cpb_ids_by_activity():
@@ -81,9 +78,10 @@ class BaseFrameworkWebTest(BaseFrameworkCoreWebTest):
     relative_to = os.path.dirname(__file__)
     initial_data = test_framework_electronic_catalogue_data
     initial_config = test_framework_electronic_catalogue_config
+    default_submission_data = test_submission_data
+    min_submissions_number = 1
     framework_class = Framework
     framework_type = "electronicCatalogue"
-    periods = PERIODS
 
 
 class FrameworkContentWebTest(BaseFrameworkWebTest):
@@ -98,23 +96,6 @@ class BaseSubmissionContentWebTest(FrameworkContentWebTest):
     initial_submission_data = None
     initial_submission_config = test_submission_config
     initial_config = test_framework_electronic_catalogue_config
-
-    def set_submission_status(self, status, extra=None):
-        self.now = get_now()
-        self.submission_document = self.mongodb.submissions.get(self.submission_id)
-        self.submission_document_patch = {"status": status}
-        if extra:
-            self.submission_document_patch.update(extra)
-        self.save_submission_changes()
-        return self.get_submission("chronograph")
-
-    def save_submission_changes(self):
-        if self.submission_document_patch:
-            patch = apply_data_patch(self.submission_document, self.submission_document_patch)
-            self.submission_document.update(patch)
-            self.mongodb.submissions.save(self.submission_document)
-            self.submission_document = self.mongodb.submissions.get(self.submission_id)
-            self.submission_document_patch = {}
 
     def setUp(self):
         super().setUp()
@@ -132,23 +113,6 @@ class SubmissionContentWebTest(BaseSubmissionContentWebTest):
 
 
 class BaseAgreementContentWebTest(SubmissionContentWebTest):
-    def set_agreement_status(self, status, extra=None):
-        self.now = get_now()
-        self.agreement_document = self.mongodb.agreements.get(self.agreement_id)
-        self.agreement_document_patch = {"status": status}
-        if extra:
-            self.agreement_document_patch.update(extra)
-        self.save_agreement_changes()
-        return self.get_agreement("view")
-
-    def save_agreement_changes(self):
-        if self.agreement_document_patch:
-            patch = apply_data_patch(self.agreement_document, self.agreement_document_patch)
-            self.agreement_document.update(patch)
-            self.mongodb.agreements.save(self.agreement_document)
-            self.agreement_document = self.mongodb.agreements.get(self.agreement_id)
-            self.agreement_document_patch = {}
-
     def check_chronograph(self, data=None):
         with change_auth(self.app, ("Basic", ("chronograph", ""))):
             url = "/agreements/{}".format(self.agreement_id)
@@ -157,16 +121,6 @@ class BaseAgreementContentWebTest(SubmissionContentWebTest):
             self.assertEqual(response.status, "200 OK")
             self.assertEqual(response.content_type, "application/json")
         return response
-
-    def set_contract_status(self, status):
-        self.now = get_now()
-        self.agreement_document = self.mongodb.agreements.get(self.agreement_id)
-        self.agreement_document_patch = deepcopy(self.agreement_document)
-        for contract in self.agreement_document_patch["contracts"]:
-            if contract["id"] == self.contract_id:
-                contract["status"] = status
-        self.save_agreement_changes()
-        return self.get_agreement("view")
 
 
 class AgreementContentWebTest(BaseAgreementContentWebTest):

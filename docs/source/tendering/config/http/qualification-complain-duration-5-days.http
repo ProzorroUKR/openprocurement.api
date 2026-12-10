@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/f5b264bbf8d9400290749cb89e5d1cb8?acc_token=6670a4933d854a00afa53a2979728a6d HTTP/1.0
+PATCH /api/2.5/tenders/f5b264bbf8d9400290749cb89e5d1cb8?acc_token=2672dd6712284300b2af487b1f9d0ac1 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -29,7 +29,7 @@ Content-Type: application/json
         "id": "ff05f7224005443b854a8e5259c2303e",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/bebf8577c87d49a99472444e2fc46ea7?Signature=VXKEzY1RhERMTq8fbs4cq6Uzwe3%2Bc8cpKXGYDpDf7B3WbI8WnUke%2Btn8jNTLRC1O%2FtSTzH7r%2FN1uF9rZqpbEDQ%3D%3D&KeyID=a8968c46",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/514d764704784304906b25138785146c?Signature=yjgKJXMrDifuPHmXZ9OKsemcsg6kfa%2BsUEKReUksv1aA%2BwPBLKW%2BCBBwZvjzl0Oi0plsYZ8wZjx1oOPKO51IDA%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
         "dateModified": "2027-01-01T00:00:00+02:00",
         "author": "tender_owner"
@@ -41,11 +41,11 @@ Content-Type: application/json
         "format": "application/pkcs7-signature",
         "language": "uk",
         "id": "0f7dff0545f6444a97ce9cec717a9c58",
-        "datePublished": "2027-01-01T00:00:00+02:00",
+        "datePublished": "2027-02-01T00:00:01+02:00",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/86393d2e4e8042efb3a7b0a7cdfe8d61?Signature=Tde3f60UOWUzkYzuaCvIq32byV1mK8SGFxp4Or%2Fu6F4hekDTjRUviqUujHlJ8ajhUV2CcxOkK5zav07zpVXdCA%3D%3D&KeyID=a8968c46",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/af1e4a374fe0437f9b6d522c0e415a6e?Signature=EgLRhDKKuzCWnhqjdO32mmSYEOVLeFgxIMcTJs3W1swE1TdaAhrmcZUy4ds1XdtOao8VrjM%2BzDdhuORqNwDrBw%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:00+02:00",
+        "dateModified": "2027-02-01T00:00:01+02:00",
         "author": "tender_owner"
       }
     ],
@@ -962,8 +962,8 @@ Content-Type: application/json
         ]
       }
     ],
-    "date": "2027-01-01T00:00:00+02:00",
-    "dateModified": "2027-01-01T00:00:00+02:00",
+    "date": "2027-02-01T00:00:01+02:00",
+    "dateModified": "2027-02-01T00:00:01+02:00",
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "tenderID": "UA-2027-01-01-000001-a",
     "bids": [
@@ -1208,7 +1208,7 @@ Content-Type: application/json
             "id": "15a809e272f24fa298cf2a8004301b09",
             "datePublished": "2027-01-01T00:00:00+02:00",
             "hash": "md5:00000000000000000000000000000000",
-            "url": "http://public-docs-sandbox.prozorro.gov.ua/get/87879070e6fc47e98110621d6eed0956?Signature=gGFRPA0qMAT1zgWJyLHDwql6dd4O6gqd5qzjyCGWdNA8Nr3pCA8f5tTvi4SJXM05V%2BdA%2BAmayveqcurpXKlBCA%3D%3D&KeyID=a8968c46",
+            "url": "http://public-docs-sandbox.prozorro.gov.ua/get/5f83267d6cf04d448ecb9716d7f443a4?Signature=cGh7x8OB3OvO6L9ih0NhfNb0Mjt2AVdShA0B9xSpSwTTu%2BXN1TYNKvrEvElkcARZLCJrlMLuLPvXSE6QfeAbAA%3D%3D&KeyID=a8968c46",
             "documentOf": "tender",
             "dateModified": "2027-01-01T00:00:00+02:00"
           }
@@ -1470,7 +1470,7 @@ Content-Type: application/json
             "id": "227c13bba7c0472e87d951163a7c205c",
             "datePublished": "2027-01-01T00:00:00+02:00",
             "hash": "md5:00000000000000000000000000000000",
-            "url": "http://public-docs-sandbox.prozorro.gov.ua/get/37eae6e70da24997b06d7b039b9a1667?Signature=RrsHbgQa1n7Yn45e3eh815YVvjlNVLzlN9UeLEX6QeZ5SVgaaMynkIPpn5hb4GhnoiPpJaHu4UBMv%2F0gf%2FDUCw%3D%3D&KeyID=a8968c46",
+            "url": "http://public-docs-sandbox.prozorro.gov.ua/get/8f885561c4cd4ae5b45bd3e40a1f9828?Signature=nSdAIxrZ%2BnGpB9T5BOTW%2FyDAgGbHPfP75zRNjBGiwsj%2BPFRkutzgJbtqLCXEO53I65UowzBR4GzCcUhJ8oGHCQ%3D%3D&KeyID=a8968c46",
             "documentOf": "tender",
             "dateModified": "2027-01-01T00:00:00+02:00"
           }
@@ -1487,10 +1487,10 @@ Content-Type: application/json
         "id": "9420172658a8413683c6efc2e460f1b9",
         "bidID": "c64866c45b5d4d19955fcb8cae558a15",
         "lotID": "0c6dd0bb9f5745938d99d5b0db932073",
-        "date": "2027-01-01T00:00:00+02:00",
+        "date": "2027-02-01T00:00:01+02:00",
         "complaintPeriod": {
-          "startDate": "2027-01-01T00:00:00+02:00",
-          "endDate": "2027-01-06T00:00:00+02:00"
+          "startDate": "2027-02-01T00:00:01+02:00",
+          "endDate": "2027-02-07T00:00:00+02:00"
         }
       },
       {
@@ -1500,21 +1500,21 @@ Content-Type: application/json
         "id": "e7dfa0800097404cad0605b807b37ea1",
         "bidID": "c74131bf656f484fb3f55b400c9554db",
         "lotID": "0c6dd0bb9f5745938d99d5b0db932073",
-        "date": "2027-01-01T00:00:00+02:00",
+        "date": "2027-02-01T00:00:01+02:00",
         "complaintPeriod": {
-          "startDate": "2027-01-01T00:00:00+02:00",
-          "endDate": "2027-01-06T00:00:00+02:00"
+          "startDate": "2027-02-01T00:00:01+02:00",
+          "endDate": "2027-02-07T00:00:00+02:00"
         }
       }
     ],
     "qualificationPeriod": {
-      "startDate": "2027-01-01T00:00:00+02:00",
-      "endDate": "2027-01-06T00:00:00+02:00",
-      "reportingDatePublication": "2027-01-01T00:00:00+02:00"
+      "startDate": "2027-02-01T00:00:01+02:00",
+      "endDate": "2027-02-07T00:00:00+02:00",
+      "reportingDatePublication": "2027-02-01T00:00:01+02:00"
     },
     "complaintPeriod": {
-      "startDate": "2026-12-01T00:00:00+02:00",
-      "endDate": "2026-12-28T00:00:00+02:00"
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-01-28T00:00:00+02:00"
     },
     "contractChangeRationaleTypes": {
       "durationExtension": {
@@ -1683,14 +1683,14 @@ Content-Type: application/json
       }
     ],
     "enquiryPeriod": {
-      "startDate": "2026-12-02T00:00:00+02:00",
-      "endDate": "2026-12-22T00:00:00+02:00",
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-01-22T00:00:00+02:00",
       "clarificationsUntil": "2027-01-27T00:00:00+02:00",
       "invalidationDate": "2027-01-01T00:00:00+02:00"
     },
     "tenderPeriod": {
-      "startDate": "2026-12-01T00:00:00+02:00",
-      "endDate": "2027-01-01T00:00:00+02:00"
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-02-01T00:00:00+02:00"
     },
     "submissionMethod": "electronicAuction",
     "awardCriteria": "ratedCriteria",
@@ -1749,13 +1749,13 @@ Content-Type: application/json
         "fundingKind": "other",
         "yearlyPaymentsPercentageRange": 0.8,
         "auctionPeriod": {
-          "startDate": "2027-01-06T15:28:52.219000+02:00",
-          "shouldStartAfter": "2027-01-06T00:00:00+02:00"
+          "startDate": "2027-02-08T15:28:52.219000+02:00",
+          "shouldStartAfter": "2027-02-07T00:00:00+02:00"
         }
       },
       {
         "id": "f2253f78653846cab7297d2eab5931c2",
-        "date": "2027-01-01T00:00:00+02:00",
+        "date": "2027-02-01T00:00:01+02:00",
         "title": "Лот №2",
         "description": "Опис Лот №2",
         "status": "unsuccessful",
@@ -1768,7 +1768,7 @@ Content-Type: application/json
         "yearlyPaymentsPercentageRange": 0.8
       }
     ],
-    "next_check": "2027-01-06T00:00:00+02:00",
+    "next_check": "2027-02-07T00:00:00+02:00",
     "id": "f5b264bbf8d9400290749cb89e5d1cb8"
   },
   "config": {

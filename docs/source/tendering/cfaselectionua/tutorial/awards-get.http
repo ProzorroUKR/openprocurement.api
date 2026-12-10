@@ -11,7 +11,7 @@ Content-Type: application/json
     {
       "id": "06c23b4121014f32aa0934208a4617b2",
       "status": "pending",
-      "date": "2027-01-01T00:01:00+02:00",
+      "date": "2027-01-16T00:00:11+02:00",
       "value": {
         "amount": 499.0,
         "currency": "UAH",
@@ -47,8 +47,8 @@ Content-Type: application/json
       "bid_id": "3a490ad14e004db6b4616958a6075fe3",
       "lotID": "66bd7aa82b7d403cb3626390997acbaf",
       "period": {
-        "startDate": "2027-01-01T00:01:00+02:00",
-        "endDate": "2027-01-09T00:00:00+02:00"
+        "startDate": "2027-01-16T00:00:11+02:00",
+        "endDate": "2027-01-23T00:00:00+02:00"
       }
     }
   ]

@@ -17,7 +17,7 @@ Content-Type: application/json
   "data": {
     "id": "0a494f5bc3cc4b97a323422b1322ac5f",
     "status": "active",
-    "date": "2024-01-01T00:00:01+02:00",
+    "date": "2024-01-16T00:00:12+02:00",
     "reasonType": "expensesCut",
     "reason": "cancellation reason",
     "cancellationOf": "tender",
@@ -29,11 +29,11 @@ Content-Type: application/json
         "format": "application/pdf",
         "language": "uk",
         "id": "c633b1a76d534d6e9163281976c9a67b",
-        "datePublished": "2024-01-01T00:00:01+02:00",
+        "datePublished": "2024-01-16T00:00:12+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/5cb0540fdcf8439c861729e7f0016a3b?Signature=wpwA9uXhxRbAtOJko6cYXh6hrOXBHVo%2FePWl93F5oHRKveePKWfeKUrIrwXCub3PPQl%2Bl798XFOuB6psvAbiAw%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2024-01-01T00:00:01+02:00"
+        "dateModified": "2024-01-16T00:00:12+02:00"
       },
       {
         "confidentiality": "public",
@@ -42,11 +42,11 @@ Content-Type: application/json
         "format": "application/pdf",
         "language": "uk",
         "id": "c633b1a76d534d6e9163281976c9a67b",
-        "datePublished": "2024-01-01T00:00:01+02:00",
+        "datePublished": "2024-01-16T00:00:12+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/0526b2b9a81644fa9877fb067deaf878?Signature=bYDvSvbiDKLh1OjHSanEOoQzUSXysWo4zEonQSAIZO%2BF6%2F109%2BXrXzSTBNnRU6AfMFXjZUxGTNccbgpl%2FauTBg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
-        "dateModified": "2024-01-01T00:00:01+02:00"
+        "dateModified": "2024-01-16T00:00:12+02:00"
       },
       {
         "confidentiality": "public",
@@ -58,8 +58,8 @@ Content-Type: application/json
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/4956315ff4154077b3e04c2ad964f173?Signature=GqnmrS0wSqeSrrzJ7c4zjocCLA6y19A2NRUAYfARwJcQlIfK5ERpkuHALgpCsyJ9%2BbGK%2Bmc0C0WNzy0%2BwoaJAQ%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
         "id": "9530a0e86d274d94a4b752a5040f97c8",
-        "datePublished": "2024-01-01T00:00:01+02:00",
-        "dateModified": "2024-01-01T00:00:01+02:00"
+        "datePublished": "2024-01-16T00:00:12+02:00",
+        "dateModified": "2024-01-16T00:00:12+02:00"
       }
     ]
   }

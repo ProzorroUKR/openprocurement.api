@@ -20,7 +20,7 @@ Content-Type: application/json
         "id": "ff05f7224005443b854a8e5259c2303e",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/a5737ca8b48e4ad782a8a01422d302c0?Signature=OSlChSl0ur3pYDpplmugf%2BvGvfOOA9KQecOlg5aohwWuQwu5cLGvRQ%2F8ay2GEWS6EEGKQ9Y3l6bzWQlwHRl8BA%3D%3D&KeyID=a8968c46",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/d1bd387026344470b40a11f56c1fe863?Signature=e6IWAsLhs4kf%2Fm%2FksxdsX0lZ3soH8GlrTtsPOTtumLz5S%2BDtSls5b4YU9W2a7vi9zuTcOwa7q9arlhymsR1uBg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
         "dateModified": "2027-01-01T00:00:00+02:00",
         "author": "tender_owner"
@@ -34,7 +34,7 @@ Content-Type: application/json
         "id": "15a809e272f24fa298cf2a8004301b09",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
-        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/a76041aab0b3490d850f9b57029a4c6b?Signature=gbN7ujOPv07BjjO3GCu1Ew%2BVApHs2wv%2FfQTq3syTVLjAdExDKOQMbQHl6AaFwIF9jADp2C4vK%2FZBNy72EykyAQ%3D%3D&KeyID=a8968c46",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/2d3761af5c9f4c8a9964fc8681262b15?Signature=6MVlfLP27wr9ZLV51z5KhjroIjza9t1yeSCiB7xC0D2Ccowoke6BN3yzsigJXOvOrC%2BmoAXws6b%2F%2F%2FWKxRm6Dg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
         "dateModified": "2027-01-01T00:00:00+02:00",
         "author": "tender_owner"
@@ -834,7 +834,7 @@ Content-Type: application/json
     "owner": "brokerr",
     "agreements": [
       {
-        "id": "120e2d279ef84f8db8c5a993a4e58137"
+        "id": "46869872f67449aabbe1a2bfe87200fb"
       }
     ],
     "complaintPeriod": {
@@ -927,7 +927,7 @@ Content-Type: application/json
           "type": "calendar"
         },
         "sequenceNumber": 1,
-        "relatedLot": "2b1b594948f547af9eff49515789e928"
+        "relatedLot": "7617d51c15154ebf916a047f62fbe2b9"
       },
       {
         "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -940,7 +940,7 @@ Content-Type: application/json
           "type": "calendar"
         },
         "sequenceNumber": 2,
-        "relatedLot": "2b1b594948f547af9eff49515789e928"
+        "relatedLot": "7617d51c15154ebf916a047f62fbe2b9"
       },
       {
         "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -953,7 +953,7 @@ Content-Type: application/json
           "type": "calendar"
         },
         "sequenceNumber": 3,
-        "relatedLot": "2b1b594948f547af9eff49515789e928"
+        "relatedLot": "7617d51c15154ebf916a047f62fbe2b9"
       }
     ],
     "items": [
@@ -965,7 +965,7 @@ Content-Type: application/json
           "code": "KGM"
         },
         "quantity": 1.0,
-        "relatedLot": "2b1b594948f547af9eff49515789e928",
+        "relatedLot": "7617d51c15154ebf916a047f62fbe2b9",
         "classification": {
           "scheme": "ДК021",
           "id": "03111600-8",
@@ -1040,7 +1040,7 @@ Content-Type: application/json
     },
     "lots": [
       {
-        "id": "2b1b594948f547af9eff49515789e928",
+        "id": "7617d51c15154ebf916a047f62fbe2b9",
         "date": "2027-01-01T00:00:00+02:00",
         "title": "Лот №1",
         "description": "Опис Лот №1",

@@ -233,7 +233,7 @@ def put_contract_document(self):
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
 
-    self.set_status("complete")
+    self.complete_framework()
     #  document in current (complete) framework status
     response = self.app.patch_json(
         "/frameworks/{}/documents/{}?acc_token={}".format(self.framework_id, doc_id, self.framework_token),

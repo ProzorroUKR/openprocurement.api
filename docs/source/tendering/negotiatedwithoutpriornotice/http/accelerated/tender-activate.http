@@ -32,7 +32,7 @@ Content-Type: application/json
     },
     "awards": [
       {
-        "id": "d79e878840fc41898559947ff94f2163",
+        "id": "4e20885912c64417b4209892fc64c984",
         "status": "active",
         "date": "2027-01-01T00:00:01+02:00",
         "value": {
@@ -136,7 +136,7 @@ Content-Type: application/json
           }
         ],
         "lotID": "11111111111111111111111111111111",
-        "id": "557f8ce1e4f541aea87a84d4d0ad31a1",
+        "id": "a5a09195f2134d1d9bc05b436820a87b",
         "date": "2027-01-01T00:00:00+02:00"
       }
     ],
@@ -144,7 +144,7 @@ Content-Type: application/json
       {
         "id": "88323dd2b21d4c46a552a75473bb7013",
         "status": "pending",
-        "awardID": "d79e878840fc41898559947ff94f2163",
+        "awardID": "4e20885912c64417b4209892fc64c984",
         "date": "2027-01-01T00:00:01+02:00",
         "contractID": "UA-2027-01-01-000003-a-a1",
         "title": "Лот №1",

@@ -11,7 +11,6 @@ from openprocurement.tender.core.tests.base import (
     test_criteria_all,
 )
 from openprocurement.tender.core.tests.utils import change_auth, set_tender_multi_buyers, set_tender_periods
-from openprocurement.tender.open.tests.above_threshold_eu.periods import PERIODS
 from openprocurement.tender.open.tests.above_threshold_ua.base import BaseTenderUAWebTest
 from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_buyer,
@@ -165,10 +164,13 @@ test_tender_openeu_features_data["features"] = [
     },
 ]
 
+test_tender_openeu_lot_base = {
+    "title": "lot title",
+    "description": "lot description",
+}
 test_tender_openeu_lots = [
     {
-        "title": "lot title",
-        "description": "lot description",
+        **test_tender_openeu_lot_base,
         "value": test_tender_openeu_data["value"],
         "minimalStep": {"amount": 15, "currency": "UAH"},
     }
@@ -237,7 +239,9 @@ class BaseTenderWebTest(BaseTenderUAWebTest):
     initial_config = test_tender_openeu_config
     initial_status = "active.tendering"
     initial_bids = None
+    default_bids = test_tender_openeu_bids
     initial_lots = None
+    default_lots = test_tender_openeu_lots
     initial_auth = None
     forbidden_question_add_actions_status = (
         "active.pre-qualification"  # status, in which adding tender questions is forbidden
@@ -252,21 +256,13 @@ class BaseTenderWebTest(BaseTenderUAWebTest):
         "active.pre-qualification.stand-still"  # status, in which adding document to tender auction is forbidden
     )
 
-    periods = PERIODS
-
-    def set_enquiry_period_end(self):
-        self.set_status("active.tendering", startend="enquiry_end")
-
-    def set_complaint_period_end(self):
-        self.set_status("active.tendering", startend="complaint_end")
-
     def setUp(self):
         super(BaseTenderUAWebTest, self).setUp()
         self.app.authorization = self.initial_auth or ("Basic", ("broker", ""))
 
     def prepare_award(self):
         # switch to active.pre-qualification
-        self.set_status("active.pre-qualification", {"id": self.tender_id, "status": "active.tendering"})
+        self.set_status("active.tendering", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification")
 
@@ -290,7 +286,7 @@ class BaseTenderWebTest(BaseTenderUAWebTest):
         self.assertEqual(response.json["data"]["status"], "active.pre-qualification.stand-still")
 
         # switch to active.auction
-        self.set_status("active.auction", {"id": self.tender_id, "status": "active.pre-qualification.stand-still"})
+        self.set_status("active.pre-qualification.stand-still", startend="end")
         response = self.check_chronograph()
         self.assertEqual(response.json["data"]["status"], "active.auction")
 

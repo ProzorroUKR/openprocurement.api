@@ -168,9 +168,12 @@ class TenderLotFeatureBidderResourceTest(BaseTenderUAContentWebTest):
 )
 class TenderLotProcessTest(BaseTenderUAContentWebTest, TenderLotProcessTestMixin, TenderUALotProcessTestMixin):
     initial_data = test_tender_openua_data
+    initial_status = None  # (the tender of setUp isn't used)
 
     test_bids_data = test_tender_openua_bids
     test_lots_data = test_tender_below_lots
+    # the tests create the lots of the tender by the API
+    lots_required = False
     test_features_tender_data = test_tender_openua_features_data
 
     setUp = BaseTenderUAContentWebTest.setUp

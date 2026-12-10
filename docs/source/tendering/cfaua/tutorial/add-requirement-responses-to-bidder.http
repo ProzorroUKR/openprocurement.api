@@ -139,7 +139,7 @@ Content-Type: application/json
           "valueAddedTaxIncluded": false
         },
         "relatedLot": "1045105100a341998426114b17a5c1ff",
-        "date": "2027-01-01T00:00:00+02:00"
+        "date": "2027-02-11T00:00:01+02:00"
       }
     ],
     "tenderers": [
@@ -342,7 +342,7 @@ Content-Type: application/json
       }
     ],
     "id": "4d89f440e15842aeb2c590148ac57730",
-    "date": "2027-01-01T00:00:00+02:00"
+    "date": "2027-02-11T00:00:01+02:00"
   }
 }
 

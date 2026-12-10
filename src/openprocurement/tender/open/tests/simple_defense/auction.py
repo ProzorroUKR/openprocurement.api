@@ -75,8 +75,7 @@ class TenderFeaturesAuctionResourceTest(BaseSimpleDefContentWebTest):
         },
     ]
 
-    test_get_tender_auction = snitch(get_tender_auction_feature)
-    test_post_tender_auction = snitch(post_tender_auction_feature)
+    # (the auction of the lots with the features: TenderFeaturesMultilotAuctionResourceTest)
 
 
 class TenderFeaturesMultilotAuctionResourceTest(

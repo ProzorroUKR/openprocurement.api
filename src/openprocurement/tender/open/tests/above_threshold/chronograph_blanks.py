@@ -14,7 +14,7 @@ from openprocurement.tender.core.tests.utils import change_auth
 
 
 def switch_to_unsuccessful_lot_0bid(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
     self.assertEqual({i["status"] for i in response.json["data"]["lots"]}, {"unsuccessful"})
@@ -31,27 +31,27 @@ def set_auction_period_lot_0bid(self):
 
 
 def not_switch_to_unsuccessful_lot_1bid(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.qualification")
     self.assertEqual(len(response.json["data"]["awards"]), 1)
 
 
 def not_switch_to_unsuccessful_2lot_1bid(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.qualification")
     self.assertEqual(len(response.json["data"]["awards"]), 2)
 
 
 def switch_to_auction_lot(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "active.auction")
 
 
 def switch_to_unsuccessful_lot(self):
-    self.set_status("active.auction", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
 
     with change_auth(self.app, ("Basic", ("auction", ""))):
@@ -86,10 +86,7 @@ def switch_to_unsuccessful_lot(self):
         )
         response = self.app.get("/tenders/{}/awards".format(self.tender_id))
 
-    tender = self.mongodb.tenders.get(self.tender_id)
-    for i in tender.get("awards", []):
-        i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(tender)
+    self.end_awards_complaint_periods()
 
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "unsuccessful")

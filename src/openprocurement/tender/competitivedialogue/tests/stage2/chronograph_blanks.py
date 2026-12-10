@@ -2,7 +2,7 @@
 
 
 def switch_to_unsuccessful_eu(self):
-    self.set_status("active.pre-qualification", {"status": self.initial_status})
+    self.set_status(self.initial_status, startend="end")
     response = self.check_chronograph()
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
 

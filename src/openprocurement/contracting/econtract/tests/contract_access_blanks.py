@@ -152,6 +152,7 @@ def generate_access(self):
     self.assertEqual(response.status, "201 Created")
 
     # create contract without EDO platform (old flow)
+    tender = self.mongodb.tenders.get(self.tender_id)
     contract = self.initial_contract_data
     contract.update(
         {
@@ -159,8 +160,8 @@ def generate_access(self):
             "access": [
                 {"token": self.bid_token, "owner": "broker", "role": AccessRole.BID},
                 {
-                    "token": self.tender_document["owner_token"],
-                    "owner": self.tender_document["owner"],
+                    "token": tender["owner_token"],
+                    "owner": tender["owner"],
                     "role": AccessRole.TENDER,
                 },
             ],

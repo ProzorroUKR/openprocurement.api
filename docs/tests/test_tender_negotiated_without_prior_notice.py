@@ -88,13 +88,6 @@ class TenderNegotiatedWithoutPriorNoticeBaseTest(BaseTenderWebTest, MockWebTestM
             data["lotID"] = lot_id
         return data
 
-    def end_award_complaint_periods(self):
-        tender = self.mongodb.tenders.get(self.tender_id)
-        for award in tender["awards"]:
-            if award.get("complaintPeriod"):
-                award["complaintPeriod"]["endDate"] = award["complaintPeriod"]["startDate"]
-        self.mongodb.tenders.save(tender)
-
 
 class TenderNegotiatedWithoutPriorNoticeStandardResourceTest(TenderNegotiatedWithoutPriorNoticeBaseTest):
     initial_data = test_tender_standard_data
@@ -144,7 +137,7 @@ class TenderNegotiatedWithoutPriorNoticeStandardResourceTest(TenderNegotiatedWit
             self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = tender["id"]
 
         with open(STANDARD_TARGET_DIR + "blank-tender-view.http", "w") as self.app.file_obj:
@@ -302,7 +295,7 @@ class TenderNegotiatedWithoutPriorNoticeStandardResourceTest(TenderNegotiatedWit
             )
             self.assertEqual(response.status, "200 OK")
 
-        self.end_award_complaint_periods()
+        self.end_awards_complaint_periods()
         for contract in self.app.get(f"/tenders/{self.tender_id}/contracts").json["data"]:
             if contract["status"] == "pending":
                 activate_contract(self, self.tender_id, contract["id"], owner_token, owner_token)
@@ -329,7 +322,7 @@ class TenderNegotiatedWithoutPriorNoticeStandardResourceTest(TenderNegotiatedWit
             "/tenders", {"data": test_tender_standard_data, "config": test_tender_standard_config}
         )
         self.tender_id = response.json["data"]["id"]
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         response = self.app.post_json(
             f"/tenders/{self.tender_id}/awards?acc_token={owner_token}",
             {"data": self.award_data(test_docs_tenderer, 240000, LOT_1_ID)},
@@ -447,7 +440,7 @@ class TenderNegotiatedWithoutPriorNoticeAcceleratedResourceTest(TenderNegotiated
             )
             self.assertEqual(response.status, "201 Created")
 
-        owner_token = response.json["access"]["token"]
+        owner_token = self.tender_token = response.json["access"]["token"]
         self.tender_id = response.json["data"]["id"]
 
         with open(ACCELERATED_TARGET_DIR + "create-award.http", "w") as self.app.file_obj:
@@ -488,7 +481,7 @@ class TenderNegotiatedWithoutPriorNoticeAcceleratedResourceTest(TenderNegotiated
             self.assertEqual([award["status"] for award in response.json["data"]], ["active", "pending"])
             self.assertEqual(response.json["data"][1]["id"], other_id)
 
-        self.end_award_complaint_periods()
+        self.end_awards_complaint_periods()
         contract_id = self.app.get(f"/tenders/{self.tender_id}/contracts").json["data"][0]["id"]
         activate_contract(self, self.tender_id, contract_id, owner_token, owner_token)
 

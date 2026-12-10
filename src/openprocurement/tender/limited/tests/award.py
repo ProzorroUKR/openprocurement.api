@@ -5,23 +5,7 @@ from unittest.mock import patch
 
 from openprocurement.api.tests.base import snitch
 from openprocurement.api.utils import calculate_date, get_now
-from openprocurement.tender.open.tests.below_threshold.award import (
-    TenderAwardComplaintDocumentResourceTestMixin,
-    TenderAwardDocumentResourceTestMixin,
-)
-from openprocurement.tender.open.tests.below_threshold.award_blanks import (
-    create_tender_award_document_json_bulk,
-    create_tender_award_no_scale_invalid,
-)
-from openprocurement.tender.open.tests.below_threshold.base import (
-    test_tender_below_draft_complaint,
-    test_tender_below_supplier,
-)
 from openprocurement.tender.limited.tests.award_blanks import (  # TenderAwardDocumentResourceTest; TenderNegotiationAwardComplaintDocumentResourceTest; Tender2LotNegotiationAwardComplaintResourceTest; TenderLotNegotiationAwardComplaintResourceTest; TenderNegotiationAwardComplaintResourceTest; TenderNegotiationLotAwardResourceTest; TenderNegotiationAwardResourceTest; TenderAwardComplaintResourceTest; TenderAwardResourceTest
-    delete_award_forbidden,
-    delete_award,
-    delete_award_after_publication,
-    delete_lot_after_award_deletion,
     activate_contract_with_cancelled_award,
     award_activation_requires_product_for_localization_level_answer,
     award_milestones_not_allowed,
@@ -50,10 +34,15 @@ from openprocurement.tender.limited.tests.award_blanks import (  # TenderAwardDo
     create_tender_award_complaints,
     create_tender_award_document_invalid,
     create_tender_award_invalid,
+    create_tender_award_no_scale_invalid,
     create_tender_award_with_lot,
     create_tender_lot_award_complaints,
     create_tender_negotiation_award_complaints,
     create_two_awards_on_one_lot,
+    delete_award,
+    delete_award_after_publication,
+    delete_award_forbidden,
+    delete_lot_after_award_deletion,
     get_award_requirement_response,
     get_tender_award,
     get_tender_award_complaint,
@@ -92,6 +81,17 @@ from openprocurement.tender.limited.tests.base import (
 )
 from openprocurement.tender.limited.tests.criterion import TenderCriteriaBaseTestMixin
 from openprocurement.tender.limited.tests.utils import get_award_data
+from openprocurement.tender.open.tests.below_threshold.award import (
+    TenderAwardComplaintDocumentResourceTestMixin,
+    TenderAwardDocumentResourceTestMixin,
+)
+from openprocurement.tender.open.tests.below_threshold.award_blanks import (
+    create_tender_award_document_json_bulk,
+)
+from openprocurement.tender.open.tests.below_threshold.base import (
+    test_tender_below_draft_complaint,
+    test_tender_below_supplier,
+)
 
 
 @patch(
@@ -101,6 +101,7 @@ from openprocurement.tender.limited.tests.utils import get_award_data
 class TenderAwardResourceTest(TenderCriteriaBaseTestMixin, BaseTenderContentWebTest):
     initial_status = "active"
     initial_data = test_tender_reporting_data
+    lots_allowed = False
     test_tender_data_local = test_tender_reporting_data
     initial_bids = None
 
@@ -125,6 +126,7 @@ class TenderAwardResourceTest(TenderCriteriaBaseTestMixin, BaseTenderContentWebT
 class TenderAwardComplaintResourceTest(BaseTenderContentWebTest):
     initial_status = "active"
     initial_data = test_tender_reporting_data
+    lots_allowed = False
     initial_bids = None
 
     test_create_tender_award_complaints = snitch(create_tender_award_complaints)
@@ -132,6 +134,7 @@ class TenderAwardComplaintResourceTest(BaseTenderContentWebTest):
 
 class TenderNegotiationAwardResourceTest(TenderAwardResourceTest):
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
 
     initial_lots = test_lots
@@ -143,6 +146,7 @@ class TenderNegotiationAwardResourceTest(TenderAwardResourceTest):
 
 class TenderNegotiationLotAwardResourceTest(TenderAwardResourceTest):
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
     test_tender_negotiation_data_local = test_tender_negotiation_data
     test_tender_data_local = test_tender_reporting_data
@@ -162,6 +166,7 @@ class TenderNegotiationLotAwardResourceTest(TenderAwardResourceTest):
 
 class TenderNegotiationQuickAwardResourceTest(TenderNegotiationAwardResourceTest):
     initial_data = test_tender_negotiation_quick_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
 
 
@@ -171,6 +176,7 @@ class TenderNegotiationQuickAwardResourceTest(TenderNegotiationAwardResourceTest
 )
 class TenderNegotiationAwardComplaintResourceTest(BaseTenderContentWebTest):
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
     initial_lots = test_lots
 
@@ -268,6 +274,7 @@ class TenderLotNegotiationAwardComplaintResourceTest(TenderNegotiationAwardCompl
 )
 class Tender2LotNegotiationAwardComplaintResourceTest(BaseTenderContentWebTest):
     initial_data = test_tender_negotiation_data_2items
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
     initial_lots = test_lots
 
@@ -353,6 +360,7 @@ class Tender2LotNegotiationAwardComplaintResourceTest(BaseTenderContentWebTest):
 
 class Tender2LotNegotiationQuickAwardComplaintResourceTest(Tender2LotNegotiationAwardComplaintResourceTest):
     initial_data = test_tender_negotiation_quick_data_2items
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
     initial_lots = test_lots
 
@@ -363,6 +371,7 @@ class Tender2LotNegotiationQuickAwardComplaintResourceTest(Tender2LotNegotiation
 )
 class Tender2LotNegotiationAwardComplaint2ResourceTest(BaseTenderContentWebTest):
     initial_data = test_tender_negotiation_data_2items
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
     initial_lots = test_lots
 
@@ -449,16 +458,19 @@ class Tender2LotNegotiationAwardComplaint2ResourceTest(BaseTenderContentWebTest)
 
 class Tender2LotNegotiationQuickAwardComplaint2ResourceTest(Tender2LotNegotiationAwardComplaint2ResourceTest):
     initial_data = test_tender_negotiation_quick_data_2items
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
 
 
 class TenderNegotiationQuickAwardComplaintResourceTest(TenderNegotiationAwardComplaintResourceTest):
     initial_data = test_tender_negotiation_quick_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
 
 
 class TenderLotNegotiationQuickAwardComplaintResourceTest(TenderLotNegotiationAwardComplaintResourceTest):
     initial_data = test_tender_negotiation_quick_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
 
 
@@ -466,6 +478,7 @@ class TenderNegotiationAwardComplaintDocumentResourceTest(
     BaseTenderContentWebTest, TenderAwardComplaintDocumentResourceTestMixin
 ):
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
 
     def setUp(self):
@@ -476,6 +489,7 @@ class TenderNegotiationAwardComplaintDocumentResourceTest(
             request_path,
             {
                 "data": {
+                    "lotID": self.initial_lots[0]["id"],
                     "suppliers": [test_tender_below_supplier],
                     "qualified": True,
                     "status": "pending",
@@ -510,12 +524,14 @@ class TenderNegotiationAwardComplaintDocumentResourceTest(
 
 class TenderNegotiationQuickAwardComplaintDocumentResourceTest(TenderNegotiationAwardComplaintDocumentResourceTest):
     initial_data = test_tender_negotiation_quick_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
 
 
 class TenderAwardDocumentResourceTest(BaseTenderContentWebTest, TenderAwardDocumentResourceTestMixin):
     initial_status = "active"
     initial_data = test_tender_reporting_data
+    lots_allowed = False
     initial_bids = None
 
     def setUp(self):
@@ -537,12 +553,14 @@ class TenderAwardDocumentResourceTest(BaseTenderContentWebTest, TenderAwardDocum
 
 class TenderAwardNegotiationDocumentResourceTest(TenderAwardDocumentResourceTest):
     initial_data = test_tender_negotiation_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_config
     initial_lots = test_lots
 
 
 class TenderAwardNegotiationQuickDocumentResourceTest(TenderAwardNegotiationDocumentResourceTest):
     initial_data = test_tender_negotiation_quick_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
     initial_lots = test_lots
 
@@ -577,6 +595,7 @@ class TenderLotAwardNegotiationDocumentResourceTest(TenderAwardNegotiationDocume
 
 class TenderLotAwardNegotiationQuickDocumentResourceTest(TenderLotAwardNegotiationDocumentResourceTest):
     initial_data = test_tender_negotiation_quick_data
+    lots_allowed = True
     initial_config = test_tender_negotiation_quick_config
 
 

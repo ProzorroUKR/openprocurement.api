@@ -28,7 +28,8 @@ from openprocurement.tender.open.tests.above_threshold_ua.chronograph_blanks imp
 
 
 class TenderSwitchPreQualificationResourceTest(BaseTenderContentWebTest):
-    initial_status = "active.pre-qualification"
+    # the tendering ends: the tender switches to the pre-qualification
+    initial_status = "active.tendering"
     initial_bids = test_tender_cfaua_bids
 
     test_switch_to_pre_qual = snitch(active_tendering_to_pre_qual)
@@ -81,7 +82,7 @@ class TenderLotAuctionPeriodResourceTest(BaseTenderContentWebTest):
 
 
 class TenderSwitchStatusesForNextCheckResourceTest(BaseTenderContentWebTest):
-    initial_status = "active.pre-qualification"
+    initial_status = "active.tendering"
     initial_bids = test_tender_cfaua_bids
 
     test_next_check_field_in_active_qualification = snitch(next_check_field_in_active_qualification)

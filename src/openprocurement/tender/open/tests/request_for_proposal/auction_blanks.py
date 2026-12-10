@@ -14,9 +14,6 @@ def post_tender_lots_auction(self):
         "Can't report auction results in current ({}) tender status".format(self.forbidden_auction_actions_status),
     )
 
-    if self.initial_data["procurementMethodType"] in ("requestForProposal",):
-        self.set_status("active.enquiries")
-
     response = self.set_status("active.auction")
 
     response = self.app.post_json(
@@ -132,13 +129,19 @@ def post_tender_lots_auction(self):
 def post_tender_auction_with_disabled_awarding_order(self):
     self.app.authorization = ("Basic", ("auction", ""))
     self.set_status("active.auction")
-    patch_data = {"bids": [{"value": {"amount": n}} for n, b in enumerate(self.initial_bids)]}
-    response = self.app.post_json("/tenders/{}/auction".format(self.tender_id), {"data": patch_data})
+    lot_id = self.initial_lots[0]["id"]
+    patch_data = {
+        "bids": [
+            {"id": b["id"], "lotValues": [{"value": {"amount": n}, "relatedLot": lot_id}]}
+            for n, b in enumerate(self.initial_bids)
+        ]
+    }
+    response = self.app.post_json(f"/tenders/{self.tender_id}/auction/{lot_id}", {"data": patch_data})
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
     tender = response.json["data"]
     for n, b in enumerate(tender["bids"]):
-        self.assertEqual(b["value"]["amount"], n)
+        self.assertEqual(b["lotValues"][0]["value"]["amount"], n)
 
     self.assertEqual("active.qualification", tender["status"])
     self.assertIn("tenderers", tender["bids"][0])
@@ -177,7 +180,7 @@ def post_tender_auction_with_disabled_awarding_order(self):
         response.json["errors"],
         [
             {
-                "description": "Can't activate award as tender already has active award",
+                "description": "Can't activate award as tender already has active award for this lot",
                 "location": "body",
                 "name": "awards",
             }
@@ -245,13 +248,19 @@ def post_tender_auction_with_disabled_awarding_order(self):
 def post_tender_auction_with_disabled_awarding_order_cancelling_awards(self):
     self.app.authorization = ("Basic", ("auction", ""))
     self.set_status("active.auction")
-    patch_data = {"bids": [{"value": {"amount": n}} for n, b in enumerate(self.initial_bids)]}
-    response = self.app.post_json("/tenders/{}/auction".format(self.tender_id), {"data": patch_data})
+    lot_id = self.initial_lots[0]["id"]
+    patch_data = {
+        "bids": [
+            {"id": b["id"], "lotValues": [{"value": {"amount": n}, "relatedLot": lot_id}]}
+            for n, b in enumerate(self.initial_bids)
+        ]
+    }
+    response = self.app.post_json(f"/tenders/{self.tender_id}/auction/{lot_id}", {"data": patch_data})
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
     tender = response.json["data"]
     for n, b in enumerate(tender["bids"]):
-        self.assertEqual(b["value"]["amount"], n)
+        self.assertEqual(b["lotValues"][0]["value"]["amount"], n)
 
     self.assertEqual("active.qualification", tender["status"])
     self.assertIn("tenderers", tender["bids"][0])
@@ -270,9 +279,11 @@ def post_tender_auction_with_disabled_awarding_order_cancelling_awards(self):
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_2_id, self.tender_token),
         {"data": {"status": "unsuccessful", "qualified": False}},
     )
-    with change_auth(self.app, ("Basic", ("token", ""))):
+    # the bidder of the award claims
+    bid_token = self.initial_bids_tokens[tender["awards"][0]["bid_id"]]
+    with change_auth(self.app, ("Basic", ("broker", ""))):
         response = self.app.post_json(
-            f"/tenders/{self.tender_id}/awards/{award_1_id}/complaints",
+            f"/tenders/{self.tender_id}/awards/{award_1_id}/complaints?acc_token={bid_token}",
             {"data": test_tender_rfp_claim},
         )
         self.assertEqual(response.status, "201 Created")
@@ -639,11 +650,7 @@ def post_tender_lots_auction_with_disabled_awarding_order_lot_not_become_unsucce
     self.assertEqual(len(contracts), 2)
 
     # prepare contract for activating
-    doc = self.mongodb.tenders.get(self.tender_id)
-    for i in doc.get("awards", []):
-        if "complaintPeriod" in i:
-            i["complaintPeriod"]["endDate"] = i["complaintPeriod"]["startDate"]
-    self.mongodb.tenders.save(doc)
+    self.end_awards_complaint_periods()
 
     # in case any contract become active and there are no pending contracts -> tender should have complete status
     activate_contract(

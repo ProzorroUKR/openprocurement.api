@@ -6,16 +6,13 @@ from uuid import uuid4
 
 from openprocurement.api.constants import TZ
 from openprocurement.api.tests.base import BaseWebTest
-from openprocurement.api.utils import calculate_date, get_now
-from openprocurement.tender.cfaselectionua.constants import CFA_SELECTION_MINIMAL_STEP_PERCENTAGE
-from openprocurement.tender.cfaselectionua.tests.periods import PERIODS
+from openprocurement.api.utils import calculate_date
 from openprocurement.tender.core.tests.base import (
     BaseCoreWebTest,
     get_criteria_by_ids,
     test_criteria_all,
 )
 from openprocurement.tender.core.tests.utils import (
-    set_tender_criteria,
     set_tender_multi_buyers,
 )
 
@@ -79,12 +76,19 @@ with open(os.path.join(here, "data/lots.json")) as _in:
 
 test_tender_cfaselectionua_agreement_features = deepcopy(test_tender_cfaselectionua_agreement)
 test_tender_cfaselectionua_agreement_features["features"] = test_tender_cfaselectionua_features
+# the parameters of the suppliers of the agreement (the bids of the suppliers have the same)
+for _contract, _value in zip(test_tender_cfaselectionua_agreement_features["contracts"][:2], (0.1, 0.15)):
+    _contract["parameters"] = [{"code": f["code"], "value": _value} for f in test_tender_cfaselectionua_features]
 
 test_tender_cfaselectionua_multi_buyers_data = set_tender_multi_buyers(
     test_tender_cfaselectionua_data,
     test_tender_cfaselectionua_data["items"][0],
     test_tender_cfaselectionua_buyer,
 )
+# the items of the tender are the items of the agreement (the ids of them are known)
+test_tender_cfaselectionua_multi_buyers_data["items"] = [
+    {**deepcopy(item), "id": uuid4().hex} for item in test_tender_cfaselectionua_multi_buyers_data["items"]
+]
 
 test_tender_cfaselectionua_config = {
     "hasAuction": True,
@@ -132,7 +136,10 @@ class BaseTenderWebTest(BaseCoreWebTest):
     initial_status = None
     initial_criteria = None
     initial_bids = None
+    # the bidders are the suppliers of the agreement
+    default_bids = test_tender_cfaselectionua_bids
     initial_lots = None
+    default_lots = test_tender_cfaselectionua_lots
     initial_auth = ("Basic", ("broker", ""))
     # Statuses for test, that will be imported from others procedures
     primary_tender_status = "draft.pending"  # status, to which tender should be switched from 'draft'
@@ -158,226 +165,48 @@ class BaseTenderWebTest(BaseCoreWebTest):
     meta_initial_bids = test_tender_cfaselectionua_bids
     meta_initial_lots = test_tender_cfaselectionua_lots
 
-    periods = PERIODS
-
     def setUp(self):
         super().setUp()
         self.agreement_id = uuid4().hex
         agreement = deepcopy(self.initial_agreement)
+        if self.initial_data and self.initial_data.get("milestones"):
+            # the milestones of the tender are the ones of the agreement (the decimals of the db)
+            agreement["milestones"] = [
+                {**milestone, "percentage": float(milestone["percentage"])}
+                for milestone in self.initial_data["milestones"]
+            ]
+        if self.initial_data:
+            # the items of the tender are the ones of the agreement
+            items_ids = {item["id"] for item in agreement["items"]}
+            for tender_item in self.initial_data.get("items", []):
+                if tender_item["id"] not in items_ids:
+                    items_ids.add(tender_item["id"])
+                    item = deepcopy(agreement["items"][0])
+                    item.update(id=tender_item["id"], description=tender_item["description"])
+                    agreement["items"].append(item)
+                    for contract in agreement["contracts"]:
+                        unit_price = {**deepcopy(contract["unitPrices"][0]), "relatedItem": item["id"]}
+                        contract["unitPrices"].append(unit_price)
         self.create_agreement(agreement)
+        if self.initial_data and self.initial_data.get("agreements"):
+            # the tenders are for the agreement (the owner selects the suppliers of it in draft.pending)
+            self.initial_data["agreements"] = [{"id": self.agreement_id}]
 
-    def calculate_agreement_contracts_value_amount(self, agreement, items):
-        for contract in agreement["contracts"]:
-            value = deepcopy(contract["unitPrices"][0]["value"])
-            value["amount"] = 0
-            for unitPrice in contract["unitPrices"]:
-                related_items = [i for i in items if i["id"] == unitPrice["relatedItem"]]
-                if related_items:
-                    quantity = related_items[0]["quantity"]
-                    value["amount"] += float(unitPrice["value"]["amount"]) * float(quantity)
-            contract["value"] = value
+    def create_tender(self, config=None):
+        super().create_tender(config=config)
+        if self.initial_bids:
+            # the tests use the first bid
+            self.bid_id = self.initial_bids[0]["id"]
+            self.bid_token = self.initial_bids_tokens[self.bid_id]
 
-    def patch_agreements_by_bot(self, status, start_end="start"):
-        agreements = self.tender_document.get("agreements", [])
-        for agreement in agreements:
-            if "agreementID" not in agreement:
-                agreement.update(self.initial_agreement)
-            items = self.tender_document.get("items")
-            if items:
-                self.calculate_agreement_contracts_value_amount(agreement, items)
-        if "features" in agreements[0]:
-            self.tender_document_patch.update({"features": agreements[0]["features"]})
-        self.tender_document_patch.update({"agreements": agreements})
-
-    def generate_bids(self, status, start_end="start"):
-        bids = self.tender_document.get("bids", [])
-
-        if not bids and self.initial_bids:
-            self.tender_document_patch["bids"] = []
-            self.initial_bids_tokens = {}
-            now = get_now().isoformat()
-            for bid in self.initial_bids:
-                bid = bid.copy()
-                bid_id = uuid4().hex
-                bid_token = uuid4().hex
-                bid.update(
-                    {
-                        "id": bid_id,
-                        "owner_token": bid_token,
-                        "owner": "broker",
-                        "status": "active",
-                        "date": now,
-                    }
-                )
-                self.initial_bids_tokens[bid_id] = bid_token
-                self.tender_document_patch["bids"].append(bid)
-                if "lotValues" in bid:
-                    for lot_value in bid["lotValues"]:
-                        lot_value["date"] = now
-            self.initial_bids = self.tender_document_patch["bids"]
-            bids = self.initial_bids
-        if bids:
-            self.bid_id = bids[0]["id"]
-            self.bid_token = bids[0]["owner_token"]
-
-    def generate_tender_lot_value(self, status, start_end="start"):
-        agreements = self.tender_document.get("agreements", [])
-        max_value = max(
-            (contract["value"] for contract in agreements[0]["contracts"]), key=lambda value: value["amount"]
-        )
-        self.tender_document["value"] = max_value
-        self.tender_document["lots"][0]["value"] = max_value
-        self.tender_document["lots"][0]["minimalStep"] = deepcopy(max_value)
-        self.tender_document["lots"][0]["minimalStep"]["amount"] = (
-            max_value["amount"] * CFA_SELECTION_MINIMAL_STEP_PERCENTAGE
-        )
-
-    def generate_awards(self, status, start_end="start"):
-        bids = self.tender_document.get("bids", []) or self.tender_document_patch.get("bids", [])
-        lots = self.tender_document.get("lots", []) or self.tender_document_patch.get("lots", [])
-        if "awards" not in self.tender_document:
-            self.tender_document_patch["awards"] = []
-            if lots:
-                active_lots = {lot["id"]: 0 for lot in lots if lot["status"] == "active"}
-                self.tender_document_patch["awards"] = []
-                for bid in bids[:1]:
-                    for lot_value in bid["lotValues"]:
-                        if lot_value["relatedLot"] in active_lots:
-                            award = {
-                                "status": "pending",
-                                "lotID": lot_value["relatedLot"],
-                                "suppliers": bid["tenderers"],
-                                "bid_id": bid["id"],
-                                "value": lot_value["value"],
-                                "date": datetime.now(TZ).isoformat(),
-                                "id": uuid4().hex,
-                            }
-                            if status in ("active.awarded", "complete"):
-                                award["documents"] = [
-                                    {
-                                        "id": uuid4().hex,
-                                        "title": "sign.p7s",
-                                        "documentType": "notice",
-                                        "url": self.generate_docservice_url(),
-                                        "hash": "md5:" + "0" * 32,
-                                        "format": "sign/pkcs7-signature",
-                                        "documentOf": "tender",
-                                        "datePublished": datetime.now(TZ).isoformat(),
-                                    }
-                                ]
-                            self.tender_document_patch["awards"].append(award)
-                            self.award = award
-                            self.award_id = award["id"]
-                            active_lots[lot_value["relatedLot"]] += 1
-            else:
-                for bid in bids[:1]:
-                    award = {
-                        "status": "pending",
-                        "suppliers": bid["tenderers"],
-                        "bid_id": bid["id"],
-                        "value": bid["value"],
-                        "date": datetime.now(TZ).isoformat(),
-                        "id": uuid4().hex,
-                    }
-                    if status in ("active.awarded", "complete"):
-                        award["documents"] = [
-                            {
-                                "id": uuid4().hex,
-                                "title": "sign.p7s",
-                                "documentType": "notice",
-                                "url": self.generate_docservice_url(),
-                                "hash": "md5:" + "0" * 32,
-                                "format": "sign/pkcs7-signature",
-                                "documentOf": "tender",
-                                "datePublished": datetime.now(TZ).isoformat(),
-                            }
-                        ]
-                    self.award = award
-                    self.award_id = award["id"]
-                    self.tender_document_patch["awards"].append(award)
-
-    def activate_awards_and_generate_contract(self, status, start_end="start"):
-        self.tender_document_patch["status"] = "active.awarded"
-        self.save_changes()
-
-        auth = self.app.authorization
-        self.app.authorization = self.initial_auth
-        awards = self.tender_document.get("awards", [])
-        if not awards:
-            awards = self.tender_document_patch.get("awards", [])
-        for award in awards:
-            if award["status"] == "pending":
-                response = self.app.patch_json(
-                    f"/tenders/{self.tender_id}/awards/{award['id']}?acc_token={self.tender_token}",
-                    {"data": {"status": "active", "qualified": True}},
-                )
-                self.assertEqual(response.status, "200 OK")
-
-        self.tender_document = self.mongodb.tenders.get(self.tender_id)
-        self.tender_document_patch = {"status": status}
-        self.app.authorization = auth
-
-    def create_contracts(self, contracts):
-        for contract in contracts:
-            self.mongodb.contracts.save(contract, insert=True)
-
-    def create_tender(self):
-        data = deepcopy(self.initial_data)
-        config = deepcopy(self.initial_config)
-        response = self.app.post_json("/tenders", {"data": data, "config": config})
-        tender = response.json["data"]
-        self.tender_token = response.json["access"]["token"]
-        self.tender_id = tender["id"]
-        status = tender["status"]
-        if self.initial_criteria:
-            self.app.post_json(
-                "/tenders/{id}/criteria?acc_token={token}".format(id=self.tender_id, token=self.tender_token),
-                {
-                    "data": set_tender_criteria(
-                        self.initial_criteria,
-                        tender.get("lots", []),
-                        tender.get("items", []),
-                    )
-                },
-            )
-        if self.initial_status != status and self.initial_status:
-            self.set_status(self.initial_status)
-
-    def set_status(self, status, extra=None, start_end="start"):
-        self.now = get_now()
-        self.tender_document = self.mongodb.tenders.get(self.tender_id)
-        self.tender_document_patch = {"status": status}
-
-        self.update_periods(status, start_end)
-        self.patch_agreements_by_bot(status, start_end)
-        self.generate_tender_lot_value(status)
-
-        if status == "active.tendering":
-            if start_end == "end":
-                self.generate_bids(status, start_end)
-        elif status == "active.auction":
-            self.generate_bids(status, start_end)
-            self.activate_bids()
-        elif status == "active.qualification":
-            self.generate_bids(status, start_end)
-            self.activate_bids()
-            self.generate_awards(status, start_end)
-        elif status == "active.awarded":
-            self.generate_bids(status, start_end)
-            self.activate_bids()
-            self.generate_awards(status, start_end)
-            self.activate_awards_and_generate_contract(status, start_end)
-        elif status == "complete":
-            self.generate_bids(status, start_end)
-            self.activate_bids()
-            self.generate_awards(status, start_end)
-            self.activate_awards_and_generate_contract(status, start_end)
-
-        if extra:
-            self.tender_document_patch.update(extra)
-
-        self.save_changes()
-        return self.get_tender("chronograph")
+    def reach_status(self, status, end=False):
+        response = super().reach_status(status, end=end)
+        awards = self.mongodb.tenders.get(self.tender_id).get("awards")
+        if awards:
+            # the tests use the award of the tender (the last one generated)
+            self.award = awards[-1]
+            self.award_id = self.award["id"]
+        return response
 
 
 class TenderContentWebTest(BaseTenderWebTest):

@@ -1,4 +1,4 @@
-PATCH /api/2.5/agreements/8887db77f71c4a0496b39ac2c4eea78c/documents/82fd54f3197c4329b08e17b5b1433520?acc_token=9870067ea6e64d14adf4016d24d15f0c HTTP/1.0
+PATCH /api/2.5/agreements/04bc8dbdefbe427d915a75a15e7d5879/documents/82fd54f3197c4329b08e17b5b1433520?acc_token=9870067ea6e64d14adf4016d24d15f0c HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -21,10 +21,10 @@ Content-Type: application/json
     "language": "uk",
     "relatedItem": "0a820ffc0d7848d1be29eecb3770c6aa",
     "id": "82fd54f3197c4329b08e17b5b1433520",
-    "datePublished": "2027-01-01T00:00:00+02:00",
+    "datePublished": "2027-02-25T00:00:01+02:00",
     "hash": "md5:00000000000000000000000000000000",
     "url": "http://public-docs-sandbox.prozorro.gov.ua/get/6c343bcdd7d241068f88138036b4e52a?Signature=cU7WXirw65OUUhuS5lZDppSTLBBAEOZ6GMLIefKy1mqh5Qe9B9T8b%2B%2BfoucGKMRZRL2%2FSJeoZWpypUlbWdU5DA%3D%3D&KeyID=a8968c46",
-    "dateModified": "2027-01-01T00:00:00+02:00",
+    "dateModified": "2027-02-25T00:00:01+02:00",
     "documentOf": "change"
   }
 }

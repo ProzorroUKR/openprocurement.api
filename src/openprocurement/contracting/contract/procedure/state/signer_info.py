@@ -9,7 +9,7 @@ class ContractSignerInfoState(ContractState):
     # --- request validation (called from the views) ---
 
     def validate_buyer_signer_info_put_request(self):
-        exempt = self.request.authenticated_role in ("admins", "Administrator")
+        exempt = self.request.authenticated_role == "Administrator"
         if not exempt:
             self.validate_contract_owner()
         self.validate_input_data(self.get_post_data_model())
@@ -17,7 +17,7 @@ class ContractSignerInfoState(ContractState):
             self.validate_contract_status_pending()
 
     def validate_suppliers_signer_info_put_request(self):
-        exempt = self.request.authenticated_role in ("admins", "Administrator")
+        exempt = self.request.authenticated_role == "Administrator"
         if not exempt:
             self.validate_contract_supplier()
         self.validate_input_data(self.get_post_data_model())
