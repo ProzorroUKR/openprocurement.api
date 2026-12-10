@@ -14,8 +14,8 @@ RejectionReason
 
 Довідники `standards <https://github.com/ProzorroUKR/standards>`_:
 
-* `codelists/tender/rejection_reasons_4888.json` - підстави відхилення;
-* `codelists/tender/rejection_reasons_rules.json` - коди підстав відхилення, доступні для процедури.
+* `codelists/tender/rejection_reasons/rejection_reasons_4888.json` - підстави відхилення;
+* `codelists/tender/rejection_reasons/rejection_reasons_rules.json` - коди підстав відхилення, доступні для процедури.
 
 Схема
 -----
