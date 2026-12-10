@@ -402,8 +402,8 @@ Content-Type: application/json
             "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n1507"
           },
           "type": "NATIONAL_LEGISLATION",
-          "article": "Пункт 3 частини 1 статті 51",
-          "article_en": "Clause 3 part 1 article 51",
+          "article": "Пункт 3 частини 2 статті 51",
+          "article_en": "Clause 3 of part 2 of article 51",
           "scheme": "LAW4888"
         }
       ]

@@ -2321,8 +2321,8 @@ def create_negotiated_without_prior_notice_tender(self):
                         "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n1499",
                     },
                     "type": "NATIONAL_LEGISLATION",
-                    "article": "Пункт 1 частини 1 статті 51",
-                    "article_en": "Clause 1 part 1 article 51",
+                    "article": "Пункт 1 частини 2 статті 51",
+                    "article_en": "Clause 1 of part 2 of article 51",
                 }
             ],
         },
