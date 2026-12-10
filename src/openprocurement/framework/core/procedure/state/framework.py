@@ -9,6 +9,10 @@ from openprocurement.api.constants import (
 )
 from openprocurement.api.constants_env import PROCUREMENT_ENTITY_KIND_VALIDATION_FROM
 from openprocurement.api.context import get_request, get_request_now
+from openprocurement.api.procedure.kind_details import (
+    is_kind_details_required,
+    validate_kind_details,
+)
 from openprocurement.api.procedure.state.base import BaseState, ConfigMixin
 from openprocurement.api.procedure.state.time_offset import TimeOffsetStateMixin
 from openprocurement.api.procedure.validation import (
@@ -149,6 +153,7 @@ class FrameworkState(FrameworkConfigMixin, FrameworkChronographEventsMixing, Tim
     def on_post(self, data):
         data["date"] = get_request_now().isoformat()
         self._validate_procurement_entity_kind(data)
+        self.validate_kind_details(data)
         self.validate_items_presence(data)
         self.validate_items_classification_prefix(data)
         super().on_post(data)
@@ -156,6 +161,7 @@ class FrameworkState(FrameworkConfigMixin, FrameworkChronographEventsMixing, Tim
     def on_patch(self, before, after):
         if before.get("procuringEntity") != after.get("procuringEntity"):
             self._validate_procurement_entity_kind(after)
+            self.validate_kind_details(after, before)
         self.validate_on_patch(before, after)
         self.validate_items_presence(after)
         self.validate_items_classification_prefix(after)
@@ -200,6 +206,15 @@ class FrameworkState(FrameworkConfigMixin, FrameworkChronographEventsMixing, Tim
                     status=422,
                     name="procuringEntity",
                 )
+
+    def validate_kind_details(self, data, before=None):
+        """procuringEntity.kindDetails (see openprocurement.api.procedure.kind_details), agreements inherit it"""
+        validate_kind_details(
+            get_request(),
+            data.get("procuringEntity"),
+            before=(before or {}).get("procuringEntity"),
+            required=is_kind_details_required(data),
+        )
 
     def validate_items_presence(self, data):
         # Items are not allowed for framework with hasItems set to false

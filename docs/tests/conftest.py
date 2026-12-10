@@ -4,6 +4,7 @@ import pytest
 from dateutil.parser import parse
 
 from openprocurement.api import dictionaries
+from openprocurement.api.procedure import kind_details
 from openprocurement.api.tests.mock import mock_dictionaries_api_get
 from openprocurement.framework.core.procedure.state import framework
 from openprocurement.tender.core.procedure import utils as tender_utils
@@ -25,6 +26,13 @@ def patch_tender_procurement_entity_kind_validation_from_constant(monkeypatch):
         framework, "PROCUREMENT_ENTITY_KIND_VALIDATION_FROM", parse(MOCK_DATETIME) + timedelta(days=365)
     )
     monkeypatch.setattr(tender, "PROCUREMENT_ENTITY_KIND_VALIDATION_FROM", parse(MOCK_DATETIME) + timedelta(days=365))
+
+
+@pytest.fixture(autouse=True)
+def patch_kind_details_required_from_constant(monkeypatch):
+    # CS-22928: the docs data has only procuringEntity.kind,
+    # kindDetails is shown in docs/source/tendering/basic-actions/kind-details.rst (the test enables the constant)
+    monkeypatch.setattr(kind_details, "KIND_DETAILS_REQUIRED_FROM", parse(MOCK_DATETIME) + timedelta(days=365))
 
 
 @pytest.fixture(autouse=True)

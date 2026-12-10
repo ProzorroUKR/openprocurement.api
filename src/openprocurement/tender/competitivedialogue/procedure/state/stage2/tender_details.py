@@ -40,6 +40,8 @@ class CDStage2EUTenderDetailsState(TenderDetailsMixin, TenderState):
 
     required_multilingual_fields = EU_REQUIRED_MULTILINGUAL_FIELDS
     procuring_entity_available_language_default = "uk"
+    # stage2 is created by the bot with kindDetails of stage1 (absent for stage1 created before the release)
+    kind_details_inherited = True
     tender_period_extra = CD_TENDERING_EXTRA_PERIOD
     tender_config_default = CD_STAGE_2_EU_DEFAULT_CONFIG
     tender_patch_owner_check_exempt_roles = ("Administrator", "admins")

@@ -2,17 +2,19 @@ import unittest
 from copy import deepcopy
 from uuid import uuid4
 
-from openprocurement.api.tests.base import snitch
+from openprocurement.api.tests.base import snitch, with_kind_details
 from openprocurement.tender.core.constants import CRITERION_TECHNICAL_FEATURES
 from openprocurement.tender.open.tests.below_threshold.base import (
     TenderContentWebTest,
     test_tender_below_bids,
+    test_tender_below_data,
     test_tender_below_lots,
     test_tender_below_multi_buyers_data,
     test_tender_below_supplier,
 )
 from openprocurement.tender.open.tests.below_threshold.contract_blanks import (  # TenderContractResourceTest; Tender2LotContractResourceTest; TenderContractDocumentResourceTest; Tender2LotContractDocumentResourceTest; Econtract
     cancelling_award_contract_sync,
+    contract_buyer_kind_details,
     create_contract_item_attributes,
     create_tender_contract,
     patch_active_contract_item_derived_fields,
@@ -260,6 +262,20 @@ class TenderContractResourceTest(TenderContentWebTest, CreateActiveAwardMixin, T
     test_patch_contract_single_item_unit_value_with_status = snitch(patch_contract_single_item_unit_value_with_status)
     test_patch_contract_single_item_unit_value_round = snitch(patch_contract_single_item_unit_value_round)
     test_patch_contract_multi_items_unit_value = snitch(patch_contract_multi_items_unit_value)
+    # the tender procuringEntity has only kind
+    test_contract_buyer_kind_details = snitch(contract_buyer_kind_details)
+
+
+class TenderContractKindDetailsResourceTest(TenderContentWebTest, CreateActiveAwardMixin):
+    initial_data = with_kind_details(test_tender_below_data)
+    initial_status = "active.qualification"
+    initial_bids = test_tender_below_bids
+
+    def setUp(self):
+        super().setUp()
+        self.create_award()
+
+    test_contract_buyer_kind_details = snitch(contract_buyer_kind_details)
 
 
 class TenderContractVATNotIncludedResourceTest(TenderContentWebTest):

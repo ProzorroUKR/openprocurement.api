@@ -1494,3 +1494,13 @@ def agreement_time_offset(self):
     )
     # the root dateModified stays real
     self.assertLess(parse_datetime(agreement["dateModified"]), real_now + timedelta(hours=1))
+
+
+def agreement_kind_details(self):
+    """
+    CS-22928 agreement.procuringEntity inherits kindDetails of the framework,
+    it isn't inherited if the framework procuringEntity has only kind
+    """
+    procuring_entity = self.get_agreement().json["data"]["procuringEntity"]
+    self.assertEqual(procuring_entity["kind"], self.initial_data["procuringEntity"]["kind"])
+    self.assertEqual(procuring_entity.get("kindDetails"), self.initial_data["procuringEntity"].get("kindDetails"))

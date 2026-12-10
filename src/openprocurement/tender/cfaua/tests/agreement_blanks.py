@@ -1183,3 +1183,34 @@ def four_contracts_one_unsuccessful(self):
 
     for unit_price in tender["agreements"][0]["contracts"][-1]["unitPrices"]:
         self.assertNotIn("amount", unit_price["value"])
+
+
+def agreement_kind_details(self):
+    """CS-22928 the agreement saved from the tender inherits procuringEntity.kindDetails"""
+    response = self.app.get(f"/tenders/{self.tender_id}/agreements/{self.agreement_id}/contracts")
+    for contract in response.json["data"]:
+        unit_prices = contract["unitPrices"]
+        for unit_price in unit_prices:
+            unit_price["value"]["amount"] = 60
+        self.app.patch_json(
+            f"/tenders/{self.tender_id}/agreements/{self.agreement_id}/contracts/{contract['id']}"
+            f"?acc_token={self.tender_token}",
+            {"data": {"unitPrices": unit_prices}},
+        )
+
+    tender = self.mongodb.tenders.get(self.tender_id)
+    tender["contractPeriod"]["startDate"] = (
+        datetime.now() - CFA_UA_CLARIFICATIONS_UNTIL_PERIOD - timedelta(days=1)
+    ).isoformat()
+    tender["contractPeriod"]["clarificationsUntil"] = (datetime.now() - timedelta(days=1)).isoformat()
+    self.mongodb.tenders.save(tender)
+
+    response = self.app.patch_json(
+        f"/tenders/{self.tender_id}/agreements/{self.agreement_id}?acc_token={self.tender_token}",
+        {"data": {"status": "active", "period": test_tender_cfaua_agreement_period}},
+    )
+    self.assertEqual(response.json["data"]["status"], "active")
+
+    procuring_entity = self.app.get(f"/agreements/{self.agreement_id}").json["data"]["procuringEntity"]
+    self.assertEqual(procuring_entity["kind"], self.initial_data["procuringEntity"]["kind"])
+    self.assertEqual(procuring_entity["kindDetails"], self.initial_data["procuringEntity"]["kindDetails"])

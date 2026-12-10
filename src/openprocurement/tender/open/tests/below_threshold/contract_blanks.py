@@ -1722,3 +1722,13 @@ def patch_active_contract_split_item_derived_fields(self):
     self.assertEqual(items[-1]["attributes"], item["attributes"])
     self.assertEqual(items[-1]["category"], self.item_category)
     self.assertEqual(items[-1]["product"], self.item_product)
+
+
+def contract_buyer_kind_details(self):
+    """
+    CS-22928 contract.buyer inherits procuringEntity.kindDetails of the tender,
+    it isn't inherited if the tender procuringEntity has only kind
+    """
+    buyer = self.app.get(f"/contracts/{self.contracts_ids[0]}").json["data"]["buyer"]
+    self.assertEqual(buyer["kind"], self.initial_data["procuringEntity"]["kind"])
+    self.assertEqual(buyer.get("kindDetails"), self.initial_data["procuringEntity"].get("kindDetails"))

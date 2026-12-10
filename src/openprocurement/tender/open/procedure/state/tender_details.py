@@ -248,6 +248,11 @@ class OpenTenderingEUTenderDetailsState(OpenTenderingTenderDetailsState):
     # the announcement is published in English as well
     required_multilingual_fields = {
         **EU_REQUIRED_MULTILINGUAL_FIELDS,
+        "procuringEntity": {
+            **EU_REQUIRED_MULTILINGUAL_FIELDS["procuringEntity"],
+            # checked only if kindDetails is passed (whether kindDetails is required is up to validate_kind_details)
+            "kindDetails": {"title_en": True},
+        },
         "title_en": True,
         "lots": {"title_en": True},
     }

@@ -4,6 +4,7 @@ from openprocurement.api.procedure.models.contact import (
 )
 from openprocurement.api.procedure.models.organization import (
     BusinessOrganization,
+    KindDetails,
     ProcuringEntityKind,
 )
 from openprocurement.api.procedure.models.organization import (
@@ -31,6 +32,7 @@ class ProcuringEntity(BaseOrganization):
     address: FullAddress
     contactPoint: ContactPoint
     kind: ProcuringEntityKind = ProcuringEntityKind.GENERAL
+    kindDetails: KindDetails | None = None  # rules in state (openprocurement.api.procedure.kind_details)
 
 
 class PatchProcuringEntity(BaseOrganization):
@@ -40,6 +42,7 @@ class PatchProcuringEntity(BaseOrganization):
     address: FullAddress | None = None
     contactPoint: PatchContactPoint | None = None
     kind: ProcuringEntityKind | None = None
+    kindDetails: KindDetails | None = None
 
 
 class PatchActiveProcuringEntity(Model):

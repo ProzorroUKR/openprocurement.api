@@ -1,5 +1,7 @@
 from copy import deepcopy
 
+from openprocurement.api.procedure.kind_details import get_kind_details_reference
+
 
 def create_tender_invalid_procedure_and_config(self):
     """procedure is required for openTendering and the EU variant (procedure.euPublished) pins the config values"""
@@ -74,6 +76,27 @@ def create_tender_multilingual_fields_required(self):
         response.json["errors"],
         [{"location": "body", "name": "lots", "description": [{"title_en": ["This field is required."]}]}],
     )
+
+    # CS-22928 procuringEntity.kindDetails.title_en (checked if kindDetails is passed)
+    data = deepcopy(self.initial_data)
+    kind_details = get_kind_details_reference(data["procuringEntity"]["kind"])
+    data["procuringEntity"]["kindDetails"] = {"title": kind_details["title"]}
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config}, status=422)
+    self.assertEqual(
+        response.json["errors"],
+        [
+            {
+                "location": "body",
+                "name": "procuringEntity",
+                "description": {"kindDetails": {"title_en": ["This field is required."]}},
+            }
+        ],
+    )
+
+    data["procuringEntity"]["kindDetails"] = kind_details
+    response = self.app.post_json("/tenders", {"data": data, "config": self.initial_config})
+    self.assertEqual(response.status, "201 Created")
+    self.assertEqual(response.json["data"]["procuringEntity"]["kindDetails"], kind_details)
 
 
 def create_tender_lot_title_en_required(self):

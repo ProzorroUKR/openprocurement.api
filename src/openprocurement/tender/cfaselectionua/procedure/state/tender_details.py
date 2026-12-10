@@ -140,6 +140,7 @@ class CFASelectionTenderDetailsMixin(TenderDetailsMixin):
             self.validate_items_related_lot(after)
         if before.get("procuringEntity") != after.get("procuringEntity"):
             self._validate_procurement_entity_kind(after)
+        self.validate_kind_details(after, before)
         self.validate_contract_template_name_allowed(after)
         self.validate_contract_template_name(after, before)
         self.validate_tender_period_duration(after)

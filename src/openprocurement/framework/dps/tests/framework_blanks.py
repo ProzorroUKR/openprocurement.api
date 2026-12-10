@@ -7,11 +7,18 @@ from freezegun import freeze_time
 
 from openprocurement.api.constants import PERIOD_CHANGE_CAUSES, ROUTE_PREFIX
 from openprocurement.api.context import set_request_now
+from openprocurement.api.procedure.kind_details import get_kind_details_reference
 from openprocurement.api.procedure.models.organization import (
     ProcuringEntityKind,
 )
 from openprocurement.api.procedure.utils import parse_date
-from openprocurement.api.tests.base import change_auth
+from openprocurement.api.tests.base import (
+    change_auth,
+    kind_details_errors,
+    kind_details_mismatch,
+    kind_details_required,
+    with_kind_details,
+)
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.framework.core.constants import (
     AGREEMENT_TERMINATION_DETAILS_NOT_ENOUGH_SUBMISSIONS,
@@ -2438,3 +2445,81 @@ def framework_time_offset(self):
     self.assertEqual(response.status, "201 Created")
     self.assertGreaterEqual(parse_date(response.json["data"]["date"]), real_now + timedelta(seconds=seconds))
     self.assertLess(parse_date(response.json["data"]["dateModified"]), real_now + timedelta(seconds=seconds))
+
+
+# CS-22928 procuringEntity.kindDetails
+
+
+def create_framework_kind_details(self):
+    data = deepcopy(self.initial_data)
+    kind = data["procuringEntity"]["kind"]
+    reference = get_kind_details_reference(kind)
+
+    with kind_details_required():
+        response = self.app.post_json("/frameworks", {"data": data, "config": self.initial_config}, status=422)
+        self.assertEqual(response.json["errors"], kind_details_errors({"kindDetails": ["This field is required."]}))
+
+        data["procuringEntity"]["kindDetails"] = {"title": reference["title"], "title_en": "Other title"}
+        response = self.app.post_json("/frameworks", {"data": data, "config": self.initial_config}, status=422)
+        self.assertEqual(
+            response.json["errors"],
+            kind_details_errors({"kindDetails": kind_details_mismatch(kind, "title_en")}),
+        )
+
+        # title_en is optional
+        data["procuringEntity"]["kindDetails"] = {"title": reference["title"]}
+        response = self.app.post_json("/frameworks", {"data": data, "config": self.initial_config})
+        self.assertEqual(response.status, "201 Created")
+        self.assertEqual(response.json["data"]["procuringEntity"]["kindDetails"], {"title": reference["title"]})
+
+
+def patch_draft_framework_kind_details(self):
+    data = with_kind_details(self.initial_data)
+    entity = data["procuringEntity"]
+
+    with kind_details_required():
+        response = self.app.post_json("/frameworks", {"data": data, "config": self.initial_config})
+        framework_id = response.json["data"]["id"]
+        token = response.json["access"]["token"]
+
+        # kind is changed without kindDetails
+        entity["kind"] = "special"
+        response = self.app.patch_json(
+            f"/frameworks/{framework_id}?acc_token={token}",
+            {"data": {"procuringEntity": entity}},
+            status=422,
+        )
+        self.assertEqual(
+            response.json["errors"],
+            kind_details_errors({"kindDetails": kind_details_mismatch("special", "title", "title_en")}),
+        )
+
+        entity["kindDetails"] = get_kind_details_reference("special")
+        response = self.app.patch_json(
+            f"/frameworks/{framework_id}?acc_token={token}",
+            {"data": {"procuringEntity": entity}},
+        )
+        self.assertEqual(response.json["data"]["procuringEntity"]["kind"], "special")
+        self.assertEqual(response.json["data"]["procuringEntity"]["kindDetails"], entity["kindDetails"])
+
+
+def patch_framework_created_before_kind_details_required(self):
+    # the framework created before the release has only kind
+    data = deepcopy(self.initial_data)
+    response = self.app.post_json("/frameworks", {"data": data, "config": self.initial_config})
+    framework_id = response.json["data"]["id"]
+    token = response.json["access"]["token"]
+    entity = data["procuringEntity"]
+
+    with kind_details_required(since=get_now()):
+        entity["name"] = "Нова назва"
+        response = self.app.patch_json(
+            f"/frameworks/{framework_id}?acc_token={token}",
+            {"data": {"procuringEntity": entity}},
+        )
+        self.assertEqual(response.json["data"]["procuringEntity"]["name"], "Нова назва")
+        self.assertNotIn("kindDetails", response.json["data"]["procuringEntity"])
+
+        # but it is required for a new one
+        response = self.app.post_json("/frameworks", {"data": data, "config": self.initial_config}, status=422)
+        self.assertEqual(response.json["errors"], kind_details_errors({"kindDetails": ["This field is required."]}))

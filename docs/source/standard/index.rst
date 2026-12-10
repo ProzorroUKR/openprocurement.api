@@ -37,6 +37,7 @@
    qualificationmilestone
    item
    item_attribute
+   kind_details
    lot
    metric
    milestone

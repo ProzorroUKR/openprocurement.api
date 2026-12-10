@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openprocurement.api 0.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-03 23:24+0300\n"
+"POT-Creation-Date: 2026-11-17 16:14+0200\n"
 "PO-Revision-Date: 2019-10-02 21:20+0300\n"
 "Last-Translator: Zoriana Zaiats <sorenabell@quintagroup.com>\n"
 "Language-Team: Ukrainian <info@quintagroup.com>\n"
@@ -149,6 +149,15 @@ msgstr "``social`` - Social insurance authority"
 
 msgid "``special`` - Юридична особа, яка здійснює діяльність в одній або декількох окремих сферах господарювання"
 msgstr "``special`` - A legal entity that operates in one or more specific business areas"
+
+msgid "kindDetails"
+msgstr "kindDetails"
+
+msgid ":ref:`KindDetails`"
+msgstr ":ref:`KindDetails`"
+
+msgid "Назви типу замовника ``kind`` з довідника. Обов’язкове, якщо вказано ``kind``, для тендерів, створених після релізу. В договорі успадковується з тендера."
+msgstr "Titles of the procuring entity type ``kind`` from the dictionary. Required if ``kind`` is set, for the tenders created after the release. Inherited by the contract from the tender."
 
 msgid "EContractOrganization"
 msgstr ""

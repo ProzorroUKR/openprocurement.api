@@ -19,6 +19,7 @@ from openprocurement.planning.api.tests.plan_blanks import (  # PlanTest; Accred
     create_plan_invalid_funder_program_archived,
     create_plan_invalid_procurement_method_type,
     create_plan_invalid_procuring_entity,
+    create_plan_kind_details,
     create_plan_law_4888,
     create_plan_missing_budget_project_scheme,
     create_plan_remove_field,
@@ -47,7 +48,9 @@ from openprocurement.planning.api.tests.plan_blanks import (  # PlanTest; Accred
     listing_moves_from_dts,
     patch_plan,
     patch_plan_budget_year,
+    patch_plan_created_before_kind_details_required,
     patch_plan_item_quantity,
+    patch_plan_kind_details,
     patch_plan_remove_field,
     patch_plan_to_openuadefense,
     patch_plan_to_simpledefense,
@@ -119,6 +122,9 @@ class PlanResourceTest(BasePlanTest):
     test_plan_breakdown_classification_dictionaries_api = snitch(plan_breakdown_classification_dictionaries_api)
     test_plan_item_uktzed_classification = snitch(plan_item_uktzed_classification)
     test_plan_root_uktzed_forbidden = snitch(plan_root_uktzed_forbidden)
+    test_create_plan_kind_details = snitch(create_plan_kind_details)
+    test_patch_plan_kind_details = snitch(patch_plan_kind_details)
+    test_patch_plan_created_before_kind_details_required = snitch(patch_plan_created_before_kind_details_required)
 
 
 class PlanBudgetBreakdownTest(BasePlanTest):

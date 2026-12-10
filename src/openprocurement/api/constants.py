@@ -567,6 +567,9 @@ BROKERS = {broker["name"]: broker["title"] for broker in standards.load("organiz
 KIND_PROCUREMENT_METHOD_TYPE_MAPPING = standards.load("organizations/kind_procurementMethodType_mapping.json")
 KIND_FRAMEWORK_TYPE_MAPPING = standards.load("organizations/kind_frameworkType_mapping.json")
 
+# CS-22928 titles of procuringEntity.kind values (source of kindDetails)
+PROCURING_ENTITY_KIND_DICTIONARY = standards.load("organizations/kind.json")
+
 RATIONALE_TYPES_DECREE_1178_ALL = load_rationale_types("codelists/contract_change_rationale_type_decree_1178.json")
 RATIONALE_TYPES_DECREE_1178 = filter_archeved_items(RATIONALE_TYPES_DECREE_1178_ALL)
 

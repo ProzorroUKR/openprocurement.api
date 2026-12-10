@@ -8,6 +8,7 @@ from openprocurement.api.procedure.models.organization import (
 )
 from openprocurement.api.procedure.models.organization import (
     CommonOrganization,
+    KindDetails,
     OrganizationScale,
     ProcuringEntityKind,
 )
@@ -41,6 +42,7 @@ class Buyer(CommonOrganization):
     id: MD5 = Field(default_factory=lambda: uuid4().hex)
     address: Address | None = None
     kind: ProcuringEntityKind | None = None
+    kindDetails: KindDetails | None = None  # rules in state (openprocurement.api.procedure.kind_details)
     signerInfo: SignerInfo | None = None
     contract_owner: str | None = None
 
@@ -59,5 +61,6 @@ class ProcuringEntity(Organization):
     contactPoint: ProcuringEntityContactPoint | None = None
     additionalContactPoints: list[ProcuringEntityContactPoint] | None = None
     kind: ProcuringEntityKind
+    kindDetails: KindDetails | None = None  # rules in state (openprocurement.api.procedure.kind_details)
     signerInfo: SignerInfo | None = None
     contract_owner: str | None = None

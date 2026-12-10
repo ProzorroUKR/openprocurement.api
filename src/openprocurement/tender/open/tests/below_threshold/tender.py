@@ -19,6 +19,7 @@ from openprocurement.tender.open.tests.below_threshold.tender_blanks import (
     check_notice_doc_during_activation,
     contract_template_name_set,
     create_tender,
+    create_tender_buyers_kind_details,
     create_tender_central,
     create_tender_central_invalid,
     create_tender_draft,
@@ -26,6 +27,8 @@ from openprocurement.tender.open.tests.below_threshold.tender_blanks import (
     create_tender_generated,
     create_tender_invalid,
     create_tender_invalid_config,
+    create_tender_kind_details,
+    create_tender_kind_details_not_required,
     create_tender_remove_field,
     create_tender_with_estimated_value,
     create_tender_with_inn,
@@ -41,14 +44,18 @@ from openprocurement.tender.open.tests.below_threshold.tender_blanks import (
     lost_contract_for_active_award,
     one_invalid_bid_tender,
     one_valid_bid_tender,
+    patch_draft_tender_kind_details,
     patch_enquiry_tender_periods,
     patch_item_with_zero_quantity,
     patch_items_related_buyer_id,
     patch_not_author,
+    patch_public_tender_created_before_kind_details_required,
+    patch_public_tender_kind_details,
     patch_tender,
     create_tender_accelerated,
     tender_time_offset,
     tender_time_offset_endpoint,
+    patch_tender_created_before_kind_details_required,
     patch_tender_draft,
     patch_tender_jsonpatch,
     patch_tender_lots_none,
@@ -185,6 +192,15 @@ class TenderResourceTest(BaseTenderWebTest, TenderResourceTestMixin):
     test_create_tender_with_estimated_value = snitch(create_tender_with_estimated_value)
     test_check_notice_doc_during_activation = snitch(check_notice_doc_during_activation)
     test_check_minimal_step_during_activation = snitch(check_minimal_step_during_activation)
+    test_create_tender_kind_details = snitch(create_tender_kind_details)
+    test_create_tender_kind_details_not_required = snitch(create_tender_kind_details_not_required)
+    test_create_tender_buyers_kind_details = snitch(create_tender_buyers_kind_details)
+    test_patch_draft_tender_kind_details = snitch(patch_draft_tender_kind_details)
+    test_patch_tender_created_before_kind_details_required = snitch(patch_tender_created_before_kind_details_required)
+    test_patch_public_tender_kind_details = snitch(patch_public_tender_kind_details)
+    test_patch_public_tender_created_before_kind_details_required = snitch(
+        patch_public_tender_created_before_kind_details_required
+    )
 
 
 @patch(

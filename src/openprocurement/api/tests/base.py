@@ -1,13 +1,18 @@
 import os
 import unittest
 from contextlib import contextmanager
+from copy import deepcopy
+from datetime import timedelta
 from types import FunctionType
+from unittest import mock
 
 import pytest
 import webtest
 from paste.deploy.loadwsgi import loadapp
 
 from openprocurement.api.constants import VERSION
+from openprocurement.api.procedure.kind_details import get_kind_details_reference
+from openprocurement.api.utils import get_now
 
 wsgiapp = None
 
@@ -137,3 +142,37 @@ def change_auth(app, auth):
     app.authorization = auth
     yield app
     app.authorization = authorization
+
+
+# CS-22928 kindDetails (openprocurement.api.procedure.kind_details)
+
+
+def kind_details_required(since=None):
+    """
+    kindDetails is required for the tenders / plans / frameworks created after `since`
+    (default: for any of them; the tests conftest turns the requirement off)
+    """
+    return mock.patch(
+        "openprocurement.api.procedure.kind_details.KIND_DETAILS_REQUIRED_FROM",
+        since or get_now() - timedelta(days=1),
+    )
+
+
+def with_kind_details(data):
+    """a copy of the data with kindDetails from the dictionary in procuringEntity and buyers"""
+    data = deepcopy(data)
+    for organization in [data.get("procuringEntity")] + (data.get("buyers") or []):
+        if organization and organization.get("kind"):
+            organization["kindDetails"] = get_kind_details_reference(organization["kind"])
+    return data
+
+
+def kind_details_mismatch(kind, *fields):
+    """kindDetails errors of the fields that don't match the dictionary entry of the kind"""
+    reference = get_kind_details_reference(kind)
+    return {field: [f"Value must be '{reference[field]}' for kind '{kind}'."] for field in fields}
+
+
+def kind_details_errors(description, name="procuringEntity"):
+    """422 errors of the organization (procuringEntity / buyers) kindDetails"""
+    return [{"location": "body", "name": name, "description": description}]

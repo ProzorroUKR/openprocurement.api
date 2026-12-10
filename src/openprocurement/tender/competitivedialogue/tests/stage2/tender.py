@@ -21,6 +21,7 @@ from openprocurement.tender.competitivedialogue.tests.stage2.tender_blanks impor
     create_tender,
     create_tender_central,
     create_tender_invalid_config,
+    create_tender_kind_details_inherited,
     create_tender_vat_inherited_from_dialogue,
     dateModified_tender,
     first_bid_tender,
@@ -93,6 +94,7 @@ class CompetitiveDialogStage2EUResourceTest(BaseCompetitiveDialogEUStage2WebTest
     test_tender_funders = snitch(tender_funders)
     test_validate_procurement_entity_kind = snitch(validate_procurement_entity_kind)
     test_create_tender_vat_inherited_from_dialogue = snitch(create_tender_vat_inherited_from_dialogue)
+    test_create_tender_kind_details_inherited = snitch(create_tender_kind_details_inherited)
 
 
 class TenderStage2UAResourceTest(BaseCompetitiveDialogUAStage2WebTest):
@@ -137,6 +139,7 @@ class TenderStage2UAResourceTest(BaseCompetitiveDialogUAStage2WebTest):
     test_tender_Administrator_change = snitch(tender_Administrator_change)
     test_patch_not_author = snitch(patch_not_author)
     test_validate_procurement_entity_kind = snitch(validate_procurement_entity_kind)
+    test_create_tender_kind_details_inherited = snitch(create_tender_kind_details_inherited)
 
 
 class TenderStage2UAProcessTest(BaseCompetitiveDialogUAStage2WebTest):

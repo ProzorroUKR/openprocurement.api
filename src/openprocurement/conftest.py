@@ -11,12 +11,25 @@ import pytest
 
 import openprocurement.api.database as db_module
 from openprocurement.api import dictionaries
+from openprocurement.api.procedure import kind_details
 from openprocurement.api.tests.mock import mock_dictionaries_api_get
 from openprocurement.api.utils import get_now
 from openprocurement.framework.core.procedure.state import framework
 from openprocurement.tender.core.procedure import utils as tender_utils
 from openprocurement.tender.core.procedure import validation as tender_validation
 from openprocurement.tender.core.procedure.state import tender
+
+
+@pytest.fixture(autouse=True)
+def patch_kind_details_required_from_constant(monkeypatch):
+    """
+    Function patches constant:
+    - openprocurement.api.procedure.kind_details.KIND_DETAILS_REQUIRED_FROM
+    in order to not require kindDetails in the tests data (tenders, plans, frameworks),
+    a year ahead: the objects created in the virtual clock (time_offset) are dated in the future;
+    kindDetails tests enable it with mock.patch
+    """
+    monkeypatch.setattr(kind_details, "KIND_DETAILS_REQUIRED_FROM", get_now() + timedelta(days=365))
 
 
 @pytest.fixture(autouse=True)
