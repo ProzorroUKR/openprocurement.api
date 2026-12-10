@@ -985,7 +985,7 @@ wheels = [
 
 [[package]]
 name = "openprocurement-api"
-version = "2.7.54rc11"
+version = "2.7.54rc12"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
