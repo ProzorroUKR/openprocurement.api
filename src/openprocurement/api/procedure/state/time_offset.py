@@ -9,6 +9,7 @@ from openprocurement.api.procedure.state.base import BaseState
 from openprocurement.api.time_offset import (
     get_details_time_offset,
     get_details_tokens_without_time_offset,
+    is_time_offset_enabled,
     set_details_time_offset,
 )
 from openprocurement.api.utils import raise_operation_error
@@ -46,6 +47,11 @@ class TimeOffsetStateMixin(BaseState):
                 self.request,
                 f"{self.time_offset_object_name.capitalize()} time offset is available only in the sandbox",
             )
+        if not is_time_offset_enabled():
+            raise_operation_error(
+                self.request,
+                f"{self.time_offset_object_name.capitalize()} time offset is disabled",
+            )
 
     def validate_time_offset_owner(self):
         if self.request.authenticated_role not in self.get_time_offset_owner_check_exempt_roles():
@@ -77,7 +83,7 @@ class TimeOffsetStateMixin(BaseState):
     # PATCH of the object
 
     def is_time_offset_patch_request(self) -> bool:
-        if not SANDBOX_MODE:
+        if not SANDBOX_MODE or not is_time_offset_enabled():
             return False
         json_data = validate_json_data(self.request)
         field = self.time_offset_details_field

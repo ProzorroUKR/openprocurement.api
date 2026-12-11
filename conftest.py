@@ -7,6 +7,10 @@ import pytest
 os.environ.setdefault("WRITE_CONCERN", "1")
 os.environ.setdefault("READ_CONCERN", "local")
 
+# the sandbox virtual clock (time_offset) is disabled by default, the tests run with it enabled
+# (src/openprocurement and docs/tests). Set before openprocurement.api.constants is imported
+os.environ["TIME_OFFSET_ENABLED"] = "1"
+
 # give every pytest-xdist worker its own database,
 # otherwise parallel workers flush and drop each other's data
 xdist_worker = os.environ.get("PYTEST_XDIST_WORKER")
