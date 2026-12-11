@@ -81,36 +81,40 @@ class patch_market(ContextDecorator):
 
 
 class MockMarketMixin:
-    def setUp(self):
+    # (the patches of the class: setUp of the tests of the class is the same, see class_cache)
+    @classmethod
+    def setUpClass(cls):
         # profile
         patch_obj = patch_multiple(get_tender_profile_targets, Mock(return_value=test_tender_pq_short_profile))
         patch_obj.start()
-        self.addCleanup(patch_obj.stop)
+        cls.addClassCleanup(patch_obj.stop)
 
         # category
         patch_obj = patch_multiple(get_tender_category_targets, Mock(return_value=test_tender_pq_category))
         patch_obj.start()
-        self.addCleanup(patch_obj.stop)
+        cls.addClassCleanup(patch_obj.stop)
 
         # product (requirementResponses mirror the canonical bid responses for product-related
         # criteria, so pending bids pass validate_rrs_to_product_rrs - CS-18252)
         product = {
             **test_bid_pq_product,
             "requirementResponses": generate_product_responses(
-                (getattr(self, "initial_profile", None) or {}).get("criteria") or []
+                (getattr(cls, "initial_profile", None) or {}).get("criteria") or []
             ),
         }
         patch_obj = patch_multiple(get_product_targets, Mock(return_value=product))
         patch_obj.start()
-        self.addCleanup(patch_obj.stop)
+        cls.addClassCleanup(patch_obj.stop)
 
-        super().setUp()
+        super().setUpClass()
 
 
 class MockCriteriaIDMixin:
-    def setUp(self):
+    # (the patch of the class: setUp of the tests of the class is the same, see class_cache)
+    @classmethod
+    def setUpClass(cls):
         target = "openprocurement.tender.core.procedure.state.tender_details.PQ_CRITERIA_ID_FROM"
         patch_obj = patch(target, calculate_date(get_now(), timedelta(days=1)))
         patch_obj.start()
-        self.addCleanup(patch_obj.stop)
-        super().setUp()
+        cls.addClassCleanup(patch_obj.stop)
+        super().setUpClass()

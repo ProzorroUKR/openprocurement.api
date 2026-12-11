@@ -18,6 +18,11 @@ from openprocurement.framework.core.procedure.state import framework
 from openprocurement.tender.core.procedure import utils as tender_utils
 from openprocurement.tender.core.procedure import validation as tender_validation
 from openprocurement.tender.core.procedure.state import tender
+from openprocurement.tender.core.tests import class_cache
+from openprocurement.tender.core.tests.base import BaseWebTest
+
+# the tests of a class start from the snapshot of setUp of the first of them (see class_cache)
+class_cache.install(BaseWebTest)
 
 
 @pytest.fixture(autouse=True)

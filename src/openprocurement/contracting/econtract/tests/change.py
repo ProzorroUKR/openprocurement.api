@@ -33,23 +33,22 @@ from openprocurement.contracting.econtract.tests.change_blanks import (
 class ContractChangesMixin:
     initial_contract_status = "active"
 
-    def setUp(self):
-        super().setUp()
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # (the patch of the class: setUp of the tests of the class is the same, see class_cache)
         pdf_data = {
-            "url": self.generate_docservice_url(),
+            "url": cls.generate_docservice_url(cls),
             "format": "application/pdf",
             "hash": "md5:" + "0" * 32,
             "title": "contract_change.pdf",
         }
-        self.upload_patch = patch(
+        upload_patch = patch(
             "openprocurement.tender.core.procedure.contracting.upload_contract_change_pdf",
             return_value={"data": pdf_data},
         )
-        self.upload_patch.start()
-
-    def tearDown(self):
-        self.upload_patch.stop()
-        super().tearDown()
+        upload_patch.start()
+        cls.addClassCleanup(upload_patch.stop)
 
     def activate_change(self, change_id):
         # add signature for buyer
