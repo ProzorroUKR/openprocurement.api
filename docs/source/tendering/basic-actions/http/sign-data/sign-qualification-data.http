@@ -1,4 +1,4 @@
-GET /api/2.5/tenders/3727c48759ad41c1b80ba7ac5c4143f5/qualifications/95fc7e1876e2404a81061839cdf14591?opt_context=true HTTP/1.0
+GET /api/2.5/tenders/59b38440ccea49b29a692cc77e49b95a/qualifications/95fc7e1876e2404a81061839cdf14591?opt_context=true HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -38,10 +38,10 @@ Content-Type: application/json
           "title": "name.doc",
           "format": "application/msword",
           "language": "uk",
-          "id": "af4cbd395ac444418b0d63c55d69feec",
+          "id": "2d0abd5210e144b9ad87176026552b40",
           "datePublished": "2027-01-01T00:00:00+02:00",
           "hash": "md5:00000000000000000000000000000000",
-          "url": "http://public-docs-sandbox.prozorro.gov.ua/get/77db53b3e8854ba6b74a072df08bafc8?Signature=UqOzoJsYznxXaS%2FAcOUtdUaUz4Cdry4wwIuBjfRzXhNR4jeNZ5UjrXVpBgmsDilIgy5lcqgHW%2FxI4JovAfPSAQ%3D%3D&KeyID=a8968c46",
+          "url": "http://public-docs-sandbox.prozorro.gov.ua/get/07900ef1b4ed422c8be03986091edad2?Signature=B3buQb5ylxKVkrSqorvTXIdOeO1F6T1rPJArzwwU44bWp3p3c2BSiNzxgXOiCNixTd4iQlkqO%2FG8s9%2F3bf%2B7AA%3D%3D&KeyID=a8968c46",
           "documentOf": "tender",
           "dateModified": "2027-01-01T00:00:00+02:00",
           "author": "tender_owner"
@@ -1196,7 +1196,7 @@ Content-Type: application/json
       ],
       "items": [
         {
-          "id": "91ee27df1619432295b79b49dcfe6769",
+          "id": "1d25f8711737475aa64f295aae3a9b6f",
           "description": "Послуги шкільних їдалень",
           "description_en": "Services in school canteens",
           "unit": {
@@ -1230,7 +1230,7 @@ Content-Type: application/json
           }
         },
         {
-          "id": "1658d61a332743ae95171c3bc9aaf96f",
+          "id": "59d0f829f19841d4bc31f13f0feac729",
           "description": "Послуги шкільних їдалень",
           "description_en": "Services in school canteens",
           "unit": {
@@ -1343,7 +1343,7 @@ Content-Type: application/json
         {
           "items": [
             {
-              "id": "91ee27df1619432295b79b49dcfe6769",
+              "id": "1d25f8711737475aa64f295aae3a9b6f",
               "description": "Послуги шкільних їдалень",
               "description_en": "Services in school canteens",
               "unit": {
@@ -1354,7 +1354,7 @@ Content-Type: application/json
               "relatedLot": "1d92c4316941474ea7a118dcc165e992"
             },
             {
-              "id": "1658d61a332743ae95171c3bc9aaf96f",
+              "id": "59d0f829f19841d4bc31f13f0feac729",
               "description": "Послуги шкільних їдалень",
               "description_en": "Services in school canteens",
               "unit": {
@@ -1612,7 +1612,7 @@ Content-Type: application/json
         {
           "items": [
             {
-              "id": "91ee27df1619432295b79b49dcfe6769",
+              "id": "1d25f8711737475aa64f295aae3a9b6f",
               "description": "Послуги шкільних їдалень",
               "description_en": "Services in school canteens",
               "unit": {
@@ -1623,7 +1623,7 @@ Content-Type: application/json
               "relatedLot": "1d92c4316941474ea7a118dcc165e992"
             },
             {
-              "id": "1658d61a332743ae95171c3bc9aaf96f",
+              "id": "59d0f829f19841d4bc31f13f0feac729",
               "description": "Послуги шкільних їдалень",
               "description_en": "Services in school canteens",
               "unit": {
@@ -1908,7 +1908,7 @@ Content-Type: application/json
           "date": "2027-02-01T00:00:01+02:00"
         }
       ],
-      "id": "3727c48759ad41c1b80ba7ac5c4143f5"
+      "id": "59b38440ccea49b29a692cc77e49b95a"
     }
   }
 }

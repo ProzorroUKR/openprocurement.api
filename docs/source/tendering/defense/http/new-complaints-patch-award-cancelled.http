@@ -1,4 +1,4 @@
-PATCH /api/2.5/tenders/9fc89061fa5d42cb8f94ea815d8c84c8/awards/a3a93a15155d49ffbf9e50732ca9e3be?acc_token=efc4ac214da7476cb1860681db9dd024 HTTP/1.0
+PATCH /api/2.5/tenders/892e9c9456e64eccb2da630b4cdf63a0/awards/a3a93a15155d49ffbf9e50732ca9e3be?acc_token=ee5c025126854f0e9e0b58c20c9a62f2 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -12,7 +12,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 200 OK
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/9fc89061fa5d42cb8f94ea815d8c84c8/awards/655ac5f6511449f89610fcd6b08094aa
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/892e9c9456e64eccb2da630b4cdf63a0/awards/655ac5f6511449f89610fcd6b08094aa
 
 {
   "data": {
@@ -47,7 +47,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/9fc89061fa5d42cb
         "scale": "micro"
       }
     ],
-    "bid_id": "bd82abc98306496d89c48fc39e452ca9",
+    "bid_id": "26adfdfe56d545bd982afe709170a4b0",
     "lotID": "cb43169996104ad8bb44e9942acdabc1",
     "complaintPeriod": {
       "startDate": "2027-01-18T13:09:56.701000+02:00",
