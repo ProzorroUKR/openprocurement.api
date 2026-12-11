@@ -14,6 +14,7 @@ from openprocurement.api.constants_utils import (
     filter_archeved_items,
     load_criteria_rules,
     load_rationale_types,
+    parse_bool,
     parse_str_list,
 )
 from openprocurement.api.enums import enum_members
@@ -89,6 +90,10 @@ TZ = timezone(os.environ["TZ"] if "TZ" in os.environ else "Europe/Kiev")
 
 # Sandbox mode
 SANDBOX_MODE = os.environ.get("SANDBOX_MODE", False)
+
+# Sandbox: the virtual clock of tenders and frameworks (time_offset=<seconds> in procurementMethodDetails, frameworkDetails),
+# disabled by default: the objects with a time_offset live in real time, the time_offset endpoint is forbidden
+TIME_OFFSET_ENABLED = parse_bool(os.environ.get("TIME_OFFSET_ENABLED", False))
 
 # Base directory
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
