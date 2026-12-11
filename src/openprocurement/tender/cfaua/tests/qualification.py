@@ -8,7 +8,6 @@ from openprocurement.tender.open.tests.below_threshold.base import (
 from openprocurement.tender.cfaua.tests.base import (
     BaseTenderContentWebTest,
     test_tender_cfaua_bids,
-    test_tender_cfaua_lots,
 )
 from openprocurement.tender.cfaua.tests.qualification_blanks import (
     check_sign_doc_qualifications_before_stand_still,
@@ -104,7 +103,7 @@ class TenderQualificationDocumentResourceTest(TenderQualificationBaseTestCase):
     test_create_tender_qualifications_document_json_bulk = snitch(create_tender_qualifications_document_json_bulk)
 
 
-class TenderQualificationComplaintResourceTest(BaseTenderContentWebTest):
+class TenderLotQualificationComplaintResourceTest(BaseTenderContentWebTest):
     initial_status = "active.pre-qualification"  # 'active.pre-qualification.stand-still' status sets in setUp
     initial_bids = test_tender_cfaua_bids
     initial_auth = ("Basic", ("broker", ""))
@@ -145,16 +144,10 @@ class TenderQualificationComplaintResourceTest(BaseTenderContentWebTest):
     test_bot_patch_tender_qualification_complaint = snitch(bot_patch_tender_qualification_complaint)
     test_bot_patch_tender_qualification_complaint_forbidden = snitch(bot_patch_tender_qualification_complaint_forbidden)
     test_switch_pre_qualif_stand_still_to_pre_qualif = snitch(switch_pre_qualif_stand_still_to_pre_qualif)
-
-
-class TenderLotQualificationComplaintResourceTest(TenderQualificationComplaintResourceTest):
-    initial_lots = test_tender_cfaua_lots
-    initial_auth = ("Basic", ("broker", ""))
-
-    test_create_tender_qualification_complaint = snitch(create_tender_lot_qualification_complaint)
-    test_patch_tender_qualification_complaint = snitch(patch_tender_lot_qualification_complaint)
-    test_get_tender_qualification_complaint = snitch(get_tender_lot_qualification_complaint)
-    test_get_tender_qualification_complaints = snitch(get_tender_lot_qualification_complaints)
+    test_create_tender_lot_qualification_complaint = snitch(create_tender_lot_qualification_complaint)
+    test_patch_tender_lot_qualification_complaint = snitch(patch_tender_lot_qualification_complaint)
+    test_get_tender_lot_qualification_complaint = snitch(get_tender_lot_qualification_complaint)
+    test_get_tender_lot_qualification_complaints = snitch(get_tender_lot_qualification_complaints)
 
 
 class TenderQualificationComplaintDocumentResourceTest(TenderQualificationBaseTestCase):

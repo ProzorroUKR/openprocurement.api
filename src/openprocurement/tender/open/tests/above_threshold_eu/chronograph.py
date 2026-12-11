@@ -48,7 +48,7 @@ class TenderSwitchAuctionResourceTest(BaseTenderContentWebTest):
     test_switch_to_auction = snitch(switch_to_auction)
 
 
-class TenderSwitchUnsuccessfulResourceTest(BaseTenderContentWebTest):
+class TenderLotSwitchUnsuccessfulResourceTest(BaseTenderContentWebTest):
     initial_status = "active.tendering"
 
     test_switch_to_unsuccessful = snitch(switch_to_unsuccessful)
@@ -83,21 +83,10 @@ class TenderLotUnsuccessfulTenderingTest(BaseTenderContentWebTest):
     test_lot_active_tendering_to_unsuccessful = snitch(active_tendering_to_unsuccessful)
 
 
-class TenderUnsuccessfulTenderingTest(BaseTenderContentWebTest):
-    initial_bids = test_tender_openeu_bids[:1]
-    initial_status = "active.tendering"
-    test_lot_active_tendering_to_unsuccessful = snitch(active_tendering_to_unsuccessful)
-
-
 class TenderLotSwitchAuctionResourceTest(TenderSwitchAuctionResourceTest):
     initial_status = "active.tendering"
     initial_lots = test_tender_openeu_lots
     initial_bids = test_tender_openeu_bids
-
-
-class TenderLotSwitchUnsuccessfulResourceTest(TenderSwitchUnsuccessfulResourceTest):
-    initial_status = "active.tendering"
-    initial_lots = test_tender_openeu_lots
 
 
 class TenderAuctionPeriodResourceTest(BaseTenderContentWebTest):
@@ -115,7 +104,7 @@ class TenderLotAuctionPeriodResourceTest(BaseTenderContentWebTest):
     test_set_auction_period = snitch(set_auction_period_lot)
 
 
-class TenderComplaintSwitchResourceTest(BaseTenderContentWebTest):
+class TenderLotComplaintSwitchResourceTest(BaseTenderContentWebTest):
     initial_auth = ("Basic", ("broker", ""))
     initial_status = "active.tendering"
     initial_bids = test_tender_openeu_bids
@@ -124,10 +113,6 @@ class TenderComplaintSwitchResourceTest(BaseTenderContentWebTest):
 
     test_switch_qualification_complaints_draft = snitch(switch_qualification_complaints_draft)
     test_switch_tender_after_cancellation_unsuccessful = snitch(switch_tender_after_cancellation_unsuccessful)
-
-
-class TenderLotComplaintSwitchResourceTest(TenderComplaintSwitchResourceTest):
-    initial_lots = test_tender_openeu_lots
 
 
 class TenderAwardComplaintSwitchResourceTest(BaseTenderContentWebTest):
@@ -149,12 +134,10 @@ class TenderAwardComplaintSwitchResourceTest(BaseTenderContentWebTest):
 
 def suite():
     suite = unittest.TestSuite()
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderComplaintSwitchResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotComplaintSwitchResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchAuctionResourceTest))
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchUnsuccessfulResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderSwitchAuctionResourceTest))
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderSwitchUnsuccessfulResourceTest))
+    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchUnsuccessfulResourceTest))
     return suite
 
 

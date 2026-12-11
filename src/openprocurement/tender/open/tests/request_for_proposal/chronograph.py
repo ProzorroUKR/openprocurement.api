@@ -28,7 +28,7 @@ class TenderSwitchTenderingResourceTest(TenderContentWebTest):
     test_switch_to_tendering_by_tender_period_start_date = snitch(switch_to_tendering_by_tender_period_start_date)
 
 
-class TenderSwitchQualificationResourceTest(TenderContentWebTest):
+class TenderLotSwitchQualificationResourceTest(TenderContentWebTest):
     initial_status = "active.tendering"
     initial_bids = test_tender_rfp_bids[:1]
 
@@ -40,40 +40,24 @@ class TenderSwitchQualificationOneBidResourceTest(TenderContentWebTest):
     test_switch_to_qualification = snitch(switch_to_qualification_one_bid)
 
 
-class TenderSwitchAuctionResourceTest(TenderContentWebTest):
+class TenderLotSwitchAuctionResourceTest(TenderContentWebTest):
     initial_status = "active.tendering"
     initial_bids = test_tender_rfp_bids
 
     test_switch_to_auction = snitch(switch_to_auction)
 
 
-class TenderSwitchUnsuccessfulResourceTest(TenderContentWebTest):
+class TenderLotSwitchUnsuccessfulResourceTest(TenderContentWebTest):
     initial_status = "active.tendering"
 
     test_switch_to_unsuccessful = snitch(switch_to_unsuccessful)
 
 
-class TenderLotSwitchQualificationResourceTest(TenderSwitchQualificationResourceTest):
-    initial_lots = test_tender_rfp_lots
-
-
-class TenderLotSwitchAuctionResourceTest(TenderSwitchAuctionResourceTest):
-    initial_lots = test_tender_rfp_lots
-
-
-class TenderLotSwitchUnsuccessfulResourceTest(TenderSwitchUnsuccessfulResourceTest):
-    initial_lots = test_tender_rfp_lots
-
-
-class TenderAuctionPeriodResourceTest(TenderContentWebTest):
+class TenderLotAuctionPeriodResourceTest(TenderContentWebTest):
     initial_bids = test_tender_rfp_bids
 
     test_set_auction_period = snitch(set_auction_period)
     test_reset_auction_period = snitch(reset_auction_period)
-
-
-class TenderLotAuctionPeriodResourceTest(TenderAuctionPeriodResourceTest):
-    initial_lots = test_tender_rfp_lots
 
 
 class TenderLotsAuctionPeriodResourceTest(TenderContentWebTest):
@@ -82,7 +66,7 @@ class TenderLotsAuctionPeriodResourceTest(TenderContentWebTest):
     test_set_auction_period_lot_separately = snitch(set_auction_period_lot_separately)
 
 
-class TenderUnsuccessfulLotAuctionPeriodResourceTest(TenderAuctionPeriodResourceTest):
+class TenderUnsuccessfulLotAuctionPeriodResourceTest(TenderLotAuctionPeriodResourceTest):
     initial_lots = test_tender_rfp_lots * 2
     initial_status = "active.tendering"
 
@@ -196,9 +180,6 @@ def suite():
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchAuctionResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchQualificationResourceTest))
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderLotSwitchUnsuccessfulResourceTest))
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderSwitchAuctionResourceTest))
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderSwitchQualificationResourceTest))
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderSwitchUnsuccessfulResourceTest))
     return suite
 
 

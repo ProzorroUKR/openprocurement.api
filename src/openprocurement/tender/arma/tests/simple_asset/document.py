@@ -15,15 +15,9 @@ class TenderDocumentResourceTest(BaseTenderSimpleAssetContentWebTest, TenderDocu
     should_add_contract_proforma_doc = False
 
 
-class TenderDraftDocumentResourceTest(TenderDocumentResourceTest):
-    initial_status = "draft"
-    initial_auth = ("Basic", ("broker", ""))
-
-
 def suite():
     suite = unittest.TestSuite()
     suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderDocumentResourceTest))
-    suite.addTest(unittest.defaultTestLoader.loadTestsFromTestCase(TenderDraftDocumentResourceTest))
     return suite
 
 
