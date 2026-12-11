@@ -26,6 +26,7 @@ from openprocurement.tender.core.constants import (
     CRITERION_EVIDENCE_DOCUMENT_TYPES,
     CRITERION_SUBCONTRACTING_PROPORTION,
 )
+from openprocurement.tender.core.tests.class_cache import reach_state
 from openprocurement.tender.core.tests.utils import (
     change_auth,
     generate_req_response,
@@ -1075,6 +1076,11 @@ class BaseCoreWebTest(BaseWebTest):
         self.fail(f"the bid {bid_id} has no pending qualification or award")
 
     def create_tender(self, config=None):
+        # (the tests of the class start from the state the first of them reaches)
+        return reach_state(self, "create_tender", lambda: self.create_initial_tender(config), key=config)
+
+    def create_initial_tender(self, config=None):
+        """the tender of the initial data reaches the initial status by the API"""
         data = deepcopy(self.initial_data)
         config = config if config else deepcopy(self.initial_config)
         response = self.app.post_json("/tenders", {"data": data, "config": config})

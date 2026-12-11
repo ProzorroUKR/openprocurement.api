@@ -11,6 +11,7 @@ from openprocurement.tender.core.tests.base import (
     test_article_16_criteria,
     test_criteria_all,
 )
+from openprocurement.tender.core.tests.class_cache import reach_state
 from openprocurement.tender.core.tests.utils import (
     change_auth,
     set_tender_multi_buyers,
@@ -499,6 +500,17 @@ class BaseCompetitiveDialogUAStage2ContentWebTest(BaseCompetitiveDialogUAWebTest
 
 
 def create_tender_stage2(self, initial_lots=None, initial_data=None, features=None, initial_bids=None):
+    # (the tests of the class start from the second stage tender the first of them reaches)
+    return reach_state(
+        self,
+        "create_tender_stage2",
+        lambda: create_initial_tender_stage2(self, initial_lots, initial_data, features, initial_bids),
+        key=[initial_lots, initial_data, features, initial_bids],
+    )
+
+
+def create_initial_tender_stage2(self, initial_lots=None, initial_data=None, features=None, initial_bids=None):
+    """the second stage tender of the initial data reaches the initial status (the dialogue goes first)"""
     if initial_lots is None:
         initial_lots = self.initial_lots
     if initial_data is None:

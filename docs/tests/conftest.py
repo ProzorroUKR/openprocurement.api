@@ -10,6 +10,7 @@ from openprocurement.framework.core.procedure.state import framework
 from openprocurement.tender.core.procedure import utils as tender_utils
 from openprocurement.tender.core.procedure import validation as tender_validation
 from openprocurement.tender.core.procedure.state import tender
+from openprocurement.tender.core.tests import class_cache
 from tests.base.constants import MOCK_DATETIME
 
 # -------------------------------------------------
@@ -44,6 +45,12 @@ def patch_law_4888_procurement_method_types_constants(monkeypatch):
 @pytest.fixture(autouse=True)
 def patch_law_4888_tenders_from_constant(monkeypatch):
     monkeypatch.setattr(tender_utils, "LAW_4888_TENDERS_FROM", parse(MOCK_DATETIME) + timedelta(days=365))
+
+
+@pytest.fixture(autouse=True)
+def disable_class_cache(monkeypatch):
+    # every docs test reaches its states by the API itself: the http files show the ids of its own requests
+    monkeypatch.setattr(class_cache, "TEST_CLASS_CACHE_ENABLED", False)
 
 
 @pytest.fixture(autouse=True)
