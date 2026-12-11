@@ -6,9 +6,10 @@ act, the time travels to the ends of the periods), the next tests of the class s
 the documents of the database, the attributes of the test the flow has set and the time of the state.
 
 The state is reused only when it is the same for the tests:
-- the flow runs in setUp (the test method mocks don't apply), with the empty database
-  (the tests clean it in tearDown) and the same attributes of the test (up to the ids and the dates
-  the tests generate: the test gets the ones of the state, all the attributes of the test are restored);
+- the flow runs in setUp (the test method mocks don't apply) with the same documents of the database
+  (the tests clean it in tearDown: e.g. the agreement of the tender the test creates first)
+  and the same attributes of the test, up to the ids and the dates the tests generate
+  (the test gets the ones of the state: the documents and all the attributes of the test are restored);
 - the flow has traveled in time (the states without the time travel are cheap: the test reaches them itself).
 
 TESTS_CLASS_CACHE=0 turns the cache off (the tests reach the states themselves).
@@ -43,12 +44,11 @@ def reach_state(test, name, reach, key=None):
     if not TEST_CLASS_CACHE_ENABLED or not getattr(test, "class_cache", True) or not _in_setup():
         return reach()
     collections = _collections(test)
-    if any(collection.count_documents({}, limit=1) for collection in collections):
-        # (the database has the documents of the test already)
-        return reach()
     try:
         attrs = _attrs(test)
-        state_key = (type(test).__module__, type(test).__qualname__, name, _dump(attrs), _dump(key))
+        documents = {collection.name: _documents_data(collection) for collection in collections}
+        # (one dump: the same ids of the attributes and of the documents are the same in the key)
+        state_key = (type(test).__module__, type(test).__qualname__, name, _dump([attrs, documents, key]))
     except Exception:  # pylint: disable=broad-except
         # (the attributes of the test can't be compared)
         return reach()
@@ -87,6 +87,8 @@ def _restore(test, state):
     test.travel_to(state["now"])
     database = test.mongodb.database
     for name, documents in state["documents"].items():
+        # (the documents the test has created before the flow are the ones of the state)
+        database[name].delete_many({})
         if documents:
             database[name].insert_many(deepcopy(documents))
     for name, value in state["attrs"].items():
@@ -111,6 +113,18 @@ def _in_setup():
 def _collections(test):
     mongodb = test.mongodb
     return [collection.collection for collection in mongodb.collections.values()] + [mongodb.get_sequences_collection()]
+
+
+def _documents_data(collection):
+    """
+    The data of the documents (without the fields of the saves: the revision, the time of the feed),
+    in the order of the data (the ids are generated)
+    """
+    documents = [
+        {k: v for k, v in document.items() if k != "_rev" and not k.startswith("public_")}
+        for document in collection.find()
+    ]
+    return sorted(documents, key=_dump)
 
 
 def _attrs(test):
