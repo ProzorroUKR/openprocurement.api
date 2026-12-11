@@ -2968,6 +2968,11 @@ def tender_time_offset_endpoint(self):
 
     response = self.app.get(f"/tenders/{tender['id']}")
     self.assertEqual(response.json["data"]["procurementMethodDetails"], "quick, accelerator=1440, time_offset=3600")
+    # the billing gets the virtual clock of the tender: its dates are shifted from the real time
+    with change_auth(self.app, ("Basic", ("administrator", ""))):
+        billing_response = self.app.get(f"/tenders/{tender['id']}/billing")
+    billing_tender = billing_response.json["data"]
+    self.assertEqual(billing_tender["procurementMethodDetails"], "quick, accelerator=1440, time_offset=3600")
     # next_check is real: it comes earlier by the offset
     self.assertEqual(parse_date(response.json["data"]["next_check"]), next_check - timedelta(hours=1))
     # the root dateModified stays real (clients track the updates by it)
