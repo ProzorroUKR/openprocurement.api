@@ -8,7 +8,7 @@ from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.tests.base import (
     get_criteria_by_ids,
     test_article_20_criteria,
-    test_criteria_all_law_4888,
+    test_criteria_all,
 )
 from openprocurement.tender.core.tests.utils import set_tender_multi_buyers, set_tender_periods
 from openprocurement.tender.open.tests.below_threshold.base import (
@@ -133,7 +133,7 @@ test_tender_open_tendering_ua_optional_criteria_ids = {
 }
 
 test_tender_open_tendering_ua_criteria = get_criteria_by_ids(
-    test_criteria_all_law_4888,
+    test_criteria_all,
     test_tender_open_tendering_ua_required_criteria_ids | test_tender_open_tendering_ua_optional_criteria_ids,
 )
 test_tender_open_tendering_ua_criteria.extend(test_article_20_criteria[:1])
@@ -153,7 +153,6 @@ class BaseTenderOpenTenderingUAWebTest(BaseTenderWebTest):
     default_bids = test_tender_open_tendering_ua_bids
     initial_lots = None
     initial_criteria = None
-    should_add_criteria_doc = True
     min_bids_number = 2  # the bids needed for an auction (config.minBidsNumber is 1)
     tender_period_extra_days = 4  # the tender period is extended so that 4 days remain
     # a tenderer rejection reason is allowed for both the awards and the qualifications

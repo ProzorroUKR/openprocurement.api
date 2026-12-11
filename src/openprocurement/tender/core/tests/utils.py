@@ -508,6 +508,24 @@ def set_tender_criteria(criteria, lots, items):
     return criteria
 
 
+def has_document_evidence(data):
+    """
+    Whether the criterion tree (criteria, requirement groups, requirements or evidences) has an evidence
+    of the `document` type, the one needing a document of the tender to reference
+    """
+    if isinstance(data, list):
+        return any(has_document_evidence(item) for item in data)
+    if isinstance(data, dict):
+        if data.get("type", "statement") == "document":
+            return True
+        return any(
+            has_document_evidence(data[key])
+            for key in ("requirementGroups", "requirements", "eligibleEvidences")
+            if key in data
+        )
+    return False
+
+
 def set_criteria_evidences_document(data, document_id):
     """
     Set title and relatedDocument of the document evidences (required by the law 4888 tenders).

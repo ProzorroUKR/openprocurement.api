@@ -1065,6 +1065,7 @@ def invalid_bid_tender_lot(self):
     self.app.authorization = ("Basic", ("broker", ""))
     self.create_bid(tender_id, initial_bids[0], "pending")
 
+    self.cancel_lot_criteria(self.initial_lots[0]["id"], tender_id, owner_token)
     response = self.app.delete(
         "/tenders/{}/lots/{}?acc_token={}".format(tender_id, self.initial_lots[0]["id"], owner_token), status=422
     )

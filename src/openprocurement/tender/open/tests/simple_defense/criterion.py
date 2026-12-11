@@ -48,9 +48,10 @@ class TenderCriteriaTest(TenderCriteriaTestMixin, BaseSimpleDefContentWebTest):
         self.assertEqual(response.status, "201 Created")
         tender = response.json["data"]
         self.assertTrue(tender["value"]["valueAddedTaxIncluded"])
+        token = response.json["access"]["token"]
         response = self.app.post_json(
-            f"/tenders/{tender['id']}/criteria?acc_token={response.json['access']['token']}",
-            {"data": deepcopy(test_exclusion_criteria)},
+            f"/tenders/{tender['id']}/criteria?acc_token={token}",
+            {"data": self.set_criteria_evidences_doc(deepcopy(test_exclusion_criteria), tender["id"], token)},
         )
         self.assertEqual(response.status, "201 Created")
 

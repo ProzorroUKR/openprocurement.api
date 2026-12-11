@@ -1263,6 +1263,7 @@ def tender_with_cancelled_guarantee_criterion(self):
         if criterion["classification"]["id"] == "CRITERION.OTHER.BID.GUARANTEE":
             criterion["relatesTo"] = "lot"
             criterion["relatedItem"] = related_lot_id
+    self.set_criteria_evidences_doc(criteria)
 
     response = self.app.post_json(
         "/tenders/{}/criteria?acc_token={}".format(self.tender_id, self.tender_token),

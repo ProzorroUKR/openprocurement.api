@@ -6,6 +6,7 @@ from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_supplier
 from openprocurement.tender.core.tests.base import test_tech_feature_criteria
 from openprocurement.tender.core.tests.mock import patch_market_product
+from openprocurement.tender.core.tests.rejection_reasons import LAW_4888_TENDERS_FROM_PATH
 from openprocurement.tender.core.tests.utils import (
     set_bid_items,
     set_bid_responses,
@@ -815,6 +816,8 @@ def requirement_response_value_validation_for_expected_values(self):
 
 
 def requirement_response_validation_multiple_groups(self):
+    with patch(LAW_4888_TENDERS_FROM_PATH, get_now() + timedelta(days=1)):
+        self.set_status("active.tendering")
     response = self.app.get(f"/tenders/{self.tender_id}")
     rr = deepcopy(test_tender_pq_response_2)
     criteria = response.json["data"]["criteria"]
@@ -856,6 +859,8 @@ def requirement_response_validation_multiple_groups(self):
 
 
 def requirement_response_validation_multiple_groups_multiple_requirements(self):
+    with patch(LAW_4888_TENDERS_FROM_PATH, get_now() + timedelta(days=1)):
+        self.set_status("active.tendering")
     response = self.app.get(f"/tenders/{self.tender_id}")
     rr = deepcopy(test_tender_pq_response_3)
     criteria = response.json["data"]["criteria"]

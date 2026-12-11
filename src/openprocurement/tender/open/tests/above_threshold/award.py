@@ -20,6 +20,7 @@ from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_draft_complaint,
     test_tender_below_lots,
 )
+from openprocurement.tender.core.constants import PROCURING_ENTITY_EVIDENCE_DOCUMENT_RULES
 from openprocurement.tender.core.tests.utils import change_auth, generate_req_response
 from openprocurement.tender.open.tests.above_threshold.award_blanks import (
     award_sign,
@@ -300,6 +301,8 @@ class TenderAwardRequirementResponseEvidenceResourceTest(
         self.assertEqual(response.content_type, "application/json")
         self.rr_id = response.json["data"][0]["id"]
 
+        # the document of the evidences of the criterion (the documentType the law 4888 rules require)
+        rule = PROCURING_ENTITY_EVIDENCE_DOCUMENT_RULES.get(boolean_requirement_criteria[0]["classification"]["id"])
         response = self.app.post_json(
             "/tenders/{}/awards/{}/documents?acc_token={}".format(self.tender_id, self.award_id, self.tender_token),
             {
@@ -308,6 +311,7 @@ class TenderAwardRequirementResponseEvidenceResourceTest(
                     "url": self.generate_docservice_url(),
                     "hash": "md5:" + "0" * 32,
                     "format": "application/msword",
+                    "documentType": (rule or {}).get("documentType"),
                 }
             },
         )

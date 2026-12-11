@@ -23,12 +23,14 @@ from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.tests.base import BaseWebTest as BaseApiWebTest
 from openprocurement.api.utils import get_now
 from openprocurement.tender.core.constants import (
+    CRITERION_ENVIRONMENTAL_MANAGEMENT_MEASURES,
     CRITERION_EVIDENCE_DOCUMENT_TYPES,
     CRITERION_SUBCONTRACTING_PROPORTION,
 )
 from openprocurement.tender.core.tests.utils import (
     change_auth,
     generate_req_response,
+    has_document_evidence,
     set_bid_items,
     set_bid_lotvalues,
     set_bid_requirement_responses,
@@ -84,14 +86,29 @@ def patch_string_requirements_without_expected_values(criteria):
                     requirement.update(patch)
 
 
+def patch_unfilled_standards_fields(criteria):
+    """
+    The fields the law 4888 criteria of the standards leave empty (the API rejects them):
+    the legislation of a law that isn't published yet (an empty identifier uri) and an empty source
+    """
+    for criterion in criteria:
+        legislation = criterion.get("legislation")
+        if legislation:
+            criterion["legislation"] = [item for item in legislation if (item.get("identifier") or {}).get("uri")]
+        if not criterion.get("source"):
+            criterion["source"] = "tenderer"
+
+
 ocds_resolver = RefResolver(base_uri=f"file://{os.path.join(current_dir, 'data')}/", referrer=ocds_release_schema)
 
-test_criteria_other = standards.load("criteria/other.json")
-test_criteria_article_16 = standards.load("criteria/article_16.json")
-test_criteria_article_17 = standards.load("criteria/article_17.json")
+test_criteria_other = standards.load("criteria/law_4888/tender/other_criteria.json")
 test_article_20_criteria = standards.load("criteria/law_4888/tender/selection_criteria.json")
 test_article_21_criteria = standards.load("criteria/law_4888/tender/exclusion_criteria.json")
-test_criteria_other_law_4888 = standards.load("criteria/law_4888/tender/other_criteria.json")
+
+# the criteria of the tenders created before Law 4888 (the tests of the previous rules patch LAW_4888_TENDERS_FROM)
+test_criteria_other_before_law_4888 = standards.load("criteria/other.json")
+test_criteria_article_16 = standards.load("criteria/article_16.json")
+test_criteria_article_17 = standards.load("criteria/article_17.json")
 
 ARTICLE_20_EXCLUDING_SUBCONTRACTING = ARTICLE_20 - {CRITERION_SUBCONTRACTING_PROPORTION}
 
@@ -101,20 +118,25 @@ test_criteria_ukraine_facility = standards.load("criteria/ukraine_facility.json"
 
 test_criteria_all = []
 test_criteria_all.extend(test_criteria_other)
-test_criteria_all.extend(test_criteria_article_17)
+test_criteria_all.extend(test_article_21_criteria)
+test_criteria_all.extend(test_article_20_criteria)
 
-test_criteria_all_law_4888 = []
-test_criteria_all_law_4888.extend(test_criteria_other_law_4888)
-test_criteria_all_law_4888.extend(test_article_21_criteria)
-test_criteria_all_law_4888.extend(test_article_20_criteria)
+test_criteria_all_before_law_4888 = []
+test_criteria_all_before_law_4888.extend(test_criteria_other_before_law_4888)
+test_criteria_all_before_law_4888.extend(test_criteria_article_17)
 
 # standards requirements with dataType=string but no expectedValues (free-text fields),
 patch_string_requirements_without_expected_values(test_criteria_all)
-patch_string_requirements_without_expected_values(test_criteria_all_law_4888)
+patch_string_requirements_without_expected_values(test_criteria_all_before_law_4888)
+patch_unfilled_standards_fields(test_criteria_all)
 
-test_other_criteria = get_criteria_by_ids_prefix(test_criteria_all, "CRITERION.OTHER")
+test_other_criteria = get_criteria_by_ids_prefix(test_criteria_other, "CRITERION.OTHER")
 test_exclusion_criteria = get_criteria_by_ids_prefix(test_criteria_all, "CRITERION.EXCLUSION")
-test_selection_criteria = get_criteria_by_ids_prefix(test_criteria_all, "CRITERION.SELECTION")
+# the selection criteria every procedure may have (article 20 is added by the law 4888 rules of the procedure)
+test_selection_criteria = get_criteria_by_ids(
+    test_criteria_all,
+    {CRITERION_ENVIRONMENTAL_MANAGEMENT_MEASURES, CRITERION_SUBCONTRACTING_PROPORTION},
+)
 
 test_language_criteria = get_criteria_by_ids(test_criteria_all, "CRITERION.OTHER.BID.LANGUAGE")
 test_tender_guarantee_criteria = get_criteria_by_ids(test_criteria_all, "CRITERION.OTHER.BID.GUARANTEE")
@@ -127,7 +149,6 @@ test_tech_feature_criteria = get_criteria_by_ids_prefix(
     test_criteria_all, "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
 )
 
-test_article_16_criteria = test_criteria_article_16
 test_lcc_criteria = test_criteria_lcc
 
 test_main_criteria = []
@@ -146,7 +167,7 @@ test_main_criteria.extend(test_selection_criteria)
 
 test_default_criteria = []
 test_default_criteria.extend(test_main_criteria)
-test_default_criteria.extend(test_article_16_criteria[:1])
+test_default_criteria.extend(test_article_20_criteria[:1])
 
 
 test_requirement_groups = test_exclusion_criteria[0]["requirementGroups"]
@@ -276,7 +297,6 @@ class BaseCoreWebTest(BaseWebTest):
     guarantee_criterion = None
     bid_item_product_required = False
     should_add_contract_proforma_doc = True
-    should_add_criteria_doc = False
 
     agreement_id = None
     tender_id = None
@@ -454,15 +474,39 @@ class BaseCoreWebTest(BaseWebTest):
         return self.criteria_doc_ids[key]
 
     def set_criteria_evidences_doc(self, data, tender_id=None, tender_token=None, classification_id=None):
-        if not self.should_add_criteria_doc:
-            return data
         for criterion in data if isinstance(data, list) else [data]:
+            # (a criterion without a document evidence needs no document of the tender)
+            if not has_document_evidence(criterion):
+                continue
             criterion_classification_id = (criterion.get("classification") or {}).get("id") or classification_id
             document_type = CRITERION_EVIDENCE_DOCUMENT_TYPES.get(
                 criterion_classification_id, TenderDocumentType.EVALUATION_CRITERIA
             )
             set_criteria_evidences_document(criterion, self.get_criteria_doc_id(tender_id, tender_token, document_type))
         return data
+
+    def cancel_lot_criteria(self, lot_id, tender_id=None, tender_token=None):
+        """
+        The owner cancels the requirements of the criteria of the lot: a lot with the active requirements
+        of its criteria can't be deleted (the law 4888 tenders have a selection criterion of every lot)
+        """
+        tender_id = tender_id or self.tender_id
+        tender_token = tender_token or self.tender_token
+        response = self.app.get(f"/tenders/{tender_id}/criteria")
+        for criterion in response.json["data"]:
+            if criterion.get("relatedItem") != lot_id:
+                continue
+            for requirement_group in criterion["requirementGroups"]:
+                for requirement in requirement_group["requirements"]:
+                    if requirement.get("status", "active") != "active":
+                        continue
+                    response = self.app.put_json(
+                        f"/tenders/{tender_id}/criteria/{criterion['id']}"
+                        f"/requirement_groups/{requirement_group['id']}/requirements/{requirement['id']}"
+                        f"?acc_token={tender_token}",
+                        {"data": {"status": "cancelled"}},
+                    )
+                    self.assertEqual(response.status, "200 OK")
 
     def activate_bid(self, tender_id, bid_id, bid_token, doc_id=None):
         self.add_sign_doc(

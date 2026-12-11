@@ -45,7 +45,7 @@ from openprocurement.tender.core.tests.cancellation import (
 )
 from openprocurement.tender.core.tests.criteria_utils import (
     add_criteria,
-    build_missing_lot_selection_criteria,
+    build_missing_lot_criteria,
 )
 from openprocurement.tender.core.tests.utils import (
     activate_contract,
@@ -3971,7 +3971,7 @@ def tender_with_guarantee_multilot(self):
             criterion["relatesTo"] = "lot"
             criterion["relatedItem"] = related_lot_id
 
-    criteria.extend(build_missing_lot_selection_criteria(criteria, tender["lots"]))
+    criteria.extend(build_missing_lot_criteria(criteria, tender["lots"]))
 
     self.set_criteria_evidences_doc(criteria)
     self.app.post_json(
@@ -4052,7 +4052,7 @@ def activate_bid_guarantee_multilot(self):
             criterion["relatesTo"] = "lot"
             criterion["relatedItem"] = related_lot_id
 
-    criteria.extend(build_missing_lot_selection_criteria(criteria, tender["lots"]))
+    criteria.extend(build_missing_lot_criteria(criteria, tender["lots"]))
 
     self.set_criteria_evidences_doc(criteria)
     self.app.post_json(

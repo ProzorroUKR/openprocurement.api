@@ -15,7 +15,6 @@ from openprocurement.api.procedure import kind_details
 from openprocurement.api.tests.mock import mock_dictionaries_api_get
 from openprocurement.api.utils import get_now
 from openprocurement.framework.core.procedure.state import framework
-from openprocurement.tender.core.procedure import utils as tender_utils
 from openprocurement.tender.core.procedure import validation as tender_validation
 from openprocurement.tender.core.procedure.state import tender
 
@@ -42,18 +41,6 @@ def patch_law_4888_procurement_method_types_constants(monkeypatch):
     """
     monkeypatch.setattr(tender_validation, "LAW_4888_PROCUREMENT_METHOD_TYPES_ENABLED", [])
     monkeypatch.setattr(tender_validation, "LAW_4888_PROCUREMENT_METHOD_TYPES_DISABLED", [])
-
-
-@pytest.fixture(autouse=True)
-def patch_law_4888_tenders_from_constant(monkeypatch):
-    """
-    Function patches constant:
-    - openprocurement.tender.core.procedure.utils.LAW_4888_TENDERS_FROM
-    in order to keep is_law_4888_tender true for LAW_4888_PROCUREMENT_METHOD_TYPES_ENABLED only,
-    not for every tender created by now. It is a different binding than the one of the module above,
-    so the creation of the law 4888 procedures is not affected
-    """
-    monkeypatch.setattr(tender_utils, "LAW_4888_TENDERS_FROM", get_now() + timedelta(days=365))
 
 
 @pytest.fixture(autouse=True)

@@ -219,6 +219,22 @@ for criterion in test_tender_pq_criteria:
     if criterion["classification"]["id"] == "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES":
         criterion["requirementGroups"][0]["requirements"] = deepcopy(test_tech_features_requirements)
 
+# the criteria of the procedure are posted together with the tender: a document evidence has no tender
+# document to reference yet (the law 4888 rules require one)
+test_tender_pq_criteria = deepcopy(test_tender_pq_criteria)
+for criterion in test_tender_pq_criteria:
+    for requirement_group in criterion["requirementGroups"]:
+        for requirement in requirement_group["requirements"]:
+            evidences = [
+                evidence
+                for evidence in requirement.get("eligibleEvidences") or []
+                if evidence.get("type", "statement") != "document"
+            ]
+            if evidences:
+                requirement["eligibleEvidences"] = evidences
+            else:
+                requirement.pop("eligibleEvidences", None)
+
 test_tender_pq_cancellation = {
     "reason": "cancellation reason",
     "reasonType": "noDemand",

@@ -3,7 +3,7 @@ from copy import deepcopy
 
 from openprocurement.tender.core.tests.base import (
     get_criteria_by_ids,
-    test_article_16_criteria,
+    test_article_20_criteria,
     test_criteria_all,
 )
 from openprocurement.tender.esco.tests.utils import prepare_items
@@ -99,7 +99,7 @@ test_tender_esco_required_criteria_ids = {
 
 test_tender_esco_criteria = []
 test_tender_esco_criteria.extend(get_criteria_by_ids(test_criteria_all, test_tender_esco_required_criteria_ids))
-test_tender_esco_criteria.extend(test_article_16_criteria[:1])
+test_tender_esco_criteria.extend(test_article_20_criteria[:1])
 
 
 class BaseESCOWebTest(BaseTenderWebTest):

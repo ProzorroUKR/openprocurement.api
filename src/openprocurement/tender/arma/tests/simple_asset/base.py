@@ -12,7 +12,7 @@ from openprocurement.tender.arma.tests.complex_asset.base import (
 )
 from openprocurement.tender.core.tests.base import (
     get_criteria_by_ids,
-    test_article_16_criteria,
+    test_article_20_criteria,
     test_criteria_all,
 )
 from openprocurement.tender.core.tests.utils import change_auth, set_tender_periods
@@ -99,7 +99,7 @@ test_tender_arma_simple_criteria = []
 test_tender_arma_simple_criteria.extend(
     get_criteria_by_ids(test_criteria_all, test_tender_arma_simple_required_criteria_ids)
 )
-test_tender_arma_simple_criteria.extend(test_article_16_criteria[:1])
+test_tender_arma_simple_criteria.extend(test_article_20_criteria[:1])
 
 test_agreement_arma_contract_raw_data = {
     "status": "active",

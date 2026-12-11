@@ -12,7 +12,6 @@ from openprocurement.tender.core.tests.base import (
     get_criteria_by_ids,
     test_article_20_criteria,
     test_criteria_all,
-    test_criteria_all_law_4888,
     test_tech_feature_criteria,
 )
 from openprocurement.tender.core.tests.criteria_utils import build_selection_criteria
@@ -37,7 +36,7 @@ def criterion_evidence_document_type(self):
     )
     for classification_ids, document_type, valid_doc_id in cases:
         invalid_doc_id = eligibility_doc_id if valid_doc_id == evaluation_doc_id else evaluation_doc_id
-        criteria = deepcopy(get_criteria_by_ids(test_criteria_all_law_4888, classification_ids)[:1])
+        criteria = deepcopy(get_criteria_by_ids(test_criteria_all, classification_ids)[:1])
         set_tender_criteria(criteria, tender.get("lots", []), tender.get("items", []))
         for requirement_group in criteria[0]["requirementGroups"]:
             for criterion_requirement in requirement_group["requirements"]:
@@ -322,7 +321,7 @@ def criterion_standards_fields(self):
     tender = response.json["data"]
 
     criteria_path = "/tenders/{}/criteria?acc_token={}".format(self.tender_id, self.tender_token)
-    criteria = deepcopy(get_criteria_by_ids(test_criteria_all_law_4888, {CRITERION_BID_GUARANTEE}))
+    criteria = deepcopy(get_criteria_by_ids(test_criteria_all, {CRITERION_BID_GUARANTEE}))
     set_tender_criteria(criteria, tender["lots"], tender.get("items", []))
     self.set_criteria_evidences_doc(criteria)
 

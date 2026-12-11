@@ -13,7 +13,7 @@ def delete_requirement_evidence(self):
         "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}/evidences?acc_token={}".format(
             self.tender_id, self.criteria_id, self.rg_id, self.requirement_id, self.tender_token
         ),
-        {"data": self.test_evidence_data},
+        {"data": self.get_evidence_data()},
     )
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
@@ -41,7 +41,7 @@ def delete_requirement_evidence(self):
         "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}/evidences?acc_token={}".format(
             self.tender_id, self.criteria_id, self.rg_id, self.requirement_id, self.tender_token
         ),
-        {"data": self.test_evidence_data},
+        {"data": self.get_evidence_data()},
     )
 
     self.assertEqual(response.status, "201 Created")

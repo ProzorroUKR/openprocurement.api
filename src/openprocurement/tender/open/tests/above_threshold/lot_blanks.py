@@ -1393,6 +1393,7 @@ def proc_2lot_2bid_1lot_del(self):
         {"data": bid_data},
     )
     bids.append(response.json)
+    self.cancel_lot_criteria(lots[0], tender_id, owner_token)
     response = self.app.delete("/tenders/{}/lots/{}?acc_token={}".format(self.tender_id, lots[0], owner_token))
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
