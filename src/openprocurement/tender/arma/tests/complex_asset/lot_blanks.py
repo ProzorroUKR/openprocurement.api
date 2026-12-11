@@ -1019,6 +1019,8 @@ def two_lot_2bid_1lot_del(self):
     self.set_responses(self.tender_id, response.json, "pending")
 
     bids.append(response.json)
+    # the criteria of the lot block its deletion while their requirements are active
+    self.cancel_lot_criteria(lots[0], tender_id, owner_token)
     response = self.app.delete("/tenders/{}/lots/{}?acc_token={}".format(self.tender_id, lots[0], owner_token))
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")

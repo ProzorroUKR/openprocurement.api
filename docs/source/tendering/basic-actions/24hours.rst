@@ -75,12 +75,12 @@
 
 Учасник торгів може змінювати відповіді на критерії `requirementResponses` у своїй пропозиції.
 
-Наприклад, учасник може видалити попередню відповідь на одну `requirementGroup` статті 17:
+Наприклад, учасник може видалити попередню відповідь на вимогу критерію статті 21:
 
 .. http:example:: ./http/24hours/delete-article-17-req-response.http
    :code:
 
-і натомість надати відповідь на іншу `requirementGroup` статті 17:
+і натомість надати нову відповідь на цю вимогу:
 
 .. http:example:: ./http/24hours/add-article-17-req-response.http
    :code:

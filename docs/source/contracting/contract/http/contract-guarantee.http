@@ -27,6 +27,7 @@ Content-Type: application/json
         "value": 5.0,
         "unit": {
           "name": "відсоток",
+          "name_en": "percent",
           "code": "P1"
         }
       },
@@ -35,6 +36,7 @@ Content-Type: application/json
         "value": 30,
         "unit": {
           "name": "день",
+          "name_en": "day",
           "code": "DAY"
         }
       }

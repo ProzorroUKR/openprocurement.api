@@ -526,6 +526,26 @@ def has_document_evidence(data):
     return False
 
 
+def drop_document_evidences(criteria):
+    """
+    Drop the evidences of the `document` type: they need a document of the tender to reference,
+    so they can't be posted by a caller that has no way to upload one
+    """
+    for criterion in criteria:
+        for requirement_group in criterion.get("requirementGroups") or []:
+            for requirement in requirement_group.get("requirements") or []:
+                evidences = [
+                    evidence
+                    for evidence in requirement.get("eligibleEvidences") or []
+                    if evidence.get("type", "statement") != "document"
+                ]
+                if evidences:
+                    requirement["eligibleEvidences"] = evidences
+                else:
+                    requirement.pop("eligibleEvidences", None)
+    return criteria
+
+
 def set_criteria_evidences_document(data, document_id):
     """
     Set title and relatedDocument of the document evidences (required by the law 4888 tenders).

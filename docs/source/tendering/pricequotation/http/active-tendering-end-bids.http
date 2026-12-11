@@ -67,7 +67,7 @@ Content-Type: application/json
             "code": "INH"
           },
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
           }
         },
@@ -81,7 +81,7 @@ Content-Type: application/json
           ],
           "id": "5d74108eba1a4df7ab32dca10e23991b",
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
           }
         },
@@ -95,7 +95,7 @@ Content-Type: application/json
           ],
           "id": "201b0c140bc942bebcc1545b3e617b95",
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
           }
         },
@@ -111,7 +111,7 @@ Content-Type: application/json
             "code": "A24"
           },
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
           }
         },
@@ -125,7 +125,7 @@ Content-Type: application/json
           ],
           "id": "0e904a72a58d4f50bb297535e5be1d03",
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
           }
         },
@@ -141,7 +141,7 @@ Content-Type: application/json
             "code": "H87"
           },
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
           }
         },
@@ -157,7 +157,7 @@ Content-Type: application/json
             "code": "H87"
           },
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
           }
         },
@@ -171,7 +171,7 @@ Content-Type: application/json
           ],
           "id": "270d5008288c44acbba3abc8900c88af",
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
           }
         },
@@ -187,31 +187,31 @@ Content-Type: application/json
             "code": "MON"
           },
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
           }
         },
         {
           "requirement": {
             "id": "011f5fd373724fa9a7522e3bc5519387",
-            "title": "Учасник процедури закупівлі не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\""
+            "title": "Суб’єкт господарювання або кінцевий бенефіціарний власник, член або учасник (акціонер) суб’єкта господарювання не є особою, до якої застосовано санкцію у виді заборони на здійснення у неї закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\", крім випадку, якщо активи такої особи у встановленому законодавством порядку передані в управління Національному агентству України з питань виявлення, розшуку та управління активами, одержаними від корупційних та інших злочинів"
           },
           "value": true,
           "id": "128e172bae1c4b9dba7a53aa690421d1",
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
           }
         },
         {
           "requirement": {
             "id": "5ba34c84d6f840978cd2f56222bdb187",
-            "title": "Учасник процедури закупівлі не мав з цим самим замовником договору про закупівлю, який було достроково розірвано через невиконання учасником своїх зобов’язань із застосуванням санкцій у вигляді штрафів та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору"
+            "title": "Суб’єкт господарювання не мав з цим самим замовником публічного договору, який було достроково розірвано через невиконання суб’єктом господарювання своїх зобов’язань із застосуванням санкції у виді неустойки та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору"
           },
           "value": true,
           "id": "d58c228b054647d8aaa7d1388d2ffed7",
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
           }
         }
@@ -299,7 +299,7 @@ Content-Type: application/json
             "code": "INH"
           },
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
           }
         },
@@ -313,7 +313,7 @@ Content-Type: application/json
           ],
           "id": "2dd47d925ca24156905779d12fa74cb0",
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
           }
         },
@@ -327,7 +327,7 @@ Content-Type: application/json
           ],
           "id": "7d8e3980f2264faeb094ffe3fd88aa9c",
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
           }
         },
@@ -343,7 +343,7 @@ Content-Type: application/json
             "code": "A24"
           },
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
           }
         },
@@ -357,7 +357,7 @@ Content-Type: application/json
           ],
           "id": "b514354f638c4addb615e56b7f2108ae",
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
           }
         },
@@ -373,7 +373,7 @@ Content-Type: application/json
             "code": "H87"
           },
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
           }
         },
@@ -389,7 +389,7 @@ Content-Type: application/json
             "code": "H87"
           },
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
           }
         },
@@ -403,7 +403,7 @@ Content-Type: application/json
           ],
           "id": "a656ae89174a4e76b534ca94e22f2700",
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
           }
         },
@@ -419,31 +419,31 @@ Content-Type: application/json
             "code": "MON"
           },
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.TECHNICAL_FEATURES"
           }
         },
         {
           "requirement": {
             "id": "011f5fd373724fa9a7522e3bc5519387",
-            "title": "Учасник процедури закупівлі не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\""
+            "title": "Суб’єкт господарювання або кінцевий бенефіціарний власник, член або учасник (акціонер) суб’єкта господарювання не є особою, до якої застосовано санкцію у виді заборони на здійснення у неї закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\", крім випадку, якщо активи такої особи у встановленому законодавством порядку передані в управління Національному агентству України з питань виявлення, розшуку та управління активами, одержаними від корупційних та інших злочинів"
           },
           "value": true,
           "id": "9d106b22f2be498a86abaa5b978f2119",
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
           }
         },
         {
           "requirement": {
             "id": "5ba34c84d6f840978cd2f56222bdb187",
-            "title": "Учасник процедури закупівлі не мав з цим самим замовником договору про закупівлю, який було достроково розірвано через невиконання учасником своїх зобов’язань із застосуванням санкцій у вигляді штрафів та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору"
+            "title": "Суб’єкт господарювання не мав з цим самим замовником публічного договору, який було достроково розірвано через невиконання суб’єктом господарювання своїх зобов’язань із застосуванням санкції у виді неустойки та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору"
           },
           "value": true,
           "id": "2e45c5cfd53c43c6a82b031891370cc7",
           "classification": {
-            "scheme": "LAW922",
+            "scheme": "LAW4888",
             "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
           }
         }

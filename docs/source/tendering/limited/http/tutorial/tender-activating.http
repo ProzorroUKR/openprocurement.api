@@ -25,60 +25,69 @@ Content-Type: application/json
     "criteria": [
       {
         "title": "Створення передумов для сталого розвитку та модернізації вітчизняної промисловості",
-        "description": "Товар включений до додаткового переліку, що затверджений Кабінетом Міністрів України, і має ступінь локалізації виробництва, який перевищує або дорівнює ступеню локалізації виробництва, встановленому на відповідний рік. Ці вимоги не застосовуються до закупівель, які підпадають під дію положень Закону України \"Про приєднання України до Угоди про державні закупівлі\", а також положень про державні закупівлі інших міжнародних договорів України, згода на обов’язковість яких надана Верховною Радою України",
+        "title_en": "Creating conditions for the sustainable development and modernisation of domestic industry",
+        "description": "Товар включений до додаткового переліку, що затверджений Кабінетом Міністрів України, і має ступінь локалізації виробництва, який перевищує або дорівнює ступеню локалізації виробництва, встановленому на відповідний рік. Ці вимоги не застосовуються до закупівель, які підпадають під дію положень Закону України \"Про приєднання України до Угоди про державні закупівлі\", а також положень про державні закупівлі інших міжнародних договорів України, згода на обов’язковість яких надана Верховною Радою України.",
+        "description_en": "The goods are included in the additional list approved by the Cabinet of Ministers of Ukraine and have a degree of production localisation that is equal to or exceeds the degree of production localisation established for the relevant year. These requirements shall not apply to procurements falling within the scope of the Law of Ukraine \"On Ukraine's Accession to the Agreement on Government Procurement\", or the government procurement provisions of other international treaties of Ukraine approved by the Verkhovna Rada of Ukraine as binding.",
         "source": "procuringEntity",
         "relatesTo": "item",
         "relatedItem": "3832f3c34ee64348b70743caca4f0ee3",
         "classification": {
-          "scheme": "LAW922",
+          "scheme": "LAW4888",
           "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.LOCAL_ORIGIN_LEVEL"
         },
         "id": "1e562b206b5a407db4ef610a8400dd94",
         "legislation": [
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n2151"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n1882"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "X.6"
+            "article": "Абзац 3 пункту 5 Розділу XIV",
+            "article_en": "Paragraph 3 of clause 5 of Section XIV"
           },
           {
-            "version": "2021-12-16",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "1977-IX",
-              "legalName": "Про внесення змін до Закону України \"Про публічні закупівлі\" щодо створення передумов для сталого розвитку та модернізації вітчизняної промисловості",
-              "uri": "https://zakon.rada.gov.ua/laws/show/1977-20"
+              "id": "4888-IX",
+              "legalName": "Закон України \"Про публічні закупівлі\"",
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n1882"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "1.4.1"
+            "article": "Абзац 5 пункту 5 Розділу XIV",
+            "article_en": "Paragraph 5 of clause 5 of Section XIV"
           },
           {
-            "version": "2023-04-11",
+            "version": "2026-11-06",
             "identifier": {
-              "id": "861-2022-п",
-              "legalName": "Про затвердження порядків підтвердження ступеня локалізації виробництва товарів та проведення моніторингу дотримання вимог щодо ступеня локалізації виробництва предметів закупівлі, внесених до переліку товарів, що є предметом закупівлі, з підтвердженим ступенем локалізації виробництва",
-              "uri": "https://zakon.rada.gov.ua/laws/show/861-2022-%D0%BF"
+              "id": "1389",
+              "legalName": "Деякі питання забезпечення локалізації виробництва товарів у публічних закупівлях",
+              "legalName_en": "Some issues of ensuring the localization of production of goods in public procurement",
+              "uri": "https://www.kmu.gov.ua/npas/deiaki-pytannia-zabezpechennia-lokalizatsii-vyrobnytstva-tovariv-u-publichnykh-zakupivliakh-1389-061126"
             },
-            "type": "NATIONAL_LEGISLATION",
-            "article": "1.4"
+            "type": "NATIONAL_LEGISLATION"
           }
         ],
         "requirementGroups": [
           {
-            "description": "За наявності складових вітчизняного виробництва у собівартості товару, підтверджується, що",
+            "description": "За наявності складових вітчизняного виробництва у собівартості товару, підтверджується, що:",
+            "description_en": "Where the cost of the goods includes domestically produced components, it is confirmed that:",
             "requirements": [
               {
                 "title": "Ступінь локалізації виробництва товару, що є предметом закупівлі, перевищує або дорівнює ступеню локалізації виробництва, встановленому на відповідний рік",
+                "title_en": "The degree of production localisation of the goods constituting the subject matter of procurement is equal to or exceeds the degree of production localisation established for the relevant year",
                 "dataType": "number",
                 "status": "active",
                 "unit": {
                   "name": "відсоток",
+                  "name_en": "percent",
                   "code": "P1"
                 },
-                "minValue": 30.0,
+                "minValue": 35.0,
                 "id": "9a21cf725b624da3ab35c2f69386a4cf",
                 "datePublished": "2027-01-01T00:00:00+02:00"
               }
@@ -86,10 +95,12 @@ Content-Type: application/json
             "id": "da8dd3e318c34d08a18238c1c19aeeeb"
           },
           {
-            "description": "За відсутності складових вітчизняного виробництва у собівартості товару, підтверджується, що",
+            "description": "За відсутності складових вітчизняного виробництва у собівартості товару, підтверджується, що:",
+            "description_en": "Where domestically produced components are not included in the cost of the goods, it is confirmed that:",
             "requirements": [
               {
                 "title": "Товар походить з однієї з країн, що підписала Угоду про державні закупівлі Світової Організації торгівлі (GPA) або іншої країни з якою Україна має міжнародні договори про державні закупівлі",
+                "title_en": "The goods originate in a country that is a Party to the Agreement on Government Procurement (GPA), or in another country with which Ukraine has concluded an international treaty containing provisions on government procurement",
                 "dataType": "string",
                 "status": "active",
                 "dataSchema": "ISO 3166-1 alpha-2",

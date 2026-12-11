@@ -87,13 +87,25 @@ Host: lb-api-sandbox.prozorro.gov.ua
       },
       {
         "requirement": {
-          "id": "dd27211b81ea470f84571c404e2e266c"
+          "id": "4fef3214c03f48819ea97ffa1fbe24ba"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "c73b6eda7b5342329b19f14accf77a28"
+          "id": "092e3a04b680429a8c5e9917dec212cd"
+        },
+        "value": true
+      },
+      {
+        "requirement": {
+          "id": "a0a255ed45b24b979c358cb0a1a1eaab"
+        },
+        "value": true
+      },
+      {
+        "requirement": {
+          "id": "06263df67e32480ca75357f32f7243e6"
         },
         "value": true
       },
@@ -105,31 +117,31 @@ Host: lb-api-sandbox.prozorro.gov.ua
       },
       {
         "requirement": {
-          "id": "db54e3fc88e740b0a93da88b7bb9edd0"
+          "id": "1e4ab76097ec474aa1d10d2414e27a00"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "29bd5de0efeb4207bb9f042753e5fd93"
+          "id": "48a51e5b98124bc195ef5a84fab7c57c"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "70a8e2c189dc47e5863a1653288be9d2"
+          "id": "77f3b6040e9541779334ec7262fb2b62"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "08eb60a4612340a0b970c7222ae64d33"
+          "id": "202081bee17e4275951cb6aaa3814dc2"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "062c560fc876415b86510cc9f7b7a33b"
+          "id": "9a64ebfc2b3b4c919bd4eebef5107681"
         },
         "value": true
       },
@@ -141,7 +153,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
       },
       {
         "requirement": {
-          "id": "67628d0415f34652a47548dffd4102e2"
+          "id": "9b45fdcf99ee487988f2ee123cd33375"
         },
         "value": true
       },
@@ -153,7 +165,13 @@ Host: lb-api-sandbox.prozorro.gov.ua
       },
       {
         "requirement": {
-          "id": "fc83f8c5d07f4352989c457e9ab624e6"
+          "id": "35431fb56d3048598fdf7ff2ba9b7c52"
+        },
+        "value": true
+      },
+      {
+        "requirement": {
+          "id": "62249541c2ec48daaed6d749e3f2a247"
         },
         "value": true
       }

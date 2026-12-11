@@ -10,7 +10,7 @@ from openprocurement.tender.core.tests.base import (
     get_criteria_by_ids,
     test_article_20_criteria,
     test_article_21_criteria,
-    test_criteria_other_law_4888,
+    test_criteria_other,
 )
 from openprocurement.tender.core.tests.criteria_utils import generate_responses
 from openprocurement.tender.core.tests.utils import (
@@ -231,7 +231,7 @@ class TenderLaw4888CriteriaResourceTest(BaseTenderOpenTenderingUAWebTest, MockWe
         self.assertEqual(response.status, "201 Created")
         bidding_documents_doc_id = response.json["data"]["id"]
 
-        guarantee_criteria = deepcopy(get_criteria_by_ids(test_criteria_other_law_4888, {CRITERION_BID_GUARANTEE}))
+        guarantee_criteria = deepcopy(get_criteria_by_ids(test_criteria_other, {CRITERION_BID_GUARANTEE}))
         set_tender_criteria(guarantee_criteria, lots, tender["items"])
         set_criteria_evidences_document(guarantee_criteria, bidding_documents_doc_id)
         guarantee_criteria[0]["relatesTo"] = "tender"

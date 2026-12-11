@@ -29,7 +29,7 @@ Content-Type: application/json
     "documents": [
       {
         "confidentiality": "public",
-        "documentType": "biddingDocuments",
+        "documentType": "eligibilityCriteria",
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
@@ -51,20 +51,6 @@ Content-Type: application/json
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/82e84e6db157438ab557f89f72f2323f?Signature=EMZ0%2FDBbyTNslWJkuqXEHQlflURe8zBc3WiXk6sCHhzy8UzlQrdbD4kNW6Y%2BrjGKFKKlYeeNPzMZx2A5etT7Bw%3D%3D&KeyID=a8968c46",
-        "documentOf": "tender",
-        "dateModified": "2027-01-01T00:00:00+02:00",
-        "author": "tender_owner"
-      },
-      {
-        "confidentiality": "public",
-        "documentType": "eligibilityCriteria",
-        "title": "sign.p7s",
-        "format": "application/pkcs7-signature",
-        "language": "uk",
-        "id": "760a95eb688e483d95d1727401d9dca2",
-        "datePublished": "2027-01-01T00:00:00+02:00",
-        "hash": "md5:00000000000000000000000000000000",
-        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/65794f212f5245caa40b5e9d09e1751d?Signature=7LRff0qDMMpzaz0RHam6uREvzKIrjVOTkp1CjPZ7%2F%2F5V5dyCXHOnGgWt82sr9DWDMo4ORNNCGcFeEnQMbBz1Cg%3D%3D&KeyID=a8968c46",
         "documentOf": "tender",
         "dateModified": "2027-01-01T00:00:00+02:00",
         "author": "tender_owner"
@@ -282,7 +268,7 @@ Content-Type: application/json
                     "title_en": "",
                     "type": "document",
                     "relatedDocument": {
-                      "id": "760a95eb688e483d95d1727401d9dca2"
+                      "id": "17dfc8c60f994e5bbd5b675f6629c7a3"
                     },
                     "id": "e2bc5cdab9284f8cac60ffb6b13e6cb7"
                   }
@@ -366,7 +352,7 @@ Content-Type: application/json
                     "title_en": "",
                     "type": "document",
                     "relatedDocument": {
-                      "id": "760a95eb688e483d95d1727401d9dca2"
+                      "id": "17dfc8c60f994e5bbd5b675f6629c7a3"
                     },
                     "id": "0a6bbca1e355426ca592b892bd038ba5"
                   }
@@ -503,7 +489,7 @@ Content-Type: application/json
                     "title_en": "",
                     "type": "document",
                     "relatedDocument": {
-                      "id": "760a95eb688e483d95d1727401d9dca2"
+                      "id": "17dfc8c60f994e5bbd5b675f6629c7a3"
                     },
                     "id": "677317bb4e53421597f6a1e7d9464426"
                   }
@@ -523,7 +509,7 @@ Content-Type: application/json
                     "title_en": "",
                     "type": "document",
                     "relatedDocument": {
-                      "id": "760a95eb688e483d95d1727401d9dca2"
+                      "id": "17dfc8c60f994e5bbd5b675f6629c7a3"
                     },
                     "id": "b0f530ca849249aea27a98887f4232a6"
                   }
@@ -579,7 +565,7 @@ Content-Type: application/json
                     "title_en": "",
                     "type": "document",
                     "relatedDocument": {
-                      "id": "760a95eb688e483d95d1727401d9dca2"
+                      "id": "17dfc8c60f994e5bbd5b675f6629c7a3"
                     },
                     "id": "8d9b22f2b3a3435b9f90727c9c3ee37f"
                   }
@@ -815,7 +801,7 @@ Content-Type: application/json
                     "title_en": "",
                     "type": "document",
                     "relatedDocument": {
-                      "id": "760a95eb688e483d95d1727401d9dca2"
+                      "id": "17dfc8c60f994e5bbd5b675f6629c7a3"
                     },
                     "id": "3b5c8aea55744da6b26fe7783d444c7a"
                   }
@@ -842,7 +828,7 @@ Content-Type: application/json
                     "title_en": "",
                     "type": "document",
                     "relatedDocument": {
-                      "id": "760a95eb688e483d95d1727401d9dca2"
+                      "id": "17dfc8c60f994e5bbd5b675f6629c7a3"
                     },
                     "id": "e697209ccdc44364b61111aea661a24a"
                   }
@@ -898,7 +884,7 @@ Content-Type: application/json
                     "title_en": "",
                     "type": "document",
                     "relatedDocument": {
-                      "id": "760a95eb688e483d95d1727401d9dca2"
+                      "id": "17dfc8c60f994e5bbd5b675f6629c7a3"
                     },
                     "id": "0794ebab41074f1c88540aa1f6a4935f"
                   }
@@ -925,7 +911,7 @@ Content-Type: application/json
                     "title_en": "",
                     "type": "document",
                     "relatedDocument": {
-                      "id": "760a95eb688e483d95d1727401d9dca2"
+                      "id": "17dfc8c60f994e5bbd5b675f6629c7a3"
                     },
                     "id": "48cd0e0785214813aede274cfbbdc842"
                   }
@@ -1116,7 +1102,7 @@ Content-Type: application/json
                     "title_en": "",
                     "type": "document",
                     "relatedDocument": {
-                      "id": "760a95eb688e483d95d1727401d9dca2"
+                      "id": "17dfc8c60f994e5bbd5b675f6629c7a3"
                     },
                     "id": "3a1f268b54d1406e9d6e977ea07a3c5a"
                   }

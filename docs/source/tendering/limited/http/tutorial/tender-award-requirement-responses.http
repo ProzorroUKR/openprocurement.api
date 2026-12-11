@@ -29,10 +29,11 @@ Content-Type: application/json
       "id": "8787e5ec459a4e83af122393f62bee13",
       "unit": {
         "name": "відсоток",
+        "name_en": "percent",
         "code": "P1"
       },
       "classification": {
-        "scheme": "LAW922",
+        "scheme": "LAW4888",
         "id": "CRITERION.OTHER.SUBJECT_OF_PROCUREMENT.LOCAL_ORIGIN_LEVEL"
       }
     }

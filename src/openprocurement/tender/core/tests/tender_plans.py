@@ -12,8 +12,13 @@ from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_buyer,
     test_tender_below_lots,
 )
-from openprocurement.tender.core.tests.criteria_utils import add_criteria
-from openprocurement.tender.core.tests.utils import set_tender_lots
+from openprocurement.tender.core.tests.base import test_default_criteria
+from openprocurement.tender.core.tests.criteria_utils import build_missing_lot_criteria
+from openprocurement.tender.core.tests.utils import (
+    drop_document_evidences,
+    set_tender_criteria,
+    set_tender_lots,
+)
 from openprocurement.tender.open.tests.above_threshold_ua.base import (
     test_tender_openua_config,
     test_tender_openua_data,
@@ -37,6 +42,23 @@ test_tender_openua_central_data["items"][0]["classification"]["id"] = test_plan_
 test_tender_openua_central_data["buyers"] = [deepcopy(test_tender_below_buyer)]
 test_tender_openua_central_data["buyers"][0]["id"] = uuid4().hex
 test_tender_openua_central_data["items"][0]["relatedBuyer"] = test_tender_openua_central_data["buyers"][0]["id"]
+
+
+def add_criteria(app, tender_id, tender_token):
+    """
+    The criteria the tender needs to be activated. The evidences of the `document` type are dropped:
+    they reference a document of the tender, and the plans of the tender are tested here, not the criteria
+    """
+    tender = app.get("/tenders/{}".format(tender_id)).json["data"]
+    criteria = deepcopy(test_default_criteria)
+    set_tender_criteria(criteria, tender.get("lots") or [], tender.get("items") or [])
+    criteria.extend(build_missing_lot_criteria(criteria, tender.get("lots") or []))
+    drop_document_evidences(criteria)
+    response = app.post_json(
+        "/tenders/{}/criteria?acc_token={}".format(tender_id, tender_token),
+        {"data": criteria},
+    )
+    assert response.status == "201 Created"
 
 
 def test_get_tender_plans_404(app):

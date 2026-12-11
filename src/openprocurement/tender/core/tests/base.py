@@ -488,11 +488,16 @@ class BaseCoreWebTest(BaseWebTest):
     def cancel_lot_criteria(self, lot_id, tender_id=None, tender_token=None):
         """
         The owner cancels the requirements of the criteria of the lot: a lot with the active requirements
-        of its criteria can't be deleted (the law 4888 tenders have a selection criterion of every lot)
+        of its criteria can't be deleted (the law 4888 tenders have a selection criterion of every lot).
+        The procedures of TENDERS_WITHOUT_CRITERIA have no criteria resource at all, so there is nothing
+        to cancel for them
         """
         tender_id = tender_id or self.tender_id
         tender_token = tender_token or self.tender_token
-        response = self.app.get(f"/tenders/{tender_id}/criteria")
+        response = self.app.get(f"/tenders/{tender_id}/criteria", status="*")
+        if response.status_int == 404:
+            return
+        self.assertEqual(response.status, "200 OK")
         for criterion in response.json["data"]:
             if criterion.get("relatedItem") != lot_id:
                 continue

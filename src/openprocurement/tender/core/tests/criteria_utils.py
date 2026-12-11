@@ -36,9 +36,15 @@ def build_selection_criteria(self, tender):
 def build_missing_lot_criteria(criteria, lots):
     """
     Every lot gets its own copy of the criteria related to a lot: the law 4888 tenders are checked
-    for the required criteria of every lot, not of the tender as a whole
+    for the required criteria of every lot, not of the tender as a whole.
+    The CRITERION.OTHER ones (the guarantee, the localization) aren't required of a lot: a test relates
+    them to the lot it needs, so they aren't copied to the rest of the lots
     """
-    lot_criteria = [criterion for criterion in criteria if criterion.get("relatesTo") == "lot"]
+    lot_criteria = [
+        criterion
+        for criterion in criteria
+        if criterion.get("relatesTo") == "lot" and not criterion["classification"]["id"].startswith("CRITERION.OTHER")
+    ]
     missing = []
     for classification_id in {criterion["classification"]["id"] for criterion in lot_criteria}:
         of_classification = [
@@ -54,7 +60,7 @@ def build_missing_lot_criteria(criteria, lots):
 
 
 def add_criteria(self, tender_id=None, tender_token=None, criteria=None):
-    app = self if isinstance(self, TestApp) else self.app
+    app = self.app
     if not tender_id:
         tender_id = self.tender_id
     if not tender_token:
@@ -109,9 +115,7 @@ def add_criteria(self, tender_id=None, tender_token=None, criteria=None):
     if not criteria:
         return
 
-    # (the docs tests call add_criteria with the app itself, they prepare the documents of the evidences themselves)
-    if not isinstance(self, TestApp):
-        self.set_criteria_evidences_doc(criteria, tender_id, tender_token)
+    self.set_criteria_evidences_doc(criteria, tender_id, tender_token)
 
     response = app.post_json(
         "/tenders/{}/criteria?acc_token={}".format(tender_id, tender_token),

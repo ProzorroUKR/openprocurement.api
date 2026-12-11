@@ -24,7 +24,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
       },
       {
         "requirement": {
-          "id": "caf8bbf47f58424fb7576faf96ef93c8"
+          "id": "70554a2a26e5403085be9cd87e402166"
         },
         "evidences": [
           {
@@ -40,7 +40,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
       },
       {
         "requirement": {
-          "id": "af5a4927c47d465992751976de230ad6"
+          "id": "995c0f65b4e746049435bea0972721a4"
         },
         "evidences": [
           {
@@ -148,7 +148,7 @@ Content-Type: application/json
       {
         "requirement": {
           "id": "9aa11069ad6b42fd971f269c3c63f5ee",
-          "title": "Учасник процедури закупівлі протягом останніх трьох років не притягувався до відповідальності за порушення у вигляді вчинення антиконкурентних узгоджених дій, що стосуються спотворення результатів торгів, аукціонів, конкурсів, тендерів"
+          "title": "Суб’єкт господарювання (учасник / кандидат) протягом останніх трьох років не притягувався до відповідальності за порушення, у вигляді вчинення антиконкурентних узгоджених дій, що стосуються спотворення результатів тендерів, торгів, аукціонів, конкурсів, відомості щодо якого містяться в Державному реєстрі суб’єктів господарювання, притягнутих до відповідальності за вчинення порушення"
         },
         "evidences": [
           {
@@ -164,13 +164,13 @@ Content-Type: application/json
         "value": true,
         "id": "d84d8aae66c44d5da25c644bf17c66d8",
         "classification": {
-          "scheme": "LAW922",
+          "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.FRAUD"
         }
       },
       {
         "requirement": {
-          "id": "caf8bbf47f58424fb7576faf96ef93c8",
+          "id": "70554a2a26e5403085be9cd87e402166",
           "title": "Учасник процедури закупівлі є нерезидентом"
         },
         "evidences": [
@@ -187,14 +187,14 @@ Content-Type: application/json
         "value": true,
         "id": "23f7b02a800549c589ff2c811e85fdee",
         "classification": {
-          "scheme": "LAW922",
-          "id": "CRITERION.EXCLUSION.NATIONAL.ANTI-CORRUPTION"
+          "scheme": "LAW4888",
+          "id": "CRITERION.EXCLUSION.NATIONAL.OTHER"
         }
       },
       {
         "requirement": {
-          "id": "af5a4927c47d465992751976de230ad6",
-          "title": "Учасник процедури закупівлі має антикорупційну програму чи уповноваженого з реалізації антикорупційної програми"
+          "id": "995c0f65b4e746049435bea0972721a4",
+          "title": "В Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань присутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\""
         },
         "evidences": [
           {
@@ -210,8 +210,8 @@ Content-Type: application/json
         "value": true,
         "id": "c5ece8c08b98499fa54064973b6c56ef",
         "classification": {
-          "scheme": "LAW922",
-          "id": "CRITERION.EXCLUSION.NATIONAL.ANTI-CORRUPTION"
+          "scheme": "LAW4888",
+          "id": "CRITERION.EXCLUSION.NATIONAL.OTHER"
         }
       }
     ],

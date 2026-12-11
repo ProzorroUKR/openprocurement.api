@@ -73,11 +73,11 @@ msgstr "If updated field is not forbidden, we will see an error:"
 msgid "Учасник торгів може змінювати відповіді на критерії `requirementResponses` у своїй пропозиції."
 msgstr "The bidder can update `requirementResponses` for his bid."
 
-msgid "Наприклад, учасник може видалити попередню відповідь на одну `requirementGroup` статті 17:"
-msgstr "For example, the bidder can delete `requirementResponses` from one requirementGroup in article 17:"
+msgid "Наприклад, учасник може видалити попередню відповідь на вимогу критерію статті 21:"
+msgstr "For example, the bidder can delete the previous `requirementResponse` to a requirement of an article 21 criterion:"
 
-msgid "і натомість надати відповідь на іншу `requirementGroup` статті 17:"
-msgstr "and then add new `requirementResponses` for another requirementGroup in article 17:"
+msgid "і натомість надати нову відповідь на цю вимогу:"
+msgstr "and then add a new `requirementResponse` to the same requirement:"
 
 msgid "Учасник може додавати/змінювати `evidences` у вигляді файлів:"
 msgstr "The bidder can add/change `evidences` for requirementResponses:"
