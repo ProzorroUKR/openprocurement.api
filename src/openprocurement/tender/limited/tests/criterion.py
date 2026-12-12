@@ -69,6 +69,7 @@ class TenderCriteriaBaseTestMixin:
                 {"data": criteria_data},
             )
             criterion = response.json["data"][0]
+            self.other_criteria_classification_id = criterion["classification"]["id"]
             self.criteria_id = criterion["id"]
             self.rg_id = criterion["requirementGroups"][0]["id"]
             self.requirement_id = criterion["requirementGroups"][0]["requirements"][0]["id"]

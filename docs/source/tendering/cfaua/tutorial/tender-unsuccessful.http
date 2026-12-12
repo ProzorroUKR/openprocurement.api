@@ -15,6 +15,34 @@ Content-Type: application/json
     "documents": [
       {
         "confidentiality": "public",
+        "documentType": "eligibilityCriteria",
+        "title": "sign.p7s",
+        "format": "application/pkcs7-signature",
+        "language": "uk",
+        "id": "ff2d7248652c4be9a7b13771caa4619a",
+        "datePublished": "2027-03-25T00:02:05+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/d109244e377e430eadb4520b6e083998?Signature=UHwbnV3xRrCb5cnKbKzTHQQdMQilNmva8AdrwZVlr2oWzG9SaLDl6kyH4v%2FwQsSYc158d9ApraPsJl2hDUzVCg%3D%3D&KeyID=a8968c46",
+        "documentOf": "tender",
+        "dateModified": "2027-03-25T00:02:05+02:00",
+        "author": "tender_owner"
+      },
+      {
+        "confidentiality": "public",
+        "documentType": "evaluationCriteria",
+        "title": "sign.p7s",
+        "format": "application/pkcs7-signature",
+        "language": "uk",
+        "id": "a826815a55df4495b2ffbb3d34961a21",
+        "datePublished": "2027-03-25T00:02:05+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/c567d1c0d97947d892a008288295eb04?Signature=%2FwzvTU2uL2WLVwxrbPJ5ymIHcQzdjL%2Bwhpr1FV06mvpj4US%2FZa3fXJFN2UKdLqkTii3LB%2Bb8xWwZfmo5iHX8Bw%3D%3D&KeyID=a8968c46",
+        "documentOf": "tender",
+        "dateModified": "2027-03-25T00:02:05+02:00",
+        "author": "tender_owner"
+      },
+      {
+        "confidentiality": "public",
         "documentType": "notice",
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
@@ -46,36 +74,43 @@ Content-Type: application/json
     "criteria": [
       {
         "title": "Строк дії тендерної пропозиції",
-        "description": "Строк, протягом якого тендерні пропозиції вважаються дійсними, але не менше 90 днів із дати кінцевого строку подання тендерних пропозицій",
+        "title_en": "Bid validity period",
+        "description": "Строк, протягом якого тендерні пропозиції вважаються дійсними, але не менше 90 днів із дати кінцевого строку подання тендерних пропозицій.",
+        "description_en": "Bid validity term, during which the bids are deemed to be valid, but at least 90 days upon the bid submission deadline.",
         "source": "tenderer",
         "relatesTo": "tender",
         "classification": {
-          "scheme": "LAW922",
+          "scheme": "LAW4888",
           "id": "CRITERION.OTHER.BID.VALIDITY_PERIOD"
         },
         "id": "5c406562423b493abae6181d3c9dc75b",
         "legislation": [
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1398"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n864"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "22.2.11"
+            "article": "Пункт 10 частини 2 статті 24",
+            "article_en": "Clause 10 of part 2 of article 24"
           }
         ],
         "requirementGroups": [
           {
-            "description": "Підтверджується, що",
+            "description": "Підтверджується, що:",
+            "description_en": "It is confirmed that:",
             "requirements": [
               {
                 "title": "Строк дії тендерної пропозиції із дати кінцевого строку подання тендерних пропозицій",
+                "title_en": "Bid validity term, during which the bids are deemed to be valid, but at least 90 days upon the bid submission deadline",
                 "dataType": "integer",
                 "status": "active",
                 "unit": {
                   "name": "день",
+                  "name_en": "day",
                   "code": "DAY"
                 },
                 "minValue": 90,
@@ -89,32 +124,38 @@ Content-Type: application/json
       },
       {
         "title": "Мова (мови) тендерної пропозиції",
-        "description": "Тендерна пропозиція та усі документи, які передбачені вимогами тендерної документації і додатками до неї, складаються українською мовою.\nЯкщо в складі тендерної пропозиції надається документ на іншій мові, ніж українська, учасник надає автентичний переклад цього документа українською мовою. Відповідальність за якість та достовірність перекладу несе учасник. Тексти повинні бути автентичними, визначальним є текст викладений українською мовою.\nДана вимога не відноситься до власних назв та/або загальноприйнятих визначень, термінів, малюнків, креслень тощо",
+        "title_en": "Bid language(s)",
+        "description": "Під час проведення закупівлі всі документи, що готуються замовником, складаються українською мовою. За рішенням замовника одночасно всі документи можуть містити автентичний переклад на іншу мову. Визначальним є текст, викладений українською мовою. Тендерна пропозиція / заявка, інформація та усі документи, що входять до складу тендерної пропозиції / заявки та підготовлені безпосередньо суб’єктом господарювання / кандидатом / учасником процедури закупівлі, мають бути складені українською мовою або містити автентичний переклад на українську мову. Визначальним є текст, викладений українською мовою.",
+        "description_en": "During procurement, all documents prepared by the procuring entity shall be drawn up in the Ukrainian language. By decision of the procuring entity, all such documents may simultaneously include an authentic translation into another language. In the event of any discrepancy, the text in the Ukrainian language shall prevail. A bid/request to participate, the information contained therein, and all documents forming part of the bid/request to participate and prepared directly by the economic operator / candidate / bidder shall be drawn up in the Ukrainian language or be accompanied by an authentic translation into the Ukrainian language. In the event of any discrepancy, the text in the Ukrainian language shall prevail.",
         "source": "tenderer",
         "relatesTo": "tender",
         "classification": {
-          "scheme": "LAW922",
+          "scheme": "LAW4888",
           "id": "CRITERION.OTHER.BID.LANGUAGE"
         },
         "id": "2addc446f54f476dbd3405e69c11f125",
         "legislation": [
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1398"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n580"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "22.2.13"
+            "article": "Частина 9 статті 15",
+            "article_en": "Part 9 of article 15"
           }
         ],
         "requirementGroups": [
           {
-            "description": "Підтверджується, що",
+            "description": "Підтверджується, що:",
+            "description_en": "It is confirmed that:",
             "requirements": [
               {
                 "title": "Мова тендерної пропозиції",
+                "title_en": "Language of the bid",
                 "dataType": "string",
                 "status": "active",
                 "dataSchema": "ISO 639-3",
@@ -135,37 +176,47 @@ Content-Type: application/json
       },
       {
         "title": "Наявність впливу на прийняття рішення замовника",
-        "description": "Замовник має незаперечні докази того, що учасник процедури закупівлі пропонує, дає або погоджується дати прямо чи опосередковано будь-якій службовій (посадовій) особі замовника, іншого державного органу винагороду в будь-якій формі (пропозиція щодо найму на роботу, цінна річ, послуга тощо) з метою вплинути на прийняття рішення щодо визначення переможця процедури закупівлі або застосування замовником певної процедури закупівлі",
+        "title_en": "Influence on the procuring entity's decision-making",
+        "description": "Замовник має незаперечні докази того, що суб’єкт господарювання надає або погоджується надати прямо чи опосередковано будь-якій службовій (посадовій) особі замовника, іншого державного органу винагороду в будь-якій формі (пропозиція про найм на роботу, цінна річ, послуга або інша винагорода) з метою впливу на прийняття рішення про визначення переможця або розгляд документів, поданих суб’єктом господарювання, або застосування замовником певного способу закупівель, визначеного цим Законом.",
+        "description_en": "The procuring entity possesses irrefutable evidence that the economic operator offers or agrees to offer, directly or indirectly, any remuneration in any form (including an offer of employment, a valuable item, a service or any other benefit) to any officer (official) of the procuring entity or of another State authority for the purpose of influencing the decision on the selection of the winner, the examination of the documents submitted by the economic operator, or the application by the procuring entity of a procurement method provided for by this Law.",
         "source": "procuringEntity",
         "relatesTo": "tender",
         "classification": {
-          "scheme": "LAW922",
+          "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.MISINTERPRETATION"
         },
         "id": "a61ef1da4a6a4dc59053db228358d828",
         "legislation": [
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n686"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "17.1.1"
+            "article": "Пункт 1 частини 1 статті 21",
+            "article_en": "Clause 1 of part 1 of article 21"
           }
         ],
         "requirementGroups": [
           {
-            "description": "Підтверджується, що",
+            "description": "Підтверджується, що:",
+            "description_en": "It is confirmed that:",
             "requirements": [
               {
-                "title": "Учасник процедури закупівлі пропонує, дає або погоджується дати прямо чи опосередковано будь-якій службовій (посадовій) особі замовника, іншого державного органу винагороду в будь-якій формі (пропозиція щодо найму на роботу, цінна річ, послуга тощо) з метою вплинути на прийняття рішення щодо визначення переможця процедури закупівлі або застосування замовником певної процедури закупівлі",
+                "title": "Суб’єкт господарювання надає або погоджується надати прямо чи опосередковано будь-якій службовій (посадовій) особі замовника, іншого державного органу винагороду в будь-якій формі (пропозиція про найм на роботу, цінна річ, послуга або інша винагорода) з метою впливу на прийняття рішення про визначення переможця або розгляд документів, поданих суб’єктом господарювання, або застосування замовником певного способу закупівель, визначеного цим Законом",
+                "title_en": "The economic operator offers or agrees to offer, directly or indirectly, any remuneration in any form (an offer of employment, a valuable item, a service or any other benefit) to any officer (official) of the procuring entity or of another State authority for the purpose of influencing the decision on the selection of the winner, the examination of the documents submitted by the economic operator, or the application by the procuring entity of a procurement method provided for by this Law",
                 "dataType": "boolean",
                 "eligibleEvidences": [
                   {
                     "title": "Документальне підтвердження",
+                    "title_en": "",
                     "type": "document",
+                    "relatedDocument": {
+                      "id": "ff2d7248652c4be9a7b13771caa4619a"
+                    },
                     "id": "43c8c86d42c7418981c4f06d234f735c"
                   }
                 ],
@@ -180,47 +231,56 @@ Content-Type: application/json
       },
       {
         "title": "Вчинення корупційних правопорушень",
-        "description": "Відомості про юридичну особу, яка є учасником процедури закупівлі, внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов’язані з корупцією правопорушення; Службову (посадову) особу учасника процедури закупівлі, яку уповноважено учасником представляти його інтереси під час проведення процедури закупівлі, фізичну особу, яка є учасником, було притягнуто згідно із законом до відповідальності за вчинення корупційного правопорушення або правопорушення, пов’язаного з корупцією",
+        "title_en": "Commission of corruption offences",
+        "description": "Відомості про суб’єкта господарювання внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов’язані з корупцією правопорушення; керівника суб’єкта господарювання або суб’єкта господарювання було притягнуто до відповідальності згідно із законом за вчинення корупційного правопорушення або правопорушення, пов’язаного з корупцією.",
+        "description_en": "Information concerning the economic operator has been entered into the Unified State Register of Persons Who Have Committed Corruption or Corruption-Related Offences; the head of the economic operator or the economic operator has been held liable in accordance with the law for committing a corruption offence or a corruption-related offence.",
         "source": "winner",
         "relatesTo": "tender",
         "classification": {
-          "scheme": "LAW922",
+          "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.CORRUPTION"
         },
         "id": "decf5cc02e3a49a782f37a76e8ef502c",
         "legislation": [
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n688"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "17.1.2"
+            "article": "Пункт 2 частини 1 статті 21",
+            "article_en": "Clause 2 of part 1 of article 21"
           },
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n688"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "17.1.3"
+            "article": "Пункт 3 частини 1 статті 21",
+            "article_en": "Clause 3 of part 1 of article 21"
           }
         ],
         "requirementGroups": [
           {
-            "description": "Юридичною особою підтверджується, що",
+            "description": "Підтверджується, що:",
+            "description_en": "It is confirmed that:",
             "requirements": [
               {
-                "title": "Відомості про учасника процедури закупівлі не внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов'язані з корупцією правопорушення",
+                "title": "Відомості про суб’єкта господарювання не внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов’язані з корупцією правопорушення",
+                "title_en": "Information concerning the economic operator has not been entered into the Unified State Register of Persons Who Have Committed Corruption or Corruption-Related Offences",
                 "dataType": "boolean",
                 "eligibleEvidences": [
                   {
-                    "title": "Документальне підтвердження",
-                    "type": "document",
+                    "title": "Довідка з НАЗК",
+                    "title_en": "Certificate from the NAPC",
+                    "type": "statement",
                     "id": "ecf8e05455514db19d1efe9c6161a9a4"
                   }
                 ],
@@ -230,12 +290,17 @@ Content-Type: application/json
                 "datePublished": "2027-03-25T00:02:05+02:00"
               },
               {
-                "title": "Службову (посадову) особу учасника процедури закупівлі, яку уповноважено учасником представляти його інтереси під час проведення процедури закупівлі, не було притягнуто згідно із законом до відповідальності за вчинення корупційного правопорушення або правопорушення, пов'язаного з корупцією",
+                "title": "Керівника суб’єкта господарювання або суб’єкта господарювання не було притягнуто до відповідальності згідно із законом за вчинення корупційного правопорушення або правопорушення, пов’язаного з корупцією",
+                "title_en": "The head of the economic operator and the economic operator have not been held liable in accordance with the law for committing a corruption offence or a corruption-related offence",
                 "dataType": "boolean",
                 "eligibleEvidences": [
                   {
                     "title": "Документальне підтвердження",
+                    "title_en": "",
                     "type": "document",
+                    "relatedDocument": {
+                      "id": "ff2d7248652c4be9a7b13771caa4619a"
+                    },
                     "id": "837433d446c54d60864e95975b3d4dbf"
                   }
                 ],
@@ -246,158 +311,213 @@ Content-Type: application/json
               }
             ],
             "id": "c06626fa12b34dd0a5f7edeafcdb84b0"
-          },
-          {
-            "description": "Фізичною особою підтверджується, що",
-            "requirements": [
-              {
-                "title": "Учасника процедури закупівлі не було притягнуто згідно із законом до відповідальності за вчинення корупційного правопорушення або правопорушення, пов'язаного з корупцією",
-                "dataType": "boolean",
-                "eligibleEvidences": [
-                  {
-                    "title": "Документальне підтвердження",
-                    "type": "document",
-                    "id": "b8c310333fa346ebba1b743c9cdf5514"
-                  }
-                ],
-                "status": "active",
-                "expectedValue": true,
-                "id": "542c1c7d0b6d45d3ae844c217a1370c4",
-                "datePublished": "2027-03-25T00:02:05+02:00"
-              }
-            ],
-            "id": "f5758359694742f2bf6bbd49d14aa735"
           }
         ]
       },
       {
         "title": "Вчинення економічних правопорушень",
-        "description": "Cуб’єкт господарювання (учасник) протягом останніх трьох років притягувався до відповідальності за порушення, передбачене пунктом 4 частини другої статті 6, пунктом 1 статті 50 Закону України \"Про захист економічної конкуренції\", у вигляді вчинення антиконкурентних узгоджених дій, що стосуються спотворення результатів тендерів",
+        "title_en": "Commission of economic offences",
+        "description": "Суб’єкт господарювання (учасник / кандидат) протягом останніх трьох років притягувався до відповідальності за порушення, передбачене пунктом 4 частини другої статті 6, пунктом 1 статті 50 Закону України \"Про захист економічної конкуренції\", у вигляді вчинення антиконкурентних узгоджених дій, що стосуються спотворення результатів тендерів, торгів, аукціонів, конкурсів, відомості щодо якого містяться в Державному реєстрі суб’єктів господарювання, притягнутих до відповідальності за вчинення порушення.",
+        "description_en": "During the preceding three years, the economic operator (bidder/candidate) has been held liable for the infringement provided for in Clause 4 of Part 2 of Article 6 and Clause 1 of Article 50 of the Law of Ukraine \"On Protection of Economic Competition\", consisting in anti-competitive concerted practices that distort the results of tenders, bidding procedures, auctions or competitions, and information concerning such infringement is contained in the State Register of Economic Operators Held Liable for Competition Law Infringements.",
         "source": "tenderer",
         "relatesTo": "tender",
         "classification": {
-          "scheme": "LAW922",
+          "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.FRAUD"
         },
-        "id": "0bbc701a587440fb8b5c8c924fe4454f",
+        "id": "542c1c7d0b6d45d3ae844c217a1370c4",
         "legislation": [
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n689"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "17.1.4"
+            "article": "Пункт 4 частини 1 статті 21",
+            "article_en": "Clause 4 of part 1 of article 21"
           },
           {
-            "version": "2024-05-16",
+            "version": "2026-06-21",
             "identifier": {
               "id": "2210-III",
               "legalName": "Закон України \"Про захист економічної конкуренції\"",
+              "legalName_en": "Law of Ukraine \"On Protection of Economic Competition\"",
               "uri": "https://zakon.rada.gov.ua/laws/show/2210-14#n46"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "6.2.4"
+            "article": "Пункт 4 частини 2 статті 6",
+            "article_en": "Clause 4 of part 2 of article 6"
           },
           {
-            "version": "2024-05-16",
+            "version": "2026-06-21",
             "identifier": {
               "id": "2210-III",
               "legalName": "Закон України \"Про захист економічної конкуренції\"",
+              "legalName_en": "Law of Ukraine \"On Protection of Economic Competition\"",
               "uri": "https://zakon.rada.gov.ua/laws/show/2210-14#n456"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "50.1"
+            "article": "Пункт 1 статті 50",
+            "article_en": "Clause 1 of article 50"
           }
         ],
         "requirementGroups": [
           {
-            "description": "Підтверджується, що",
+            "description": "Підтверджується, що:",
+            "description_en": "It is confirmed that:",
             "requirements": [
               {
-                "title": "Учасник процедури закупівлі протягом останніх трьох років не притягувався до відповідальності за порушення у вигляді вчинення антиконкурентних узгоджених дій, що стосуються спотворення результатів торгів, аукціонів, конкурсів, тендерів",
+                "title": "Суб’єкт господарювання (учасник / кандидат) протягом останніх трьох років не притягувався до відповідальності за порушення, у вигляді вчинення антиконкурентних узгоджених дій, що стосуються спотворення результатів тендерів, торгів, аукціонів, конкурсів, відомості щодо якого містяться в Державному реєстрі суб’єктів господарювання, притягнутих до відповідальності за вчинення порушення",
+                "title_en": "During the preceding three years, the economic operator (bidder/candidate) has not been held liable for an infringement consisting in anti-competitive concerted practices that distort the results of tenders, bidding procedures, auctions or competitions, information on which is contained in the State Register of Economic Operators Held Liable for Committing an Infringement",
                 "dataType": "boolean",
                 "status": "active",
                 "expectedValue": true,
-                "id": "5a96a7a9e3e7472fa4f837e31cf0ba5d",
+                "id": "f5758359694742f2bf6bbd49d14aa735",
                 "datePublished": "2027-03-25T00:02:05+02:00"
               }
             ],
-            "id": "9e7690a845434249b39c67eced62f98b"
+            "id": "0bbc701a587440fb8b5c8c924fe4454f"
           }
         ]
       },
       {
         "title": "Вчинення кримінальних правопорушень",
-        "description": "Службова (посадова) особа учасника процедури закупівлі, яка підписала тендерну пропозицію (або уповноважена на підписання договору в разі переговорної процедури закупівлі) або фізична особа, яка є учасником процедури закупівлі, була засуджена за кримінальне правопорушення, вчинене з корисливих мотивів (зокрема, пов’язане з хабарництвом, шахрайством та відмиванням коштів), судимість з якої не знято або не погашено у встановленому законом порядку",
-        "source": "winner",
+        "title_en": "Commission of criminal offences",
+        "description": "Суб’єкта господарювання або керівника суб’єкта господарювання було засуджено за кримінальне правопорушення, вчинене з корисливих мотивів, судимість з якого не знято або не погашено у встановленому законом порядку.",
+        "description_en": "The economic operator or the head of the economic operator has been convicted of a criminal offence committed for mercenary motives, where the conviction has not been expunged or cancelled in accordance with the procedure established by law.",
+        "source": "tenderer",
         "relatesTo": "tender",
         "classification": {
-          "scheme": "LAW922",
+          "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.PARTICIPATION_IN_CRIMINAL_ORGANISATION"
         },
-        "id": "b004b435380748adbaec806ce25354d3",
+        "id": "5a96a7a9e3e7472fa4f837e31cf0ba5d",
         "legislation": [
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n691"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "17.1.5"
+            "article": "Пункт 5 частини 1 статті 21",
+            "article_en": "Clause 5 of part 1 of article 21"
           },
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n691"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "17.1.6"
+            "article": "Пункт 6 частини 1 статті 21",
+            "article_en": "Clause 6 of part 1 of article 21"
           }
         ],
         "requirementGroups": [
           {
-            "description": "Фізичною особою підтверджується, що",
+            "description": "Підтверджується, що:",
+            "description_en": "It is confirmed that:",
             "requirements": [
               {
-                "title": "Учасник процедури закупівлі не був засуджений за кримінальне правопорушення, вчинене з корисливих мотивів (зокрема, пов’язане з хабарництвом та відмиванням коштів), судимість з якої знято або погашено у встановленому законом порядку",
+                "title": "Суб’єкта господарювання не було засуджено за кримінальне правопорушення, вчинене з корисливих мотивів, судимість з якого не знято або не погашено у встановленому законом порядку",
+                "title_en": "The economic operator has not been convicted of a criminal offence committed for mercenary motives in respect of which the conviction has not been expunged or cancelled in accordance with the procedure established by law",
                 "dataType": "boolean",
                 "eligibleEvidences": [
                   {
                     "title": "Документальне підтвердження",
+                    "title_en": "",
                     "type": "document",
+                    "relatedDocument": {
+                      "id": "ff2d7248652c4be9a7b13771caa4619a"
+                    },
+                    "id": "b8c310333fa346ebba1b743c9cdf5514"
+                  }
+                ],
+                "status": "active",
+                "expectedValue": true,
+                "id": "9e7690a845434249b39c67eced62f98b",
+                "datePublished": "2027-03-25T00:02:05+02:00"
+              },
+              {
+                "title": "Керівника суб’єкта господарювання не було засуджено за кримінальне правопорушення, вчинене з корисливих мотивів, судимість з якого не знято або не погашено у встановленому законом порядку",
+                "title_en": "The head of the economic operator has not been convicted of a criminal offence committed for mercenary motives in respect of which the conviction has not been expunged or cancelled in accordance with the procedure established by law",
+                "dataType": "boolean",
+                "eligibleEvidences": [
+                  {
+                    "title": "Документальне підтвердження",
+                    "title_en": "",
+                    "type": "document",
+                    "relatedDocument": {
+                      "id": "ff2d7248652c4be9a7b13771caa4619a"
+                    },
                     "id": "6716c4e587884b0cb155f247c63c243b"
                   }
                 ],
                 "status": "active",
                 "expectedValue": true,
-                "id": "664fc53a9785417192ce6dd53861f74c",
+                "id": "b004b435380748adbaec806ce25354d3",
                 "datePublished": "2027-03-25T00:02:05+02:00"
               }
             ],
-            "id": "5415760aa527464a84538571ad96aae8"
-          },
+            "id": "664fc53a9785417192ce6dd53861f74c"
+          }
+        ]
+      },
+      {
+        "title": "Наявність зв'язку суб’єкта господарювання з іншими учасниками процедури або замовником",
+        "title_en": "Links between the economic operator and other bidders or the procuring entity",
+        "description": "Тендерна пропозиція / заявка для участі у кваліфікаційному відборі кандидатів до процедури інноваційного партнерства / динамічної системи закупівель, пропозиція для участі в запиті пропозицій учасників серед кандидатів, включених до динамічної системи закупівель за результатами першого етапу, заявка для участі у конкурентному діалозі / конкурентній процедурі з переговорами, заявка для участі у кваліфікаційному відборі кандидатів до процедури торгів з обмеженою участю подана суб’єктом господарювання або участь у переговорній процедурі без попередньої публікації бере суб’єкт господарювання, який є пов’язаною особою з іншими суб’єктами господарювання, що беруть участь у закупівлі, та/або з уповноваженою особою, та/або з керівником замовника.",
+        "description_en": "The bid, the request to participate in the prequalification for the innovation partnership procedure, the request to participate in the DPS prequalification, the bid submitted in response to a notice for price quotation among candidates admitted under the DPS as a result of its first stage, the request to participate in the competitive dialogue procedure / competitive procedure with negotiation, or the request to participate in the prequalification for the restricted tendering procedure has been submitted by an economic operator, or participation in the negotiated procedure without prior publication involves an economic operator, that is a related person of other economic operators participating in the procurement and/or of the authorised person and/or of the head of the procuring entity.",
+        "source": "procuringEntity",
+        "relatesTo": "tender",
+        "classification": {
+          "scheme": "LAW4888",
+          "id": "CRITERION.EXCLUSION.MISCONDUCT.MARKET_DISTORTION"
+        },
+        "id": "5415760aa527464a84538571ad96aae8",
+        "legislation": [
           {
-            "description": "Юридичною особою підтверджується, що",
+            "version": "2026-05-27",
+            "identifier": {
+              "id": "4888-IX",
+              "legalName": "Закон України \"Про публічні закупівлі\"",
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n692"
+            },
+            "type": "NATIONAL_LEGISLATION",
+            "article": "Пункт 7 частини 1 статті 21",
+            "article_en": "Clause 7 of part 1 of article 21"
+          }
+        ],
+        "requirementGroups": [
+          {
+            "description": "Підтверджується, що:",
+            "description_en": "It is confirmed that:",
             "requirements": [
               {
-                "title": "Службова (посадова) особа учасника процедури закупівлі, яка підписала тендерну пропозицію (або уповноважена на підписання договору в разі переговорної процедури закупівлі), не була засуджена за кримінальне правопорушення, вчинене з корисливих мотивів (зокрема, пов’язане з хабарництвом, шахрайством та відмиванням коштів), судимість з якої знято або погашено у встановленому законом порядку",
+                "title": "Суб’єкт господарювання є пов’язаною особою з іншими суб’єктами господарювання, що беруть участь у закупівлі, та/або з уповноваженою особою, та/або з керівником замовника",
+                "title_en": "The economic operator is a related person of other economic operators participating in the procurement and/or of the authorised person and/or of the head of the procuring entity",
                 "dataType": "boolean",
                 "eligibleEvidences": [
                   {
                     "title": "Документальне підтвердження",
+                    "title_en": "",
                     "type": "document",
+                    "relatedDocument": {
+                      "id": "ff2d7248652c4be9a7b13771caa4619a"
+                    },
                     "id": "c8368d1aec60480cbf97355c144f43bc"
                   }
                 ],
                 "status": "active",
-                "expectedValue": true,
                 "id": "62f9ca57f04e47f7a60ecf32b7d63b96",
                 "datePublished": "2027-03-25T00:02:05+02:00"
               }
@@ -407,42 +527,42 @@ Content-Type: application/json
         ]
       },
       {
-        "title": "Наявність зв'язку учасника з іншими учасниками процедури або замовником",
-        "description": "Тендерна пропозиція подана учасником конкурентної процедури закупівлі або участь у переговорній процедурі бере учасник, який є пов’язаною особою з іншими учасниками процедури закупівлі та/або з уповноваженою особою (особами), та/або з керівником замовника",
-        "source": "procuringEntity",
+        "title": "Порушення справи про банкрутство",
+        "title_en": "Opening of bankruptcy proceedings",
+        "description": "Суб’єкта господарювання у встановленому законом порядку визнано банкрутом та стосовно нього відкрито ліквідаційну процедуру.",
+        "description_en": "The economic operator has been declared bankrupt in accordance with the procedure established by law and liquidation proceedings have been commenced in respect thereof.",
+        "source": "tenderer",
         "relatesTo": "tender",
         "classification": {
-          "scheme": "LAW922",
-          "id": "CRITERION.EXCLUSION.MISCONDUCT.MARKET_DISTORTION"
+          "scheme": "LAW4888",
+          "id": "CRITERION.EXCLUSION.BUSINESS.BANKRUPTCY"
         },
         "id": "1366b315d91d452a8d583922f8e37324",
         "legislation": [
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n694"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "17.1.7"
+            "article": "Пункт 8 частини 1 статті 21",
+            "article_en": "Clause 8 of part 1 of article 21"
           }
         ],
         "requirementGroups": [
           {
-            "description": "Підтверджується, що",
+            "description": "Підтверджується, що:",
+            "description_en": "It is confirmed that:",
             "requirements": [
               {
-                "title": "Учасник процедури закупівлі є пов'язаною особою з іншими учасниками та/або з уповноваженою особою (особами), та/або з керівником замовника",
+                "title": "Суб’єкта господарювання у встановленому законом порядку не визнано банкрутом та стосовно нього не відкрито ліквідаційну процедуру",
+                "title_en": "The economic operator has not been declared bankrupt in accordance with the procedure established by law and no liquidation proceedings have been commenced in respect thereof",
                 "dataType": "boolean",
-                "eligibleEvidences": [
-                  {
-                    "title": "Документальне підтвердження",
-                    "type": "document",
-                    "id": "1646132ba1c14af5b5f20d7039388ae9"
-                  }
-                ],
                 "status": "active",
+                "expectedValue": true,
                 "id": "fc7f5f99dbcc40968115cf218912fc8e",
                 "datePublished": "2027-03-25T00:02:05+02:00"
               }
@@ -452,39 +572,58 @@ Content-Type: application/json
         ]
       },
       {
-        "title": "Порушення справи про банкрутство",
-        "description": "Учасник процедури закупівлі визнаний у встановленому законом порядку банкрутом та стосовно нього відкрита ліквідаційна процедура",
-        "source": "winner",
+        "title": "Наявність інших підстав для відмови в участі у процедурі закупівлі",
+        "title_en": "Other grounds for refusal of participation in the procurement procedure",
+        "description": "В Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань відсутня інформація, визначена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\" (крім нерезидентів).",
+        "description_en": "The Unified State Register of Legal Entities, Individual Entrepreneurs and Public Associations does not contain the information referred to in Clause 9 of Part 2 of Article 9 of the Law of Ukraine \"On State Registration of Legal Entities, Individual Entrepreneurs and Public Associations\" (except in the case of non-residents).",
+        "source": "tenderer",
         "relatesTo": "tender",
         "classification": {
-          "scheme": "LAW922",
-          "id": "CRITERION.EXCLUSION.BUSINESS.BANKRUPTCY"
+          "scheme": "LAW4888",
+          "id": "CRITERION.EXCLUSION.NATIONAL.OTHER"
         },
         "id": "ef31b46cddd04f059edbb90897439929",
         "legislation": [
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n695"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "17.1.8"
+            "article": "Пункт 9 частини 1 статті 21",
+            "article_en": "Clause 9 of part 1 of article 21"
+          },
+          {
+            "version": "2026-04-24",
+            "identifier": {
+              "id": "755-IV",
+              "legalName": "Закон України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\"",
+              "legalName_en": "Law of Ukraine \"On State Registration of Legal Entities, Individual Entrepreneurs and Public Organisations\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/755-15#n160"
+            },
+            "type": "NATIONAL_LEGISLATION",
+            "article": "Пункт 9 частини 2 статті 9",
+            "article_en": "Clause 9 of part 2 of article 9"
           }
         ],
         "requirementGroups": [
           {
-            "description": "Підтверджується, що",
+            "description": "Резидентом підтверджується, що:",
+            "description_en": "A resident confirms that:",
             "requirements": [
               {
-                "title": "Учасник процедури закупівлі не визнаний у встановленому законом порядку банкрутом та стосовно нього не відкрита ліквідаційна процедура",
+                "title": "В Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань присутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\"",
+                "title_en": "The Unified State Register of Legal Entities, Individual Entrepreneurs and Public Associations contains the information referred to in Clause 9 of Part 2 of Article 9 of the Law of Ukraine \"On State Registration of Legal Entities, Individual Entrepreneurs and Public Associations\"",
                 "dataType": "boolean",
                 "eligibleEvidences": [
                   {
-                    "title": "Документальне підтвердження",
-                    "type": "document",
-                    "id": "e27477215e904befbac0efb5224a8331"
+                    "title": "Витяг з ЄДР",
+                    "title_en": "Extract from the USR",
+                    "type": "statement",
+                    "id": "1646132ba1c14af5b5f20d7039388ae9"
                   }
                 ],
                 "status": "active",
@@ -494,51 +633,59 @@ Content-Type: application/json
               }
             ],
             "id": "0b3bf13ebe5c454d93d18df3833113e6"
+          },
+          {
+            "description": "Нерезидентом підтверджується, що:",
+            "description_en": "A non-resident confirms that:",
+            "requirements": [
+              {
+                "title": "Учасник процедури закупівлі є нерезидентом",
+                "title_en": "The bidder is a non-resident",
+                "dataType": "boolean",
+                "status": "active",
+                "expectedValue": true,
+                "id": "096fce281e924e9ab114b69bbc91722c",
+                "datePublished": "2027-03-25T00:02:05+02:00"
+              }
+            ],
+            "id": "db11235e47984841b748f7cc037a3b9e"
           }
         ]
       },
       {
         "title": "Наявність антикорупційної програми",
-        "description": "Юридична особа, яка є учасником процедури закупівлі (крім нерезидентів), не має антикорупційної програми чи уповноваженого з реалізації антикорупційної програми, якщо вартість закупівлі товару (товарів), послуги (послуг) або робіт дорівнює чи перевищує 20 мільйонів гривень (у тому числі за лотом)",
+        "title_en": "Existence of an anti-corruption programme",
+        "description": "Суб’єкт господарювання (юридична особа) (крім нерезидентів) не має антикорупційної програми чи уповноваженого з реалізації антикорупційної програми, якщо вартість закупівлі товару (товарів), робіт або послуги (послуг) дорівнює чи перевищує 20 мільйонів гривень (у тому числі за лотом).",
+        "description_en": "The economic operator (legal entity) (except a non-resident) does not have an anti-corruption programme or an officer responsible for the implementation of the anti-corruption programme, where the value of the procurement of goods, works or service(s) is equal to or exceeds UAH 20 million (including by lot).",
         "source": "tenderer",
         "relatesTo": "tender",
         "classification": {
-          "scheme": "LAW922",
+          "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.NATIONAL.ANTI-CORRUPTION"
         },
-        "id": "096fce281e924e9ab114b69bbc91722c",
+        "id": "279053772afa4a27b679d54517655657",
         "legislation": [
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n695"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "17.1.10"
+            "article": "Пункт 10 частини 1 статті 21",
+            "article_en": "Clause 10 of part 1 of article 21"
           }
         ],
         "requirementGroups": [
           {
-            "description": "Резидентом підтверджується, що",
+            "description": "Резидентом підтверджується, що:",
+            "description_en": "A resident confirms that:",
             "requirements": [
               {
-                "title": "Учасник процедури закупівлі має антикорупційну програму чи уповноваженого з реалізації антикорупційної програми",
-                "dataType": "boolean",
-                "status": "active",
-                "expectedValue": true,
-                "id": "db11235e47984841b748f7cc037a3b9e",
-                "datePublished": "2027-03-25T00:02:05+02:00"
-              }
-            ],
-            "id": "279053772afa4a27b679d54517655657"
-          },
-          {
-            "description": "Нерезидентом підтверджується, що",
-            "requirements": [
-              {
-                "title": "Учасник процедури закупівлі є нерезидентом",
+                "title": "Суб’єкт господарювання має антикорупційну програму чи уповноваженого з реалізації антикорупційної програми",
+                "title_en": "The economic operator has an anti-corruption programme or an officer responsible for the implementation of the anti-corruption programme",
                 "dataType": "boolean",
                 "status": "active",
                 "expectedValue": true,
@@ -547,35 +694,56 @@ Content-Type: application/json
               }
             ],
             "id": "aad1cf499f6b49fbb58f0e4ee2defbf1"
+          },
+          {
+            "description": "Нерезидентом підтверджується, що:",
+            "description_en": "A non-resident confirms that:",
+            "requirements": [
+              {
+                "title": "Суб’єкт господарювання є нерезидентом",
+                "title_en": "The economic operator is a non-resident",
+                "dataType": "boolean",
+                "status": "active",
+                "expectedValue": true,
+                "id": "86f505ea6fa143beacd810a816b7e690",
+                "datePublished": "2027-03-25T00:02:05+02:00"
+              }
+            ],
+            "id": "93a485187fb84814a8fb2440b64005fc"
           }
         ]
       },
       {
         "title": "Вчинення правопорушень, повʼязаних із застосуванням санкцій",
-        "description": "Учасник процедури закупівлі є особою, до якої застосовано санкцію у виді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\"",
+        "title_en": "Offences related to the application of sanctions",
+        "description": "Суб’єкт господарювання або кінцевий бенефіціарний власник, член або учасник (акціонер) суб’єкта господарювання є особою, до якої застосовано санкцію у виді заборони на здійснення у неї закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\", крім випадку, якщо активи такої особи у встановленому законодавством порядку передані в управління Національному агентству України з питань виявлення, розшуку та управління активами, одержаними від корупційних та інших злочинів.",
+        "description_en": "The economic operator, or its ultimate beneficial owner, member or participant (shareholder), is a person in respect of whom the sanction prohibiting the procurement of goods, works and services from that person has been imposed pursuant to the Law of Ukraine \"On Sanctions\", except where the assets of such person have been transferred for management to the National Agency of Ukraine for Finding, Tracing and Management of Assets Derived from Corruption and Other Crimes in accordance with the procedure established by law.",
         "source": "tenderer",
         "relatesTo": "tender",
         "classification": {
-          "scheme": "LAW922",
+          "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
         },
-        "id": "86f505ea6fa143beacd810a816b7e690",
+        "id": "30e04a30dfb840dbb8ce11f3fcd078bb",
         "legislation": [
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n695"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "17.1.11"
+            "article": "Пункт 11 частини 1 статті 21",
+            "article_en": "Clause 11 of part 1 of article 21"
           },
           {
-            "version": "2024-04-08",
+            "version": "2025-08-01",
             "identifier": {
               "id": "1644-VII",
               "legalName": "Закон України \"Про санкції\"",
+              "legalName_en": "Law of Ukraine \"On Sanctions\"",
               "uri": "https://zakon.rada.gov.ua/laws/show/1644-18"
             },
             "type": "NATIONAL_LEGISLATION"
@@ -583,76 +751,67 @@ Content-Type: application/json
         ],
         "requirementGroups": [
           {
-            "description": "Підтверджується, що",
+            "description": "Підтверджується, що:",
+            "description_en": "It is confirmed that:",
             "requirements": [
               {
-                "title": "Учасник процедури закупівлі не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\"",
+                "title": "Суб’єкт господарювання або кінцевий бенефіціарний власник, член або учасник (акціонер) суб’єкта господарювання не є особою, до якої застосовано санкцію у виді заборони на здійснення у неї закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\", крім випадку, якщо активи такої особи у встановленому законодавством порядку передані в управління Національному агентству України з питань виявлення, розшуку та управління активами, одержаними від корупційних та інших злочинів",
+                "title_en": "Neither the economic operator nor its ultimate beneficial owner, member or participant (shareholder) is a person in respect of whom the sanction prohibiting the procurement of goods, works and services from that person has been imposed pursuant to the Law of Ukraine \"On Sanctions\", except where the assets of such person have been transferred for management to the National Agency of Ukraine for Finding, Tracing and Management of Assets Derived from Corruption and Other Crimes in accordance with the procedure established by law",
                 "dataType": "boolean",
                 "status": "active",
                 "expectedValue": true,
-                "id": "93a485187fb84814a8fb2440b64005fc",
+                "id": "1fb4da9dbc494f76a3e138e143dcf58b",
                 "datePublished": "2027-03-25T00:02:05+02:00"
               }
             ],
-            "id": "30e04a30dfb840dbb8ce11f3fcd078bb"
+            "id": "321061a9565c40cf8c00300c11159560"
           }
         ]
       },
       {
-        "title": "Вчинення правопорушень, пов'язаних з використанням дитячої праці чи будь-якими формами торгівлі людьми",
-        "description": "Cлужбова (посадова) особа учасника процедури закупівлі, яку уповноважено учасником представляти його інтереси під час проведення процедури закупівлі, фізичну особу, яка є учасником, було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов’язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми",
+        "title": "Вчинення правопорушень, пов'язаних з використанням дитячої праці чи будь-якими формами торгівлі людьми, фінансування тероризму, вчинення терористичного акту",
+        "title_en": "Offences related to the use of child labour, any form of trafficking in human beings, the financing of terrorism or the commission of a terrorist act",
+        "description": "Керівника суб’єкта господарювання або суб’єкта господарювання притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов’язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми, фінансування тероризму, вчинення терористичного акту.",
+        "description_en": "The head of the economic operator or the economic operator has been held liable in accordance with the law for an offence related to the use of child labour, any form of trafficking in human beings, the financing of terrorism, or the commission of a terrorist act.",
         "source": "winner",
         "relatesTo": "tender",
         "classification": {
-          "scheme": "LAW922",
+          "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONVICTIONS.CHILD_LABOUR-HUMAN_TRAFFICKING"
         },
-        "id": "1fb4da9dbc494f76a3e138e143dcf58b",
+        "id": "faa32281f8d0430e9c5c2f9b705994e4",
         "legislation": [
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n698"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "17.1.12"
+            "article": "Пункт 12 частини 1 статті 21",
+            "article_en": "Clause 12 of part 1 of article 21"
           }
         ],
         "requirementGroups": [
           {
-            "description": "Фізичною особою підтверджується, що",
+            "description": "Фізичною особою підтверджується, що:",
+            "description_en": "A natural person confirms that:",
             "requirements": [
               {
-                "title": "Учасника процедури закупівлі не було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов'язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми",
+                "title": "Керівника суб’єкта господарювання не було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов’язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми, фінансування тероризму, вчинення терористичного акту",
+                "title_en": "The head of the economic operator has not been held liable in accordance with the law for an offence related to the use of child labour, any form of trafficking in human beings, the financing of terrorism or the commission of a terrorist act",
                 "dataType": "boolean",
                 "eligibleEvidences": [
                   {
                     "title": "Документальне підтвердження",
+                    "title_en": "",
                     "type": "document",
-                    "id": "65037a49136944f2bb6c04153f0fdb0a"
-                  }
-                ],
-                "status": "active",
-                "expectedValue": true,
-                "id": "321061a9565c40cf8c00300c11159560",
-                "datePublished": "2027-03-25T00:02:05+02:00"
-              }
-            ],
-            "id": "faa32281f8d0430e9c5c2f9b705994e4"
-          },
-          {
-            "description": "Юридичною особою підтверджується, що",
-            "requirements": [
-              {
-                "title": "Службова (посадова) особа учасника процедури закупівлі, яку уповноважено учасником представляти його інтереси під час проведення процедури закупівлі не було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов'язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми",
-                "dataType": "boolean",
-                "eligibleEvidences": [
-                  {
-                    "title": "Документальне підтвердження",
-                    "type": "document",
-                    "id": "51507196dec648709e482e51ae9cd3e8"
+                    "relatedDocument": {
+                      "id": "ff2d7248652c4be9a7b13771caa4619a"
+                    },
+                    "id": "e27477215e904befbac0efb5224a8331"
                   }
                 ],
                 "status": "active",
@@ -662,73 +821,117 @@ Content-Type: application/json
               }
             ],
             "id": "54766ccdffff4b4380f4ae279ec347c9"
+          },
+          {
+            "description": "Юридичною особою підтверджується, що:",
+            "description_en": "A legal entity confirms that:",
+            "requirements": [
+              {
+                "title": "Суб’єкта господарювання не було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов’язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми, фінансування тероризму, вчинення терористичного акту",
+                "title_en": "The economic operator has not been held liable in accordance with the law for an offence related to the use of child labour, any form of trafficking in human beings, the financing of terrorism or the commission of a terrorist act",
+                "dataType": "boolean",
+                "eligibleEvidences": [
+                  {
+                    "title": "Документальне підтвердження",
+                    "title_en": "",
+                    "type": "document",
+                    "relatedDocument": {
+                      "id": "ff2d7248652c4be9a7b13771caa4619a"
+                    },
+                    "id": "65037a49136944f2bb6c04153f0fdb0a"
+                  }
+                ],
+                "status": "active",
+                "expectedValue": true,
+                "id": "8e3581c1819048bfb475107dad64465a",
+                "datePublished": "2027-03-25T00:02:05+02:00"
+              }
+            ],
+            "id": "00eef72b631c43f0b541d75055cae3dc"
           }
         ]
       },
       {
         "title": "Наявність заборгованості зі сплати податків і зборів",
-        "description": "Учасник процедури закупівлі має заборгованість із сплати податків і зборів (обов’язкових платежів), крім випадку, якщо такий учасник здійснив заходи щодо розстрочення і відстрочення такої заборгованості у порядку та на умовах, визначених законодавством країни реєстрації такого учасника",
+        "title_en": "Outstanding tax and duty liabilities",
+        "description": "Суб’єкт господарювання має заборгованість із сплати податків і зборів (обов’язкових платежів), крім випадку, якщо такий суб’єкт господарювання здійснив заходи щодо розстрочення і відстрочення такої заборгованості у порядку та на умовах, визначених законодавством держави реєстрації такого суб’єкта господарювання.",
+        "description_en": "The economic operator has outstanding tax liabilities or liabilities in respect of duties and charges (mandatory payments), except where that economic operator has arranged for the deferral or instalment payment of such liabilities in accordance with the procedure and conditions established by the legislation of the State in which that economic operator is registered.",
         "source": "winner",
         "relatesTo": "tender",
         "classification": {
-          "scheme": "LAW922",
+          "scheme": "LAW4888",
           "id": "CRITERION.EXCLUSION.CONTRIBUTIONS.PAYMENT_OF_TAXES"
         },
-        "id": "8e3581c1819048bfb475107dad64465a",
+        "id": "1ac105491b7d4724b38182322765cad1",
         "legislation": [
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n698"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "17.1.13"
+            "article": "Пункт 13 частини 1 статті 21",
+            "article_en": "Clause 13 of part 1 of article 21"
           }
         ],
         "requirementGroups": [
           {
-            "description": "При відсутності заборгованості підтверджується, що",
+            "description": "При відсутності заборгованості підтверджується, що:",
+            "description_en": "Where there is no outstanding liability, it is confirmed that:",
             "requirements": [
               {
-                "title": "Учасник процедури закупівлі не має заборгованості зі сплати податків і зборів (обов'язкових платежів)",
+                "title": "Суб’єкт господарювання не має заборгованості зі сплати податків і зборів (обов'язкових платежів)",
+                "title_en": "The economic operator has no outstanding tax liabilities or liabilities in respect of duties and charges (mandatory payments)",
                 "dataType": "boolean",
                 "eligibleEvidences": [
                   {
                     "title": "Документальне підтвердження",
+                    "title_en": "",
                     "type": "document",
-                    "id": "75aa96fa0d77470aae80140f0eed0508"
-                  }
-                ],
-                "status": "active",
-                "expectedValue": true,
-                "id": "00eef72b631c43f0b541d75055cae3dc",
-                "datePublished": "2027-03-25T00:02:05+02:00"
-              }
-            ],
-            "id": "1ac105491b7d4724b38182322765cad1"
-          },
-          {
-            "description": "При наявності заборгованності підтверджується, що",
-            "requirements": [
-              {
-                "title": "Учасник процедури закупівлі здійснив заходи щодо розстрочення і відстрочення такої заборгованості у порядку та на умовах, визначених законодавством країни реєстрації такого учасника",
-                "dataType": "boolean",
-                "eligibleEvidences": [
-                  {
-                    "title": "Документальне підтвердження",
-                    "type": "document",
-                    "id": "c5a4b707a7104abb84f717b39091d1f5"
+                    "relatedDocument": {
+                      "id": "ff2d7248652c4be9a7b13771caa4619a"
+                    },
+                    "id": "51507196dec648709e482e51ae9cd3e8"
                   }
                 ],
                 "status": "active",
                 "expectedValue": true,
                 "id": "d6cac69d20b24cacb0c5051825dce030",
                 "datePublished": "2027-03-25T00:02:05+02:00"
+              }
+            ],
+            "id": "38df058fa63f4768bcf0744c325732d4"
+          },
+          {
+            "description": "При наявності заборгованності підтверджується, що:",
+            "description_en": "Where there is an outstanding liability, it is confirmed that:",
+            "requirements": [
+              {
+                "title": "Суб’єкт господарювання здійснив заходи щодо розстрочення і відстрочення такої заборгованості у порядку та на умовах, визначених законодавством держави реєстрації такого суб’єкта господарювання",
+                "title_en": "The economic operator has arranged for the deferral or instalment payment of such liabilities in accordance with the procedure and conditions established by the legislation of the State in which it is registered",
+                "dataType": "boolean",
+                "eligibleEvidences": [
+                  {
+                    "title": "Документальне підтвердження",
+                    "title_en": "",
+                    "type": "document",
+                    "relatedDocument": {
+                      "id": "ff2d7248652c4be9a7b13771caa4619a"
+                    },
+                    "id": "75aa96fa0d77470aae80140f0eed0508"
+                  }
+                ],
+                "status": "active",
+                "expectedValue": true,
+                "id": "0ddf5131bd4d4438af667b2c8543af53",
+                "datePublished": "2027-03-25T00:02:05+02:00"
               },
               {
                 "title": "Характер та причина існуючої заборгованості",
+                "title_en": "Nature and reason for the outstanding liability",
                 "dataType": "string",
                 "status": "active",
                 "expectedValues": [
@@ -738,76 +941,63 @@ Content-Type: application/json
                   "Особливості діяльності під час воєнного стану"
                 ],
                 "expectedMinItems": 1,
-                "id": "38df058fa63f4768bcf0744c325732d4",
+                "id": "9159839b7ca747a8987f28725b7cdc99",
                 "datePublished": "2027-03-25T00:02:05+02:00"
               },
               {
                 "title": "Сума існуючої заборгованості, грн.",
+                "title_en": "Amount of the outstanding liability, UAH",
                 "dataType": "number",
                 "status": "active",
                 "unit": {
                   "name": "одиниця",
+                  "name_en": "accounting unit",
                   "code": "E50"
                 },
                 "minValue": 0.0,
-                "id": "0ddf5131bd4d4438af667b2c8543af53",
+                "id": "32aa1bb9a92c4e90ac914ecfb020b62c",
                 "datePublished": "2027-03-25T00:02:05+02:00"
               }
             ],
-            "id": "9159839b7ca747a8987f28725b7cdc99"
+            "id": "a451557e05bd4622a62458bd4d2018b6"
           }
         ]
       },
       {
-        "title": "Наявність не виконаних зобов'язань за раніше укладеним договором",
-        "description": "Замовник може прийняти рішення про відмову учаснику в участі у процедурі закупівлі та може відхилити тендерну пропозицію учасника в разі, якщо учасник процедури закупівлі не виконав свої зобов’язання за раніше укладеним договором про закупівлю з цим самим замовником, що призвело до його дострокового розірвання, і було застосовано санкції у вигляді штрафів та/або відшкодування збитків - протягом трьох років з дати дострокового розірвання такого договору. Учасник процедури закупівлі, що перебуває в обставинах, зазначених у частині другій цієї статті, може надати підтвердження вжиття заходів для доведення своєї надійності, незважаючи на наявність відповідної підстави для відмови в участі у процедурі закупівлі. Для цього учасник (суб’єкт господарювання) повинен довести, що він сплатив або зобов’язався сплатити відповідні зобов’язання та відшкодування завданих збитків. Якщо замовник вважає таке підтвердження достатнім, учаснику не може бути відмовлено в участі в процедурі закупівлі",
-        "source": "winner",
+        "title": "Отримання конкурентної переваги або порушення принципу недискримінації та рівного ставлення",
+        "title_en": "Competitive advantage obtained or breach of the principles of non-discrimination and equal treatment",
+        "description": "Cуб’єкт господарювання отримав від замовника під час проведення попередніх ринкових консультацій інформацію, що може надати йому конкурентну перевагу перед іншими учасниками, кандидатами, або попереднє залучення суб’єкта господарювання до підготовки процедури закупівлі призвело до порушення принципу недискримінації та рівного ставлення до суб’єктів господарювання. Відмова в участі в закупівлі з цієї підстави застосовується лише за умови, що дотримання зазначених принципів неможливо забезпечити в інший спосіб.",
+        "description_en": "During the conduct of preliminary market consultations, the economic operator obtained information from the procuring entity that may confer a competitive advantage over other bidders or candidates, or the prior involvement of the economic operator in the preparation of the procurement procedure resulted in a breach of the principles of non-discrimination and equal treatment of economic operators. Refusal of participation in procurement on this ground shall apply only where compliance with those principles cannot be ensured by other means.",
+        "source": "tenderer",
         "relatesTo": "tender",
         "classification": {
-          "scheme": "LAW922",
-          "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
+          "scheme": "LAW4888",
+          "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.PROCEDURE_PREPARATION"
         },
-        "id": "32aa1bb9a92c4e90ac914ecfb020b62c",
+        "id": "ecdfbe7559ce432fa2b102bf03aa9985",
         "legislation": [
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1273"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n700"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "17.2"
+            "article": "Пункт 14 частини 1 статті 21",
+            "article_en": "Clause 14 of part 1 of article 21"
           }
         ],
         "requirementGroups": [
           {
-            "description": "При відсутності не виконаних зобов'язань за раніше укладеним договором підтверджується, що",
+            "description": "Підтверджується, що:",
+            "description_en": "It is confirmed that:",
             "requirements": [
               {
-                "title": "Учасник процедури закупівлі не мав з цим самим замовником договору про закупівлю, який було достроково розірвано через невиконання учасником своїх зобов’язань із застосуванням санкцій у вигляді штрафів та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору",
+                "title": "Cуб’єкт господарювання не отримував від замовника під час проведення попередніх ринкових консультацій інформацію, що може надати йому конкурентну перевагу перед іншими учасниками, кандидатами, або попереднє залучення суб’єкта господарювання до підготовки процедури закупівлі призвело до порушення принципу недискримінації та рівного ставлення до суб’єктів господарювання",
+                "title_en": "During the conduct of preliminary market consultations, the economic operator has not obtained information from the procuring entity that may confer a competitive advantage over other bidders or candidates, or the prior involvement of the economic operator in the preparation of the procurement procedure resulted in a breach of the principles of non-discrimination and equal treatment of economic operators",
                 "dataType": "boolean",
-                "status": "active",
-                "expectedValue": true,
-                "id": "a451557e05bd4622a62458bd4d2018b6",
-                "datePublished": "2027-03-25T00:02:05+02:00"
-              }
-            ],
-            "id": "ecdfbe7559ce432fa2b102bf03aa9985"
-          },
-          {
-            "description": "При наявності не виконаних зобов'язань за раніше укладеним договором підтверджується, що",
-            "requirements": [
-              {
-                "title": "Учасник процедури закупівлі вжив заходів для доведення своєї надійності, а саме: сплатив або зобовʼязався сплатити відповідні зобовʼязання та відшкодування завданих збитків",
-                "dataType": "boolean",
-                "eligibleEvidences": [
-                  {
-                    "title": "Документальне підтвердження",
-                    "type": "document",
-                    "id": "58493a9201be416d838c4fc5560a1b7e"
-                  }
-                ],
                 "status": "active",
                 "expectedValue": true,
                 "id": "2339988bbe304003b7d231db4d212917",
@@ -819,43 +1009,39 @@ Content-Type: application/json
         ]
       },
       {
-        "title": "Наявність інших підстав для відмови в участі у процедурі закупівлі",
-        "description": "У Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань відсутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\" (крім нерезидентів)",
+        "title": "Конфлікт інтересів без можливості врегулювання",
+        "title_en": "Conflict of interest that cannot be resolved",
+        "description": "Конфлікт інтересів у розумінні частини п’ятої статті 14 цього Закону неможливо врегулювати за допомогою інших заходів.",
+        "description_en": "The conflict of interest within the meaning of Part 5 of Article 14 of this Law cannot be resolved by other measures.",
         "source": "tenderer",
         "relatesTo": "tender",
         "classification": {
-          "scheme": "LAW922",
-          "id": "CRITERION.EXCLUSION.NATIONAL.OTHER"
+          "scheme": "LAW4888",
+          "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.PROCEDURE_PARTICIPATION"
         },
         "id": "334e5d93d86547f395fd00dfc1491f71",
         "legislation": [
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n700"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "17.1.9"
-          },
-          {
-            "version": "2024-09-23",
-            "identifier": {
-              "id": "755-IV",
-              "legalName": "Закон України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/755-15#n160"
-            },
-            "type": "NATIONAL_LEGISLATION",
-            "article": "9.2.9"
+            "article": "Пункт 15 частини 1 статті 21",
+            "article_en": "Clause 15 of part 1 of article 21"
           }
         ],
         "requirementGroups": [
           {
-            "description": "Резидентом підтверджується, що",
+            "description": "Підтверджується, що:",
+            "description_en": "It is confirmed that:",
             "requirements": [
               {
-                "title": "У Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань присутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\"",
+                "title": "Відсутній конфлікт інтересів у розумінні частини п’ятої статті 14 цього Закону який неможливо врегулювати",
+                "title_en": "There is no conflict of interest within the meaning of Part 5 of Article 14 of this Law that cannot be resolved by other measures",
                 "dataType": "boolean",
                 "status": "active",
                 "expectedValue": true,
@@ -864,52 +1050,71 @@ Content-Type: application/json
               }
             ],
             "id": "b8743542a7604ecb9fc504b5749f6e31"
-          },
-          {
-            "description": "Нерезидентом підтверджується, що",
-            "requirements": [
-              {
-                "title": "Учасник процедури закупівлі є нерезидентом",
-                "dataType": "boolean",
-                "status": "active",
-                "expectedValue": true,
-                "id": "1edc3cfc3c8f42e494ff246c07174b13",
-                "datePublished": "2027-03-25T00:02:05+02:00"
-              }
-            ],
-            "id": "65f6ec005c96444785a991746dd6dae0"
           }
         ]
       },
       {
-        "title": "Відповідність екологічним нормам",
-        "description": "Замовник має право вимагати в учасників підтвердження відповідності пропонованих ними товарів, послуг чи робіт екологічним та іншим характеристикам, встановленим у тендерній документації. При встановленні таких характеристик замовник зобов'язаний зазначити в тендерній документації перелік маркувань, протоколів випробувань, декларацій або сертифікатів, які можуть підтвердити відповідність предмета закупівлі встановленим характеристикам. Усі маркування, протоколи випробувань та сертифікати мають бути видані органами з оцінки відповідності, компетентність яких підтверджена шляхом акредитації або іншим визначеним законодавством способом",
-        "source": "tenderer",
+        "title": "Наявність не виконаних зобов'язань за раніше укладеним договором",
+        "title_en": "Failure to fulfil obligations under a previously concluded contract",
+        "description": "Замовник може прийняти рішення про відмову суб’єкту господарювання в участі у закупівлі та може відхилити тендерну пропозицію або прийняти рішення про відхилення заявки для участі у кваліфікаційному відборі кандидатів до динамічної системи закупівель / процедури конкурентного діалогу, конкурентної процедури з переговорами, інноваційного партнерства, процедури торгів з обмеженою участю, або прийняти рішення про відхилення пропозиції, поданої на запит пропозицій учасників, у разі якщо суб’єкт господарювання не виконав свої зобов’язання за раніше укладеним публічним договором з цим самим замовником, що призвело до його дострокового розірвання і застосування санкції у виді неустойки та/або відшкодування збитків. Зазначене рішення про відмову в участі в закупівлі може бути прийнято протягом трьох років з дня дострокового розірвання такого публічного договору та за наявності у замовника документального підтвердження обставин, передбачених цим абзацом (рішення суду або документ, що підтверджує повну або часткову оплату неустойки або відшкодування збитків). Суб’єкт господарювання, що перебуває в обставинах, зазначених в абзаці першому цієї частини, може надати підтвердження вжиття заходів для доведення своєї надійності, незважаючи на наявність відповідної підстави для відмови в участі у закупівлі / кваліфікаційному відборі кандидатів до процедури конкурентного діалогу, конкурентної процедури з переговорами, інноваційного партнерства, динамічної системи закупівель, процедури торгів з обмеженою участю. Для цього суб’єкт господарювання повинен довести, що він сплатив або зобов’язався сплатити відповідні зобов’язання та відшкодував або зобов’язався відшкодувати завданих збитків. Якщо замовник вважає таке підтвердження достатнім, суб’єкту господарювання не може бути відмовлено в участі у закупівлі / кваліфікаційному відборі кандидатів до процедури конкурентного діалогу / конкурентної процедури з переговорами / інноваційного партнерства / динамічної системи закупівель / процедури торгів з обмеженою участю.",
+        "description_en": "The procuring entity may adopt a decision refusing an economic operator participation in procurement and may reject a bid, adopt a decision rejecting a request to participate in the DPS prequalification, the request to participate in the competitive dialogue procedure, the request to participate in the prequalification for the competitive procedure with negotiation, the request to participate in the prequalification for the innovation partnership procedure, or the request to participate in the prequalification for the restricted tendering procedure, or adopt a decision rejecting a bid submitted in response to a notice for price quotation among candidates admitted under the DPS as a result of its first stage, where the economic operator has failed to fulfil its obligations under a previously concluded public contract with the same procuring entity, resulting in the early termination of that contract and the application of sanctions in the form of contractual penalties and/or compensation for damages. Such decision refusing participation in procurement may be adopted within three years from the date of early termination of that public contract, provided that the procuring entity possesses documentary evidence of the circumstances referred to in this paragraph (a court decision or a document confirming full or partial payment of the contractual penalty or compensation for damages). An economic operator subject to the circumstances specified in the first paragraph of this Part may provide evidence demonstrating that it has taken measures to prove its reliability notwithstanding the existence of the relevant ground for refusing participation in procurement / the prequalification for the competitive dialogue procedure, the competitive procedure with negotiation, the innovation partnership procedure, the DPS or the restricted tendering procedure. For that purpose, the economic operator shall demonstrate that it has paid, or undertaken to pay, the relevant obligations and has compensated, or undertaken to compensate, the damage caused. If the procuring entity considers such evidence to be sufficient, the economic operator shall not be refused participation in procurement / the prequalification for the competitive dialogue procedure / the competitive procedure with negotiation / the innovation partnership procedure / the DPS / the restricted tendering procedure.",
+        "source": "winner",
         "relatesTo": "tender",
         "classification": {
-          "scheme": "LAW922",
-          "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES"
+          "scheme": "LAW4888",
+          "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
         },
-        "id": "47504148f19a41c281a2939d5ae9a23c",
+        "id": "1edc3cfc3c8f42e494ff246c07174b13",
         "legislation": [
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1433"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n703"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "23.5"
+            "article": "Частина 2 статті 21",
+            "article_en": "Part 2 of article 21"
           }
         ],
         "requirementGroups": [
           {
-            "description": "Підтверджується, що",
+            "description": "При відсутності не виконаних зобов'язань за раніше укладеним публічним договором підтверджується, що:",
+            "description_en": "Where there are no unfulfilled obligations under a previously concluded public contract, it is confirmed that:",
             "requirements": [
               {
-                "title": "Текст заповнений користувачем",
+                "title": "Суб’єкт господарювання не мав з цим самим замовником публічного договору, який було достроково розірвано через невиконання суб’єктом господарювання своїх зобов’язань із застосуванням санкції у виді неустойки та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору",
+                "title_en": "The economic operator has had no public contract with the same procuring entity that was terminated early due to its failure to fulfil its obligations and in respect of which sanctions in the form of contractual penalties and/or compensation for damages were applied, within three years from the date of such early termination",
                 "dataType": "boolean",
+                "status": "active",
+                "expectedValue": true,
+                "id": "65f6ec005c96444785a991746dd6dae0",
+                "datePublished": "2027-03-25T00:02:05+02:00"
+              }
+            ],
+            "id": "47504148f19a41c281a2939d5ae9a23c"
+          },
+          {
+            "description": "При наявності не виконаних зобов'язань за раніше укладеним публічним договором підтверджується, що:",
+            "description_en": "Where there are unfulfilled obligations under a previously concluded public contract, it is confirmed that:",
+            "requirements": [
+              {
+                "title": "Суб’єкт господарювання вжив заходів для доведення своєї надійності, а саме: сплатив або зобов’язався сплатити відповідні зобов’язання та відшкодував або зобов’язався відшкодувати завданих збитків",
+                "title_en": "The economic operator has taken measures to prove its reliability, namely: it has paid or undertaken to pay the relevant obligations and has compensated or undertaken to compensate the damage caused",
+                "dataType": "boolean",
+                "eligibleEvidences": [
+                  {
+                    "title": "Документальне підтвердження",
+                    "title_en": "",
+                    "type": "document",
+                    "relatedDocument": {
+                      "id": "ff2d7248652c4be9a7b13771caa4619a"
+                    },
+                    "id": "c5a4b707a7104abb84f717b39091d1f5"
+                  }
+                ],
                 "status": "active",
                 "expectedValue": true,
                 "id": "754c0a68c77c4ceebe0f620bcf7d566b",
@@ -921,43 +1126,40 @@ Content-Type: application/json
         ]
       },
       {
-        "title": "Інформування про субпідрядників/співвиконавців",
-        "description": "У разі якщо учасник процедури закупівлі має намір залучити спроможності інших суб’єктів господарювання як субпідрядників/співвиконавців в обсязі не менше ніж 20 відсотків від вартості договору про закупівлю у випадку закупівлі робіт або послуг для підтвердження його відповідності кваліфікаційним критеріям відповідно до частини третьої статті 16 цього Закону, замовник перевіряє таких суб’єктів господарювання на відсутність підстав, визначених у частині першій цієї статті",
-        "source": "winner",
-        "relatesTo": "tender",
+        "title": "Відповідність екологічним нормам",
+        "title_en": "Compliance with environmental standards",
+        "description": "Замовник може вимагати від суб’єктів господарювання підтвердження того, що пропоновані ними товари, роботи та/або послуги за своїми екологічними чи іншими характеристиками відповідають вимогам, встановленим у тендерній документації. У разі встановлення екологічних чи інших характеристик товару, роботи та/або послуги замовник повинен у тендерній документації зазначити, які маркування, протоколи випробувань, декларації або сертифікати можуть підтвердити відповідність предмета закупівлі таким характеристикам. Маркування, протоколи випробувань та сертифікати повинні бути видані органами з оцінки відповідності, компетентність яких підтверджена шляхом акредитації або в інший спосіб, визначений законодавством.",
+        "description_en": "The procuring entity may require economic operators to provide evidence that the goods, works and/or services proposed by them comply, by virtue of their environmental or other characteristics, with the requirements established in the bidding documents. Where environmental or other characteristics of the goods, works and/or services are specified, the procuring entity shall indicate in the bidding documents which labels, test reports, declarations or certificates may be used to demonstrate the compliance of the subject matter of procurement with such characteristics. Labels, test reports and certificates shall be issued by conformity assessment bodies whose competence has been confirmed through accreditation or another method established by law.",
+        "source": "tenderer",
+        "relatesTo": "lot",
+        "relatedItem": "1045105100a341998426114b17a5c1ff",
         "classification": {
-          "scheme": "LAW922",
-          "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.MANAGEMENT.SUBCONTRACTING_PROPORTION"
+          "scheme": "LAW4888",
+          "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES"
         },
         "id": "55de7b5f13a94bc59fd26dfc5eb60f14",
         "legislation": [
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1261"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n896"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "17.7"
-          },
-          {
-            "version": "2025-10-31",
-            "identifier": {
-              "id": "922-VIII",
-              "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1398"
-            },
-            "type": "NATIONAL_LEGISLATION",
-            "article": "22.2.18"
+            "article": "Частина 6 статті 25",
+            "article_en": "Part 6 of article 25"
           }
         ],
         "requirementGroups": [
           {
-            "description": "При відсутності залучених спроможностей субпідрядника/співвиконавця або в обсязі не більше ніж 20% вартості договору підтверджується, що",
+            "description": "Підтверджується, що:",
+            "description_en": "It is confirmed that:",
             "requirements": [
               {
-                "title": "Учасник закупівлі, разом із залученими спроможностями субпідрядника/співвиконавця (за наявності), відповідає кваліфікаційним критеріям відповідно до частини третьої статті 16 Закону України від 25.12.2015 № 922-VIII \"Про публічні закупівлі\"",
+                "title": "Текст заповнений користувачем",
+                "title_en": "",
                 "dataType": "boolean",
                 "status": "active",
                 "expectedValue": true,
@@ -966,74 +1168,94 @@ Content-Type: application/json
               }
             ],
             "id": "b93a4628dc804d898cb56d57ee27022a"
-          },
-          {
-            "description": "При наявності залучених спроможностей субпідрядника/співвиконавця в обсязі не менше ніж 20% вартості договору підтверджується, що",
-            "requirements": [
-              {
-                "title": "Субʼєкт господарювання, спроможності якого залучаються до виконання робіт та послуг не має підстав, визначених у частині першій статті 17 Закону України від 25.12.2015 № 922-VIII \"Про публічні закупівлі\"",
-                "dataType": "boolean",
-                "eligibleEvidences": [
-                  {
-                    "title": "Документальне підтвердження",
-                    "type": "document",
-                    "id": "593753252d254e2199748586955c259e"
-                  }
-                ],
-                "status": "active",
-                "expectedValue": true,
-                "id": "accb0515c5e0468f9fc515f60f24f295",
-                "datePublished": "2027-03-25T00:02:05+02:00"
-              }
-            ],
-            "id": "a06c2a8b85524e0d89516ca30d5283bb"
           }
         ]
       },
       {
-        "title": "Наявність обладнання, матеріально-технічної бази та технологій",
-        "description": "Наявність в учасника процедури закупівлі обладнання, матеріально-технічної бази та технологій. Учасник може для підтвердження своєї відповідності такому критерію залучити спроможності інших суб'єктів господарювання як субпідрядників/співвиконавців",
-        "source": "tenderer",
-        "relatesTo": "tender",
+        "title": "Інформування про субпідрядників/співвиконавців",
+        "title_en": "Information on subcontractors and co-performers",
+        "description": "У разі якщо учасник, кандидат має намір залучити спроможності іншого суб’єкта господарювання як субпідрядника/співвиконавця в обсязі не менше ніж 20 відсотків від ціни публічного договору про виконання робіт або надання послуги (послуг), для підтвердження його відповідності кваліфікаційному критерію відповідно до пунктів 1, 2 частини другої статті 20 цього Закону (у разі застосування таких критеріїв до такого суб’єкта господарювання) учасник, кандидат надає підтвердження відсутності підстав для відмови в участі у закупівлі, визначених частинами першою та другою статті 21, а також документи, що надаються переможцем відповідно до частини п’ятої статті 21, щодо кожного залученого субпідрядника / співвиконавця.",
+        "description_en": "Where a bidder or candidate intends to rely on the capacities of another economic operator as a subcontractor / co-performer to an extent of not less than twenty (20) per cent of the price of the works contract or service contract for the purpose of demonstrating compliance with the qualification criterion in accordance with Clauses 1 and 2 of Part 2 of Article 20 of this Law (if such criteria apply to that economic operator), the bidder or candidate shall provide confirmation of the absence of the grounds for refusing its participation in procurement specified in Parts 1 and 2 of Article 21, as well as the documents to be submitted by the winner in accordance with Part 5 of Article 21, in respect of each subcontractor / co-performer engaged.",
+        "source": "winner",
+        "relatesTo": "lot",
+        "relatedItem": "1045105100a341998426114b17a5c1ff",
         "classification": {
-          "scheme": "LAW922",
-          "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.EQUIPMENT"
+          "scheme": "LAW4888",
+          "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.MANAGEMENT.SUBCONTRACTING_PROPORTION"
         },
-        "id": "bd39e980c53c49a295d283f7c581a503",
+        "id": "accb0515c5e0468f9fc515f60f24f295",
         "legislation": [
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1250"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n680"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "16.2.1"
+            "article": "Абзац 4 частини 3 статті 20",
+            "article_en": "Paragraph 4 of part 3 of article 20"
           },
           {
-            "version": "2025-10-31",
+            "version": "2026-05-27",
             "identifier": {
-              "id": "922-VIII",
+              "id": "4888-IX",
               "legalName": "Закон України \"Про публічні закупівлі\"",
-              "uri": "https://zakon.rada.gov.ua/laws/show/922-19#n1250"
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n708"
             },
             "type": "NATIONAL_LEGISLATION",
-            "article": "16.3"
+            "article": "Частина 6 статті 21",
+            "article_en": "Part 6 of article 21"
+          },
+          {
+            "version": "2026-05-27",
+            "identifier": {
+              "id": "4888-IX",
+              "legalName": "Закон України \"Про публічні закупівлі\"",
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n868"
+            },
+            "type": "NATIONAL_LEGISLATION",
+            "article": "Пункт 17 частини 2 статті 24",
+            "article_en": "Clause 17 of part 2 of article 24"
           }
         ],
         "requirementGroups": [
           {
-            "description": "Підтверджується, що",
+            "description": "При відсутності залучених спроможностей субпідрядника/співвиконавця або в обсязі не більше ніж 20 відсотків від ціни публічного договору підтверджується, що:",
+            "description_en": "Where no capacities of a subcontractor / co-performer are relied upon, or where they are relied upon to an extent of not more than 20 per cent of the price of the public contract, it is confirmed that:",
             "requirements": [
               {
-                "title": "Текст заповнений користувачем",
+                "title": "Учасник, кандидат разом із залученими спроможностями інших суб’єктів господарювання (за наявності), відповідає кваліфікаційним критеріям відповідно до частини третьої статті 20 Закону України від 27.05.2026 № 4888-IX \"Про публічні закупівлі\"",
+                "title_en": "The bidder or candidate, together with the capacities of other economic operators relied upon (if any), satisfies the qualification criteria in accordance with Part 3 of Article 20 of the Law of Ukraine No. 4888-IX of 27 May 2026 \"On Public Procurement\"",
+                "dataType": "boolean",
+                "status": "active",
+                "expectedValue": true,
+                "id": "a06c2a8b85524e0d89516ca30d5283bb",
+                "datePublished": "2027-03-25T00:02:05+02:00"
+              }
+            ],
+            "id": "bd39e980c53c49a295d283f7c581a503"
+          },
+          {
+            "description": "При наявності залучених спроможностей субпідрядника/співвиконавця в обсязі не менше ніж 20 відсотків від ціни публічного договору підтверджується, що:",
+            "description_en": "Where the capacities of a subcontractor / co-performer are relied upon to an extent of not less than 20 per cent of the price of the public contract, it is confirmed that:",
+            "requirements": [
+              {
+                "title": "Субʼєкт господарювання, спроможності якого залучаються до виконання робіт та послуг не має підстав, визначених у частинах першій та другій статті 21 Закону України від 27.05.2026 № 4888-IX \"Про публічні закупівлі\"",
+                "title_en": "The economic operator whose capacities are relied upon for the performance of works and services is not subject to the grounds specified in Parts 1 and 2 of Article 21 of the Law of Ukraine No. 4888-IX of 27 May 2026 \"On Public Procurement\"",
                 "dataType": "boolean",
                 "eligibleEvidences": [
                   {
                     "title": "Документальне підтвердження",
+                    "title_en": "",
                     "type": "document",
-                    "id": "eee5b38da76844a386c467e912030b99"
+                    "relatedDocument": {
+                      "id": "a826815a55df4495b2ffbb3d34961a21"
+                    },
+                    "id": "58493a9201be416d838c4fc5560a1b7e"
                   }
                 ],
                 "status": "active",
@@ -1043,6 +1265,75 @@ Content-Type: application/json
               }
             ],
             "id": "248e050a5e344649a2aa4093a50802d6"
+          }
+        ]
+      },
+      {
+        "title": "Наявність обладнання, матеріально-технічної бази та технологій",
+        "title_en": "Availability of the necessary equipment, material and technical facilities, and technologies",
+        "description": "Наявність у суб’єкта господарювання обладнання, матеріально-технічної бази та технологій.  Учасник процедури закупівлі робіт або послуги (послуг), кандидат може для підтвердження своєї відповідності такому критерію залучити спроможності інших суб'єктів господарювання як субпідрядників/співвиконавців (крім закупівлі у спосіб, визначений пунктом 2 частини першої статті 16 Закону). Залучення спроможності інших суб’єктів господарювання має бути документально підтверджено учасником процедури закупівлі, кандидатом.",
+        "description_en": "The economic operator possesses the necessary equipment, material and technical facilities, and technologies. A bidder in a procurement procedure for works or services, or a candidate, may rely on the capacities of other economic operators acting as subcontractors/co-contractors to demonstrate compliance with this qualification criterion (except in the case of procurement conducted by the method specified in Clause 2 of Part 1 of Article 16 of this Law). Reliance on the capacities of other economic operators shall be documented by the bidder or candidate.",
+        "source": "tenderer",
+        "relatesTo": "lot",
+        "relatedItem": "1045105100a341998426114b17a5c1ff",
+        "classification": {
+          "scheme": "LAW4888",
+          "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.EQUIPMENT"
+        },
+        "id": "5fd998b485f34b0a98a99e7aae6e9ce0",
+        "legislation": [
+          {
+            "version": "2026-05-27",
+            "identifier": {
+              "id": "4888-IX",
+              "legalName": "Закон України \"Про публічні закупівлі\"",
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n671"
+            },
+            "type": "NATIONAL_LEGISLATION",
+            "article": "Пункт 1 частини 2 статті 20",
+            "article_en": "Clause 1 of part 2 of article 20"
+          },
+          {
+            "version": "2026-05-27",
+            "identifier": {
+              "id": "4888-IX",
+              "legalName": "Закон України \"Про публічні закупівлі\"",
+              "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+              "uri": "https://zakon.rada.gov.ua/laws/show/4888-20#n680"
+            },
+            "type": "NATIONAL_LEGISLATION",
+            "article": "Частина 3 статті 20",
+            "article_en": "Part 3 of article 20"
+          }
+        ],
+        "requirementGroups": [
+          {
+            "description": "Підтверджується, що:",
+            "description_en": "It is confirmed that:",
+            "requirements": [
+              {
+                "title": "Текст заповнений користувачем",
+                "title_en": "",
+                "dataType": "boolean",
+                "eligibleEvidences": [
+                  {
+                    "title": "Документальне підтвердження",
+                    "title_en": "",
+                    "type": "document",
+                    "relatedDocument": {
+                      "id": "a826815a55df4495b2ffbb3d34961a21"
+                    },
+                    "id": "593753252d254e2199748586955c259e"
+                  }
+                ],
+                "status": "active",
+                "expectedValue": true,
+                "id": "4fc2cf35270a44ddba0d19d4e1b224ce",
+                "datePublished": "2027-03-25T00:02:05+02:00"
+              }
+            ],
+            "id": "b3126bd723fc4000bc9a8358c115d24f"
           }
         ]
       }
@@ -1140,10 +1431,11 @@ Content-Type: application/json
             "id": "4c4cc86d421c412e985ac05719d68c94",
             "unit": {
               "name": "день",
+              "name_en": "day",
               "code": "DAY"
             },
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.OTHER.BID.VALIDITY_PERIOD"
             }
           },
@@ -1157,7 +1449,7 @@ Content-Type: application/json
             ],
             "id": "1681b0dfe0684382808b45434f9c4eb4",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.OTHER.BID.LANGUAGE"
             },
             "dataSchema": "ISO 639-3"
@@ -1165,168 +1457,204 @@ Content-Type: application/json
           {
             "requirement": {
               "id": "3e11941124ec490a82e8c23e92981f74",
-              "title": "Відомості про учасника процедури закупівлі не внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов'язані з корупцією правопорушення"
+              "title": "Відомості про суб’єкта господарювання не внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов’язані з корупцією правопорушення"
             },
             "value": true,
             "id": "42652b6e5dd844e68f3b4a8c1250e070",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.EXCLUSION.CONVICTIONS.CORRUPTION"
             }
           },
           {
             "requirement": {
               "id": "a7b96a0b6a2f4bee8bd49cde807a37f7",
-              "title": "Службову (посадову) особу учасника процедури закупівлі, яку уповноважено учасником представляти його інтереси під час проведення процедури закупівлі, не було притягнуто згідно із законом до відповідальності за вчинення корупційного правопорушення або правопорушення, пов'язаного з корупцією"
+              "title": "Керівника суб’єкта господарювання або суб’єкта господарювання не було притягнуто до відповідальності згідно із законом за вчинення корупційного правопорушення або правопорушення, пов’язаного з корупцією"
             },
             "value": true,
             "id": "08657a42c8a24787986d5abe8a045fb3",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.EXCLUSION.CONVICTIONS.CORRUPTION"
             }
           },
           {
             "requirement": {
-              "id": "5a96a7a9e3e7472fa4f837e31cf0ba5d",
-              "title": "Учасник процедури закупівлі протягом останніх трьох років не притягувався до відповідальності за порушення у вигляді вчинення антиконкурентних узгоджених дій, що стосуються спотворення результатів торгів, аукціонів, конкурсів, тендерів"
+              "id": "f5758359694742f2bf6bbd49d14aa735",
+              "title": "Суб’єкт господарювання (учасник / кандидат) протягом останніх трьох років не притягувався до відповідальності за порушення, у вигляді вчинення антиконкурентних узгоджених дій, що стосуються спотворення результатів тендерів, торгів, аукціонів, конкурсів, відомості щодо якого містяться в Державному реєстрі суб’єктів господарювання, притягнутих до відповідальності за вчинення порушення"
             },
             "value": true,
             "id": "affea6156533476fa3b7937d8613227a",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.EXCLUSION.CONVICTIONS.FRAUD"
             }
           },
           {
             "requirement": {
-              "id": "664fc53a9785417192ce6dd53861f74c",
-              "title": "Учасник процедури закупівлі не був засуджений за кримінальне правопорушення, вчинене з корисливих мотивів (зокрема, пов’язане з хабарництвом та відмиванням коштів), судимість з якої знято або погашено у встановленому законом порядку"
+              "id": "9e7690a845434249b39c67eced62f98b",
+              "title": "Суб’єкта господарювання не було засуджено за кримінальне правопорушення, вчинене з корисливих мотивів, судимість з якого не знято або не погашено у встановленому законом порядку"
             },
             "value": true,
             "id": "3c7a4473f1184eecb929e04b48ab794b",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.EXCLUSION.CONVICTIONS.PARTICIPATION_IN_CRIMINAL_ORGANISATION"
             }
           },
           {
             "requirement": {
-              "id": "2ba6c2ffea234b6d850c20536cfdd983",
-              "title": "Учасник процедури закупівлі не визнаний у встановленому законом порядку банкрутом та стосовно нього не відкрита ліквідаційна процедура"
+              "id": "b004b435380748adbaec806ce25354d3",
+              "title": "Керівника суб’єкта господарювання не було засуджено за кримінальне правопорушення, вчинене з корисливих мотивів, судимість з якого не знято або не погашено у встановленому законом порядку"
             },
             "value": true,
             "id": "6ac8da64f1b6490996d6050c6bcdccb9",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONVICTIONS.PARTICIPATION_IN_CRIMINAL_ORGANISATION"
+            }
+          },
+          {
+            "requirement": {
+              "id": "fc7f5f99dbcc40968115cf218912fc8e",
+              "title": "Суб’єкта господарювання у встановленому законом порядку не визнано банкрутом та стосовно нього не відкрито ліквідаційну процедуру"
+            },
+            "value": true,
+            "id": "a13f9af2a11d4761be1c734263700fda",
+            "classification": {
+              "scheme": "LAW4888",
               "id": "CRITERION.EXCLUSION.BUSINESS.BANKRUPTCY"
             }
           },
           {
             "requirement": {
-              "id": "db11235e47984841b748f7cc037a3b9e",
-              "title": "Учасник процедури закупівлі має антикорупційну програму чи уповноваженого з реалізації антикорупційної програми"
-            },
-            "value": true,
-            "id": "a13f9af2a11d4761be1c734263700fda",
-            "classification": {
-              "scheme": "LAW922",
-              "id": "CRITERION.EXCLUSION.NATIONAL.ANTI-CORRUPTION"
-            }
-          },
-          {
-            "requirement": {
-              "id": "93a485187fb84814a8fb2440b64005fc",
-              "title": "Учасник процедури закупівлі не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\""
+              "id": "2ba6c2ffea234b6d850c20536cfdd983",
+              "title": "В Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань присутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\""
             },
             "value": true,
             "id": "0821bc22766a4169a5f4271cb348a0fd",
             "classification": {
-              "scheme": "LAW922",
-              "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
-            }
-          },
-          {
-            "requirement": {
-              "id": "321061a9565c40cf8c00300c11159560",
-              "title": "Учасника процедури закупівлі не було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов'язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми"
-            },
-            "value": true,
-            "id": "351ab62d0aaa420dbd554c1bfb671c61",
-            "classification": {
-              "scheme": "LAW922",
-              "id": "CRITERION.EXCLUSION.CONVICTIONS.CHILD_LABOUR-HUMAN_TRAFFICKING"
-            }
-          },
-          {
-            "requirement": {
-              "id": "00eef72b631c43f0b541d75055cae3dc",
-              "title": "Учасник процедури закупівлі не має заборгованості зі сплати податків і зборів (обов'язкових платежів)"
-            },
-            "value": true,
-            "id": "3029a46311724bc18ce7165183e7a404",
-            "classification": {
-              "scheme": "LAW922",
-              "id": "CRITERION.EXCLUSION.CONTRIBUTIONS.PAYMENT_OF_TAXES"
-            }
-          },
-          {
-            "requirement": {
-              "id": "a451557e05bd4622a62458bd4d2018b6",
-              "title": "Учасник процедури закупівлі не мав з цим самим замовником договору про закупівлю, який було достроково розірвано через невиконання учасником своїх зобов’язань із застосуванням санкцій у вигляді штрафів та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору"
-            },
-            "value": true,
-            "id": "b281d7136cc74f6192435743fd79561e",
-            "classification": {
-              "scheme": "LAW922",
-              "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
-            }
-          },
-          {
-            "requirement": {
-              "id": "1bdaf727d09d46998e14c2c43aba6cdd",
-              "title": "У Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань присутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\""
-            },
-            "value": true,
-            "id": "896d71dd502f4d7c86ad9487a3e1442a",
-            "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.EXCLUSION.NATIONAL.OTHER"
             }
           },
           {
             "requirement": {
-              "id": "754c0a68c77c4ceebe0f620bcf7d566b",
-              "title": "Текст заповнений користувачем"
+              "id": "9f5517bc898d4dc9ad416989de237074",
+              "title": "Суб’єкт господарювання має антикорупційну програму чи уповноваженого з реалізації антикорупційної програми"
+            },
+            "value": true,
+            "id": "351ab62d0aaa420dbd554c1bfb671c61",
+            "classification": {
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.NATIONAL.ANTI-CORRUPTION"
+            }
+          },
+          {
+            "requirement": {
+              "id": "1fb4da9dbc494f76a3e138e143dcf58b",
+              "title": "Суб’єкт господарювання або кінцевий бенефіціарний власник, член або учасник (акціонер) суб’єкта господарювання не є особою, до якої застосовано санкцію у виді заборони на здійснення у неї закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\", крім випадку, якщо активи такої особи у встановленому законодавством порядку передані в управління Національному агентству України з питань виявлення, розшуку та управління активами, одержаними від корупційних та інших злочинів"
+            },
+            "value": true,
+            "id": "3029a46311724bc18ce7165183e7a404",
+            "classification": {
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
+            }
+          },
+          {
+            "requirement": {
+              "id": "5376f335db4845ef85e05be52c0f46ed",
+              "title": "Керівника суб’єкта господарювання не було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов’язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми, фінансування тероризму, вчинення терористичного акту"
+            },
+            "value": true,
+            "id": "b281d7136cc74f6192435743fd79561e",
+            "classification": {
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONVICTIONS.CHILD_LABOUR-HUMAN_TRAFFICKING"
+            }
+          },
+          {
+            "requirement": {
+              "id": "d6cac69d20b24cacb0c5051825dce030",
+              "title": "Суб’єкт господарювання не має заборгованості зі сплати податків і зборів (обов'язкових платежів)"
+            },
+            "value": true,
+            "id": "896d71dd502f4d7c86ad9487a3e1442a",
+            "classification": {
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONTRIBUTIONS.PAYMENT_OF_TAXES"
+            }
+          },
+          {
+            "requirement": {
+              "id": "2339988bbe304003b7d231db4d212917",
+              "title": "Cуб’єкт господарювання не отримував від замовника під час проведення попередніх ринкових консультацій інформацію, що може надати йому конкурентну перевагу перед іншими учасниками, кандидатами, або попереднє залучення суб’єкта господарювання до підготовки процедури закупівлі призвело до порушення принципу недискримінації та рівного ставлення до суб’єктів господарювання"
             },
             "value": true,
             "id": "62e25aa869fa47829ef98d24587ae9f2",
             "classification": {
-              "scheme": "LAW922",
-              "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES"
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.PROCEDURE_PREPARATION"
+            }
+          },
+          {
+            "requirement": {
+              "id": "1bdaf727d09d46998e14c2c43aba6cdd",
+              "title": "Відсутній конфлікт інтересів у розумінні частини п’ятої статті 14 цього Закону який неможливо врегулювати"
+            },
+            "value": true,
+            "id": "b72ea86efbfd415d9e81078e1ab72830",
+            "classification": {
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.PROCEDURE_PARTICIPATION"
+            }
+          },
+          {
+            "requirement": {
+              "id": "65f6ec005c96444785a991746dd6dae0",
+              "title": "Суб’єкт господарювання не мав з цим самим замовником публічного договору, який було достроково розірвано через невиконання суб’єктом господарювання своїх зобов’язань із застосуванням санкції у виді неустойки та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору"
+            },
+            "value": true,
+            "id": "48ca34269bb2403ab19723e7a8951dd2",
+            "classification": {
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
             }
           },
           {
             "requirement": {
               "id": "f6dbb279aff04b53a8ddee9605f50480",
-              "title": "Учасник закупівлі, разом із залученими спроможностями субпідрядника/співвиконавця (за наявності), відповідає кваліфікаційним критеріям відповідно до частини третьої статті 16 Закону України від 25.12.2015 № 922-VIII \"Про публічні закупівлі\""
+              "title": "Текст заповнений користувачем"
             },
             "value": true,
-            "id": "b72ea86efbfd415d9e81078e1ab72830",
+            "id": "30ec3ffb0e52411292893f80e2ab1361",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
+              "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES"
+            }
+          },
+          {
+            "requirement": {
+              "id": "a06c2a8b85524e0d89516ca30d5283bb",
+              "title": "Учасник, кандидат разом із залученими спроможностями інших суб’єктів господарювання (за наявності), відповідає кваліфікаційним критеріям відповідно до частини третьої статті 20 Закону України від 27.05.2026 № 4888-IX \"Про публічні закупівлі\""
+            },
+            "value": true,
+            "id": "fc7e22a26a274020aaaaf3fd61608127",
+            "classification": {
+              "scheme": "LAW4888",
               "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.MANAGEMENT.SUBCONTRACTING_PROPORTION"
             }
           },
           {
             "requirement": {
-              "id": "cfef961683ff4e0da52ce34034130550",
+              "id": "4fc2cf35270a44ddba0d19d4e1b224ce",
               "title": "Текст заповнений користувачем"
             },
             "value": true,
-            "id": "48ca34269bb2403ab19723e7a8951dd2",
+            "id": "80d2efeb700e4930bd84fc2cddbe70b0",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.EQUIPMENT"
             }
           }
@@ -1420,13 +1748,14 @@ Content-Type: application/json
               "title": "Строк дії тендерної пропозиції із дати кінцевого строку подання тендерних пропозицій"
             },
             "value": 90,
-            "id": "30ec3ffb0e52411292893f80e2ab1361",
+            "id": "e8e045527d1a403f8b0e020d32a4a8a0",
             "unit": {
               "name": "день",
+              "name_en": "day",
               "code": "DAY"
             },
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.OTHER.BID.VALIDITY_PERIOD"
             }
           },
@@ -1438,9 +1767,9 @@ Content-Type: application/json
             "values": [
               "ukr"
             ],
-            "id": "fc7e22a26a274020aaaaf3fd61608127",
+            "id": "9a1096b54cfd48ee9c63addcd3e10bec",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.OTHER.BID.LANGUAGE"
             },
             "dataSchema": "ISO 639-3"
@@ -1448,168 +1777,204 @@ Content-Type: application/json
           {
             "requirement": {
               "id": "3e11941124ec490a82e8c23e92981f74",
-              "title": "Відомості про учасника процедури закупівлі не внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов'язані з корупцією правопорушення"
+              "title": "Відомості про суб’єкта господарювання не внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов’язані з корупцією правопорушення"
             },
             "value": true,
-            "id": "80d2efeb700e4930bd84fc2cddbe70b0",
+            "id": "f792673906ab4df49fc862a5fe553683",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.EXCLUSION.CONVICTIONS.CORRUPTION"
             }
           },
           {
             "requirement": {
               "id": "a7b96a0b6a2f4bee8bd49cde807a37f7",
-              "title": "Службову (посадову) особу учасника процедури закупівлі, яку уповноважено учасником представляти його інтереси під час проведення процедури закупівлі, не було притягнуто згідно із законом до відповідальності за вчинення корупційного правопорушення або правопорушення, пов'язаного з корупцією"
+              "title": "Керівника суб’єкта господарювання або суб’єкта господарювання не було притягнуто до відповідальності згідно із законом за вчинення корупційного правопорушення або правопорушення, пов’язаного з корупцією"
             },
             "value": true,
-            "id": "e8e045527d1a403f8b0e020d32a4a8a0",
+            "id": "a1d1861ad1034336a38b3bf75341e498",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.EXCLUSION.CONVICTIONS.CORRUPTION"
             }
           },
           {
             "requirement": {
-              "id": "5a96a7a9e3e7472fa4f837e31cf0ba5d",
-              "title": "Учасник процедури закупівлі протягом останніх трьох років не притягувався до відповідальності за порушення у вигляді вчинення антиконкурентних узгоджених дій, що стосуються спотворення результатів торгів, аукціонів, конкурсів, тендерів"
+              "id": "f5758359694742f2bf6bbd49d14aa735",
+              "title": "Суб’єкт господарювання (учасник / кандидат) протягом останніх трьох років не притягувався до відповідальності за порушення, у вигляді вчинення антиконкурентних узгоджених дій, що стосуються спотворення результатів тендерів, торгів, аукціонів, конкурсів, відомості щодо якого містяться в Державному реєстрі суб’єктів господарювання, притягнутих до відповідальності за вчинення порушення"
             },
             "value": true,
-            "id": "9a1096b54cfd48ee9c63addcd3e10bec",
+            "id": "94f8d28182414bf4b7c7438fc88f45f2",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.EXCLUSION.CONVICTIONS.FRAUD"
             }
           },
           {
             "requirement": {
-              "id": "664fc53a9785417192ce6dd53861f74c",
-              "title": "Учасник процедури закупівлі не був засуджений за кримінальне правопорушення, вчинене з корисливих мотивів (зокрема, пов’язане з хабарництвом та відмиванням коштів), судимість з якої знято або погашено у встановленому законом порядку"
+              "id": "9e7690a845434249b39c67eced62f98b",
+              "title": "Суб’єкта господарювання не було засуджено за кримінальне правопорушення, вчинене з корисливих мотивів, судимість з якого не знято або не погашено у встановленому законом порядку"
             },
             "value": true,
-            "id": "f792673906ab4df49fc862a5fe553683",
+            "id": "f10ad3040de447aa99bb806c7b4df1f3",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.EXCLUSION.CONVICTIONS.PARTICIPATION_IN_CRIMINAL_ORGANISATION"
             }
           },
           {
             "requirement": {
-              "id": "2ba6c2ffea234b6d850c20536cfdd983",
-              "title": "Учасник процедури закупівлі не визнаний у встановленому законом порядку банкрутом та стосовно нього не відкрита ліквідаційна процедура"
+              "id": "b004b435380748adbaec806ce25354d3",
+              "title": "Керівника суб’єкта господарювання не було засуджено за кримінальне правопорушення, вчинене з корисливих мотивів, судимість з якого не знято або не погашено у встановленому законом порядку"
             },
             "value": true,
-            "id": "a1d1861ad1034336a38b3bf75341e498",
+            "id": "6121c41bc158443fafe407776d67e3d8",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONVICTIONS.PARTICIPATION_IN_CRIMINAL_ORGANISATION"
+            }
+          },
+          {
+            "requirement": {
+              "id": "fc7f5f99dbcc40968115cf218912fc8e",
+              "title": "Суб’єкта господарювання у встановленому законом порядку не визнано банкрутом та стосовно нього не відкрито ліквідаційну процедуру"
+            },
+            "value": true,
+            "id": "cc6c875b8b53432e90687ae24bb61b29",
+            "classification": {
+              "scheme": "LAW4888",
               "id": "CRITERION.EXCLUSION.BUSINESS.BANKRUPTCY"
             }
           },
           {
             "requirement": {
-              "id": "db11235e47984841b748f7cc037a3b9e",
-              "title": "Учасник процедури закупівлі має антикорупційну програму чи уповноваженого з реалізації антикорупційної програми"
-            },
-            "value": true,
-            "id": "94f8d28182414bf4b7c7438fc88f45f2",
-            "classification": {
-              "scheme": "LAW922",
-              "id": "CRITERION.EXCLUSION.NATIONAL.ANTI-CORRUPTION"
-            }
-          },
-          {
-            "requirement": {
-              "id": "93a485187fb84814a8fb2440b64005fc",
-              "title": "Учасник процедури закупівлі не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\""
-            },
-            "value": true,
-            "id": "f10ad3040de447aa99bb806c7b4df1f3",
-            "classification": {
-              "scheme": "LAW922",
-              "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
-            }
-          },
-          {
-            "requirement": {
-              "id": "321061a9565c40cf8c00300c11159560",
-              "title": "Учасника процедури закупівлі не було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов'язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми"
-            },
-            "value": true,
-            "id": "6121c41bc158443fafe407776d67e3d8",
-            "classification": {
-              "scheme": "LAW922",
-              "id": "CRITERION.EXCLUSION.CONVICTIONS.CHILD_LABOUR-HUMAN_TRAFFICKING"
-            }
-          },
-          {
-            "requirement": {
-              "id": "00eef72b631c43f0b541d75055cae3dc",
-              "title": "Учасник процедури закупівлі не має заборгованості зі сплати податків і зборів (обов'язкових платежів)"
-            },
-            "value": true,
-            "id": "cc6c875b8b53432e90687ae24bb61b29",
-            "classification": {
-              "scheme": "LAW922",
-              "id": "CRITERION.EXCLUSION.CONTRIBUTIONS.PAYMENT_OF_TAXES"
-            }
-          },
-          {
-            "requirement": {
-              "id": "a451557e05bd4622a62458bd4d2018b6",
-              "title": "Учасник процедури закупівлі не мав з цим самим замовником договору про закупівлю, який було достроково розірвано через невиконання учасником своїх зобов’язань із застосуванням санкцій у вигляді штрафів та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору"
+              "id": "2ba6c2ffea234b6d850c20536cfdd983",
+              "title": "В Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань присутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\""
             },
             "value": true,
             "id": "4f4ee5d898514dc0adb193ac17d36700",
             "classification": {
-              "scheme": "LAW922",
-              "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
-            }
-          },
-          {
-            "requirement": {
-              "id": "1bdaf727d09d46998e14c2c43aba6cdd",
-              "title": "У Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань присутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\""
-            },
-            "value": true,
-            "id": "a698c26ceac845cebf9c1d775176e196",
-            "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.EXCLUSION.NATIONAL.OTHER"
             }
           },
           {
             "requirement": {
-              "id": "754c0a68c77c4ceebe0f620bcf7d566b",
-              "title": "Текст заповнений користувачем"
+              "id": "9f5517bc898d4dc9ad416989de237074",
+              "title": "Суб’єкт господарювання має антикорупційну програму чи уповноваженого з реалізації антикорупційної програми"
+            },
+            "value": true,
+            "id": "a698c26ceac845cebf9c1d775176e196",
+            "classification": {
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.NATIONAL.ANTI-CORRUPTION"
+            }
+          },
+          {
+            "requirement": {
+              "id": "1fb4da9dbc494f76a3e138e143dcf58b",
+              "title": "Суб’єкт господарювання або кінцевий бенефіціарний власник, член або учасник (акціонер) суб’єкта господарювання не є особою, до якої застосовано санкцію у виді заборони на здійснення у неї закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\", крім випадку, якщо активи такої особи у встановленому законодавством порядку передані в управління Національному агентству України з питань виявлення, розшуку та управління активами, одержаними від корупційних та інших злочинів"
             },
             "value": true,
             "id": "1b8d1d6e852e4e868224c582a1aa3c0e",
             "classification": {
-              "scheme": "LAW922",
-              "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES"
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
+            }
+          },
+          {
+            "requirement": {
+              "id": "5376f335db4845ef85e05be52c0f46ed",
+              "title": "Керівника суб’єкта господарювання не було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов’язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми, фінансування тероризму, вчинення терористичного акту"
+            },
+            "value": true,
+            "id": "d7cb1628deb843d9b9d455a1fc4231e8",
+            "classification": {
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONVICTIONS.CHILD_LABOUR-HUMAN_TRAFFICKING"
+            }
+          },
+          {
+            "requirement": {
+              "id": "d6cac69d20b24cacb0c5051825dce030",
+              "title": "Суб’єкт господарювання не має заборгованості зі сплати податків і зборів (обов'язкових платежів)"
+            },
+            "value": true,
+            "id": "4f4c8c7eb74d44d0b5dea72e0a325445",
+            "classification": {
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONTRIBUTIONS.PAYMENT_OF_TAXES"
+            }
+          },
+          {
+            "requirement": {
+              "id": "2339988bbe304003b7d231db4d212917",
+              "title": "Cуб’єкт господарювання не отримував від замовника під час проведення попередніх ринкових консультацій інформацію, що може надати йому конкурентну перевагу перед іншими учасниками, кандидатами, або попереднє залучення суб’єкта господарювання до підготовки процедури закупівлі призвело до порушення принципу недискримінації та рівного ставлення до суб’єктів господарювання"
+            },
+            "value": true,
+            "id": "96d0a41cddd446248a42d84defd1d11a",
+            "classification": {
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.PROCEDURE_PREPARATION"
+            }
+          },
+          {
+            "requirement": {
+              "id": "1bdaf727d09d46998e14c2c43aba6cdd",
+              "title": "Відсутній конфлікт інтересів у розумінні частини п’ятої статті 14 цього Закону який неможливо врегулювати"
+            },
+            "value": true,
+            "id": "7b5ec7a709ff4062a8adc1d5d957c507",
+            "classification": {
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.PROCEDURE_PARTICIPATION"
+            }
+          },
+          {
+            "requirement": {
+              "id": "65f6ec005c96444785a991746dd6dae0",
+              "title": "Суб’єкт господарювання не мав з цим самим замовником публічного договору, який було достроково розірвано через невиконання суб’єктом господарювання своїх зобов’язань із застосуванням санкції у виді неустойки та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору"
+            },
+            "value": true,
+            "id": "b2200c1ac8464651b0268b2f11f11c5c",
+            "classification": {
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
             }
           },
           {
             "requirement": {
               "id": "f6dbb279aff04b53a8ddee9605f50480",
-              "title": "Учасник закупівлі, разом із залученими спроможностями субпідрядника/співвиконавця (за наявності), відповідає кваліфікаційним критеріям відповідно до частини третьої статті 16 Закону України від 25.12.2015 № 922-VIII \"Про публічні закупівлі\""
+              "title": "Текст заповнений користувачем"
             },
             "value": true,
-            "id": "d7cb1628deb843d9b9d455a1fc4231e8",
+            "id": "4fe19c4305db4d318efd129a501ffc2e",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
+              "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES"
+            }
+          },
+          {
+            "requirement": {
+              "id": "a06c2a8b85524e0d89516ca30d5283bb",
+              "title": "Учасник, кандидат разом із залученими спроможностями інших суб’єктів господарювання (за наявності), відповідає кваліфікаційним критеріям відповідно до частини третьої статті 20 Закону України від 27.05.2026 № 4888-IX \"Про публічні закупівлі\""
+            },
+            "value": true,
+            "id": "1c269306704b48ec94a484172886348a",
+            "classification": {
+              "scheme": "LAW4888",
               "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.MANAGEMENT.SUBCONTRACTING_PROPORTION"
             }
           },
           {
             "requirement": {
-              "id": "cfef961683ff4e0da52ce34034130550",
+              "id": "4fc2cf35270a44ddba0d19d4e1b224ce",
               "title": "Текст заповнений користувачем"
             },
             "value": true,
-            "id": "4f4c8c7eb74d44d0b5dea72e0a325445",
+            "id": "7fe07af6ae4341b5b816e4bdb0016410",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.EQUIPMENT"
             }
           }
@@ -1703,13 +2068,14 @@ Content-Type: application/json
               "title": "Строк дії тендерної пропозиції із дати кінцевого строку подання тендерних пропозицій"
             },
             "value": 90,
-            "id": "96d0a41cddd446248a42d84defd1d11a",
+            "id": "1e1e077491ff459daa7b16189511ffe6",
             "unit": {
               "name": "день",
+              "name_en": "day",
               "code": "DAY"
             },
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.OTHER.BID.VALIDITY_PERIOD"
             }
           },
@@ -1721,9 +2087,9 @@ Content-Type: application/json
             "values": [
               "ukr"
             ],
-            "id": "7b5ec7a709ff4062a8adc1d5d957c507",
+            "id": "9bfa2355156b496ab6413b19a2725058",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.OTHER.BID.LANGUAGE"
             },
             "dataSchema": "ISO 639-3"
@@ -1731,168 +2097,204 @@ Content-Type: application/json
           {
             "requirement": {
               "id": "3e11941124ec490a82e8c23e92981f74",
-              "title": "Відомості про учасника процедури закупівлі не внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов'язані з корупцією правопорушення"
+              "title": "Відомості про суб’єкта господарювання не внесено до Єдиного державного реєстру осіб, які вчинили корупційні або пов’язані з корупцією правопорушення"
             },
             "value": true,
-            "id": "b2200c1ac8464651b0268b2f11f11c5c",
+            "id": "2e7bee73fa804b6f938280b56b757fd0",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.EXCLUSION.CONVICTIONS.CORRUPTION"
             }
           },
           {
             "requirement": {
               "id": "a7b96a0b6a2f4bee8bd49cde807a37f7",
-              "title": "Службову (посадову) особу учасника процедури закупівлі, яку уповноважено учасником представляти його інтереси під час проведення процедури закупівлі, не було притягнуто згідно із законом до відповідальності за вчинення корупційного правопорушення або правопорушення, пов'язаного з корупцією"
+              "title": "Керівника суб’єкта господарювання або суб’єкта господарювання не було притягнуто до відповідальності згідно із законом за вчинення корупційного правопорушення або правопорушення, пов’язаного з корупцією"
             },
             "value": true,
-            "id": "4fe19c4305db4d318efd129a501ffc2e",
+            "id": "286a81b11238433db764e38daea8e898",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.EXCLUSION.CONVICTIONS.CORRUPTION"
             }
           },
           {
             "requirement": {
-              "id": "5a96a7a9e3e7472fa4f837e31cf0ba5d",
-              "title": "Учасник процедури закупівлі протягом останніх трьох років не притягувався до відповідальності за порушення у вигляді вчинення антиконкурентних узгоджених дій, що стосуються спотворення результатів торгів, аукціонів, конкурсів, тендерів"
+              "id": "f5758359694742f2bf6bbd49d14aa735",
+              "title": "Суб’єкт господарювання (учасник / кандидат) протягом останніх трьох років не притягувався до відповідальності за порушення, у вигляді вчинення антиконкурентних узгоджених дій, що стосуються спотворення результатів тендерів, торгів, аукціонів, конкурсів, відомості щодо якого містяться в Державному реєстрі суб’єктів господарювання, притягнутих до відповідальності за вчинення порушення"
             },
             "value": true,
-            "id": "1c269306704b48ec94a484172886348a",
+            "id": "0b7c3f32d6ec49fd8f8d5489a7ce3062",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.EXCLUSION.CONVICTIONS.FRAUD"
             }
           },
           {
             "requirement": {
-              "id": "664fc53a9785417192ce6dd53861f74c",
-              "title": "Учасник процедури закупівлі не був засуджений за кримінальне правопорушення, вчинене з корисливих мотивів (зокрема, пов’язане з хабарництвом та відмиванням коштів), судимість з якої знято або погашено у встановленому законом порядку"
+              "id": "9e7690a845434249b39c67eced62f98b",
+              "title": "Суб’єкта господарювання не було засуджено за кримінальне правопорушення, вчинене з корисливих мотивів, судимість з якого не знято або не погашено у встановленому законом порядку"
             },
             "value": true,
-            "id": "7fe07af6ae4341b5b816e4bdb0016410",
+            "id": "4398f8d23dc148138f2c16b5aa58cbfb",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.EXCLUSION.CONVICTIONS.PARTICIPATION_IN_CRIMINAL_ORGANISATION"
             }
           },
           {
             "requirement": {
-              "id": "2ba6c2ffea234b6d850c20536cfdd983",
-              "title": "Учасник процедури закупівлі не визнаний у встановленому законом порядку банкрутом та стосовно нього не відкрита ліквідаційна процедура"
+              "id": "b004b435380748adbaec806ce25354d3",
+              "title": "Керівника суб’єкта господарювання не було засуджено за кримінальне правопорушення, вчинене з корисливих мотивів, судимість з якого не знято або не погашено у встановленому законом порядку"
             },
             "value": true,
-            "id": "1e1e077491ff459daa7b16189511ffe6",
+            "id": "c95b6bf2c670447dacc083bdb09c0fd6",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONVICTIONS.PARTICIPATION_IN_CRIMINAL_ORGANISATION"
+            }
+          },
+          {
+            "requirement": {
+              "id": "fc7f5f99dbcc40968115cf218912fc8e",
+              "title": "Суб’єкта господарювання у встановленому законом порядку не визнано банкрутом та стосовно нього не відкрито ліквідаційну процедуру"
+            },
+            "value": true,
+            "id": "a76164018c494724a1e40852fe98c8d4",
+            "classification": {
+              "scheme": "LAW4888",
               "id": "CRITERION.EXCLUSION.BUSINESS.BANKRUPTCY"
             }
           },
           {
             "requirement": {
-              "id": "db11235e47984841b748f7cc037a3b9e",
-              "title": "Учасник процедури закупівлі має антикорупційну програму чи уповноваженого з реалізації антикорупційної програми"
+              "id": "2ba6c2ffea234b6d850c20536cfdd983",
+              "title": "В Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань присутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\""
             },
             "value": true,
-            "id": "9bfa2355156b496ab6413b19a2725058",
+            "id": "b7442778c74449c9a3974250ba33f402",
             "classification": {
-              "scheme": "LAW922",
-              "id": "CRITERION.EXCLUSION.NATIONAL.ANTI-CORRUPTION"
-            }
-          },
-          {
-            "requirement": {
-              "id": "93a485187fb84814a8fb2440b64005fc",
-              "title": "Учасник процедури закупівлі не є особою, до якої застосовано санкцію у вигляді заборони на здійснення у неї публічних закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\""
-            },
-            "value": true,
-            "id": "2e7bee73fa804b6f938280b56b757fd0",
-            "classification": {
-              "scheme": "LAW922",
-              "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
-            }
-          },
-          {
-            "requirement": {
-              "id": "321061a9565c40cf8c00300c11159560",
-              "title": "Учасника процедури закупівлі не було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов'язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми"
-            },
-            "value": true,
-            "id": "286a81b11238433db764e38daea8e898",
-            "classification": {
-              "scheme": "LAW922",
-              "id": "CRITERION.EXCLUSION.CONVICTIONS.CHILD_LABOUR-HUMAN_TRAFFICKING"
-            }
-          },
-          {
-            "requirement": {
-              "id": "00eef72b631c43f0b541d75055cae3dc",
-              "title": "Учасник процедури закупівлі не має заборгованості зі сплати податків і зборів (обов'язкових платежів)"
-            },
-            "value": true,
-            "id": "0b7c3f32d6ec49fd8f8d5489a7ce3062",
-            "classification": {
-              "scheme": "LAW922",
-              "id": "CRITERION.EXCLUSION.CONTRIBUTIONS.PAYMENT_OF_TAXES"
-            }
-          },
-          {
-            "requirement": {
-              "id": "a451557e05bd4622a62458bd4d2018b6",
-              "title": "Учасник процедури закупівлі не мав з цим самим замовником договору про закупівлю, який було достроково розірвано через невиконання учасником своїх зобов’язань із застосуванням санкцій у вигляді штрафів та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору"
-            },
-            "value": true,
-            "id": "4398f8d23dc148138f2c16b5aa58cbfb",
-            "classification": {
-              "scheme": "LAW922",
-              "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
-            }
-          },
-          {
-            "requirement": {
-              "id": "1bdaf727d09d46998e14c2c43aba6cdd",
-              "title": "У Єдиному державному реєстрі юридичних осіб, фізичних осіб - підприємців та громадських формувань присутня інформація, передбачена пунктом 9 частини другої статті 9 Закону України \"Про державну реєстрацію юридичних осіб, фізичних осіб - підприємців та громадських формувань\""
-            },
-            "value": true,
-            "id": "c95b6bf2c670447dacc083bdb09c0fd6",
-            "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.EXCLUSION.NATIONAL.OTHER"
             }
           },
           {
             "requirement": {
-              "id": "754c0a68c77c4ceebe0f620bcf7d566b",
-              "title": "Текст заповнений користувачем"
+              "id": "9f5517bc898d4dc9ad416989de237074",
+              "title": "Суб’єкт господарювання має антикорупційну програму чи уповноваженого з реалізації антикорупційної програми"
             },
             "value": true,
-            "id": "a76164018c494724a1e40852fe98c8d4",
+            "id": "debaa29b857a4ad9a4460d3254432a81",
             "classification": {
-              "scheme": "LAW922",
-              "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES"
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.NATIONAL.ANTI-CORRUPTION"
+            }
+          },
+          {
+            "requirement": {
+              "id": "1fb4da9dbc494f76a3e138e143dcf58b",
+              "title": "Суб’єкт господарювання або кінцевий бенефіціарний власник, член або учасник (акціонер) суб’єкта господарювання не є особою, до якої застосовано санкцію у виді заборони на здійснення у неї закупівель товарів, робіт і послуг згідно із Законом України \"Про санкції\", крім випадку, якщо активи такої особи у встановленому законодавством порядку передані в управління Національному агентству України з питань виявлення, розшуку та управління активами, одержаними від корупційних та інших злочинів"
+            },
+            "value": true,
+            "id": "2218c8e37f304b67943b99a0e6b537c3",
+            "classification": {
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONVICTIONS.TERRORIST_OFFENCES"
+            }
+          },
+          {
+            "requirement": {
+              "id": "5376f335db4845ef85e05be52c0f46ed",
+              "title": "Керівника суб’єкта господарювання не було притягнуто згідно із законом до відповідальності за вчинення правопорушення, пов’язаного з використанням дитячої праці чи будь-якими формами торгівлі людьми, фінансування тероризму, вчинення терористичного акту"
+            },
+            "value": true,
+            "id": "71d921b260ac4f73b860e9f0826b65fd",
+            "classification": {
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONVICTIONS.CHILD_LABOUR-HUMAN_TRAFFICKING"
+            }
+          },
+          {
+            "requirement": {
+              "id": "d6cac69d20b24cacb0c5051825dce030",
+              "title": "Суб’єкт господарювання не має заборгованості зі сплати податків і зборів (обов'язкових платежів)"
+            },
+            "value": true,
+            "id": "018633cfc84541f19df7d48f2c5f6726",
+            "classification": {
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONTRIBUTIONS.PAYMENT_OF_TAXES"
+            }
+          },
+          {
+            "requirement": {
+              "id": "2339988bbe304003b7d231db4d212917",
+              "title": "Cуб’єкт господарювання не отримував від замовника під час проведення попередніх ринкових консультацій інформацію, що може надати йому конкурентну перевагу перед іншими учасниками, кандидатами, або попереднє залучення суб’єкта господарювання до підготовки процедури закупівлі призвело до порушення принципу недискримінації та рівного ставлення до суб’єктів господарювання"
+            },
+            "value": true,
+            "id": "31dde41b99024d7e92afa0d89e1f1905",
+            "classification": {
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.PROCEDURE_PREPARATION"
+            }
+          },
+          {
+            "requirement": {
+              "id": "1bdaf727d09d46998e14c2c43aba6cdd",
+              "title": "Відсутній конфлікт інтересів у розумінні частини п’ятої статті 14 цього Закону який неможливо врегулювати"
+            },
+            "value": true,
+            "id": "0126930ca9fb42db8d17a8b832763144",
+            "classification": {
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.PROCEDURE_PARTICIPATION"
+            }
+          },
+          {
+            "requirement": {
+              "id": "65f6ec005c96444785a991746dd6dae0",
+              "title": "Суб’єкт господарювання не мав з цим самим замовником публічного договору, який було достроково розірвано через невиконання суб’єктом господарювання своїх зобов’язань із застосуванням санкції у виді неустойки та/або відшкодування збитків протягом трьох років з дати дострокового розірвання такого договору"
+            },
+            "value": true,
+            "id": "9dd1871b1486425da28aa8be387db9b8",
+            "classification": {
+              "scheme": "LAW4888",
+              "id": "CRITERION.EXCLUSION.CONFLICT_OF_INTEREST.EARLY_TERMINATION"
             }
           },
           {
             "requirement": {
               "id": "f6dbb279aff04b53a8ddee9605f50480",
-              "title": "Учасник закупівлі, разом із залученими спроможностями субпідрядника/співвиконавця (за наявності), відповідає кваліфікаційним критеріям відповідно до частини третьої статті 16 Закону України від 25.12.2015 № 922-VIII \"Про публічні закупівлі\""
+              "title": "Текст заповнений користувачем"
             },
             "value": true,
-            "id": "b7442778c74449c9a3974250ba33f402",
+            "id": "26e640d2951d4a758576471e8b9e6511",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
+              "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.ENVIRONMENTAL_MANAGEMENT_MEASURES"
+            }
+          },
+          {
+            "requirement": {
+              "id": "a06c2a8b85524e0d89516ca30d5283bb",
+              "title": "Учасник, кандидат разом із залученими спроможностями інших суб’єктів господарювання (за наявності), відповідає кваліфікаційним критеріям відповідно до частини третьої статті 20 Закону України від 27.05.2026 № 4888-IX \"Про публічні закупівлі\""
+            },
+            "value": true,
+            "id": "2cbae7d1b52d462bab48937cbcd7aab8",
+            "classification": {
+              "scheme": "LAW4888",
               "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.MANAGEMENT.SUBCONTRACTING_PROPORTION"
             }
           },
           {
             "requirement": {
-              "id": "cfef961683ff4e0da52ce34034130550",
+              "id": "4fc2cf35270a44ddba0d19d4e1b224ce",
               "title": "Текст заповнений користувачем"
             },
             "value": true,
-            "id": "debaa29b857a4ad9a4460d3254432a81",
+            "id": "c395a805bb494df7b5b2f69dab368e3f",
             "classification": {
-              "scheme": "LAW922",
+              "scheme": "LAW4888",
               "id": "CRITERION.SELECTION.TECHNICAL_PROFESSIONAL_ABILITY.TECHNICAL.EQUIPMENT"
             }
           }

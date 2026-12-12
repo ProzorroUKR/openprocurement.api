@@ -6,13 +6,13 @@ from openprocurement.tender.core.tests.base import (
     test_article_20_criteria,
 )
 from openprocurement.tender.core.tests.utils import set_tender_criteria
+from openprocurement.tender.open.tests.above_threshold_ua.criterion import (
+    TenderCriteriaRGRequirementEvidenceTestMixin,
+)
 from openprocurement.tender.open.tests.above_threshold_ua.criterion_blanks import (  # RequirementGroup; Requirement; Evidence
     activate_tender,
     activate_tender_with_tech_item,
     create_criteria_rg,
-    create_patch_delete_evidences_from_requirement,
-    create_requirement_evidence_invalid,
-    create_requirement_evidence_valid,
     create_rg_requirement_invalid,
     create_rg_requirement_valid,
     create_tender_criteria_invalid,
@@ -20,16 +20,13 @@ from openprocurement.tender.open.tests.above_threshold_ua.criterion_blanks impor
     criterion_from_market_category,
     criterion_from_market_category_expected_items_narrowing,
     criterion_from_market_profile,
-    delete_requirement_evidence,
     delete_tender_criteria,
     get_criteria_rg,
-    get_requirement_evidence,
     get_rg_requirement,
     get_tender_criteria,
     lcc_criterion_invalid,
     lcc_criterion_valid,
     patch_criteria_rg,
-    patch_requirement_evidence,
     patch_rg_requirement,
     patch_tender_criteria_invalid,
     patch_tender_criteria_valid,
@@ -37,7 +34,6 @@ from openprocurement.tender.open.tests.above_threshold_ua.criterion_blanks impor
     put_rg_requirement_valid,
     put_rg_requirement_valid_value_change,
     tech_feature_criterion,
-    validate_requirement_evidence_document,
     validate_rg_requirement_data_schema,
     validate_rg_requirement_expected_items_not_zero,
     validate_rg_requirement_strict_rules,
@@ -145,30 +141,6 @@ class TenderCriteriaRGRequirementTestMixin(TenderCriteriaBaseTestMixin):
         "expectedValue": True,
     }
     allowed_put_statuses = ["active.tendering"]
-
-
-class TenderCriteriaRGRequirementEvidenceTestMixin(TenderCriteriaBaseTestMixin):
-    # the requirements and the evidences of the criteria are changed in the draft tender
-    initial_status = "draft"
-    test_create_requirement_evidence_valid = snitch(create_requirement_evidence_valid)
-    test_create_requirement_evidence_invalid = snitch(create_requirement_evidence_invalid)
-    test_patch_requirement_evidence = snitch(patch_requirement_evidence)
-    test_get_requirement_evidence = snitch(get_requirement_evidence)
-    test_delete_requirement_evidence = snitch(delete_requirement_evidence)
-    test_validate_requirement_evidence_document = snitch(validate_requirement_evidence_document)
-    test_create_patch_delete_evidences_from_requirement = snitch(create_patch_delete_evidences_from_requirement)
-
-    test_evidence_data = {
-        "title": "Документальне підтвердження",
-        "description": "Довідка в довільній формі",
-        "type": "document",
-    }
-
-    def setUp(self):
-        super().setUp()
-        self.test_evidence_data = self.set_criteria_evidences_doc(
-            deepcopy(self.test_evidence_data), classification_id=self.other_criteria_classification_id
-        )
 
 
 class TenderSelectionCriteriaPerLotTestMixin:

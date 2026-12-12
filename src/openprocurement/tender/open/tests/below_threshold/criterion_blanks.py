@@ -10,6 +10,7 @@ from openprocurement.tender.core.tests.base import test_exclusion_criteria
 def patch_tender_criteria_invalid(self):
     criteria_data = deepcopy(test_exclusion_criteria)
     criteria_data[0]["classification"]["id"] = "CRITERION.OTHER.BID.VALIDITY_PERIOD"
+    self.set_criteria_evidences_doc(criteria_data)
 
     response = self.app.post_json(
         "/tenders/{}/criteria?acc_token={}".format(self.tender_id, self.tender_token), {"data": criteria_data}
@@ -112,7 +113,7 @@ def delete_requirement_evidence(self):
         "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}/evidences?acc_token={}".format(
             self.tender_id, self.criteria_id, self.rg_id, self.requirement_id, self.tender_token
         ),
-        {"data": self.test_evidence_data},
+        {"data": self.get_evidence_data()},
     )
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
@@ -140,7 +141,7 @@ def delete_requirement_evidence(self):
         "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}/evidences?acc_token={}".format(
             self.tender_id, self.criteria_id, self.rg_id, self.requirement_id, self.tender_token
         ),
-        {"data": self.test_evidence_data},
+        {"data": self.get_evidence_data()},
     )
 
     self.assertEqual(response.status, "201 Created")
@@ -349,14 +350,17 @@ def put_rg_requirement_valid(self):
     self.assertIsNone(response.json["data"][-1].get("eligibleEvidences"))
 
     put_data = {
-        "eligibleEvidences": [
-            {
-                "description": "Довідка в довільній формі",
-                "type": "document",
-                "title": "Документальне підтвердження",
-                "id": "32cd3841bf59486c85d7fbfa0b756872",
-            }
-        ]
+        "eligibleEvidences": self.set_criteria_evidences_doc(
+            [
+                {
+                    "description": "Довідка в довільній формі",
+                    "type": "document",
+                    "title": "Документальне підтвердження",
+                    "id": "32cd3841bf59486c85d7fbfa0b756872",
+                }
+            ],
+            classification_id=self.exclusion_criteria_classification_id,
+        )
     }
     response = self.app.put_json(
         put_url.format(
@@ -382,20 +386,23 @@ def put_rg_requirement_valid(self):
     self.assertEqual(response.json["data"][-1]["eligibleEvidences"], put_data["eligibleEvidences"])
 
     put_data = {
-        "eligibleEvidences": [
-            {
-                "description": "changed",
-                "type": "document",
-                "title": "changed",
-                "id": "32cd3841bf59486c85d7fbfa0b756872",
-            },
-            {
-                "description": "Довідка в довільній формі",
-                "type": "document",
-                "title": "Документальне підтвердження",
-                "id": "32cd3841bf59486c85d7fbfa0b756845",
-            },
-        ]
+        "eligibleEvidences": self.set_criteria_evidences_doc(
+            [
+                {
+                    "description": "changed",
+                    "type": "document",
+                    "title": "changed",
+                    "id": "32cd3841bf59486c85d7fbfa0b756872",
+                },
+                {
+                    "description": "Довідка в довільній формі",
+                    "type": "document",
+                    "title": "Документальне підтвердження",
+                    "id": "32cd3841bf59486c85d7fbfa0b756845",
+                },
+            ],
+            classification_id=self.exclusion_criteria_classification_id,
+        )
     }
     response = self.app.put_json(
         put_url.format(
@@ -448,10 +455,9 @@ def create_patch_delete_evidences_from_requirement(self):
         self.tender_token,
     )
 
+    evidence_data = self.get_evidence_data(self.exclusion_criteria_classification_id)
     # add
-    response = self.app.patch_json(
-        request_path, {"data": {"eligibleEvidences": [self.test_evidence_data, self.test_evidence_data]}}
-    )
+    response = self.app.patch_json(request_path, {"data": {"eligibleEvidences": [evidence_data, evidence_data]}})
 
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -462,7 +468,7 @@ def create_patch_delete_evidences_from_requirement(self):
 
     # add third
     response = self.app.patch_json(
-        request_path, {"data": {"eligibleEvidences": [evidences[0], evidences[1], self.test_evidence_data]}}
+        request_path, {"data": {"eligibleEvidences": [evidences[0], evidences[1], evidence_data]}}
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")

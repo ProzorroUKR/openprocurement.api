@@ -7,7 +7,7 @@ from openprocurement.api.tests.base import BaseWebTest
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.tests.base import (
     get_criteria_by_ids,
-    test_article_16_criteria,
+    test_article_20_criteria,
     test_criteria_all,
 )
 from openprocurement.tender.core.tests.utils import set_tender_multi_buyers, set_tender_periods
@@ -123,7 +123,7 @@ test_tender_openua_required_criteria_ids = {
 
 test_tender_openua_criteria = []
 test_tender_openua_criteria.extend(get_criteria_by_ids(test_criteria_all, test_tender_openua_required_criteria_ids))
-test_tender_openua_criteria.extend(test_article_16_criteria[:1])
+test_tender_openua_criteria.extend(test_article_20_criteria[:1])
 
 
 class BaseApiWebTest(BaseWebTest):

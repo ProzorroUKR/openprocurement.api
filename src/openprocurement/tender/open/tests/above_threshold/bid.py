@@ -22,6 +22,7 @@ from openprocurement.tender.open.tests.below_threshold.bid_blanks import (
     post_tender_bid_with_disabled_lot_values_restriction,
     post_tender_bid_with_exceeded_lot_values,
 )
+from openprocurement.tender.core.constants import BID_EVIDENCE_DOCUMENT_RULES
 from openprocurement.tender.core.tests.utils import (
     set_bid_items,
     set_bid_lotvalues,
@@ -160,6 +161,8 @@ class TenderBidRequirementResponseEvidenceTestMixin:
         self.assertEqual(response.content_type, "application/json")
         self.rr_id = response.json["data"][0]["id"]
 
+        # the document of the evidences of the criterion (the documentType the law 4888 rules require)
+        rule = BID_EVIDENCE_DOCUMENT_RULES.get(criteria[0]["classification"]["id"])
         response = self.app.post_json(
             "/tenders/{}/bids/{}/documents?acc_token={}".format(self.tender_id, self.bid_id, self.bid_token),
             {
@@ -168,6 +171,7 @@ class TenderBidRequirementResponseEvidenceTestMixin:
                     "url": self.generate_docservice_url(),
                     "hash": "md5:" + "0" * 32,
                     "format": "application/msword",
+                    "documentType": (rule or {}).get("documentType"),
                 }
             },
         )

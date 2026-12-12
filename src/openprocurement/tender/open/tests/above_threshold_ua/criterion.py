@@ -151,6 +151,13 @@ class TenderCriteriaRGRequirementEvidenceTestMixin(TenderCriteriaBaseTestMixin):
         "type": "document",
     }
 
+    def get_evidence_data(self, classification_id=None):
+        """the evidence of the `document` type references a document of the tender (the law 4888 rules)"""
+        return self.set_criteria_evidences_doc(
+            deepcopy(self.test_evidence_data),
+            classification_id=classification_id or self.other_criteria_classification_id,
+        )
+
 
 class TenderCriteriaLccTestMixin:
     test_lcc_criterion_valid = snitch(lcc_criterion_valid)

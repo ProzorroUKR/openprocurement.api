@@ -2,39 +2,35 @@ import unittest
 from copy import deepcopy
 
 from openprocurement.api.tests.base import snitch
-from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_lots
-from openprocurement.tender.open.tests.competitive_ordering.long.base import (
-    BaseTenderCOLongContentWebTest,
-    test_tender_co_long_data,
-    test_tender_co_long_required_criteria_ids,
+from openprocurement.tender.open.tests.above_threshold_ua.criterion import (
+    TenderCriteriaBaseTestMixin,
+    TenderCriteriaRGRequirementEvidenceTestMixin,
 )
-from openprocurement.tender.open.tests.above_threshold_ua.criterion import TenderCriteriaBaseTestMixin
 from openprocurement.tender.open.tests.above_threshold_ua.criterion_blanks import (
     activate_tender,
     create_criteria_rg,
-    create_patch_delete_evidences_from_requirement,
-    create_requirement_evidence_invalid,
-    create_requirement_evidence_valid,
     create_rg_requirement_invalid,
     create_rg_requirement_valid,
     create_tender_criteria_invalid,
     create_tender_criteria_valid,
-    delete_requirement_evidence,
     delete_tender_criteria,
     get_criteria_rg,
-    get_requirement_evidence,
     get_rg_requirement,
     get_tender_criteria,
     lcc_criterion_invalid,
     lcc_criterion_valid,
     patch_criteria_rg,
-    patch_requirement_evidence,
     patch_rg_requirement,
     patch_tender_criteria_invalid,
     patch_tender_criteria_valid,
     put_rg_requirement_invalid,
     put_rg_requirement_valid,
-    validate_requirement_evidence_document,
+)
+from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_lots
+from openprocurement.tender.open.tests.competitive_ordering.long.base import (
+    BaseTenderCOLongContentWebTest,
+    test_tender_co_long_data,
+    test_tender_co_long_required_criteria_ids,
 )
 
 
@@ -71,24 +67,6 @@ class TenderCriteriaRGRequirementTestMixin(TenderCriteriaBaseTestMixin):
         "expectedValue": True,
     }
     allowed_put_statuses = ["active.tendering"]
-
-
-class TenderCriteriaRGRequirementEvidenceTestMixin(TenderCriteriaBaseTestMixin):
-    # the requirements and the evidences of the criteria are changed in the draft tender
-    initial_status = "draft"
-    test_create_requirement_evidence_valid = snitch(create_requirement_evidence_valid)
-    test_create_requirement_evidence_invalid = snitch(create_requirement_evidence_invalid)
-    test_patch_requirement_evidence = snitch(patch_requirement_evidence)
-    test_get_requirement_evidence = snitch(get_requirement_evidence)
-    test_delete_requirement_evidence = snitch(delete_requirement_evidence)
-    test_validate_requirement_evidence_document = snitch(validate_requirement_evidence_document)
-    test_create_patch_delete_evidences_from_requirement = snitch(create_patch_delete_evidences_from_requirement)
-
-    test_evidence_data = {
-        "title": "Документальне підтвердження",
-        "description": "Довідка в довільній формі",
-        "type": "document",
-    }
 
 
 class TenderCOCriteriaTest(TenderCriteriaTestMixin, BaseTenderCOLongContentWebTest):

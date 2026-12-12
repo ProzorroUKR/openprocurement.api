@@ -12,7 +12,7 @@ from openprocurement.tender.core.constants import (
 )
 from openprocurement.tender.core.tests.base import (
     get_criteria_by_ids,
-    test_article_16_criteria,
+    test_article_20_criteria,
     test_criteria_all,
     test_exclusion_criteria,
     test_language_criteria,
@@ -784,7 +784,7 @@ def activate_tender(self):
             ],
         )
 
-        selection_criteria = deepcopy(getattr(self, "selection_criteria_data", test_article_16_criteria)[:1])
+        selection_criteria = deepcopy(getattr(self, "selection_criteria_data", test_article_20_criteria)[:1])
         set_tender_criteria(selection_criteria, tender.get("lots", []), tender.get("items", []))
         self.set_criteria_evidences_doc(selection_criteria)
         response = self.app.post_json(
@@ -991,7 +991,7 @@ def create_criteria_rg(self):
 
     rg = response.json["data"]
 
-    self.assertEqual("Підтверджується, що", rg["description"])
+    self.assertEqual(rg_data["description"], rg["description"])
     self.assertIn("requirements", rg)
     for requirement in rg["requirements"]:
         self.assertEqual("boolean", requirement["dataType"])
@@ -1568,6 +1568,19 @@ def patch_rg_requirement(self):
 def put_rg_requirement_valid(self):
     put_url = "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}?acc_token={}"
     get_url = "/tenders/{}/criteria/{}/requirement_groups/{}/requirements"
+    # the evidences below reference a tender document: it is added while the tender is still in draft
+    # (the procedures that don't allow the documents of the tender in the later statuses)
+    evidences_put_data = {
+        "eligibleEvidences": [
+            {
+                "description": "Довідка в довільній формі",
+                "type": "document",
+                "title": "Документальне підтвердження",
+                "id": "32cd3841bf59486c85d7fbfa0b756872",
+            }
+        ]
+    }
+    self.set_criteria_evidences_doc(evidences_put_data, classification_id=self.exclusion_criteria_classification_id)
     self.set_status("active.tendering")
 
     # Test put non exclusion criteria
@@ -1655,17 +1668,7 @@ def put_rg_requirement_valid(self):
     self.assertEqual(response.json["data"][0]["status"], "active")
     self.assertIsNone(response.json["data"][0].get("eligibleEvidences"))
 
-    put_data = {
-        "eligibleEvidences": [
-            {
-                "description": "Довідка в довільній формі",
-                "type": "document",
-                "title": "Документальне підтвердження",
-                "id": "32cd3841bf59486c85d7fbfa0b756872",
-            }
-        ]
-    }
-    self.set_criteria_evidences_doc(put_data, classification_id=self.exclusion_criteria_classification_id)
+    put_data = evidences_put_data
     response = self.app.put_json(
         put_url.format(
             self.tender_id, self.exclusion_criteria_id, self.exclusion_rg_id, exc_requirement_id, self.tender_token
@@ -2071,7 +2074,7 @@ def create_requirement_evidence_valid(self):
         self.tender_id, self.criteria_id, self.rg_id, self.requirement_id, self.tender_token
     )
 
-    response = self.app.post_json(request_path, {"data": self.test_evidence_data})
+    response = self.app.post_json(request_path, {"data": self.get_evidence_data()})
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
     evidence = response.json["data"]
@@ -2111,7 +2114,7 @@ def patch_requirement_evidence(self):
         "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}/evidences?acc_token={}".format(
             self.tender_id, self.criteria_id, self.rg_id, self.requirement_id, self.tender_token
         ),
-        {"data": self.test_evidence_data},
+        {"data": self.get_evidence_data()},
     )
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
@@ -2145,9 +2148,7 @@ def create_patch_delete_evidences_from_requirement(self):
         self.exclusion_requirement_id,
         self.tender_token,
     )
-    evidence_data = self.set_criteria_evidences_doc(
-        deepcopy(self.test_evidence_data), classification_id=self.exclusion_criteria_classification_id
-    )
+    evidence_data = self.get_evidence_data(self.exclusion_criteria_classification_id)
     # add
     response = self.app.patch_json(request_path, {"data": {"eligibleEvidences": [evidence_data, evidence_data]}})
 
@@ -2197,7 +2198,7 @@ def delete_requirement_evidence(self):
         "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}/evidences?acc_token={}".format(
             self.tender_id, self.criteria_id, self.rg_id, self.requirement_id, self.tender_token
         ),
-        {"data": self.test_evidence_data},
+        {"data": self.get_evidence_data()},
     )
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
@@ -2225,7 +2226,7 @@ def delete_requirement_evidence(self):
         "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}/evidences?acc_token={}".format(
             self.tender_id, self.criteria_id, self.rg_id, self.requirement_id, self.tender_token
         ),
-        {"data": self.test_evidence_data},
+        {"data": self.get_evidence_data()},
     )
 
     self.assertEqual(response.status, "201 Created")
@@ -2311,7 +2312,7 @@ def get_requirement_evidence(self):
         "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}/evidences?acc_token={}".format(
             self.tender_id, self.criteria_id, self.rg_id, self.requirement_id, self.tender_token
         ),
-        {"data": self.test_evidence_data},
+        {"data": self.get_evidence_data()},
     )
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")
@@ -2349,7 +2350,7 @@ def validate_requirement_evidence_document(self):
         "/tenders/{}/criteria/{}/requirement_groups/{}/requirements/{}/evidences?acc_token={}".format(
             self.tender_id, self.criteria_id, self.rg_id, self.requirement_id, self.tender_token
         ),
-        {"data": self.test_evidence_data},
+        {"data": self.get_evidence_data()},
     )
     self.assertEqual(response.status, "201 Created")
     self.assertEqual(response.content_type, "application/json")

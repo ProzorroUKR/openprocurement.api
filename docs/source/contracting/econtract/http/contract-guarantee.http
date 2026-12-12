@@ -31,6 +31,7 @@ Content-Type: application/json
         "value": 5.0,
         "unit": {
           "name": "відсоток",
+          "name_en": "percent",
           "code": "P1"
         }
       },

@@ -32,6 +32,8 @@ class TenderAwardResourceTestMixin:
     test_get_tender_award = snitch(get_tender_award)
 
 
+# the awards of a tender created before Law 4888 are rejected without the rejection reasons
+@patch(LAW_4888_TENDERS_FROM_PATH, calculate_date(get_now(), timedelta(days=1)))
 class TenderAwardResourceTest(TenderContentWebTest, TenderAwardResourceTestMixin):
     initial_status = "active.qualification"
     initial_bids = test_tender_pq_bids

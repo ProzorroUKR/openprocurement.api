@@ -2,6 +2,9 @@ import unittest
 from copy import deepcopy
 
 from openprocurement.api.tests.base import snitch
+from openprocurement.tender.core.tests.mock import MockCriteriaIDMixin, MockMarketMixin
+from openprocurement.tender.core.tests.utils import set_bid_items, set_bid_responses
+from openprocurement.tender.open.tests.above_threshold_ua.bid_blanks import bids_related_product
 from openprocurement.tender.open.tests.below_threshold.bid_blanks import (
     create_tender_bid_document_json,
     create_tender_bid_document_json_bulk,
@@ -11,9 +14,6 @@ from openprocurement.tender.open.tests.below_threshold.bid_blanks import (
     not_found,
     put_tender_bid_document_json,
 )
-from openprocurement.tender.core.tests.mock import MockCriteriaIDMixin, MockMarketMixin
-from openprocurement.tender.core.tests.utils import set_bid_items, set_bid_responses
-from openprocurement.tender.open.tests.above_threshold_ua.bid_blanks import bids_related_product
 from openprocurement.tender.pricequotation.tests.base import TenderContentWebTest
 from openprocurement.tender.pricequotation.tests.bid_blanks import (
     bid_Administrator_change,
@@ -97,7 +97,7 @@ class TenderBidCriteriaTest(MockMarketMixin, TenderContentWebTest):
 
 
 class TenderBidCriteriaGroupTest(TenderContentWebTest):
-    initial_status = "active.tendering"
+    initial_status = "draft"
     initial_criteria = criteria_drop_uuids(deepcopy(test_tender_pq_criteria_2))
     initial_profile = {
         "id": "1" * 32,
@@ -111,7 +111,7 @@ class TenderBidCriteriaGroupTest(TenderContentWebTest):
 
 
 class TenderBidCriteriaMultipleGroupTest(TenderContentWebTest):
-    initial_status = "active.tendering"
+    initial_status = "draft"
     initial_criteria = criteria_drop_uuids(deepcopy(test_tender_pq_criteria_3))
     initial_profile = {
         "id": "1" * 32,

@@ -2832,7 +2832,10 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
                 criteria_data.append(deepcopy(criterion))
         set_tender_criteria(criteria_data, tender["lots"], tender["items"])
 
-        criteria_data[1]["requirementGroups"][0]["requirements"].append(
+        multi_group_index = next(
+            index for index, criterion in enumerate(criteria_data) if len(criterion["requirementGroups"]) > 1
+        )
+        criteria_data[multi_group_index]["requirementGroups"][0]["requirements"].append(
             {"dataType": "boolean", "expectedValue": True, "title": "Additional requirement"}
         )
 
@@ -2880,8 +2883,8 @@ class TenderOpenEUResourceTest(BaseTenderWebTest, MockWebTestMixin):
         }
 
         requirement_1_1 = criteria[0]["requirementGroups"][0]["requirements"][0]
-        requirement_1_2 = criteria[1]["requirementGroups"][1]["requirements"][0]
-        requirement_2_1 = criteria[1]["requirementGroups"][0]["requirements"][0]
+        requirement_1_2 = criteria[multi_group_index]["requirementGroups"][1]["requirements"][0]
+        requirement_2_1 = criteria[multi_group_index]["requirementGroups"][0]["requirements"][0]
 
         rr_mock = {
             "requirement": {"id": requirement_1_1["id"]},

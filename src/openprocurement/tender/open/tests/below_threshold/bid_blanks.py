@@ -2018,7 +2018,7 @@ def create_tender_bid_document_with_award_json(self):
                 "title": "test.doc",
                 "url": self.generate_docservice_url(),
                 "format": "application/msword",
-                "documentType": "biddingDocuments",
+                "documentType": "qualificationDocuments",
                 "hash": "md5:" + "0" * 32,
             }
         },
@@ -2109,6 +2109,7 @@ def create_tender_bid_document_with_award_json(self):
                 "title": "test.doc",
                 "url": self.generate_docservice_url(),
                 "format": "application/msword",
+                "documentType": "qualificationDocuments",
                 "hash": "md5:" + "0" * 32,
             }
         },
@@ -2150,14 +2151,14 @@ def create_tender_bid_document_with_award_json_bulk(self):
                     "url": self.generate_docservice_url(),
                     "hash": "md5:" + "0" * 32,
                     "format": "application/msword",
-                    "documentType": "contractGuarantees",
+                    "documentType": "qualificationDocuments",
                 },
                 {
                     "title": "name2.doc",
                     "url": self.generate_docservice_url(),
                     "hash": "md5:" + "0" * 32,
                     "format": "application/msword",
-                    "documentType": "contractGuarantees",
+                    "documentType": "qualificationDocuments",
                 },
             ]
         },
@@ -2171,8 +2172,8 @@ def create_tender_bid_document_with_award_json_bulk(self):
         self.assertEqual(title, document["title"])
         self.assertEqual(type, document["documentType"])
 
-    assert_document(doc_1, "name1.doc", "contractGuarantees")
-    assert_document(doc_2, "name2.doc", "contractGuarantees")
+    assert_document(doc_1, "name1.doc", "qualificationDocuments")
+    assert_document(doc_2, "name2.doc", "qualificationDocuments")
 
     for doc_id in [doc_1["id"], doc_2["id"]]:
         response = self.app.post_json(
@@ -2227,14 +2228,14 @@ def create_tender_bid_document_with_award_json_bulk(self):
                     "url": self.generate_docservice_url(),
                     "hash": "md5:" + "0" * 32,
                     "format": "application/msword",
-                    "documentType": "contractGuarantees",
+                    "documentType": "qualificationDocuments",
                 },
                 {
                     "title": "name2.doc",
                     "url": self.generate_docservice_url(),
                     "hash": "md5:" + "0" * 32,
                     "format": "application/msword",
-                    "documentType": "contractGuarantees",
+                    "documentType": "qualificationDocuments",
                 },
             ]
         },
@@ -2248,8 +2249,8 @@ def create_tender_bid_document_with_award_json_bulk(self):
         self.assertEqual(title, document["title"])
         self.assertEqual(type, document["documentType"])
 
-    assert_document(doc_1, "name1.doc", "contractGuarantees")
-    assert_document(doc_2, "name2.doc", "contractGuarantees")
+    assert_document(doc_1, "name1.doc", "qualificationDocuments")
+    assert_document(doc_2, "name2.doc", "qualificationDocuments")
 
     for doc_id in [doc_1["id"], doc_2["id"]]:
         self.app.post_json(
@@ -2274,8 +2275,8 @@ def create_tender_bid_document_with_award_json_bulk(self):
     self.assertEqual(response.content_type, "application/json")
     doc_1 = response.json["data"][0]
     doc_2 = response.json["data"][1]
-    assert_document(doc_1, "name1.doc", "contractGuarantees")
-    assert_document(doc_2, "name2.doc", "contractGuarantees")
+    assert_document(doc_1, "name1.doc", "qualificationDocuments")
+    assert_document(doc_2, "name2.doc", "qualificationDocuments")
 
 
 def put_tender_bid_document_json(self):

@@ -7,7 +7,7 @@ from openprocurement.api.utils import get_now
 from openprocurement.tender.core.constants import CRITERION_SUBCONTRACTING_PROPORTION
 from openprocurement.tender.core.tests.base import (
     get_criteria_by_ids,
-    test_criteria_all_law_4888,
+    test_criteria_all,
     test_exclusion_criteria,
 )
 from openprocurement.tender.core.tests.utils import set_tender_criteria
@@ -50,7 +50,8 @@ def evidence_required_error(field, requirement_id):
 
 def criteria_evidence_rules_before_law_4888(self):
     criteria = build_criteria(self)
-    response = post_criteria(self, criteria)
+    with patch(LAW_4888_TENDERS_FROM_PATH, get_now() + timedelta(days=1)):
+        response = post_criteria(self, criteria)
     self.assertEqual(response.status, "201 Created")
     evidence = response.json["data"][0]["requirementGroups"][0]["requirements"][0]["eligibleEvidences"][0]
     self.assertNotIn("relatedDocument", evidence)
@@ -81,7 +82,7 @@ def activate_tender_with_invalid_requirement_groups_after_law_4888(self):
     response = self.app.get("/tenders/{}".format(self.tender_id))
     tender = response.json["data"]
 
-    criteria = deepcopy(get_criteria_by_ids(test_criteria_all_law_4888, self.required_criteria))
+    criteria = deepcopy(get_criteria_by_ids(test_criteria_all, self.required_criteria))
     set_tender_criteria(criteria, tender.get("lots", []), tender.get("items", []))
     self.set_criteria_evidences_doc(criteria)
     subcontracting_criterion = next(

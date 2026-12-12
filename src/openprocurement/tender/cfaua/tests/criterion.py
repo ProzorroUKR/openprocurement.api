@@ -58,7 +58,6 @@ class TenderCriteriaLaw4888Test(BaseTenderContentWebTest):
     initial_status = "draft"
     initial_data = tender_data
     test_lots_data = test_tender_below_lots
-    should_add_criteria_doc = True
     required_criteria = test_tender_cfaua_required_criteria_ids
 
     test_criteria_evidence_rules_before_law_4888 = snitch(criteria_evidence_rules_before_law_4888)

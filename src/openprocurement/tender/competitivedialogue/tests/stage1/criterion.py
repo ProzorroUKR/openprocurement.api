@@ -42,9 +42,8 @@ class TenderCDUACriteriaTest(TenderCriteriaTestMixin, BaseCompetitiveDialogUACon
         tender_id = response.json["data"]["id"]
         tender_token = response.json["access"]["token"]
 
-        response = self.app.post_json(
-            f"/tenders/{tender_id}/criteria?acc_token={tender_token}", {"data": deepcopy(test_exclusion_criteria)}
-        )
+        criteria = self.set_criteria_evidences_doc(deepcopy(test_exclusion_criteria), tender_id, tender_token)
+        response = self.app.post_json(f"/tenders/{tender_id}/criteria?acc_token={tender_token}", {"data": criteria})
         self.assertEqual(response.status, "201 Created")
 
     initial_status = "draft"

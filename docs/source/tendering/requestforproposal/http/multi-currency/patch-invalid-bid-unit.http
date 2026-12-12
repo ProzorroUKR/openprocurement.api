@@ -76,13 +76,25 @@ Host: lb-api-sandbox.prozorro.gov.ua
       },
       {
         "requirement": {
-          "id": "4f0e34c3df604d78b9c369a5a95dbf35"
+          "id": "5f4ad74f3e7943eabe225d95f1277914"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "06adcadefd4d4fb3947db7b58526edd1"
+          "id": "6315c0804f2745bcbc924661117d87f0"
+        },
+        "value": true
+      },
+      {
+        "requirement": {
+          "id": "852c2b44036f4cc2aecf92326e17cbae"
+        },
+        "value": true
+      },
+      {
+        "requirement": {
+          "id": "bf6aa81b00a54926a36261d7e5fc5f45"
         },
         "value": true
       },
@@ -94,31 +106,25 @@ Host: lb-api-sandbox.prozorro.gov.ua
       },
       {
         "requirement": {
-          "id": "9fae910173ad4920b0cb9be2dbd2c487"
+          "id": "26d2dea9a3404e11adc5b64ffad29b0b"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "71a58ed3906843a6abe8f797d9b266d6"
+          "id": "2823ce0b76e64249bb808f0be39da246"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "e466c1cb9459437597ae46ec75ba5c0d"
+          "id": "4afc413f701a4079ab0b0df936cd71fb"
         },
         "value": true
       },
       {
         "requirement": {
-          "id": "2ff53c8dbab64e1fb9da74f10d4365ee"
-        },
-        "value": true
-      },
-      {
-        "requirement": {
-          "id": "f1a01cfce2b5430a951d101aa071271f"
+          "id": "2ac422a5de76446c8f4a846114955c4d"
         },
         "value": true
       }

@@ -322,30 +322,20 @@ class TenderAwardMilestoneResourceTest(BaseTenderUAWebTest, MockWebTestMixin):
                 status=422,
             )
 
-        article_17_req_response_id = ""
-        for req_resp in bid1["requirementResponses"]:
-            if (
-                req_resp["classification"]["id"]
-                == "CRITERION.EXCLUSION.CONVICTIONS.PARTICIPATION_IN_CRIMINAL_ORGANISATION"
-            ):
-                article_17_req_response_id = req_resp["id"]
+        article_17_req_response = next(
+            req_resp
+            for req_resp in bid1["requirementResponses"]
+            if req_resp["classification"]["id"]
+            == "CRITERION.EXCLUSION.CONVICTIONS.PARTICIPATION_IN_CRIMINAL_ORGANISATION"
+        )
+        article_17_req_id = article_17_req_response["requirement"]["id"]
 
         with open(TARGET_DIR + "24hours/delete-article-17-req-response.http", "w") as self.app.file_obj:
             self.app.delete(
                 "/tenders/{}/bids/{}/requirement_responses/{}?acc_token={}".format(
-                    self.tender_id, bid_id, article_17_req_response_id, bid_token
+                    self.tender_id, bid_id, article_17_req_response["id"], bid_token
                 ),
             )
-
-        response = self.app.get(f"/tenders/{self.tender_id}/criteria")
-        article_17_req_id = ""
-        for criterion in response.json["data"]:
-            if (
-                criterion["classification"]["id"]
-                == "CRITERION.EXCLUSION.CONVICTIONS.PARTICIPATION_IN_CRIMINAL_ORGANISATION"
-            ):
-                article_17_req_id = criterion["requirementGroups"][-1]["requirements"][0]["id"]  # take second req group
-                break
 
         with open(TARGET_DIR + "24hours/add-article-17-req-response.http", "w") as self.app.file_obj:
             response = self.app.post_json(

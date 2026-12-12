@@ -8,7 +8,7 @@ from openprocurement.api.tests.base import BaseWebTest
 from openprocurement.api.utils import get_now
 from openprocurement.tender.core.tests.base import (
     get_criteria_by_ids,
-    test_article_16_criteria,
+    test_article_20_criteria,
     test_criteria_all,
 )
 from openprocurement.tender.core.tests.utils import (
@@ -270,11 +270,11 @@ test_tender_cdua_required_criteria_ids = {
 
 test_tender_cdeu_criteria = []
 test_tender_cdeu_criteria.extend(get_criteria_by_ids(test_criteria_all, test_tender_cdeu_required_criteria_ids))
-test_tender_cdeu_criteria.extend(test_article_16_criteria[:1])
+test_tender_cdeu_criteria.extend(test_article_20_criteria[:1])
 
 test_tender_cdua_criteria = []
 test_tender_cdua_criteria.extend(get_criteria_by_ids(test_criteria_all, test_tender_cdua_required_criteria_ids))
-test_tender_cdua_criteria.extend(test_article_16_criteria[:1])
+test_tender_cdua_criteria.extend(test_article_20_criteria[:1])
 
 test_tender_cdeu_stage2_multi_buyers_data = set_tender_multi_buyers(
     test_tender_cdeu_stage2_data,
@@ -535,9 +535,10 @@ def create_tender_stage2(self, initial_lots=None, initial_data=None, features=No
     status = self.tender["status"]
 
     if self.initial_criteria:
+        criteria = self.set_criteria_evidences_doc(deepcopy(self.initial_criteria))
         response = self.app.post_json(
             "/tenders/{id}/criteria?acc_token={token}".format(id=self.tender_id, token=self.tender_token),
-            {"data": self.initial_criteria},
+            {"data": criteria},
         )
         self.assertEqual(response.status, "201 Created", response.json)
     self.app.authorization = auth
@@ -661,6 +662,7 @@ def _create_dialogue_stage2(self, data):
         self.tender = response.json["data"]
     if criteria:
         # the owner adds the criteria of the second stage
+        criteria = self.set_criteria_evidences_doc(deepcopy(criteria))
         response = self.app.post_json(
             f"/tenders/{self.tender_id}/criteria?acc_token={self.tender_token}", {"data": criteria}
         )

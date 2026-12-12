@@ -190,6 +190,8 @@ class BaseApiWebTest(BaseWebTest):
 
 
 class BaseTenderCOShortWebTest(BaseTenderWebTest):
+    # a tenderer rejection reason of the procedure (its awards are rejected with the reasons)
+    rejection_reason_code = "REJECTION.OTHER.MULTIPLE_PROPOSALS_CO"
     relative_to = os.path.dirname(__file__)
     initial_data = test_tender_co_short_data
     initial_config = test_tender_co_short_config

@@ -20,7 +20,7 @@ Content-Type: application/json
       "location": "body",
       "name": "requirementResponses",
       "description": [
-        "Responses are required for all criteria with source tenderer/winner, failed for criteria 786751d9fdc940ee88a0d17768f5a0eb, c2ce2185fb084a40a8ef9cc851a99860, 78014896ce554e25ae77fb4926104b4d, efd07cabe5914d3798614da9c2cae1e6, 751fa830902f45a4bc89eedd85354be6, a342d488c8904d17bdfbae01db1f8b59, b08d211d43d74270a1c26fa9fce6bd4f, f838089b100c4074a298c47e40129173, b46f906d152b4c6da56326380f5b08d6, 44c7dec54e184a1cb09f947ab7d65551, 24a652f9688f46b9a98fcfc83cbbf705, 0be090aec08f48d78dcbb5fbb5e6a35c, 62b1708ed30f433baa73817017d4476e, cad1fda0533841e1990ecb7dd554d051"
+        "Responses are required for all criteria with source tenderer/winner, failed for criteria 786751d9fdc940ee88a0d17768f5a0eb, caf8bbf47f58424fb7576faf96ef93c8, f59b61d1636548c9848a6f2fbf38e7de, bdab4ee345954bbc882dcfd1d1925de8, 27c43e5fcc364100addf94a6bfeeb12a, c2c2758eab6d4fdc84037e6b14c7905a, c122e0137b8a4268a403ad10922055e0, efd07cabe5914d3798614da9c2cae1e6, 751fa830902f45a4bc89eedd85354be6, a342d488c8904d17bdfbae01db1f8b59, d72575c7447448a69e72c6dcfb9c9138, 631dc3489ec149e7a587c82363ef79ce, f8f75ff02ada4784aed942ab22112db5, 08aa2e3ca49549cdb13f35d56f5caccb, 019116868f8f419aa55178b64e5d986a, cfb68642e0b4421884cddb8a06544144"
       ]
     }
   ]

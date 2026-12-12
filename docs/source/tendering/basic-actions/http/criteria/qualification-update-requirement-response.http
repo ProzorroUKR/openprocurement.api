@@ -17,7 +17,7 @@ Content-Type: application/json
   "data": {
     "requirement": {
       "id": "8893f91598514de5b7dbb07683cba432",
-      "title": "Учасник процедури закупівлі є пов'язаною особою з іншими учасниками та/або з уповноваженою особою (особами), та/або з керівником замовника"
+      "title": "Суб’єкт господарювання є пов’язаною особою з іншими суб’єктами господарювання, що беруть участь у закупівлі, та/або з уповноваженою особою, та/або з керівником замовника"
     },
     "evidences": [
       {
@@ -33,7 +33,7 @@ Content-Type: application/json
     "value": false,
     "id": "98d795494e414dcc83ec45c10d173705",
     "classification": {
-      "scheme": "LAW922",
+      "scheme": "LAW4888",
       "id": "CRITERION.EXCLUSION.MISCONDUCT.MARKET_DISTORTION"
     }
   }

@@ -8,7 +8,6 @@ from openprocurement.tender.core.constants import (
 )
 from openprocurement.tender.core.procedure.utils import is_law_4888_tender
 from openprocurement.tender.core.tests.base import (
-    ARTICLE_20_EXCLUDING_SUBCONTRACTING,
     test_article_20_criteria,
     test_default_criteria,
 )
@@ -30,32 +29,38 @@ def build_selection_criteria(self, tender):
         return []
     selection_criteria = deepcopy(getattr(self, "selection_criteria_data", test_article_20_criteria)[:1])
     set_tender_criteria(selection_criteria, tender.get("lots", []), tender.get("items", []))
-    selection_criteria.extend(build_missing_lot_selection_criteria(selection_criteria, tender.get("lots") or []))
+    selection_criteria.extend(build_missing_lot_criteria(selection_criteria, tender.get("lots") or []))
     return selection_criteria
 
 
-def build_missing_lot_selection_criteria(criteria, lots):
-    selection_criteria = [
+def build_missing_lot_criteria(criteria, lots):
+    """
+    Every lot gets its own copy of the criteria related to a lot: the law 4888 tenders are checked
+    for the required criteria of every lot, not of the tender as a whole.
+    The CRITERION.OTHER ones (the guarantee, the localization) aren't required of a lot: a test relates
+    them to the lot it needs, so they aren't copied to the rest of the lots
+    """
+    lot_criteria = [
         criterion
         for criterion in criteria
-        if criterion["classification"]["id"] in ARTICLE_20_EXCLUDING_SUBCONTRACTING
-        and criterion.get("relatesTo") == "lot"
+        if criterion.get("relatesTo") == "lot" and not criterion["classification"]["id"].startswith("CRITERION.OTHER")
     ]
-    if not selection_criteria:
-        return []
-
-    covered_lot_ids = {criterion.get("relatedItem") for criterion in selection_criteria}
     missing = []
-    for lot in lots:
-        if lot["id"] not in covered_lot_ids:
-            criterion = deepcopy(selection_criteria[0])
-            criterion["relatedItem"] = lot["id"]
-            missing.append(criterion)
+    for classification_id in {criterion["classification"]["id"] for criterion in lot_criteria}:
+        of_classification = [
+            criterion for criterion in lot_criteria if criterion["classification"]["id"] == classification_id
+        ]
+        covered_lot_ids = {criterion.get("relatedItem") for criterion in of_classification}
+        for lot in lots:
+            if lot["id"] not in covered_lot_ids:
+                criterion = deepcopy(of_classification[0])
+                criterion["relatedItem"] = lot["id"]
+                missing.append(criterion)
     return missing
 
 
 def add_criteria(self, tender_id=None, tender_token=None, criteria=None):
-    app = self if isinstance(self, TestApp) else self.app
+    app = self.app
     if not tender_id:
         tender_id = self.tender_id
     if not tender_token:
@@ -98,8 +103,8 @@ def add_criteria(self, tender_id=None, tender_token=None, criteria=None):
     criteria = list(filter(should_keep_criterion, criteria))
 
     if is_law_4888_tender(tender):
-        # every lot has a selection criterion (the ones the tender has already are filtered out below)
-        criteria.extend(build_missing_lot_selection_criteria(criteria, tender.get("lots") or []))
+        # every lot has its own lot criteria (the ones the tender has already are filtered out below)
+        criteria.extend(build_missing_lot_criteria(criteria, tender.get("lots") or []))
 
     # the criteria the tender already has (e.g. the ones required to activate it) aren't added again
     def criterion_key(criterion):
@@ -110,8 +115,7 @@ def add_criteria(self, tender_id=None, tender_token=None, criteria=None):
     if not criteria:
         return
 
-    if getattr(self, "should_add_criteria_doc", False):
-        self.set_criteria_evidences_doc(criteria, tender_id, tender_token)
+    self.set_criteria_evidences_doc(criteria, tender_id, tender_token)
 
     response = app.post_json(
         "/tenders/{}/criteria?acc_token={}".format(tender_id, tender_token),
