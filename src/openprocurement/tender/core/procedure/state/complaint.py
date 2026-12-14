@@ -4,7 +4,12 @@ from openprocurement.api.constants_env import COMPLAINT_IDENTIFIER_REQUIRED_FROM
 from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.context import get_agreement, get_tender
 from openprocurement.api.procedure.utils import is_item_owner
-from openprocurement.api.utils import get_first_revision_date, get_uah_amount_from_value, raise_operation_error
+from openprocurement.api.utils import (
+    get_first_revision_date,
+    get_root_tender,
+    get_uah_amount_from_value,
+    raise_operation_error,
+)
 from openprocurement.api.validation import validate_json_data
 from openprocurement.tender.core.constants import (
     COMPLAINT_AMOUNT_RATE,
@@ -74,7 +79,9 @@ class BaseComplaintStateMixin:
         if self.request.authenticated_role not in self.complaint_patch_owner_exempt_roles:
             self.validate_any_item_owner(*self.complaint_patch_owner_item_names)
         self.validate_patch_input_data(self.get_patch_data_model())
-        self.validate_patch_data(self.get_data_model(), self.complaint_item_name)
+        self.validate_patch_data(
+            self.get_data_model(), self.complaint_item_name, context={"root": get_root_tender(self.request)}
+        )
 
     def validate_complaint_post_data(self, complaint):
         """former model validators of the posted complaint (claim): run first in validate_complaint/claim_on_post"""

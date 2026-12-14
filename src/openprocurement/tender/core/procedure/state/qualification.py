@@ -3,7 +3,7 @@ from logging import getLogger
 from openprocurement.api.constants import ProcurementMethodType
 from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.context import get_tender
-from openprocurement.api.utils import raise_operation_error
+from openprocurement.api.utils import get_root_tender, raise_operation_error
 from openprocurement.tender.core.procedure.models.qualification import PatchQualification, Qualification
 from openprocurement.tender.core.procedure.state.rejection_reason import (
     RejectionReasonsMixin,
@@ -36,7 +36,9 @@ class QualificationState(RejectionReasonsMixin, QualificationRequirementResponse
         self.validate_item_owner("tender")
         self.validate_patch_input_data(self.get_patch_data_model())
         self.validate_rejection_reasons_allowed()
-        self.validate_patch_data(self.get_data_model(), "qualification")
+        self.validate_patch_data(
+            self.get_data_model(), "qualification", context={"root": get_root_tender(self.request)}
+        )
         self.set_rejection_reasons_details()
 
     def validate_qualification_lot_id(self, qualification):

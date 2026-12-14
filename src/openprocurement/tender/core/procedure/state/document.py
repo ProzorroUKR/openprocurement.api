@@ -1,5 +1,5 @@
 from openprocurement.api.procedure.models.document import ConfidentialityType
-from openprocurement.api.utils import raise_operation_error
+from openprocurement.api.utils import get_root_tender, raise_operation_error
 from openprocurement.tender.core.procedure.models.document import Document, PatchDocument, PostDocument
 from openprocurement.tender.core.procedure.state.tender import TenderState
 from openprocurement.tender.core.procedure.validation import (
@@ -43,7 +43,7 @@ class BaseDocumentStateMixin:
     def validate_document_patch_request(self):
         self.validate_document_owner(self.document_update_owner_exempt_roles)
         self.validate_patch_input_data(self.get_patch_data_model())
-        self.validate_patch_data(self.get_data_model(), "document")
+        self.validate_patch_data(self.get_data_model(), "document", context={"root": get_root_tender(self.request)})
         self.validate_document_operation_allowed()
         self.validate_document_author_allowed()
 

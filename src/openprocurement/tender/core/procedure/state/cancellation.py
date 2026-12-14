@@ -7,7 +7,7 @@ from openprocurement.api.constants_env import (
 )
 from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.context import get_tender
-from openprocurement.api.utils import get_first_revision_date, raise_operation_error
+from openprocurement.api.utils import get_first_revision_date, get_root_tender, raise_operation_error
 from openprocurement.api.validation import OPERATIONS
 from openprocurement.tender.core.procedure.context import get_request
 from openprocurement.tender.core.procedure.models.cancellation import (
@@ -74,7 +74,9 @@ class CancellationStateMixin:
     def validate_cancellation_patch_request(self):
         self.validate_item_owner("tender")
         self.validate_patch_input_data(self.get_patch_data_model())
-        self.validate_patch_data_simple(self.get_data_model(), "cancellation")
+        self.validate_patch_data_simple(
+            self.get_data_model(), "cancellation", context={"root": get_root_tender(self.request)}
+        )
 
     def validate_cancellation_post(self, data):
         self.validate_cancellation_related_lot(data)

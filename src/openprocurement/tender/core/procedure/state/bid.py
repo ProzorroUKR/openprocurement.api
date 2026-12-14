@@ -20,6 +20,7 @@ from openprocurement.api.procedure.validation import validate_field_change
 from openprocurement.api.procedure.value_types import TYPEMAP
 from openprocurement.api.utils import (
     error_handler,
+    get_root_tender,
     get_tender_product,
     raise_operation_error,
 )
@@ -214,7 +215,9 @@ class BidState(BidRequirementResponsesRulesMixin, DocumentsRelatedItemRulesMixin
         if not self.bid_allowed_by_qualification_milestone_24():
             self.validate_bid_operation_allowed()
         self.validate_patch_input_data(self.get_bid_patch_data_model())
-        self.validate_patch_data_simple(self.get_bid_data_model(), "bid")
+        self.validate_patch_data_simple(
+            self.get_bid_data_model(), "bid", context={"root": get_root_tender(self.request)}
+        )
 
     def validate_bid_delete_request(self):
         if self.request.authenticated_role != "Administrator":
