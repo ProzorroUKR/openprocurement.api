@@ -2,7 +2,7 @@ from openprocurement.api.auth import AccreditationLevel
 from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.context import get_agreement, get_tender
 from openprocurement.api.procedure.validation import validate_accreditation_level
-from openprocurement.api.utils import raise_operation_error, request_fetch_agreement
+from openprocurement.api.utils import get_root_tender, raise_operation_error, request_fetch_agreement
 from openprocurement.tender.core.procedure.context import get_request
 from openprocurement.tender.core.procedure.models.question import PatchQuestion, PostQuestion, Question
 from openprocurement.tender.core.procedure.state.tender import TenderState
@@ -44,7 +44,9 @@ class TenderQuestionStateMixin:
     def validate_question_patch_request(self):
         self.validate_item_owner("tender")
         self.validate_patch_input_data(self.get_patch_data_model())
-        self.validate_patch_data_simple(self.get_data_model(), "question")
+        self.validate_patch_data_simple(
+            self.get_data_model(), "question", context={"root": get_root_tender(self.request)}
+        )
 
     def question_on_post(self, question):
         self.validate_question_related_item(question)

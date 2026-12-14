@@ -9,7 +9,7 @@ from openprocurement.api.constants_env import (
 )
 from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.context import get_tender
-from openprocurement.api.utils import error_handler, raise_operation_error
+from openprocurement.api.utils import error_handler, get_root_tender, raise_operation_error
 from openprocurement.tender.core.procedure.context import get_request
 from openprocurement.tender.core.procedure.contracting import add_contracts, append_contracts_cancelled
 from openprocurement.tender.core.procedure.models.award import Award, PatchAward, PostAward
@@ -106,7 +106,7 @@ class AwardStateMixin(RejectionReasonsMixin, AwardRequirementResponsesRulesMixin
         self.validate_item_owner("tender")
         self.validate_patch_input_data(self.get_patch_data_model())
         self.validate_rejection_reasons_allowed()
-        self.validate_patch_data_simple(self.get_data_model(), "award")
+        self.validate_patch_data_simple(self.get_data_model(), "award", context={"root": get_root_tender(self.request)})
         self.set_rejection_reasons_details()
 
     def validate_award_delete_request(self):
