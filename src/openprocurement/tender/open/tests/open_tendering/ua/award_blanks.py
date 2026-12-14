@@ -32,7 +32,7 @@ TENDERER_REASON = {
     "title_en": "Expiration of the bid/variant validity period",
     "description": "Тендерна пропозиція / варіант є такою/таким, строк дії якої/якого закінчився",
     "description_en": "The bid/variant has expired",
-    "type": "tenderer",
+    "relatesTo": "tenderer",
     "scheme": "LAW4888",
     "legislation": [
         {
@@ -53,7 +53,7 @@ WINNER_REASON = {
     "title_en": "Refusal or failure to sign the contract",
     "description": REJECTION_REASONS[WINNER_REASON_CODE]["description"],
     "description_en": REJECTION_REASONS[WINNER_REASON_CODE]["description_en"],
-    "type": "winner",
+    "relatesTo": "winner",
     "scheme": "LAW4888",
     "legislation": [
         {
@@ -70,10 +70,12 @@ WINNER_REASON = {
 }
 
 
-def get_open_tendering_reason_codes(*types):
-    """the codes of the rules dictionary of openTendering of the dictionary types"""
+def get_open_tendering_reason_codes(*relates_to):
+    """the codes of the rules dictionary of openTendering with the `relatesTo` values"""
     return [
-        code for code in REJECTION_REASONS_RULES["openTendering"]["codes"] if REJECTION_REASONS[code]["type"] in types
+        code
+        for code in REJECTION_REASONS_RULES["openTendering"]["codes"]
+        if REJECTION_REASONS[code]["relatesTo"] in relates_to
     ]
 
 
@@ -158,7 +160,7 @@ def patch_tender_award_rejection_reasons_rogue_fields(self):
     for field_name, value in (
         ("title", "Відхилено"),
         ("description", "Відхилено"),
-        ("type", "tenderer"),
+        ("relatesTo", "tenderer"),
         ("scheme", "LAW4888"),
         ("legislation", []),
     ):

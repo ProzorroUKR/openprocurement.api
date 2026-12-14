@@ -31,7 +31,7 @@ Content-Type: application/json
         "title_en": "Technical specification or subject matter non-compliance",
         "description": "Тендерна пропозиція / варіант не відповідає умовам технічної специфікації та/або іншим вимогам щодо предмета закупівлі тендерної документації, крім невідповідностей в інформації та/або в документах, що можуть бути усунені учасником процедури закупівлі відповідно до частини шістнадцятої статті 32 цього Закону",
         "description_en": "The bid/variant does not comply with the requirements of the technical specification and/or other requirements relating to the subject matter of procurement set out in the bidding documents, except for non-conformities in the information and/or documents that may be remedied by the bidder in accordance with Part 16 of Article 32 of this Law",
-        "type": "tenderer",
+        "relatesTo": "tenderer",
         "scheme": "LAW4888",
         "legislation": [
           {
@@ -55,7 +55,7 @@ Content-Type: application/json
         "title_en": "Expiration of the bid/variant validity period",
         "description": "Тендерна пропозиція / варіант є такою/таким, строк дії якої/якого закінчився",
         "description_en": "The bid/variant has expired",
-        "type": "tenderer",
+        "relatesTo": "tenderer",
         "scheme": "LAW4888",
         "legislation": [
           {

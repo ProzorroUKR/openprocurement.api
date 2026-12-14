@@ -16,7 +16,7 @@ REJECTION_REASON_DICTIONARY_FIELDS = (
     "title_en",
     "description",
     "description_en",
-    "type",
+    "relatesTo",
     "scheme",
     "legislation",
 )
@@ -25,16 +25,16 @@ REJECTION_REASON_DICTIONARY_FIELDS = (
 def get_procedure_rejection_reason_codes(procedure, types, stage=None):
     """
     The codes of the rejection reasons of the procedure (as ordered in the rules dictionary)
-    which dictionary type (tenderer/winner/candidate) is one of `types`
+    which `relatesTo` (tenderer/winner/candidate) is one of `types`
 
     :param procedure: the key of the rules dictionary (procurementMethodType, frameworkType)
-    :param types: the allowed dictionary types of the rejection reasons
+    :param types: the allowed `relatesTo` values of the rejection reasons
     :param stage: "stage1"/"stage2" for the procedures which rules are split into stages
     """
     rules = REJECTION_REASONS_RULES.get(procedure, {})
     if stage:
         rules = rules.get(stage, {})
-    return [code for code in rules.get("codes", []) if REJECTION_REASONS[code]["type"] in types]
+    return [code for code in rules.get("codes", []) if REJECTION_REASONS[code]["relatesTo"] in types]
 
 
 class RejectionReasonsMixin:
@@ -50,7 +50,7 @@ class RejectionReasonsMixin:
     rejection_reasons_enabled: bool = False
     # the name of the object in the error messages
     rejection_reasons_obj_name: str = ""
-    # the dictionary types of the rejection reasons that can be used for the object
+    # the `relatesTo` values of the rejection reasons that can be used for the object
     rejection_reason_types: tuple[str, ...] = ()
 
     def has_rejection_reasons(self):
