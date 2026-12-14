@@ -122,7 +122,7 @@ Content-Type: application/json
           "title_en": "Submission of two or more bids",
           "description": "Учасник подав дві або більше пропозицій в межах одного запиту пропозицій учасників",
           "description_en": "The bidder has submitted two (2) or more bids within the same DPS price quotation",
-          "type": "tenderer",
+          "relatesTo": "tenderer",
           "scheme": "LAW4888",
           "legislation": [
             {

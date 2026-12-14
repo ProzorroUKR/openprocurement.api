@@ -20,10 +20,10 @@ def patch_tender_award_procedure_rejection_reasons(self):
     codes = [
         code
         for code in REJECTION_REASONS_RULES[procedure]["codes"]
-        if REJECTION_REASONS[code]["type"] in ("tenderer", "winner")
+        if REJECTION_REASONS[code]["relatesTo"] in ("tenderer", "winner")
     ]
     self.assertIn(self.rejection_reason_code, codes)
-    winner_code = next(code for code in codes if REJECTION_REASONS[code]["type"] == "winner")
+    winner_code = next(code for code in codes if REJECTION_REASONS[code]["relatesTo"] == "winner")
     other_procedure_code = next(code for code in REJECTION_REASONS if code not in codes)
 
     response = self.app.get("/tenders/{}/awards".format(self.tender_id))

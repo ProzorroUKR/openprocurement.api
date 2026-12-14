@@ -39,8 +39,8 @@ msgstr ""
 msgid "рядок, обов'язковий"
 msgstr "string, required"
 
-msgid "Код підстави відхилення з довідника. Підстава має бути доступна для процедури та мати тип, допустимий для об'єкта:"
-msgstr "The code of the rejection reason from the dictionary. The reason should be available for the procedure and have a type allowed for the object:"
+msgid "Код підстави відхилення з довідника. Підстава має бути доступна для процедури та мати значення `relatesTo`, допустиме для об'єкта:"
+msgstr "The code of the rejection reason from the dictionary. The reason should be available for the procedure and have a `relatesTo` value allowed for the object:"
 
 msgid ":ref:`qualification` - `tenderer`;"
 msgstr ":ref:`qualification` - `tenderer`;"
@@ -87,11 +87,11 @@ msgstr ""
 msgid "Опис підстави відхилення англійською мовою."
 msgstr "The description of the rejection reason in English."
 
-msgid "type"
+msgid "relatesTo"
 msgstr ""
 
-msgid "Можливі значення:"
-msgstr "Possible values:"
+msgid "Кого стосується підстава відхилення. Можливі значення:"
+msgstr "Whom the rejection reason concerns. Possible values:"
 
 msgid "`tenderer` - підстава щодо учасника процедури закупівлі;"
 msgstr "`tenderer` - a reason concerning the bidder;"

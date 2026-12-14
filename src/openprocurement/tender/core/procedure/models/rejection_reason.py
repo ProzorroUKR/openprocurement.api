@@ -29,7 +29,7 @@ class RejectionReason(Model):
     title_en: str | None = None
     description: str | None = None
     description_en: str | None = None
-    type: Literal["tenderer", "winner", "candidate"] | None = None
+    relatesTo: Literal["tenderer", "winner", "candidate"] | None = None
     scheme: str | None = None
     legislation: list[LegislationItem] | None = None
     rationale: str | None = None
