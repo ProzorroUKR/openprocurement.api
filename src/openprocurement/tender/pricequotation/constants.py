@@ -1,10 +1,7 @@
 from datetime import timedelta
 from typing import Literal
 
-from openprocurement.api.constants import (
-    PQ_PROFILE_PATTERN,  # noqa: F401
-    ProcurementMethodType,
-)
+from openprocurement.api.constants import ProcurementMethodType
 
 PriceQuotationProcurementMethodType = Literal[ProcurementMethodType.PRICE_QUOTATION]  # type: ignore[valid-type]
 

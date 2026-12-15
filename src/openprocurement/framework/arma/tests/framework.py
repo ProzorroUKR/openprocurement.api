@@ -1,7 +1,6 @@
-from openprocurement.api.constants import FrameworkType
 import unittest
 
-from openprocurement.api.constants import KIND_FRAMEWORK_TYPE_MAPPING
+from openprocurement.api.constants import KIND_FRAMEWORK_TYPE_MAPPING, FrameworkType
 from openprocurement.api.tests.base import snitch
 from openprocurement.framework.arma.tests.base import (
     BaseApiWebTest,

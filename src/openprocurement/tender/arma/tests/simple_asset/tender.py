@@ -1,7 +1,6 @@
-from openprocurement.api.constants import ProcurementMethodType
 import unittest
 
-from openprocurement.api.constants import KIND_PROCUREMENT_METHOD_TYPE_MAPPING
+from openprocurement.api.constants import KIND_PROCUREMENT_METHOD_TYPE_MAPPING, ProcurementMethodType
 from openprocurement.api.tests.base import snitch
 from openprocurement.tender.arma.tests.complex_asset.tender_blanks import (
     create_tender_invalid,

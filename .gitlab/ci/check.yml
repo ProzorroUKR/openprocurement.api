@@ -62,7 +62,6 @@ pylint:
     - uv sync --frozen
   script:
     - uv run pylint src -j 2
-  when: manual
 
 docs:
   extends: .tools_static

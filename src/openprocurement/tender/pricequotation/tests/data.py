@@ -1,7 +1,7 @@
-from openprocurement.api.constants import ProcurementMethodType
 from copy import deepcopy
 from datetime import timedelta
 
+from openprocurement.api.constants import ProcurementMethodType
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.constants import CRITERION_TECHNICAL_FEATURES
 from openprocurement.tender.core.tests.base import (

@@ -1,6 +1,5 @@
 from prozorro_cdb.api.application import Application
-
-from .database import TenderCollection
+from prozorro_cdb.tender.core.database import TenderCollection
 
 
 def main(app: Application, *_) -> None:

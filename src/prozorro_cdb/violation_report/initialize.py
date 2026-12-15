@@ -1,7 +1,6 @@
 from prozorro_cdb.api.application import Application
-
-from .database.collection import ViolationReportCollection
-from .handlers import (
+from prozorro_cdb.violation_report.database.collection import ViolationReportCollection
+from prozorro_cdb.violation_report.handlers import (
     decision,
     defendant_statement,
     violation_report,

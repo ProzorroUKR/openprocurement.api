@@ -5,10 +5,10 @@ from unittest.mock import patch
 from freezegun import freeze_time
 from iso8601 import parse_date
 
-from openprocurement.api.constants_env import (  # noqa: F401 (the tests patch the dates of this module)
+# the tests patch the dates of this module
+from openprocurement.api.constants_env import (  # noqa: F401  # pylint: disable=unused-import
     NEW_DEFENSE_COMPLAINTS_FROM,
     NEW_DEFENSE_COMPLAINTS_TO,
-    RELEASE_2020_04_19,
 )
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.procedure.state import award as award_state

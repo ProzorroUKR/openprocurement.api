@@ -1,11 +1,10 @@
-from openprocurement.api.utils import get_first_revision_date
 from copy import deepcopy
 from datetime import timedelta
 from unittest.mock import Mock, patch
 from uuid import uuid4
 
 from openprocurement.api.constants import ARTICLE_16, ProcurementMethodType
-from openprocurement.api.utils import calculate_date, get_now
+from openprocurement.api.utils import calculate_date, get_first_revision_date, get_now
 from openprocurement.tender.core.constants import (
     CRITERION_LOCALIZATION,
     CRITERION_TECHNICAL_FEATURES,

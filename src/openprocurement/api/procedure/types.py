@@ -157,7 +157,7 @@ NormalizedDecimal = Annotated[Decimal, NormalizedDecimalOf(-3)]
 StringDecimal = Annotated[
     Decimal,
     DecimalOf(-3),
-    PlainSerializer(lambda value: "{:f}".format(value), return_type=str),
+    PlainSerializer(lambda value: f"{value:f}", return_type=str),
 ]
 
 

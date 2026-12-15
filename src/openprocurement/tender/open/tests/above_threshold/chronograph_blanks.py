@@ -1,16 +1,16 @@
-from openprocurement.api.constants import ProcurementMethodType
 from copy import deepcopy
 from datetime import timedelta
 
 from freezegun import freeze_time
 
+from openprocurement.api.constants import ProcurementMethodType
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import get_now
+from openprocurement.tender.core.tests.utils import change_auth
 from openprocurement.tender.open.tests.below_threshold.base import (
     test_tender_below_author,
     test_tender_below_complaint,
 )
-from openprocurement.tender.core.tests.utils import change_auth
 
 
 def switch_to_unsuccessful_lot_0bid(self):

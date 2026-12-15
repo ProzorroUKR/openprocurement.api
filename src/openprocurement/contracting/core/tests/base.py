@@ -20,6 +20,8 @@ class BaseContractTest(BaseCoreWebTest):
     relative_to = os.path.dirname(__file__)
     initial_status = "active.qualification"
     initial_bids = test_tender_pq_bids
+    tender_document = None
+    tender_document_patch = None
 
     def setUp(self):
         super().setUp()

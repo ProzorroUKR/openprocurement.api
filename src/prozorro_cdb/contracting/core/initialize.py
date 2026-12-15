@@ -1,6 +1,5 @@
 from prozorro_cdb.api.application import Application
-
-from .database import ContractCollection
+from prozorro_cdb.contracting.core.database import ContractCollection
 
 
 def main(app: Application, *_) -> None:

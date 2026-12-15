@@ -3,6 +3,7 @@ import os
 # the tests run in the sandbox mode (once, not in both modes): the sandbox only features (procurementMethodDetails,
 # the virtual clock) are tested as they are, the regular mode behaviour is tested by patching SANDBOX_MODE.
 # Set before openprocurement.api.constants is imported
+# pylint: disable=wrong-import-position
 os.environ["SANDBOX_MODE"] = "1"
 
 from datetime import timedelta

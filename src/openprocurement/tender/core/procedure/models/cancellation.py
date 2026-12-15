@@ -46,6 +46,7 @@ class PostCancellation(Model):
 
     @model_field_validator("relatedLot")
     def validate_related_lot(self, related_lot):
+        # pylint: disable=comparison-with-callable
         if not related_lot and self.cancellationOf == "lot":
             raise ValidationError("This field is required.")
 
