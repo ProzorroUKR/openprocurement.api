@@ -8,11 +8,11 @@ from openprocurement.framework.core.procedure.views.document import (
 
 
 @resource(
-    name=f"{AgreementType.DYNAMIC_PURCHASING_SYSTEM}:Agreements Contracts Milestone Documents",
+    name=f"{AgreementType.DEFENSE_PURCHASING_SYSTEM}:Agreements Contracts Milestone Documents",
     collection_path="/agreements/{agreement_id}/contracts/{contract_id}/milestones/{milestone_id}/documents",
     path="/agreements/{agreement_id}/contracts/{contract_id}/milestones/{milestone_id}/documents/{document_id}",
     description="Agreement contract milestone related binary files (PDFs, etc.)",
-    agreementType=AgreementType.DYNAMIC_PURCHASING_SYSTEM,
+    agreementType=AgreementType.DEFENSE_PURCHASING_SYSTEM,
 )
 class MilestoneDocumentResource(CoreMilestoneDocumentResource):
     @json_view(

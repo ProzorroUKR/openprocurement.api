@@ -3,19 +3,19 @@ from cornice.resource import resource
 from openprocurement.api.constants import AgreementType
 from openprocurement.api.utils import json_view
 from openprocurement.framework.core.procedure.views.agreement import AgreementsResource
-from openprocurement.framework.dps.procedure.state.agreement import DPSAgreementState
+from openprocurement.framework.defensepurchasingsystem.procedure.state.agreement import DefenseAgreementState
 
 
 @resource(
-    name=f"{AgreementType.DYNAMIC_PURCHASING_SYSTEM}:Agreements",
+    name=f"{AgreementType.DEFENSE_PURCHASING_SYSTEM}:Agreements",
     collection_path="/agreements",
     path="/agreements/{agreement_id}",
-    description=f"{AgreementType.DYNAMIC_PURCHASING_SYSTEM} agreements",
-    agreementType=AgreementType.DYNAMIC_PURCHASING_SYSTEM,
+    description=f"{AgreementType.DEFENSE_PURCHASING_SYSTEM} agreements",
+    agreementType=AgreementType.DEFENSE_PURCHASING_SYSTEM,
     accept="application/json",
 )
-class DPSAgreementResource(AgreementsResource):
-    state_class = DPSAgreementState
+class DefenseAgreementResource(AgreementsResource):
+    state_class = DefenseAgreementState
 
     @json_view(
         content_type="application/json",

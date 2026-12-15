@@ -16,11 +16,11 @@ from openprocurement.framework.core.procedure.models.organization import (
     PatchProcuringEntity,
     ProcuringEntity,
 )
-from openprocurement.framework.dps.constants import DPSFrameworkType
+from openprocurement.framework.defensepurchasingsystem.constants import DefenseFrameworkType
 
 
 class PostFramework(BasePostFramework):
-    frameworkType: DPSFrameworkType = FrameworkType.DYNAMIC_PURCHASING_SYSTEM
+    frameworkType: DefenseFrameworkType = FrameworkType.DEFENSE_PURCHASING_SYSTEM
     procuringEntity: ProcuringEntity
 
 
@@ -29,7 +29,7 @@ class PatchFramework(BasePatchFramework):
 
 
 class Framework(BaseFramework):
-    frameworkType: DPSFrameworkType = FrameworkType.DYNAMIC_PURCHASING_SYSTEM
+    frameworkType: DefenseFrameworkType = FrameworkType.DEFENSE_PURCHASING_SYSTEM
     procuringEntity: ProcuringEntity
 
 

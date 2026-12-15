@@ -8,14 +8,14 @@ from openprocurement.framework.core.procedure.views.milestone import (
 
 
 @resource(
-    name=f"{AgreementType.DYNAMIC_PURCHASING_SYSTEM}:Agreements Contracts Milestones",
+    name=f"{AgreementType.DEFENSE_PURCHASING_SYSTEM}:Agreements Contracts Milestones",
     collection_path="/agreements/{agreement_id}/contracts/{contract_id}/milestones",
     path="/agreements/{agreement_id}/contracts/{contract_id}/milestones/{milestone_id}",
     description="Agreements Contracts Milestones",
-    agreementType=AgreementType.DYNAMIC_PURCHASING_SYSTEM,
+    agreementType=AgreementType.DEFENSE_PURCHASING_SYSTEM,
     accept="application/json",
 )
-class DPSAgreementContractMilestoneResource(AgreementContractMilestonesResource):
+class DefenseAgreementContractMilestoneResource(AgreementContractMilestonesResource):
     @json_view(
         content_type="application/json",
         permission="edit_agreement",

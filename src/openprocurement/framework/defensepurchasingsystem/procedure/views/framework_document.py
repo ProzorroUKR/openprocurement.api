@@ -3,18 +3,18 @@ from cornice.resource import resource
 from openprocurement.api.constants import FrameworkType
 from openprocurement.api.utils import json_view
 from openprocurement.framework.core.procedure.views.document import (
-    CoreFrameworkChangeDocumentResource,
+    CoreFrameworkDocumentResource,
 )
 
 
 @resource(
-    name=f"{FrameworkType.DYNAMIC_PURCHASING_SYSTEM}:Framework Change Documents",
-    collection_path="/frameworks/{framework_id}/changes/{change_id}/documents",
-    path="/frameworks/{framework_id}/changes/{change_id}/documents/{document_id}",
-    frameworkType=FrameworkType.DYNAMIC_PURCHASING_SYSTEM,
-    description="Framework change related binary files (PDFs, etc.)",
+    name=f"{FrameworkType.DEFENSE_PURCHASING_SYSTEM}:Framework Documents",
+    collection_path="/frameworks/{framework_id}/documents",
+    path="/frameworks/{framework_id}/documents/{document_id}",
+    frameworkType=FrameworkType.DEFENSE_PURCHASING_SYSTEM,
+    description="Framework related binary files (PDFs, etc.)",
 )
-class FrameworkChangeDocumentResource(CoreFrameworkChangeDocumentResource):
+class FrameworkDocumentResource(CoreFrameworkDocumentResource):
     @json_view(permission="view_framework")
     def collection_get(self):
         return super().collection_get()

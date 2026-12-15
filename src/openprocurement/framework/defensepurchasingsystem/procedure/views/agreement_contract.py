@@ -8,14 +8,14 @@ from openprocurement.framework.core.procedure.views.contract import (
 
 
 @resource(
-    name=f"{AgreementType.DYNAMIC_PURCHASING_SYSTEM}:Agreements Contracts",
+    name=f"{AgreementType.DEFENSE_PURCHASING_SYSTEM}:Agreements Contracts",
     collection_path="/agreements/{agreement_id}/contracts",
     path="/agreements/{agreement_id}/contracts/{contract_id}",
-    description=f"{AgreementType.DYNAMIC_PURCHASING_SYSTEM} agreements contracts",
-    agreementType=AgreementType.DYNAMIC_PURCHASING_SYSTEM,
+    description=f"{AgreementType.DEFENSE_PURCHASING_SYSTEM} agreements contracts",
+    agreementType=AgreementType.DEFENSE_PURCHASING_SYSTEM,
     accept="application/json",
 )
-class DPSAgreementContractsResource(AgreementContractsResource):
+class DefenseAgreementContractsResource(AgreementContractsResource):
     @json_view(
         content_type="application/json",
         permission="edit_agreement",

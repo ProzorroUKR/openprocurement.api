@@ -8,11 +8,11 @@ from openprocurement.framework.core.procedure.views.document import (
 
 
 @resource(
-    name=f"{FrameworkType.DYNAMIC_PURCHASING_SYSTEM}:Submission Documents",
+    name=f"{FrameworkType.DEFENSE_PURCHASING_SYSTEM}:Submission Documents",
     collection_path="/submissions/{submission_id}/documents",
     path="/submissions/{submission_id}/documents/{document_id}",
     description="Submission related binary files (PDFs, etc.)",
-    submissionType=FrameworkType.DYNAMIC_PURCHASING_SYSTEM,
+    submissionType=FrameworkType.DEFENSE_PURCHASING_SYSTEM,
 )
 class SubmissionDocumentResource(CoreSubmissionDocumentResource):
     @json_view(

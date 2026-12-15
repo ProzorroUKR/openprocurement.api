@@ -9,20 +9,20 @@ from openprocurement.framework.core.procedure.state.framework import (
     FrameworkConfigMixin,
     FrameworkState,
 )
-from openprocurement.framework.dps.procedure.models.framework import (
+from openprocurement.framework.defensepurchasingsystem.procedure.models.framework import (
     Framework,
     PatchActiveFramework,
     PatchFramework,
     PostFramework,
 )
-from openprocurement.framework.dps.procedure.state.agreement import DPSAgreementState
-from openprocurement.framework.dps.procedure.state.qualification import (
-    DPSQualificationState,
+from openprocurement.framework.defensepurchasingsystem.procedure.state.agreement import DefenseAgreementState
+from openprocurement.framework.defensepurchasingsystem.procedure.state.qualification import (
+    DefenseQualificationState,
 )
-from openprocurement.framework.dps.procedure.state.submission import DPSSubmissionState
+from openprocurement.framework.defensepurchasingsystem.procedure.state.submission import DefenseSubmissionState
 
 
-class DPSFrameworkConfigMixin(FrameworkConfigMixin):
+class DefenseFrameworkConfigMixin(FrameworkConfigMixin):
     def on_post(self, data):
         super().on_post(data)
         self.validate_restricted_derivatives_config(data)
@@ -45,13 +45,13 @@ class DPSFrameworkConfigMixin(FrameworkConfigMixin):
             )
 
 
-class DPSFrameworkState(DPSFrameworkConfigMixin, FrameworkState):
+class DefenseFrameworkState(DefenseFrameworkConfigMixin, FrameworkState):
     post_data_model = PostFramework
     data_model = Framework
-    agreement_class = DPSAgreementState
+    agreement_class = DefenseAgreementState
 
-    qualification_class = DPSQualificationState
-    submission_class = DPSSubmissionState
+    qualification_class = DefenseQualificationState
+    submission_class = DefenseSubmissionState
     working_days = True
     min_submissions_number = 3
     min_submissions_number_days = 15

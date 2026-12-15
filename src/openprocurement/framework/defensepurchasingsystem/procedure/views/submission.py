@@ -5,19 +5,19 @@ from openprocurement.api.utils import json_view
 from openprocurement.framework.core.procedure.views.submission import (
     SubmissionsResource,
 )
-from openprocurement.framework.dps.procedure.state.framework import DPSFrameworkState
+from openprocurement.framework.defensepurchasingsystem.procedure.state.framework import DefenseFrameworkState
 
 
 @resource(
-    name=f"{FrameworkType.DYNAMIC_PURCHASING_SYSTEM}:Submissions",
+    name=f"{FrameworkType.DEFENSE_PURCHASING_SYSTEM}:Submissions",
     collection_path="/submissions",
     path="/submissions/{submission_id}",
-    description=f"{FrameworkType.DYNAMIC_PURCHASING_SYSTEM} submissions",
-    submissionType=FrameworkType.DYNAMIC_PURCHASING_SYSTEM,
+    description=f"{FrameworkType.DEFENSE_PURCHASING_SYSTEM} submissions",
+    submissionType=FrameworkType.DEFENSE_PURCHASING_SYSTEM,
     accept="application/json",
 )
-class DPSSubmissionResource(SubmissionsResource):
-    state_class = DPSFrameworkState
+class DefenseSubmissionResource(SubmissionsResource):
+    state_class = DefenseFrameworkState
 
     @json_view(
         content_type="application/json",

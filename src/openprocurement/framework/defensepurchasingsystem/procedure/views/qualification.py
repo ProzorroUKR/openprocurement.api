@@ -5,19 +5,19 @@ from openprocurement.api.utils import json_view
 from openprocurement.framework.core.procedure.views.qualification import (
     QualificationsResource,
 )
-from openprocurement.framework.dps.procedure.state.framework import DPSFrameworkState
+from openprocurement.framework.defensepurchasingsystem.procedure.state.framework import DefenseFrameworkState
 
 
 @resource(
-    name=f"{FrameworkType.DYNAMIC_PURCHASING_SYSTEM}:Qualifications",
+    name=f"{FrameworkType.DEFENSE_PURCHASING_SYSTEM}:Qualifications",
     collection_path="/qualifications",
     path="/qualifications/{qualification_id}",
-    description=f"{FrameworkType.DYNAMIC_PURCHASING_SYSTEM} qualifications",
-    qualificationType=FrameworkType.DYNAMIC_PURCHASING_SYSTEM,
+    description=f"{FrameworkType.DEFENSE_PURCHASING_SYSTEM} qualifications",
+    qualificationType=FrameworkType.DEFENSE_PURCHASING_SYSTEM,
     accept="application/json",
 )
-class DPSQualificationResource(QualificationsResource):
-    state_class = DPSFrameworkState
+class DefenseQualificationResource(QualificationsResource):
+    state_class = DefenseFrameworkState
 
     @json_view(
         content_type="application/json",

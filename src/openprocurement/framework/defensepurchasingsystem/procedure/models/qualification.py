@@ -2,8 +2,8 @@ from openprocurement.api.constants import FrameworkType
 from openprocurement.framework.core.procedure.models.qualification import (
     Qualification as BaseQualification,
 )
-from openprocurement.framework.dps.constants import DPSFrameworkType
+from openprocurement.framework.defensepurchasingsystem.constants import DefenseFrameworkType
 
 
 class Qualification(BaseQualification):
-    qualificationType: DPSFrameworkType = FrameworkType.DYNAMIC_PURCHASING_SYSTEM
+    qualificationType: DefenseFrameworkType = FrameworkType.DEFENSE_PURCHASING_SYSTEM

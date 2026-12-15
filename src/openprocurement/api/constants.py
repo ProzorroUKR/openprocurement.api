@@ -53,6 +53,7 @@ class FrameworkType(StrEnum):
 
     ELECTRONIC_CATALOGUE = "electronicCatalogue"
     DYNAMIC_PURCHASING_SYSTEM = "dynamicPurchasingSystem"
+    DEFENSE_PURCHASING_SYSTEM = "defensePurchasingSystem"
     INTERNATIONAL_FINANCIAL_INSTITUTIONS = "internationalFinancialInstitutions"
     ASSET_RECOVERY_MANAGEMENT_AGENCY = "assetRecoveryManagementAgency"
 
@@ -62,6 +63,7 @@ class AgreementType(StrEnum):
 
     ELECTRONIC_CATALOGUE = FrameworkType.ELECTRONIC_CATALOGUE.value
     DYNAMIC_PURCHASING_SYSTEM = FrameworkType.DYNAMIC_PURCHASING_SYSTEM.value
+    DEFENSE_PURCHASING_SYSTEM = FrameworkType.DEFENSE_PURCHASING_SYSTEM.value
     INTERNATIONAL_FINANCIAL_INSTITUTIONS = FrameworkType.INTERNATIONAL_FINANCIAL_INSTITUTIONS.value
     ASSET_RECOVERY_MANAGEMENT_AGENCY = FrameworkType.ASSET_RECOVERY_MANAGEMENT_AGENCY.value
     CLOSE_FRAMEWORK_AGREEMENT_UA = ProcurementMethodType.CLOSE_FRAMEWORK_AGREEMENT_UA.value
@@ -390,6 +392,9 @@ FRAMEWORK_CONFIG_JSONSCHEMAS = {
     FrameworkType.ELECTRONIC_CATALOGUE: standards.load("data_model/schema/FrameworkConfig/electronicCatalogue.json"),
     FrameworkType.DYNAMIC_PURCHASING_SYSTEM: standards.load(
         "data_model/schema/FrameworkConfig/dynamicPurchasingSystem.json"
+    ),
+    FrameworkType.DEFENSE_PURCHASING_SYSTEM: standards.load(
+        "data_model/schema/FrameworkConfig/defensePurchasingSystem.json"
     ),
     FrameworkType.INTERNATIONAL_FINANCIAL_INSTITUTIONS: standards.load(
         "data_model/schema/FrameworkConfig/internationalFinancialInstitutions.json"

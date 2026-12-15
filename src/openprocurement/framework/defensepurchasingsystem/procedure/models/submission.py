@@ -5,12 +5,12 @@ from openprocurement.framework.core.procedure.models.submission import (
 from openprocurement.framework.core.procedure.models.submission import (
     Submission as BaseSubmission,
 )
-from openprocurement.framework.dps.constants import DPSFrameworkType
+from openprocurement.framework.defensepurchasingsystem.constants import DefenseFrameworkType
 
 
 class PostSubmission(BasePostSubmission):
-    submissionType: DPSFrameworkType = FrameworkType.DYNAMIC_PURCHASING_SYSTEM
+    submissionType: DefenseFrameworkType = FrameworkType.DEFENSE_PURCHASING_SYSTEM
 
 
 class Submission(BaseSubmission):
-    submissionType: DPSFrameworkType = FrameworkType.DYNAMIC_PURCHASING_SYSTEM
+    submissionType: DefenseFrameworkType = FrameworkType.DEFENSE_PURCHASING_SYSTEM

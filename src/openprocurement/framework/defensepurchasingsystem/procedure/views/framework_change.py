@@ -5,10 +5,10 @@ from openprocurement.framework.core.procedure.views.change import CoreChangeReso
 
 
 @resource(
-    name=f"{FrameworkType.DYNAMIC_PURCHASING_SYSTEM}:Framework Change",
+    name=f"{FrameworkType.DEFENSE_PURCHASING_SYSTEM}:Framework Change",
     collection_path="/frameworks/{framework_id}/changes",
     path="/frameworks/{framework_id}/changes/{change_id}",
-    frameworkType=FrameworkType.DYNAMIC_PURCHASING_SYSTEM,
+    frameworkType=FrameworkType.DEFENSE_PURCHASING_SYSTEM,
     description="Framework related changes",
 )
 class FrameworkPeriodChangeResource(CoreChangeResource):

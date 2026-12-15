@@ -5,10 +5,10 @@ from openprocurement.framework.core.procedure.views.question import CoreQuestion
 
 
 @resource(
-    name=f"{FrameworkType.DYNAMIC_PURCHASING_SYSTEM}:Framework Questions",
+    name=f"{FrameworkType.DEFENSE_PURCHASING_SYSTEM}:Framework Questions",
     collection_path="/frameworks/{framework_id}/questions",
     path="/frameworks/{framework_id}/questions/{question_id}",
-    frameworkType=FrameworkType.DYNAMIC_PURCHASING_SYSTEM,
+    frameworkType=FrameworkType.DEFENSE_PURCHASING_SYSTEM,
     description="Framework related questions",
 )
 class FrameworkQuestionsResource(CoreQuestionResource):
