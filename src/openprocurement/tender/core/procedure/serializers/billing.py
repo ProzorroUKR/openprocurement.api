@@ -37,6 +37,7 @@ class BillingTenderSerializer(BaseUIDSerializer):
         "enquiryPeriod",
         "tenderPeriod",
         "procurementMethodType",
+        "procurementMethodDetails",
         "lots",
         "bids",
         "awards",
