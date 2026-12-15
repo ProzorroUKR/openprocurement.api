@@ -1,4 +1,3 @@
-from openprocurement.planning.api.constants import MilestoneStatus, MilestoneType
 from copy import deepcopy
 from datetime import datetime, timedelta
 from unittest.mock import patch
@@ -13,7 +12,9 @@ from openprocurement.api.tests.base import app, singleton_app, unwrap_app
 from openprocurement.api.utils import get_now
 from openprocurement.planning.api.constants import (
     MILESTONE_APPROVAL_DESCRIPTION,
+    MilestoneStatus,
     MilestoneTitle,
+    MilestoneType,
 )
 from openprocurement.planning.api.tests.base import (
     generate_docservice_url,

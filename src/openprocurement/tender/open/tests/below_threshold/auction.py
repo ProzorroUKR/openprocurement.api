@@ -3,14 +3,11 @@ from copy import deepcopy
 
 from openprocurement.api.tests.base import snitch
 from openprocurement.tender.open.tests.below_threshold.auction_blanks import (  # TenderAuctionResourceTest; TenderAuctionResourceDisabledAwardingOrder; TenderLotsAuctionDisabledAwardingOrderResourceTest; TenderSameValueAuctionResourceTest; TenderLotAuctionResourceTest; TenderMultipleLotAuctionResourceTest; TenderFeaturesAuctionResourceTest; TenderFeaturesMultilotAuctionResourceTest
-    get_tender_auction_feature,
     get_tender_auction_not_found,
     get_tender_lot_auction,
     get_tender_lots_auction,
     get_tender_lots_auction_features,
     patch_tender_lots_auction,
-    post_tender_auction,
-    post_tender_auction_feature,
     post_tender_auction_not_changed,
     post_tender_auction_reversed,
     post_tender_lot_auction_document,

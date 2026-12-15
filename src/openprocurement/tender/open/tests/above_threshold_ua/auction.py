@@ -7,10 +7,8 @@ from openprocurement.tender.open.tests.below_threshold.auction import (
     TenderMultipleLotAuctionResourceTestMixin,
 )
 from openprocurement.tender.open.tests.below_threshold.auction_blanks import (  # TenderSameValueAuctionResourceTest; TenderMultipleLotAuctionResourceTest; TenderFeaturesAuctionResourceTest; TenderFeaturesMultilotAuctionResourceTest
-    get_tender_auction_feature,
     get_tender_lots_auction_features,
     patch_tender_lots_auction,
-    post_tender_auction_feature,
     post_tender_auction_not_changed,
     post_tender_auction_reversed,
     post_tender_lots_auction_features,

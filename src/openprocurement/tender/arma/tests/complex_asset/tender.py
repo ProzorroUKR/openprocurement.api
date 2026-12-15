@@ -1,7 +1,6 @@
-from openprocurement.api.constants import ProcurementMethodType
 import unittest
 
-from openprocurement.api.constants import KIND_PROCUREMENT_METHOD_TYPE_MAPPING
+from openprocurement.api.constants import KIND_PROCUREMENT_METHOD_TYPE_MAPPING, ProcurementMethodType
 from openprocurement.api.tests.base import snitch
 from openprocurement.tender.arma.tests.complex_asset.base import (
     BaseTenderWebTest,
@@ -27,6 +26,13 @@ from openprocurement.tender.arma.tests.complex_asset.tender_blanks import (
     tender_financing_milestones,
     unsuccessful_after_prequalification_tender,
 )
+from openprocurement.tender.open.tests.above_threshold.tender_blanks import tender_finance_milestones
+from openprocurement.tender.open.tests.above_threshold_ua.tender_blanks import (
+    create_tender_invalid_config,
+    empty_listing,
+    patch_tender_period,
+    tender_with_main_procurement_category,
+)
 from openprocurement.tender.open.tests.below_threshold.tender import TenderResourceTestMixin
 from openprocurement.tender.open.tests.below_threshold.tender_blanks import (
     create_tender_with_inn,
@@ -34,13 +40,6 @@ from openprocurement.tender.open.tests.below_threshold.tender_blanks import (
     invalid_tender_conditions,
     patch_not_author,
     patch_tender_lots_none,
-)
-from openprocurement.tender.open.tests.above_threshold.tender_blanks import tender_finance_milestones
-from openprocurement.tender.open.tests.above_threshold_ua.tender_blanks import (
-    create_tender_invalid_config,
-    empty_listing,
-    patch_tender_period,
-    tender_with_main_procurement_category,
 )
 
 

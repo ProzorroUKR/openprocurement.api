@@ -202,7 +202,6 @@ def validate_accreditation(request, **kwargs):
             "Broker Accreditation level does not permit viewing tender historical info",
         )
         request.errors.status = 403
-        return
 
 
 class HasRequestMethod:

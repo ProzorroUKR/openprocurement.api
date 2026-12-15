@@ -556,6 +556,7 @@ def one_lot_2bid(self):
     )
     self.assertEqual(response.status, "200 OK")
     # create bids
+    bid_id = bid_token = None
     for x in range(self.min_bids_number):
         self.app.authorization = ("Basic", ("broker", ""))
         response = self.app.post_json(

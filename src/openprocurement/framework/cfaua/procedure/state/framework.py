@@ -1,6 +1,5 @@
+from openprocurement.framework.cfaua.procedure.state.agreement import AgreementState
 from openprocurement.framework.core.procedure.state.framework import FrameworkState
-
-from .agreement import AgreementState
 
 
 class CFAUAFrameworkState(FrameworkState):

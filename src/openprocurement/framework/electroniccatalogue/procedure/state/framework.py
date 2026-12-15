@@ -11,9 +11,10 @@ from openprocurement.framework.electroniccatalogue.procedure.models.framework im
     PostFramework,
 )
 from openprocurement.framework.electroniccatalogue.procedure.state.agreement import ElectronicDialogueAgreementState
-
-from .qualification import ElectronicDialogueQualificationState
-from .submission import ElectronicDialogueSubmissionState
+from openprocurement.framework.electroniccatalogue.procedure.state.qualification import (
+    ElectronicDialogueQualificationState,
+)
+from openprocurement.framework.electroniccatalogue.procedure.state.submission import ElectronicDialogueSubmissionState
 
 
 class ElectronicDialogueFrameworkState(FrameworkState):

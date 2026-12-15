@@ -1,9 +1,8 @@
-from openprocurement.api.utils import get_first_revision_date
 from copy import deepcopy
 from datetime import timedelta
 from unittest import mock
 
-from openprocurement.api.utils import calculate_date, get_now
+from openprocurement.api.utils import calculate_date, get_first_revision_date, get_now
 from openprocurement.tender.core.tests.base import test_exclusion_criteria
 
 

@@ -1,4 +1,3 @@
-from openprocurement.api.constants import ProcurementMethodType
 from copy import deepcopy
 from datetime import timedelta
 from unittest.mock import Mock, patch
@@ -9,11 +8,11 @@ from openprocurement.api.constants import (
     MILESTONE_CODES,
     MILESTONE_TITLES,
     ROUTE_PREFIX,
+    ProcurementMethodType,
 )
 from openprocurement.api.procedure.models.organization import ProcuringEntityKind
-from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.api.tests.base import test_signer_info
-from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_funder
+from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.tests.base import test_tech_feature_criteria
 from openprocurement.tender.core.tests.criteria_utils import add_criteria
 from openprocurement.tender.core.tests.mock import patch_market
@@ -21,6 +20,7 @@ from openprocurement.tender.core.tests.utils import (
     set_bid_responses,
     set_tender_criteria,
 )
+from openprocurement.tender.open.tests.below_threshold.base import test_tender_below_funder
 from openprocurement.tender.pricequotation.tests.data import (
     test_agreement_pq_data,
     test_tender_pq_buyer,
