@@ -28,7 +28,7 @@ Framework
 
     {
       "data": {
-        "frameworkType": "dynamicPurchasingSystem",
+        "frameworkType": "defensePurchasingSystem",
          ...
       },
       "config": {
@@ -45,7 +45,7 @@ Framework
     {
       "data": {
         "status": "draft",
-        "frameworkType": "dynamicPurchasingSystem",
+        "frameworkType": "defensePurchasingSystem",
         ...
       },
       "config": {

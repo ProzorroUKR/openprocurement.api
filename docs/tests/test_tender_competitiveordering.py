@@ -7,9 +7,9 @@ from openprocurement.api.constants import FrameworkType
 from openprocurement.api.context import get_request_now, set_request_now
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.framework.core.tests.base import FrameworkActionsTestMixin
-from openprocurement.framework.dps.tests.base import (
-    test_framework_dps_config,
-    test_framework_dps_data,
+from openprocurement.framework.defensepurchasingsystem.tests.base import (
+    test_framework_defense_config,
+    test_framework_defense_data,
     test_submission_config,
     test_submission_data,
 )
@@ -72,7 +72,7 @@ class TenderrCOShortResourceTest(
     relative_to = os.path.dirname(__file__)
     docservice_url = DOCS_URL
     auctions_url = AUCTIONS_URL
-    framework_type = FrameworkType.DYNAMIC_PURCHASING_SYSTEM
+    framework_type = FrameworkType.DEFENSE_PURCHASING_SYSTEM
 
     def setUp(self):
         self.setUpMock()
@@ -94,14 +94,14 @@ class TenderrCOShortResourceTest(
 
         self.tick(datetime.timedelta(days=-15))
 
-        framework_data = deepcopy(test_framework_dps_data)
+        framework_data = deepcopy(test_framework_defense_data)
         framework_data["qualificationPeriod"] = {
             "endDate": (get_request_now() + datetime.timedelta(days=420)).isoformat()
         }
         item = deepcopy(test_docs_tender_co["items"][0])
         framework_data["items"] = [item]
         framework_data["classification"] = item["classification"]
-        framework_config = deepcopy(test_framework_dps_config)
+        framework_config = deepcopy(test_framework_defense_config)
         framework_config["hasItems"] = True
         self.create_framework(data=framework_data, config=framework_config)
         self.activate_framework()
@@ -132,7 +132,7 @@ class TenderrCOShortResourceTest(
 
         data = deepcopy(test_docs_tender_co)
         data["items"] = [data["items"][0]]
-        data["procuringEntity"]["identifier"]["id"] = test_framework_dps_data["procuringEntity"]["identifier"]["id"]
+        data["procuringEntity"]["identifier"]["id"] = test_framework_defense_data["procuringEntity"]["identifier"]["id"]
 
         data["agreements"] = [{"id": self.agreement_id}]
 
@@ -558,7 +558,7 @@ class TenderrCOLongResourceTest(
     relative_to = os.path.dirname(__file__)
     docservice_url = DOCS_URL
     auctions_url = AUCTIONS_URL
-    framework_type = FrameworkType.DYNAMIC_PURCHASING_SYSTEM
+    framework_type = FrameworkType.DEFENSE_PURCHASING_SYSTEM
 
     def setUp(self):
         self.setUpMock()
@@ -580,13 +580,13 @@ class TenderrCOLongResourceTest(
 
         self.tick(datetime.timedelta(days=-15))
 
-        framework_data = deepcopy(test_framework_dps_data)
+        framework_data = deepcopy(test_framework_defense_data)
         framework_data["qualificationPeriod"] = {
             "endDate": (get_request_now() + datetime.timedelta(days=365)).isoformat()
         }
         item = deepcopy(test_docs_tender_co["items"][0])
         framework_data["classification"] = item["classification"]
-        framework_config = deepcopy(test_framework_dps_config)
+        framework_config = deepcopy(test_framework_defense_config)
         self.create_framework(data=framework_data, config=framework_config)
         self.activate_framework()
 
@@ -616,7 +616,7 @@ class TenderrCOLongResourceTest(
 
         data = deepcopy(test_docs_tender_co)
         data["items"] = [data["items"][0]]
-        data["procuringEntity"]["identifier"]["id"] = test_framework_dps_data["procuringEntity"]["identifier"]["id"]
+        data["procuringEntity"]["identifier"]["id"] = test_framework_defense_data["procuringEntity"]["identifier"]["id"]
 
         data["agreements"] = [{"id": self.agreement_id}]
 

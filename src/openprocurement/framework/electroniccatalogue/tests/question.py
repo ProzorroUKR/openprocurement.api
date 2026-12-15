@@ -1,7 +1,7 @@
 import unittest
 
 from openprocurement.api.tests.base import snitch
-from openprocurement.framework.dps.tests.question_blanks import (
+from openprocurement.framework.defensepurchasingsystem.tests.question_blanks import (
     create_question_check_enquiry_period,
     create_question_check_framework_status,
     create_question_invalid,

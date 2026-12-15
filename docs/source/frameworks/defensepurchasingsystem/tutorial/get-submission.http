@@ -1,0 +1,72 @@
+GET /api/2.5/submissions/e74685110a5c4e69ac853fcbc72a73f1 HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "tenderers": [
+      {
+        "name": "ДКП «Школяр»",
+        "identifier": {
+          "scheme": "UA-EDR",
+          "id": "00137256",
+          "legalName": "Державне комунальне підприємство громадського харчування «Школяр»",
+          "uri": "http://www.sc.gov.ua/"
+        },
+        "address": {
+          "streetAddress": "вул. Островського, 33",
+          "locality": "м. Вінниця",
+          "region": "Вінницька область",
+          "postalCode": "21100",
+          "countryName": "Україна"
+        },
+        "contactPoint": {
+          "name": "Сергій Олексюк",
+          "email": "soleksuk@gmail.com",
+          "telephone": "+380432216930"
+        },
+        "scale": "micro"
+      }
+    ],
+    "frameworkID": "651be13dd2194c378c0809dde2d1276a",
+    "status": "draft",
+    "submissionType": "defensePurchasingSystem",
+    "owner": "broker",
+    "date": "2027-01-17T00:00:00+02:00",
+    "dateModified": "2027-01-17T00:00:00+02:00",
+    "documents": [
+      {
+        "confidentiality": "public",
+        "title": "submission_docs.doc",
+        "format": "application/msword",
+        "language": "uk",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/1abf5e9254b74ec2a6e5f2804f32b527?Signature=IB%2BCsx5ZO0Lchx5Ue88sXSd94KcBL%2FufvYBs8%2BmOvPKZgQxguOdoGhF8BO854gnMQwpBNH2BtP9xobARz6JFDA%3D%3D&KeyID=a8968c46",
+        "id": "25c42eab26744ad5adbaa826c1e964f8",
+        "datePublished": "2027-01-17T00:00:00+02:00",
+        "dateModified": "2027-01-17T00:00:00+02:00"
+      },
+      {
+        "confidentiality": "buyerOnly",
+        "confidentialityRationale": "Дуже конфіденційний файл, треба приховати",
+        "documentType": "technicalSpecifications",
+        "title": "specs.doc",
+        "format": "application/msword",
+        "language": "uk",
+        "hash": "md5:00000000000000000000000000000000",
+        "id": "826a294676604c5682fb5191640595f5",
+        "datePublished": "2027-01-17T00:00:00+02:00",
+        "dateModified": "2027-01-17T00:00:00+02:00"
+      }
+    ],
+    "id": "e74685110a5c4e69ac853fcbc72a73f1"
+  },
+  "config": {
+    "restricted": false
+  }
+}
+

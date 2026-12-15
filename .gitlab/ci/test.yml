@@ -233,16 +233,16 @@ test_framework_cfaua:
     - .test_framework_cfaua
 
 
-.test_framework_dps:
+.test_framework_defensepurchasingsystem:
   variables:
-    TESTS_PATH: src/openprocurement/framework/dps/tests
-    COV_PATH: src/openprocurement/framework/dps
+    TESTS_PATH: src/openprocurement/framework/defensepurchasingsystem/tests
+    COV_PATH: src/openprocurement/framework/defensepurchasingsystem
     COV_FILE: .coveragerc
 
-test_framework_dps:
+test_framework_defensepurchasingsystem:
   extends:
     - .test
-    - .test_framework_dps
+    - .test_framework_defensepurchasingsystem
 
 
 .test_framework_ifi:

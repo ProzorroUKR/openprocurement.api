@@ -1,0 +1,33 @@
+POST /api/2.5/submissions/e74685110a5c4e69ac853fcbc72a73f1/documents?acc_token=94441f3714764f168ae4743ae6893d09 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "title": "specs.doc",
+    "url": "http://public-docs-sandbox.prozorro.gov.ua/get/49268e3e4a8d4977b56d95638dff4e74?Signature=37XQrZZ3wV2GwETs3auq9h3XLLKrBaKOdN6rJX6Cz6umChSyZ7b50aVh9cyTDs5Ba7npP3dMZXMQm7PPmELNBA%3D%3D&KeyID=a8968c46",
+    "hash": "md5:00000000000000000000000000000000",
+    "format": "application/msword",
+    "documentType": "technicalSpecifications",
+    "confidentiality": "buyerOnly"
+  }
+}
+
+
+HTTP/1.0 422 Unprocessable Entity
+Content-Type: application/json
+
+{
+  "status": "error",
+  "errors": [
+    {
+      "location": "body",
+      "name": "confidentialityRationale",
+      "description": [
+        "confidentialityRationale is required"
+      ]
+    }
+  ]
+}
+

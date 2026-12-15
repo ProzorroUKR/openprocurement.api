@@ -1,0 +1,19 @@
+GET /api/2.5/submissions/e74685110a5c4e69ac853fcbc72a73f1/documents/826a294676604c5682fb5191640595f5?download=1 HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 403 Forbidden
+Content-Type: application/json
+
+{
+  "status": "error",
+  "errors": [
+    {
+      "location": "body",
+      "name": "data",
+      "description": "Document download forbidden."
+    }
+  ]
+}
+

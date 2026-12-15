@@ -11,7 +11,7 @@ from openprocurement.framework.arma.tests.base import (
     test_submission_data,
 )
 from openprocurement.framework.core.tests.base import test_submission_config
-from openprocurement.framework.dps.tests.qualification_blanks import (  # Documents
+from openprocurement.framework.defensepurchasingsystem.tests.qualification_blanks import (  # Documents
     activate_qualification_for_submission_with_docs,
     active_qualification_changes_atomic,
     create_qualification_document,

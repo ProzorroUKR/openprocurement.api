@@ -1,0 +1,24 @@
+GET /api/2.5/qualifications/c29c75f727f0469ca356ae64ef463048 HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "frameworkID": "651be13dd2194c378c0809dde2d1276a",
+    "submissionID": "d9683c3a7d8e4b618944c20d553ad627",
+    "qualificationType": "defensePurchasingSystem",
+    "status": "pending",
+    "date": "2027-01-17T00:00:00+02:00",
+    "dateModified": "2027-01-17T00:00:00+02:00",
+    "id": "c29c75f727f0469ca356ae64ef463048"
+  },
+  "config": {
+    "restricted": false,
+    "qualificationComplainDuration": 0
+  }
+}
+

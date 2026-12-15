@@ -1,0 +1,33 @@
+POST /api/2.5/submissions/e74685110a5c4e69ac853fcbc72a73f1/documents?acc_token=94441f3714764f168ae4743ae6893d09 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "title": "submission_docs.doc",
+    "url": "http://public-docs-sandbox.prozorro.gov.ua/get/1abf5e9254b74ec2a6e5f2804f32b527?Signature=Wido0IOITDabVObfiHbOxdMBJEApxKKScPfackmbSxlVZfuKIivhe2pSE%2BnxNOPqCsGd3zIhSvsN%2BggldVICAA%3D%3D&KeyID=a8968c46",
+    "hash": "md5:00000000000000000000000000000000",
+    "format": "application/msword"
+  }
+}
+
+
+HTTP/1.0 201 Created
+Content-Type: application/json
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/e74685110a5c4e69ac853fcbc72a73f1/documents/25c42eab26744ad5adbaa826c1e964f8
+
+{
+  "data": {
+    "confidentiality": "public",
+    "title": "submission_docs.doc",
+    "format": "application/msword",
+    "language": "uk",
+    "hash": "md5:00000000000000000000000000000000",
+    "url": "http://public-docs-sandbox.prozorro.gov.ua/get/1abf5e9254b74ec2a6e5f2804f32b527?Signature=IB%2BCsx5ZO0Lchx5Ue88sXSd94KcBL%2FufvYBs8%2BmOvPKZgQxguOdoGhF8BO854gnMQwpBNH2BtP9xobARz6JFDA%3D%3D&KeyID=a8968c46",
+    "id": "25c42eab26744ad5adbaa826c1e964f8",
+    "datePublished": "2027-01-17T00:00:00+02:00",
+    "dateModified": "2027-01-17T00:00:00+02:00"
+  }
+}
+

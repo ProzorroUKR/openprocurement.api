@@ -5,7 +5,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 {
   "data": {
-    "frameworkType": "dynamicPurchasingSystem",
+    "frameworkType": "defensePurchasingSystem",
     "procuringEntity": {
       "contactPoint": {
         "name": "Державне управління справами",
@@ -56,7 +56,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/d1529528aa7e4f7fa38af4fec9b1e2b4
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/253de93f53f94b6b98efc3f4110efb70
 
 {
   "data": {
@@ -99,17 +99,17 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/d1529528aa7e4
         "description": "папір і картон гофровані, паперова й картонна тара"
       }
     ],
-    "frameworkType": "dynamicPurchasingSystem",
+    "frameworkType": "defensePurchasingSystem",
     "prettyID": "UA-F-2027-01-01-000002",
     "owner": "brokerr",
     "date": "2027-01-01T00:00:00+02:00",
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
-    "id": "d1529528aa7e4f7fa38af4fec9b1e2b4"
+    "id": "253de93f53f94b6b98efc3f4110efb70"
   },
   "access": {
-    "token": "7ef83e3c4a0b427ebdb7d52f346b4445",
-    "transfer": "5a7e636846834903ad61b6594de5e6b5"
+    "token": "5b6b2278e8044df59edd09a70d12fc82",
+    "transfer": "dae527486e4c48a8a499375626206908"
   },
   "config": {
     "restrictedDerivatives": false,

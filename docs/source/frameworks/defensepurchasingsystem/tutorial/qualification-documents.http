@@ -1,0 +1,23 @@
+GET /api/2.5/qualifications/c29c75f727f0469ca356ae64ef463048/documents HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": [
+    {
+      "title": "qualification.doc",
+      "format": "application/msword",
+      "language": "uk",
+      "hash": "md5:00000000000000000000000000000000",
+      "url": "http://public-docs-sandbox.prozorro.gov.ua/get/d30b917a05874e0592d61af0793e45a4?Signature=TdelPV1iCmCyDfMLwUYfzAZcU7fnxxISiGJWn0vLJ%2F5CjCTH6pAzcVY%2Fje7QEPx5WgGV0%2B1mqJpf%2Bt5wFYXwDg%3D%3D&KeyID=a8968c46",
+      "id": "184ef93b30e74bd0a8bdeccaa1ea497a",
+      "datePublished": "2027-01-17T00:00:00+02:00",
+      "dateModified": "2027-01-17T00:00:00+02:00"
+    }
+  ]
+}
+

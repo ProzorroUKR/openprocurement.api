@@ -18,7 +18,7 @@ skinparam defaultTextAlignment center
 ' Agreement Types
 package "agreementType" as agreementType {
     rectangle "closeFrameworkAgreement" as agreementType_closeFrameworkAgreement LIGHT_GREEN
-    rectangle "dynamicPurchasingSystem" as agreementType_dynamicPurchasingSystem LIGHT_GREEN
+    rectangle "defensePurchasingSystem" as agreementType_defensePurchasingSystem LIGHT_GREEN
     rectangle "electronicCatalogue" as agreementType_electronicCatalogue LIGHT_GREEN
     rectangle "internationalFinancialInstitutions" as agreementType_internationalFinancialInstitutions LIGHT_GREEN
 }
@@ -34,7 +34,7 @@ package "procurementMethodType" as procurementMethodType {
 ' ===== Connections =====
 
 agreementType_closeFrameworkAgreement <-- procurementMethodType_closeFrameworkAgreementSelectionUA
-agreementType_dynamicPurchasingSystem <-- procurementMethodType_competitiveOrdering
+agreementType_defensePurchasingSystem <-- procurementMethodType_competitiveOrdering
 agreementType_electronicCatalogue <-- procurementMethodType_priceQuotation
 agreementType_internationalFinancialInstitutions <-- procurementMethodType_requestForProposal
 

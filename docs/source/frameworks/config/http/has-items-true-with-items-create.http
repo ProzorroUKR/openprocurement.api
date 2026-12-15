@@ -5,7 +5,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 {
   "data": {
-    "frameworkType": "dynamicPurchasingSystem",
+    "frameworkType": "defensePurchasingSystem",
     "procuringEntity": {
       "contactPoint": {
         "name": "Державне управління справами",
@@ -89,7 +89,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/fdb1ae436af94230b69e37a0a5a633c4
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/b29fd8a94ac747acb4ab1adfb976bfb2
 
 {
   "data": {
@@ -122,7 +122,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/fdb1ae436af94
     },
     "items": [
       {
-        "id": "a188f6bc2daa44a2b6b1be63a7e8c01c",
+        "id": "e4660c4c32634027b7c085434e8765b7",
         "description": "футляри до державних нагород",
         "classification": {
           "scheme": "ДК021",
@@ -166,17 +166,17 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/fdb1ae436af94
         "description": "папір і картон гофровані, паперова й картонна тара"
       }
     ],
-    "frameworkType": "dynamicPurchasingSystem",
+    "frameworkType": "defensePurchasingSystem",
     "prettyID": "UA-F-2027-01-01-000004",
     "owner": "brokerr",
     "date": "2027-01-01T00:00:00+02:00",
     "dateCreated": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
-    "id": "fdb1ae436af94230b69e37a0a5a633c4"
+    "id": "b29fd8a94ac747acb4ab1adfb976bfb2"
   },
   "access": {
-    "token": "0f2f2fe38721429aa3306518dd9dd942",
-    "transfer": "fc614221ba5b4cf983ace8ce49d78559"
+    "token": "e164b58acf3847a2a84d985c42a8a830",
+    "transfer": "76f29fb979574cbd817a8e94d4334736"
   },
   "config": {
     "restrictedDerivatives": false,

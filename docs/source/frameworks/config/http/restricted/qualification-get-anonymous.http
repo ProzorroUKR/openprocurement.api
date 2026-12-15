@@ -1,4 +1,4 @@
-GET /api/2.5/qualifications/8e3a5dc35d454c998240d46d1abc2579 HTTP/1.0
+GET /api/2.5/qualifications/0e6beb9c9e304634b88ca7f97cfeede7 HTTP/1.0
 Host: public-api-sandbox.prozorro.gov.ua
 
 
@@ -7,9 +7,9 @@ Content-Type: application/json
 
 {
   "data": {
-    "frameworkID": "260eb50431714dc5916fecbaab4e4aae",
+    "frameworkID": "04a44ff47c7040e8a1455226dde954c1",
     "submissionID": "018084c2862d4db5bf664b0cb47c67e0",
-    "qualificationType": "dynamicPurchasingSystem",
+    "qualificationType": "defensePurchasingSystem",
     "status": "pending",
     "date": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
@@ -20,12 +20,12 @@ Content-Type: application/json
         "language": "uk",
         "hash": "md5:00000000000000000000000000000000",
         "url": "Приховано",
-        "id": "0c5e4a3444c54f6d9e3446f44f88ad15",
+        "id": "a3724352c7ba4202a4897f2429a4794a",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "dateModified": "2027-01-01T00:00:00+02:00"
       }
     ],
-    "id": "8e3a5dc35d454c998240d46d1abc2579"
+    "id": "0e6beb9c9e304634b88ca7f97cfeede7"
   },
   "config": {
     "restricted": true,

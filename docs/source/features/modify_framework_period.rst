@@ -394,7 +394,7 @@
           "startDate": "2025-01-01T12:00:00+02:00",
           "endDate": "2025-04-10T00:00:00+02:00"
         },
-        "frameworkType": "dynamicPurchasingSystem",
+        "frameworkType": "defensePurchasingSystem",
         "procuringEntity": {
           "name": "Державне управління справами",
           "identifier": {

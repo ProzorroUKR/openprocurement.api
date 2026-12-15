@@ -24,9 +24,9 @@ from openprocurement.framework.core.tests.base import (
     FrameworkActionsTestMixin,
     test_submission_config,
 )
-from openprocurement.framework.dps.tests.base import (
-    test_framework_dps_config,
-    test_framework_dps_data,
+from openprocurement.framework.defensepurchasingsystem.tests.base import (
+    test_framework_defense_config,
+    test_framework_defense_data,
     test_submission_data,
 )
 from openprocurement.tender.arma.constants import ARMA_WORKING_DAYS_CONFIG
@@ -2285,7 +2285,7 @@ class HasPrequalificationTenderConfigTest(TenderConfigBaseTest):
 
 
 class HasPreSelectionAgreementTenderConfigTest(TenderConfigBaseTest, FrameworkActionsTestMixin):
-    framework_type = FrameworkType.DYNAMIC_PURCHASING_SYSTEM
+    framework_type = FrameworkType.DEFENSE_PURCHASING_SYSTEM
 
     def test_docs_has_pre_selection_agreement_values_csv(self):
         self.write_config_values_csv(
@@ -2296,11 +2296,11 @@ class HasPreSelectionAgreementTenderConfigTest(TenderConfigBaseTest, FrameworkAc
     def test_docs_has_pre_selection_agreement(self):
         set_request_now()
 
-        framework_data = deepcopy(test_framework_dps_data)
+        framework_data = deepcopy(test_framework_defense_data)
         framework_data["qualificationPeriod"] = {
             "endDate": (get_request_now() + datetime.timedelta(days=420)).isoformat()
         }
-        self.create_framework(data=framework_data, config=test_framework_dps_config)
+        self.create_framework(data=framework_data, config=test_framework_defense_config)
         self.activate_framework()
 
         submission_data_1 = deepcopy(test_submission_data)
@@ -2326,9 +2326,9 @@ class HasPreSelectionAgreementTenderConfigTest(TenderConfigBaseTest, FrameworkAc
 
         # Creating tender
 
-        procuring_entity = deepcopy(test_framework_dps_data["procuringEntity"])
+        procuring_entity = deepcopy(test_framework_defense_data["procuringEntity"])
         item = deepcopy(test_docs_tender_co["items"][0])
-        item["classification"]["id"] = test_framework_dps_data["classification"]["id"]
+        item["classification"]["id"] = test_framework_defense_data["classification"]["id"]
         items = [item]
         agreements = [{"id": self.agreement_id}]
 
@@ -2751,7 +2751,7 @@ class QualificationDurationTenderConfigTest(TenderConfigBaseTest):
 
 class RestrictedTenderConfigTest(TenderConfigBaseTest, FrameworkActionsTestMixin):
     initial_auth = ("Basic", ("brokerr", ""))
-    framework_type = FrameworkType.DYNAMIC_PURCHASING_SYSTEM
+    framework_type = FrameworkType.DEFENSE_PURCHASING_SYSTEM
 
     def test_docs_restricted_values_csv(self):
         self.write_config_values_csv(
@@ -2778,12 +2778,12 @@ class RestrictedTenderConfigTest(TenderConfigBaseTest, FrameworkActionsTestMixin
 
         self.tick(datetime.timedelta(days=-15))
 
-        framework_data = deepcopy(test_framework_dps_data)
+        framework_data = deepcopy(test_framework_defense_data)
         framework_data["qualificationPeriod"] = {
             "endDate": (get_request_now() + datetime.timedelta(days=420)).isoformat()
         }
 
-        self.create_framework(data=framework_data, config=test_framework_dps_config)
+        self.create_framework(data=framework_data, config=test_framework_defense_config)
         self.activate_framework()
 
         # TODO: fix tick method
@@ -2814,7 +2814,7 @@ class RestrictedTenderConfigTest(TenderConfigBaseTest, FrameworkActionsTestMixin
 
         data = deepcopy(test_docs_tender_co)
         data["items"] = [data["items"][0]]
-        data["procuringEntity"]["identifier"]["id"] = test_framework_dps_data["procuringEntity"]["identifier"]["id"]
+        data["procuringEntity"]["identifier"]["id"] = test_framework_defense_data["procuringEntity"]["identifier"]["id"]
 
         data["agreements"] = [{"id": self.agreement_id}]
 
@@ -2833,7 +2833,7 @@ class RestrictedTenderConfigTest(TenderConfigBaseTest, FrameworkActionsTestMixin
                 "startDate": (get_request_now() + datetime.timedelta(days=2)).isoformat(),
                 "endDate": (get_request_now() + datetime.timedelta(days=5)).isoformat(),
             }
-            item["classification"]["id"] = test_framework_dps_data["classification"]["id"]
+            item["classification"]["id"] = test_framework_defense_data["classification"]["id"]
         for milestone in data["milestones"]:
             milestone["relatedLot"] = lot["id"]
 

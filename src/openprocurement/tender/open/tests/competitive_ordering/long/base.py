@@ -140,7 +140,7 @@ test_tender_co_long_complaint_objection = {
 }
 
 
-test_agreement_dps_contract_raw_data = {
+test_agreement_defense_contract_raw_data = {
     "status": "active",
     "suppliers": [
         {
@@ -167,20 +167,20 @@ test_agreement_dps_contract_raw_data = {
         },
     ],
 }
-test_agreement_dps_raw_data = {
+test_agreement_defense_raw_data = {
     "_id": "2e14a78a2074952d5a2d256c3c004dda",
     "doc_type": "Agreement",
     "agreementID": "UA-2021-11-12-000001",
-    "agreementType": "dynamicPurchasingSystem",
+    "agreementType": "defensePurchasingSystem",
     "status": "active",
     "frameworkID": "985a2e3eab47427283a5c51e84d0986d",
     "period": {"startDate": "2021-11-12T00:00:00.318051+02:00", "endDate": "2022-02-24T20:14:24.577158+03:00"},
     "classification": {"scheme": "ДК021", "id": "44617100-9", "description": "Cartons"},
     "procuringEntity": test_tender_co_long_data["procuringEntity"],
     "contracts": [
-        deepcopy(test_agreement_dps_contract_raw_data),
-        deepcopy(test_agreement_dps_contract_raw_data),
-        deepcopy(test_agreement_dps_contract_raw_data),
+        deepcopy(test_agreement_defense_contract_raw_data),
+        deepcopy(test_agreement_defense_contract_raw_data),
+        deepcopy(test_agreement_defense_contract_raw_data),
     ],
 }
 
@@ -212,7 +212,7 @@ class BaseTenderCOLongWebTest(BaseTenderWebTest):
     initial_lots = None
     initial_criteria = None
 
-    initial_agreement_data = test_agreement_dps_raw_data
+    initial_agreement_data = test_agreement_defense_raw_data
     agreement_id = initial_agreement_data["_id"]
 
     primary_tender_status = "active.tendering"  # status, to which tender should be switched from 'draft'

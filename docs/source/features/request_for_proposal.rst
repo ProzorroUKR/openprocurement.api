@@ -15,7 +15,7 @@ requestForProposal
 
 1. Додати новий модуль openprocurement.framework.rfp (**requestForProposal**)
 
-   1. Створити модуль openprocurement.framework.rfp (**requestForProposal**) аналогічний до openprocurement.framework.dps (**dynamicPurchasingSystem**)
+   1. Створити модуль openprocurement.framework.rfp (**requestForProposal**) аналогічний до openprocurement.framework.defensepurchasingsystem (**defensePurchasingSystem**)
    2. Створити нову схему конфігурації для openprocurement.framework.rfp **requestForProposal** https://github.com/ProzorroUKR/standards/tree/master/data_model/schema/FrameworkConfig
    3. Додати документацію для openprocurement.framework.rfp (**requestForProposal**)
 
@@ -70,7 +70,7 @@ requestForProposal
 Перелік модулів openprocurement.framework:
 
 - openprocurement.framework.core
-- openprocurement.framework.dps
+- openprocurement.framework.defensepurchasingsystem
 - openprocurement.framework.electroniccatalogue
 - openprocurement.framework.cfaua
 

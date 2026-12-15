@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openprocurement.api 2.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-09 12:53+0300\n"
+"POT-Creation-Date: 2026-12-15 00:31+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgstr ""
 msgid "default"
 msgstr ""
 
-msgid "dynamicPurchasingSystem"
+msgid "defensePurchasingSystem"
 msgstr ""
 
 msgid "3"
@@ -51,9 +51,12 @@ msgstr ""
 msgid "Examples"
 msgstr ""
 
-msgid "`clarificationsUntil` розраховується під час створення рамочної угоди. Для типу `dynamicPurchasingSystem` це 3 робочих дні, як ви можете побачити нижче в `enquiryPeriod`:"
-msgstr "`clarificationsUntil` field calculates during framework creation. For `dynamicPurchasingSystem` type it's 3 working days, as you can see below in `enquiryPeriod`:"
+msgid "`clarificationsUntil` розраховується під час створення рамочної угоди. Для типу `defensePurchasingSystem` це 3 робочих дні, як ви можете побачити нижче в `enquiryPeriod`:"
+msgstr "`clarificationsUntil` field calculates during framework creation. For `defensePurchasingSystem` type it's 3 working days, as you can see below in `enquiryPeriod`:"
 
 msgid "Як ви можете побачити, поле `clarificationsUntil` випереджає поле `endDate` на 3 робочих дні."
 msgstr "As you can see, `clarificationsUntil` field is ahead of `endDate` field by 3 working days."
+
+#~ msgid "dynamicPurchasingSystem"
+#~ msgstr ""
 

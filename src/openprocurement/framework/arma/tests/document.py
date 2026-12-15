@@ -7,7 +7,7 @@ from openprocurement.framework.arma.tests.base import (
     test_framework_arma_data,
 )
 from openprocurement.framework.core.tests.base import test_documents
-from openprocurement.framework.dps.tests.document_blanks import (
+from openprocurement.framework.defensepurchasingsystem.tests.document_blanks import (
     create_framework_document,
     create_framework_document_forbidden,
     create_framework_document_json_bulk,

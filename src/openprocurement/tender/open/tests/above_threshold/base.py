@@ -52,8 +52,8 @@ test_tender_open_data["items"] = [
     }
 ]
 
-test_tender_dps_data = deepcopy(test_tender_open_data)
-test_tender_dps_data["procurementMethodType"] = "competitiveOrdering"
+test_tender_co_data = deepcopy(test_tender_open_data)
+test_tender_co_data["procurementMethodType"] = "competitiveOrdering"
 test_tender_open_bids = deepcopy(test_tender_below_bids)
 for bid in test_tender_open_bids:
     if get_now() < RELEASE_ECRITERIA_ARTICLE_17:

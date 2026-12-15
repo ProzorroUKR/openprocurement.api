@@ -1,0 +1,86 @@
+GET /api/2.5/frameworks/651be13dd2194c378c0809dde2d1276a/submissions HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": [
+    {
+      "tenderers": [
+        {
+          "name": "ДКП «Школяр»",
+          "identifier": {
+            "scheme": "UA-EDR",
+            "id": "00137256",
+            "legalName": "Державне комунальне підприємство громадського харчування «Школяр»",
+            "uri": "http://www.sc.gov.ua/"
+          },
+          "address": {
+            "streetAddress": "вул. Островського, 33",
+            "locality": "м. Вінниця",
+            "region": "Вінницька область",
+            "postalCode": "21100",
+            "countryName": "Україна"
+          },
+          "contactPoint": {
+            "name": "Сергій Олексюк",
+            "email": "soleksuk@gmail.com",
+            "telephone": "+380432216930"
+          },
+          "scale": "micro"
+        }
+      ],
+      "frameworkID": "651be13dd2194c378c0809dde2d1276a",
+      "status": "complete",
+      "dateCreated": "2027-01-17T00:00:00+02:00",
+      "dateModified": "2027-01-17T00:00:00+02:00",
+      "date": "2027-01-17T00:00:00+02:00",
+      "qualificationID": "c29c75f727f0469ca356ae64ef463048",
+      "datePublished": "2027-01-17T00:00:00+02:00",
+      "id": "d9683c3a7d8e4b618944c20d553ad627"
+    },
+    {
+      "tenderers": [
+        {
+          "name": "ДКП «Школяр»",
+          "identifier": {
+            "scheme": "UA-EDR",
+            "id": "00137256",
+            "legalName": "Державне комунальне підприємство громадського харчування «Школяр»",
+            "uri": "http://www.sc.gov.ua/"
+          },
+          "address": {
+            "streetAddress": "вул. Островського, 33",
+            "locality": "м. Вінниця",
+            "region": "Вінницька область",
+            "postalCode": "21100",
+            "countryName": "Україна"
+          },
+          "contactPoint": {
+            "name": "Сергій Олексюк",
+            "email": "soleksuk@gmail.com",
+            "telephone": "+380432216930"
+          },
+          "scale": "micro"
+        }
+      ],
+      "frameworkID": "651be13dd2194c378c0809dde2d1276a",
+      "status": "complete",
+      "dateCreated": "2027-01-17T00:00:00+02:00",
+      "dateModified": "2027-01-17T00:00:00+02:00",
+      "date": "2027-01-17T00:00:00+02:00",
+      "qualificationID": "61dc59b287624d04b766b14b9200ff28",
+      "datePublished": "2027-01-17T00:00:00+02:00",
+      "id": "9d93729a59b44059b8a2c78ee5481f24"
+    }
+  ],
+  "next_page": {
+    "offset": "1800136800.0.2.bfb9181596d821ef5ed1210b88447357",
+    "path": "/api/2.5/submissions?offset=1800136800.0.2.bfb9181596d821ef5ed1210b88447357",
+    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/submissions?offset=1800136800.0.2.bfb9181596d821ef5ed1210b88447357"
+  }
+}
+

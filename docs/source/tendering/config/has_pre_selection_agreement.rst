@@ -44,7 +44,7 @@ hasPreSelectionAgreement встановлено у `true`
 * угода повинна бути активна
 
 
-dynamicPurchasingSystem -> competitiveOrdering
+defensePurchasingSystem -> competitiveOrdering
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Для закупівлі, яка пов'язана з угодою, застосовуються наступні перевірки під час створення:
 

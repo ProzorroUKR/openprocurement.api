@@ -1,0 +1,23 @@
+GET /api/2.5/frameworks/651be13dd2194c378c0809dde2d1276a/documents?acc_token=d00c03d5b7cf4acbbe171539fae3bd95 HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": [
+    {
+      "title": "framework.doc",
+      "format": "application/msword",
+      "language": "uk",
+      "hash": "md5:00000000000000000000000000000000",
+      "url": "http://public-docs-sandbox.prozorro.gov.ua/get/9de73c5ccc654510b104f012aa8d72f6?Signature=a1bxUeL8vBJFa34QiUitm4Mlbe9fDXKffH7TU5cwVglBU3h0EexCa1GbNcelOcxq53UAe2oXBZdGFsfbMauyBg%3D%3D&KeyID=a8968c46",
+      "id": "51a4f136dd754a7dabc94dec72c04432",
+      "datePublished": "2027-01-01T00:00:00+02:00",
+      "dateModified": "2027-01-01T00:00:00+02:00"
+    }
+  ]
+}
+

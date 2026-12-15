@@ -1,4 +1,4 @@
-GET /api/2.5/frameworks/9160d58f62f142a0948237c7fbb1c4f9/questions/a19c90bd46a0454788b361070cc4a247 HTTP/1.0
+GET /api/2.5/frameworks/05e27e533bfa47a2ba4a3253db610055/questions/a19c90bd46a0454788b361070cc4a247 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -10,7 +10,7 @@ Content-Type: application/json
   "data": {
     "id": "a19c90bd46a0454788b361070cc4a247",
     "author": {
-      "hash": "5cdd54ddce50afbec0552daa4496bba6"
+      "hash": "b6f8e39ebfc49be84cecfa1e729dba65"
     },
     "title": "Калорійність",
     "description": "Просимо додати таблицю потрібної калорійності харчування",

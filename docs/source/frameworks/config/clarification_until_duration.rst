@@ -15,7 +15,7 @@ clarificationUntilDuration
 Examples
 --------
 
-`clarificationsUntil` розраховується під час створення рамочної угоди. Для типу `dynamicPurchasingSystem` це 3 робочих дні, як ви можете побачити нижче в `enquiryPeriod`:
+`clarificationsUntil` розраховується під час створення рамочної угоди. Для типу `defensePurchasingSystem` це 3 робочих дні, як ви можете побачити нижче в `enquiryPeriod`:
 
 
 .. http:example:: http/restricted/framework-with-agreement.http

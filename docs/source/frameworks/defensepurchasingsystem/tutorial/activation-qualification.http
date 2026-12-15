@@ -1,0 +1,44 @@
+PATCH /api/2.5/qualifications/61dc59b287624d04b766b14b9200ff28?acc_token=d00c03d5b7cf4acbbe171539fae3bd95 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "status": "active"
+  }
+}
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "documents": [
+      {
+        "documentType": "evaluationReports",
+        "title": "sign.p7s",
+        "format": "application/pkcs7-signature",
+        "language": "uk",
+        "id": "d63571d2cd2041348178982d862e3f3a",
+        "datePublished": "2027-01-17T00:00:00+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/00a2f842bc2b4b7e821b72e95c4a16f0?Signature=2Xj2%2B3LYNA7Etsi9%2FQ7HonPXx1yCKHv3m3lv269PvYt30zrv00%2FeOsUltlbBJaRZuTD5KpCk9bavQAM2f9MLCw%3D%3D&KeyID=a8968c46",
+        "dateModified": "2027-01-17T00:00:00+02:00"
+      }
+    ],
+    "submissionID": "9d93729a59b44059b8a2c78ee5481f24",
+    "frameworkID": "651be13dd2194c378c0809dde2d1276a",
+    "status": "active",
+    "date": "2027-01-17T00:00:00+02:00",
+    "dateModified": "2027-01-17T00:00:00+02:00",
+    "qualificationType": "defensePurchasingSystem",
+    "id": "61dc59b287624d04b766b14b9200ff28"
+  },
+  "config": {
+    "restricted": false,
+    "qualificationComplainDuration": 0
+  }
+}
+

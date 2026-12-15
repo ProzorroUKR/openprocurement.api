@@ -1,4 +1,4 @@
-PATCH /api/2.5/frameworks/9160d58f62f142a0948237c7fbb1c4f9/questions/a19c90bd46a0454788b361070cc4a247?acc_token=eee7b4b7d48f46658ee6f0e88893704a HTTP/1.0
+PATCH /api/2.5/frameworks/05e27e533bfa47a2ba4a3253db610055/questions/a19c90bd46a0454788b361070cc4a247?acc_token=d1c013881dcd42419dc2d35d0bd57352 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -17,7 +17,7 @@ Content-Type: application/json
   "data": {
     "id": "a19c90bd46a0454788b361070cc4a247",
     "author": {
-      "hash": "5cdd54ddce50afbec0552daa4496bba6"
+      "hash": "b6f8e39ebfc49be84cecfa1e729dba65"
     },
     "title": "Калорійність",
     "description": "Просимо додати таблицю потрібної калорійності харчування",

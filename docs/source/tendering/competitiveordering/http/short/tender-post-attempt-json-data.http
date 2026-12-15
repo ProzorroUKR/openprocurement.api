@@ -121,7 +121,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
     "mainProcurementCategory": "services",
     "agreements": [
       {
-        "id": "5fc0128d227246bb93babd98a94f0ba0"
+        "id": "33d60e5d41384f1e97347e050533c054"
       }
     ],
     "lots": [
@@ -180,7 +180,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/27c38378586144dd
     "title": "футляри до державних нагород",
     "agreements": [
       {
-        "id": "5fc0128d227246bb93babd98a94f0ba0"
+        "id": "33d60e5d41384f1e97347e050533c054"
       }
     ],
     "milestones": [

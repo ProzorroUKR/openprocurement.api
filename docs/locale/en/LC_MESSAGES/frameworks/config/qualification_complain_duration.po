@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openprocurement.api 2.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-09 12:53+0300\n"
+"POT-Creation-Date: 2026-12-15 00:31+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgstr ""
 msgid "default"
 msgstr ""
 
-msgid "dynamicPurchasingSystem"
+msgid "defensePurchasingSystem"
 msgstr ""
 
 msgid "0"
@@ -50,4 +50,7 @@ msgstr ""
 
 msgid "Скарги ще не повністю імплементовані. Приклади будуть додані у майбутньому."
 msgstr "Complaints has not fully implemented yet. Examples will be added in the future."
+
+#~ msgid "dynamicPurchasingSystem"
+#~ msgstr ""
 

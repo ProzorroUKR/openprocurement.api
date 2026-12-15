@@ -1,4 +1,4 @@
-PATCH /api/2.5/qualifications/8e3a5dc35d454c998240d46d1abc2579?acc_token=e8b68517319b4d4699c42692c138e6a0 HTTP/1.0
+PATCH /api/2.5/qualifications/0e6beb9c9e304634b88ca7f97cfeede7?acc_token=f489e57b2dbf4045944ed735a1c4ec2e HTTP/1.0
 Authorization: Bearer brokerr
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -20,7 +20,7 @@ Content-Type: application/json
         "title": "укр.doc",
         "format": "application/msword",
         "language": "uk",
-        "id": "0c5e4a3444c54f6d9e3446f44f88ad15",
+        "id": "a3724352c7ba4202a4897f2429a4794a",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/7b79a13cee8a432da99736d71b78fa04?Signature=uOzXHXf5MxZKG2NuP5QrTcPN8Ruj5bNoTZrSKemffFpnet8SkfmZHAa040aYXPjuzkKhatCU71v%2BzZEZv6RwCQ%3D%3D&KeyID=a8968c46",
@@ -31,7 +31,7 @@ Content-Type: application/json
         "title": "sign.p7s",
         "format": "application/pkcs7-signature",
         "language": "uk",
-        "id": "41b5755514d34523b85733306720c57b",
+        "id": "5641af9489bc4728a9fa2acbb82f0775",
         "datePublished": "2027-01-01T00:00:00+02:00",
         "hash": "md5:00000000000000000000000000000000",
         "url": "http://public-docs-sandbox.prozorro.gov.ua/get/e17df93b2eb844e2a9c3338e7c42b112?Signature=gXIEDScjJb78MnBrY7qG70Kd4VA33DT9%2FjQVXTzr0%2Bo05V12L7dWkupXijEkRHP1VzYkVCdy%2FYRTgk4PifGKCA%3D%3D&KeyID=a8968c46",
@@ -39,12 +39,12 @@ Content-Type: application/json
       }
     ],
     "submissionID": "018084c2862d4db5bf664b0cb47c67e0",
-    "frameworkID": "260eb50431714dc5916fecbaab4e4aae",
+    "frameworkID": "04a44ff47c7040e8a1455226dde954c1",
     "status": "active",
     "date": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
-    "qualificationType": "dynamicPurchasingSystem",
-    "id": "8e3a5dc35d454c998240d46d1abc2579"
+    "qualificationType": "defensePurchasingSystem",
+    "id": "0e6beb9c9e304634b88ca7f97cfeede7"
   },
   "config": {
     "restricted": true,

@@ -29,7 +29,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "scale": "micro"
       }
     ],
-    "frameworkID": "260eb50431714dc5916fecbaab4e4aae"
+    "frameworkID": "04a44ff47c7040e8a1455226dde954c1"
   },
   "config": {
     "restricted": true
@@ -67,9 +67,9 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/018084c2862d
         "scale": "micro"
       }
     ],
-    "frameworkID": "260eb50431714dc5916fecbaab4e4aae",
+    "frameworkID": "04a44ff47c7040e8a1455226dde954c1",
     "status": "draft",
-    "submissionType": "dynamicPurchasingSystem",
+    "submissionType": "defensePurchasingSystem",
     "owner": "brokerr",
     "date": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",

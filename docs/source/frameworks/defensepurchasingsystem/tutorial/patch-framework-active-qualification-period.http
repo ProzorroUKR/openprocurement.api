@@ -1,0 +1,43 @@
+POST /api/2.5/frameworks/651be13dd2194c378c0809dde2d1276a/changes?acc_token=d00c03d5b7cf4acbbe171539fae3bd95 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "modifications": {
+      "qualificationPeriod": {
+        "endDate": "2027-03-08T00:00:00+02:00"
+      }
+    },
+    "rationaleType": "noDemandFramework",
+    "rationale": "Відсутня подальша потреба в закупівлі з використанням рамкової угоди"
+  }
+}
+
+
+HTTP/1.0 201 Created
+Content-Type: application/json
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/651be13dd2194c378c0809dde2d1276a/changes/1dd49d211f2d4db7bd40b0e2ac089e5f
+
+{
+  "data": {
+    "rationale": "Відсутня подальша потреба в закупівлі з використанням рамкової угоди",
+    "rationaleType": "noDemandFramework",
+    "modifications": {
+      "qualificationPeriod": {
+        "endDate": "2027-03-08T00:00:00+02:00"
+      }
+    },
+    "id": "1dd49d211f2d4db7bd40b0e2ac089e5f",
+    "previous": {
+      "qualificationPeriod": {
+        "startDate": "2027-01-01T00:00:00+02:00",
+        "endDate": "2028-02-05T00:00:00+02:00"
+      }
+    },
+    "date": "2027-01-17T00:00:00+02:00",
+    "dateModified": "2027-01-17T00:00:00+02:00"
+  }
+}
+

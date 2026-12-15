@@ -6,7 +6,7 @@ from openprocurement.framework.core.tests.base import (
     test_documents,
     test_submission_config,
 )
-from openprocurement.framework.dps.tests.submission_blanks import (  # Documents
+from openprocurement.framework.defensepurchasingsystem.tests.submission_blanks import (  # Documents
     confidential_submission_document,
     create_submission_after_period_ends,
     create_submission_document_forbidden,

@@ -1,0 +1,115 @@
+PATCH /api/2.5/frameworks/651be13dd2194c378c0809dde2d1276a?acc_token=d00c03d5b7cf4acbbe171539fae3bd95 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "status": "active"
+  }
+}
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "prettyID": "UA-F-2027-01-01-000001",
+    "title": "updated in draft status",
+    "description": "Назва предмета закупівлі",
+    "frameworkType": "defensePurchasingSystem",
+    "status": "active",
+    "procuringEntity": {
+      "name": "Державне управління справами",
+      "identifier": {
+        "scheme": "UA-EDR",
+        "id": "00037256",
+        "legalName": "Назва організації"
+      },
+      "address": {
+        "streetAddress": "вул. Банкова, 11, корпус 1",
+        "locality": "м. Київ",
+        "region": "м. Київ",
+        "postalCode": "01220",
+        "countryName": "Україна"
+      },
+      "contactPoint": {
+        "name": "Державне управління справами",
+        "email": "aa@aa.com",
+        "telephone": "+0440000001"
+      },
+      "kind": "general"
+    },
+    "classification": {
+      "scheme": "ДК021",
+      "id": "03111600-8",
+      "description": "Mustard seeds"
+    },
+    "additionalClassifications": [
+      {
+        "scheme": "ДК003",
+        "id": "17.21.1",
+        "description": "папір і картон гофровані, паперова й картонна тара"
+      }
+    ],
+    "documents": [
+      {
+        "title": "framework.doc",
+        "format": "application/msword",
+        "language": "uk",
+        "id": "51a4f136dd754a7dabc94dec72c04432",
+        "datePublished": "2027-01-01T00:00:00+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/9de73c5ccc654510b104f012aa8d72f6?Signature=a1bxUeL8vBJFa34QiUitm4Mlbe9fDXKffH7TU5cwVglBU3h0EexCa1GbNcelOcxq53UAe2oXBZdGFsfbMauyBg%3D%3D&KeyID=a8968c46",
+        "dateModified": "2027-01-01T00:00:00+02:00"
+      },
+      {
+        "title": "framework_additional_docs.doc",
+        "format": "application/msword",
+        "language": "uk",
+        "id": "68b87f4ac0db442d91ce5af2cf0d52a9",
+        "datePublished": "2027-01-01T00:00:00+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/f82be771cb7940e2a601584a4c48b888?Signature=QyHEi2dbRMaLWtPcpOEEzcGCMYMbX6zmRLUNn6kzV3M%2BQkXLRIw%2B7pJDYnC35GtL2CVRM6ZrIRC52HdoRlFhDw%3D%3D&KeyID=a8968c46",
+        "dateModified": "2027-01-01T00:00:00+02:00"
+      },
+      {
+        "title": "framework_additional_docs.doc",
+        "format": "application/msword",
+        "language": "uk",
+        "id": "68b87f4ac0db442d91ce5af2cf0d52a9",
+        "datePublished": "2027-01-01T00:00:00+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/ef7bba4d4ae6411dafba381c5791f6bf?Signature=MwSWndKCmBi7cT%2F1L645jdnXPNy2lhoeG6OkysjN%2F3LR1K8ooLZf%2FakZ2Y%2BdZZyhU1ox1D1kcpHGZxKX0J74Bw%3D%3D&KeyID=a8968c46",
+        "dateModified": "2027-01-01T00:00:00+02:00"
+      }
+    ],
+    "owner": "broker",
+    "date": "2027-01-01T00:00:00+02:00",
+    "dateCreated": "2027-01-01T00:00:00+02:00",
+    "dateModified": "2027-01-01T00:00:00+02:00",
+    "qualificationPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2028-02-05T00:00:00+02:00"
+    },
+    "enquiryPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-01-15T00:00:00+02:00",
+      "clarificationsUntil": "2027-01-20T00:00:00+02:00"
+    },
+    "period": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2028-01-06T00:00:00+02:00"
+    },
+    "next_check": "2027-01-16T00:00:00+02:00",
+    "id": "651be13dd2194c378c0809dde2d1276a"
+  },
+  "config": {
+    "restrictedDerivatives": false,
+    "clarificationUntilDuration": 3,
+    "qualificationComplainDuration": 0,
+    "hasItems": false
+  }
+}
+

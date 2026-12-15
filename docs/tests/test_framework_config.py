@@ -13,14 +13,14 @@ from openprocurement.framework.core.procedure.mask import (
     QUALIFICATION_MASK_MAPPING_RAW,
     SUBMISSION_MASK_MAPPING_RAW,
 )
-from openprocurement.framework.dps.tests.base import (
+from openprocurement.framework.defensepurchasingsystem.tests.base import (
     BaseFrameworkWebTest,
-    test_framework_dps_config,
-    test_framework_dps_data,
+    test_framework_defense_config,
+    test_framework_defense_data,
     test_submission_data,
 )
 from tests.base.constants import DOCS_URL
-from tests.base.data import test_docs_items_dps, test_docs_organization
+from tests.base.data import test_docs_items_defense, test_docs_organization
 from tests.base.test import DumpsWebTestApp, MockWebTestMixin
 
 TARGET_DIR = "docs/source/frameworks/config/http/"
@@ -29,8 +29,8 @@ TARGET_CSV_DIR = "docs/source/frameworks/config/csv/"
 TARGET_DIR_RESTRICTED = "docs/source/frameworks/config/http/restricted/"
 TARGET_CSV_DIR_RESTRICTED = "docs/source/frameworks/config/csv/restricted/"
 
-test_framework_dps_data = deepcopy(test_framework_dps_data)
-test_framework_dps_config = deepcopy(test_framework_dps_config)
+test_framework_defense_data = deepcopy(test_framework_defense_data)
+test_framework_defense_config = deepcopy(test_framework_defense_config)
 
 
 class FrameworkConfigCSVMixin:
@@ -59,7 +59,7 @@ class FrameworkConfigCSVMixin:
 
     def write_config_values_csv(self, config_name, file_path):
         framework_types = [
-            "dynamicPurchasingSystem",
+            "defensePurchasingSystem",
             "electronicCatalogue",
             "internationalFinancialInstitutions",
             "assetRecoveryManagementAgency",
@@ -105,8 +105,8 @@ class FrameworkConfigCSVMixin:
 class FrameworkConfigBaseResouceTest(BaseFrameworkWebTest, MockWebTestMixin, FrameworkConfigCSVMixin):
     AppClass = DumpsWebTestApp
     relative_to = os.path.dirname(__file__)
-    initial_data = test_framework_dps_data
-    initial_config = test_framework_dps_config
+    initial_data = test_framework_defense_data
+    initial_config = test_framework_defense_config
     docservice_url = DOCS_URL
 
     def setUp(self):
@@ -360,7 +360,7 @@ class FrameworkHasItemsResourceTest(FrameworkConfigBaseResouceTest):
         config["hasItems"] = False
 
         # with items
-        data["items"] = test_docs_items_dps
+        data["items"] = test_docs_items_defense
 
         with change_auth(self.app, ("Basic", ("brokerr", ""))):
             with open(TARGET_DIR + "has-items-false-with-items-create-error.http", "w") as self.app.file_obj:
@@ -466,7 +466,7 @@ class FrameworkHasItemsResourceTest(FrameworkConfigBaseResouceTest):
                 )
 
         # with items
-        data["items"] = test_docs_items_dps
+        data["items"] = test_docs_items_defense
 
         with change_auth(self.app, ("Basic", ("brokerr", ""))):
             with open(TARGET_DIR + "has-items-true-with-items-create.http", "w") as self.app.file_obj:

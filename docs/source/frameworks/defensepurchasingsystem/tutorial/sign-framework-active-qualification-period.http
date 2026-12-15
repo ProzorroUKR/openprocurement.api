@@ -1,0 +1,32 @@
+POST /api/2.5/frameworks/651be13dd2194c378c0809dde2d1276a/changes/1dd49d211f2d4db7bd40b0e2ac089e5f/documents?acc_token=d00c03d5b7cf4acbbe171539fae3bd95 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "title": "sign.p7s",
+    "url": "http://public-docs-sandbox.prozorro.gov.ua/get/faa98bc1d5ed43cabd8fce1c017f1519?Signature=5JnA0bPGYpwqm1F4hunDX4y5jvulMmJwHHW1G2zfE6ZfkcCt45HQlyPvGDwL%2B1j64TCOj1I%2BXcyEuJ1bjcKDDQ%3D%3D&KeyID=a8968c46",
+    "hash": "md5:00000000000000000000000000000000",
+    "format": "application/pkcs7-signature"
+  }
+}
+
+
+HTTP/1.0 201 Created
+Content-Type: application/json
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/651be13dd2194c378c0809dde2d1276a/changes/1dd49d211f2d4db7bd40b0e2ac089e5f/documents/0ab0c358f9844a85b3959845ffed938d
+
+{
+  "data": {
+    "title": "sign.p7s",
+    "format": "application/pkcs7-signature",
+    "language": "uk",
+    "hash": "md5:00000000000000000000000000000000",
+    "url": "http://public-docs-sandbox.prozorro.gov.ua/get/faa98bc1d5ed43cabd8fce1c017f1519?Signature=SnPQi2rgEv7RNPQnI6kP%2B81yG1LOghNSgGp4tx0fcrfxfUts9L9u1ARRAwAXd5YQmMX%2Ftv4UuQT%2FhDeJbUOFBw%3D%3D&KeyID=a8968c46",
+    "id": "0ab0c358f9844a85b3959845ffed938d",
+    "datePublished": "2027-01-17T00:00:00+02:00",
+    "dateModified": "2027-01-17T00:00:00+02:00"
+  }
+}
+

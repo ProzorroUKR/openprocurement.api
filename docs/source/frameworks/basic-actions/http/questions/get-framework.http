@@ -1,4 +1,4 @@
-GET /api/2.5/frameworks/9160d58f62f142a0948237c7fbb1c4f9 HTTP/1.0
+GET /api/2.5/frameworks/05e27e533bfa47a2ba4a3253db610055 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -11,7 +11,7 @@ Content-Type: application/json
     "prettyID": "UA-F-2023-01-01-000001",
     "title": "Узагальнена назва закупівлі",
     "description": "Назва предмета закупівлі",
-    "frameworkType": "dynamicPurchasingSystem",
+    "frameworkType": "defensePurchasingSystem",
     "status": "active",
     "procuringEntity": {
       "name": "Державне управління справами",
@@ -64,7 +64,7 @@ Content-Type: application/json
       "endDate": "2024-01-06T00:00:00+02:00"
     },
     "next_check": "2023-01-16T00:00:00+02:00",
-    "id": "9160d58f62f142a0948237c7fbb1c4f9"
+    "id": "05e27e533bfa47a2ba4a3253db610055"
   },
   "config": {
     "restrictedDerivatives": false,

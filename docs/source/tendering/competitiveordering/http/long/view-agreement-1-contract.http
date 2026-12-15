@@ -1,4 +1,4 @@
-GET /api/2.5/agreements/5fc0128d227246bb93babd98a94f0ba0 HTTP/1.0
+GET /api/2.5/agreements/33d60e5d41384f1e97347e050533c054 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -9,8 +9,8 @@ Content-Type: application/json
 {
   "data": {
     "agreementID": "UA-2027-01-01-000001",
-    "frameworkID": "f0a41fa08dfe49eca807d2c36c45c248",
-    "agreementType": "dynamicPurchasingSystem",
+    "frameworkID": "9b2088614ccf40209d1d4e4628de4d0b",
+    "agreementType": "defensePurchasingSystem",
     "status": "active",
     "period": {
       "startDate": "2027-01-01T00:00:00+02:00",
@@ -51,9 +51,9 @@ Content-Type: application/json
     ],
     "contracts": [
       {
-        "id": "e9a70bb65a3e4826a93b8bcd57308ef6",
-        "qualificationID": "fe438cdd20114c49a0d43ef1687410f3",
-        "submissionID": "5b4fb4a0d813432892108fabe8dc1d46",
+        "id": "91bd8c3c44344cac969cbf17bd9b574a",
+        "qualificationID": "e73b3f43478f4bccbb56a5dc0bd2ed7b",
+        "submissionID": "9b7a60c1bd6841749b7e35898697d1d2",
         "status": "active",
         "suppliers": [
           {
@@ -84,7 +84,7 @@ Content-Type: application/json
         ],
         "milestones": [
           {
-            "id": "9b7f9b8fa75b4cf08661bbe8b59f1c18",
+            "id": "33b526a8a43143e8be107bd1746fa64f",
             "status": "scheduled",
             "type": "activation",
             "dueDate": "2028-01-01T00:00:00+02:00",
@@ -100,7 +100,7 @@ Content-Type: application/json
     "date": "2027-01-01T00:00:00+02:00",
     "next_check": "2028-01-01T00:00:00+02:00",
     "dateCreated": "2027-01-01T00:00:00+02:00",
-    "id": "5fc0128d227246bb93babd98a94f0ba0"
+    "id": "33d60e5d41384f1e97347e050533c054"
   },
   "config": {
     "restricted": false

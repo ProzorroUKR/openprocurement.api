@@ -5,7 +5,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 {
   "data": {
-    "frameworkType": "dynamicPurchasingSystem",
+    "frameworkType": "defensePurchasingSystem",
     "procuringEntity": {
       "contactPoint": {
         "name": "Державне управління справами",

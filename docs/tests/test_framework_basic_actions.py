@@ -9,9 +9,9 @@ from openprocurement.framework.core.tests.base import (
     BaseFrameworkCoreWebTest,
     test_question_data,
 )
-from openprocurement.framework.dps.tests.base import (
-    test_framework_dps_config,
-    test_framework_dps_data,
+from openprocurement.framework.defensepurchasingsystem.tests.base import (
+    test_framework_defense_config,
+    test_framework_defense_data,
 )
 from tests.base.constants import DOCS_URL
 from tests.base.test import DumpsWebTestApp, MockWebTestMixin
@@ -19,16 +19,16 @@ from tests.base.test import DumpsWebTestApp, MockWebTestMixin
 TARGET_DIR_QUESTIONS = "docs/source/frameworks/basic-actions/http/questions/"
 TARGET_DIR_TIME_OFFSET = "docs/source/frameworks/basic-actions/http/time-offset/"
 
-test_framework_dps_data = deepcopy(test_framework_dps_data)
-test_framework_dps_config = deepcopy(test_framework_dps_config)
+test_framework_defense_data = deepcopy(test_framework_defense_data)
+test_framework_defense_config = deepcopy(test_framework_defense_config)
 
 
 class QuestionsFrameworkOpenResourceTest(BaseFrameworkCoreWebTest, MockWebTestMixin):
     AppClass = DumpsWebTestApp
     relative_to = os.path.dirname(__file__)
-    initial_data = test_framework_dps_data
-    initial_config = test_framework_dps_config
-    framework_type = FrameworkType.DYNAMIC_PURCHASING_SYSTEM
+    initial_data = test_framework_defense_data
+    initial_config = test_framework_defense_config
+    framework_type = FrameworkType.DEFENSE_PURCHASING_SYSTEM
     freezing_datetime = "2023-01-01T00:00:00+02:00"
     docservice_url = DOCS_URL
 

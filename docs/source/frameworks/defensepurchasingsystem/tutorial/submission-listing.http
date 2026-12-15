@@ -1,0 +1,22 @@
+GET /api/2.5/submissions HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": [
+    {
+      "dateModified": "2027-01-17T00:00:00+02:00",
+      "id": "d9683c3a7d8e4b618944c20d553ad627"
+    }
+  ],
+  "next_page": {
+    "offset": "1800136800.0.1.f5ea038c5d0a5f96a29bd4bf5a45d1a0",
+    "path": "/api/2.5/submissions?offset=1800136800.0.1.f5ea038c5d0a5f96a29bd4bf5a45d1a0",
+    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/submissions?offset=1800136800.0.1.f5ea038c5d0a5f96a29bd4bf5a45d1a0"
+  }
+}
+

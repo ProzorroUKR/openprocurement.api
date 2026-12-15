@@ -1,4 +1,4 @@
-GET /api/2.5/agreements/53179c8e9b7f40699828faa144cd4f7c HTTP/1.0
+GET /api/2.5/agreements/4b4ac88c05414cd3ad9ce297b6e2c431 HTTP/1.0
 Authorization: Bearer brokerr
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -9,8 +9,8 @@ Content-Type: application/json
 {
   "data": {
     "agreementID": "UA-2027-01-01-000002",
-    "frameworkID": "fdb1ae436af94230b69e37a0a5a633c4",
-    "agreementType": "dynamicPurchasingSystem",
+    "frameworkID": "b29fd8a94ac747acb4ab1adfb976bfb2",
+    "agreementType": "defensePurchasingSystem",
     "status": "active",
     "period": {
       "startDate": "2027-01-01T00:00:00+02:00",
@@ -51,9 +51,9 @@ Content-Type: application/json
     ],
     "contracts": [
       {
-        "id": "b68dbac1cb764c26b721248d7c0fa580",
-        "qualificationID": "670f61175e264618a43b8a4bf7713f07",
-        "submissionID": "ac058ae9e4674b799d1115bb164e09a5",
+        "id": "20a5a8a857e7454eb60624c77c7def5e",
+        "qualificationID": "cdb706a7af714864a3bd8a34ad4aa70e",
+        "submissionID": "6fda2dc7ef4040b694797e41c954e7af",
         "status": "active",
         "suppliers": [
           {
@@ -84,7 +84,7 @@ Content-Type: application/json
         ],
         "milestones": [
           {
-            "id": "149e891b6d564af98aba0a11bb624bdc",
+            "id": "b1ff87e95e924e588d4176ec84af9b0d",
             "status": "scheduled",
             "type": "activation",
             "dueDate": "2028-02-05T00:00:00+02:00",
@@ -100,7 +100,7 @@ Content-Type: application/json
     "date": "2027-01-01T00:00:00+02:00",
     "items": [
       {
-        "id": "a188f6bc2daa44a2b6b1be63a7e8c01c",
+        "id": "e4660c4c32634027b7c085434e8765b7",
         "description": "футляри до державних нагород",
         "classification": {
           "scheme": "ДК021",
@@ -134,7 +134,7 @@ Content-Type: application/json
     ],
     "next_check": "2028-02-05T00:00:00+02:00",
     "dateCreated": "2027-01-01T00:00:00+02:00",
-    "id": "53179c8e9b7f40699828faa144cd4f7c"
+    "id": "4b4ac88c05414cd3ad9ce297b6e2c431"
   },
   "config": {
     "restricted": false

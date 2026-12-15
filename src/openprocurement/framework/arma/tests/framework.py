@@ -13,7 +13,7 @@ from openprocurement.framework.arma.tests.framework_blanks import (
     arma_successful_status_without_submissions,
     arma_validate_procurement_entity_kind,
 )
-from openprocurement.framework.dps.tests.framework_blanks import (
+from openprocurement.framework.defensepurchasingsystem.tests.framework_blanks import (
     accreditation_level,
     additional_classifications_deletion,
     complete_status,

@@ -2,7 +2,7 @@ import unittest
 
 from openprocurement.api.constants import KIND_FRAMEWORK_TYPE_MAPPING
 from openprocurement.api.tests.base import snitch
-from openprocurement.framework.dps.tests.framework_blanks import (
+from openprocurement.framework.defensepurchasingsystem.tests.framework_blanks import (
     additional_classifications_deletion,
     complete_status,
     create_framework_draft,

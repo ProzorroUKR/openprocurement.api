@@ -2175,10 +2175,10 @@ def create_cancellation_in_award_complaint_period(self):
     self.assertEqual(response.content_type, "application/json")
 
 
-# TenderDPSLotCancellationResourceTest
+# TenderCOLotCancellationResourceTest
 
 
-def create_tender_dps_lot_cancellation_complaint(self):
+def create_tender_co_lot_cancellation_complaint(self):
     cancellation_data = deepcopy(test_tender_below_cancellation)
     cancellation_data["reasonType"] = "noDemand"
 
@@ -2232,7 +2232,7 @@ def create_tender_dps_lot_cancellation_complaint(self):
     self.assertEqual(response.json["data"]["status"], "cancelled")
 
 
-def patch_tender_dps_lot_cancellation(self):
+def patch_tender_co_lot_cancellation(self):
     lot_id = self.initial_lots[0]["id"]
     cancellation = deepcopy(test_tender_below_cancellation)
     cancellation.update(

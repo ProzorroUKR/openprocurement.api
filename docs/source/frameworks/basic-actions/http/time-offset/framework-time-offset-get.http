@@ -1,4 +1,4 @@
-GET /api/2.5/frameworks/fb3f6ff16dc6452a93509d8c31916a9a/time_offset HTTP/1.0
+GET /api/2.5/frameworks/31dda8100e9d465b998c319e5a4ce0b1/time_offset HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 

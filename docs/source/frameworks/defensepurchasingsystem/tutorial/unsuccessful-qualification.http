@@ -1,0 +1,54 @@
+PATCH /api/2.5/qualifications/c29c75f727f0469ca356ae64ef463048?acc_token=d00c03d5b7cf4acbbe171539fae3bd95 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "status": "unsuccessful"
+  }
+}
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "documents": [
+      {
+        "title": "qualification.doc",
+        "format": "application/msword",
+        "language": "uk",
+        "id": "184ef93b30e74bd0a8bdeccaa1ea497a",
+        "datePublished": "2027-01-17T00:00:00+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/d30b917a05874e0592d61af0793e45a4?Signature=TdelPV1iCmCyDfMLwUYfzAZcU7fnxxISiGJWn0vLJ%2F5CjCTH6pAzcVY%2Fje7QEPx5WgGV0%2B1mqJpf%2Bt5wFYXwDg%3D%3D&KeyID=a8968c46",
+        "dateModified": "2027-01-17T00:00:00+02:00"
+      },
+      {
+        "documentType": "evaluationReports",
+        "title": "sign.p7s",
+        "format": "application/pkcs7-signature",
+        "language": "uk",
+        "id": "b2da6717712a41d3a8b2b50dc2720853",
+        "datePublished": "2027-01-17T00:00:00+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/26d91f7e998c4e32aff5d2dbf6d7c5fa?Signature=Mwv5aLWanaZrGbRSwOPJJkE82ZYvMNFOA9CgmlrSlldcgTAum9gCIum3i2DfZTL9%2BN5RdDsrbDwM1azTi9dPBA%3D%3D&KeyID=a8968c46",
+        "dateModified": "2027-01-17T00:00:00+02:00"
+      }
+    ],
+    "submissionID": "d9683c3a7d8e4b618944c20d553ad627",
+    "frameworkID": "651be13dd2194c378c0809dde2d1276a",
+    "status": "unsuccessful",
+    "date": "2027-01-17T00:00:00+02:00",
+    "dateModified": "2027-01-17T00:00:00+02:00",
+    "qualificationType": "defensePurchasingSystem",
+    "id": "c29c75f727f0469ca356ae64ef463048"
+  },
+  "config": {
+    "restricted": false,
+    "qualificationComplainDuration": 0
+  }
+}
+

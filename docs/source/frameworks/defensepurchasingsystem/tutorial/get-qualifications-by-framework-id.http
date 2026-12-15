@@ -1,0 +1,72 @@
+GET /api/2.5/frameworks/651be13dd2194c378c0809dde2d1276a/qualifications HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": [
+    {
+      "documents": [
+        {
+          "title": "qualification.doc",
+          "format": "application/msword",
+          "language": "uk",
+          "id": "184ef93b30e74bd0a8bdeccaa1ea497a",
+          "datePublished": "2027-01-17T00:00:00+02:00",
+          "hash": "md5:00000000000000000000000000000000",
+          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/c29c75f727f0469ca356ae64ef463048/documents/184ef93b30e74bd0a8bdeccaa1ea497a?download=d30b917a05874e0592d61af0793e45a4",
+          "dateModified": "2027-01-17T00:00:00+02:00"
+        },
+        {
+          "documentType": "evaluationReports",
+          "title": "sign.p7s",
+          "format": "application/pkcs7-signature",
+          "language": "uk",
+          "id": "b2da6717712a41d3a8b2b50dc2720853",
+          "datePublished": "2027-01-17T00:00:00+02:00",
+          "hash": "md5:00000000000000000000000000000000",
+          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/c29c75f727f0469ca356ae64ef463048/documents/b2da6717712a41d3a8b2b50dc2720853?download=26d91f7e998c4e32aff5d2dbf6d7c5fa",
+          "dateModified": "2027-01-17T00:00:00+02:00"
+        }
+      ],
+      "submissionID": "d9683c3a7d8e4b618944c20d553ad627",
+      "frameworkID": "651be13dd2194c378c0809dde2d1276a",
+      "status": "unsuccessful",
+      "date": "2027-01-17T00:00:00+02:00",
+      "dateCreated": "2027-01-17T00:00:00+02:00",
+      "dateModified": "2027-01-17T00:00:00+02:00",
+      "id": "c29c75f727f0469ca356ae64ef463048"
+    },
+    {
+      "documents": [
+        {
+          "documentType": "evaluationReports",
+          "title": "sign.p7s",
+          "format": "application/pkcs7-signature",
+          "language": "uk",
+          "id": "d63571d2cd2041348178982d862e3f3a",
+          "datePublished": "2027-01-17T00:00:00+02:00",
+          "hash": "md5:00000000000000000000000000000000",
+          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/61dc59b287624d04b766b14b9200ff28/documents/d63571d2cd2041348178982d862e3f3a?download=00a2f842bc2b4b7e821b72e95c4a16f0",
+          "dateModified": "2027-01-17T00:00:00+02:00"
+        }
+      ],
+      "submissionID": "9d93729a59b44059b8a2c78ee5481f24",
+      "frameworkID": "651be13dd2194c378c0809dde2d1276a",
+      "status": "active",
+      "date": "2027-01-17T00:00:00+02:00",
+      "dateCreated": "2027-01-17T00:00:00+02:00",
+      "dateModified": "2027-01-17T00:00:00+02:00",
+      "id": "61dc59b287624d04b766b14b9200ff28"
+    }
+  ],
+  "next_page": {
+    "offset": "1800136800.0.2.eb92502a703461f9c01946ecfc6d6459",
+    "path": "/api/2.5/qualifications?offset=1800136800.0.2.eb92502a703461f9c01946ecfc6d6459",
+    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications?offset=1800136800.0.2.eb92502a703461f9c01946ecfc6d6459"
+  }
+}
+

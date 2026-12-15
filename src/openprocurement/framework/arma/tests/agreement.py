@@ -11,7 +11,7 @@ from openprocurement.framework.arma.tests.qualification import (
     QualificationContentWebTest as BaseQualificationContentWebTest,
 )
 from openprocurement.framework.core.tests.base import ban_milestone_data_with_documents
-from openprocurement.framework.dps.tests.agreement_blanks import (
+from openprocurement.framework.defensepurchasingsystem.tests.agreement_blanks import (
     agreement_chronograph_milestones,
     change_agreement,
     create_agreement,

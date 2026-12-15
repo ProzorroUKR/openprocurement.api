@@ -9,7 +9,7 @@ Content-Type: application/json
 {
   "data": [
     {
-      "frameworkID": "260eb50431714dc5916fecbaab4e4aae",
+      "frameworkID": "04a44ff47c7040e8a1455226dde954c1",
       "status": "pending",
       "dateModified": "2027-01-01T00:00:00+02:00",
       "documents": [
@@ -18,19 +18,19 @@ Content-Type: application/json
           "format": "application/msword",
           "language": "uk",
           "hash": "md5:00000000000000000000000000000000",
-          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/8e3a5dc35d454c998240d46d1abc2579/documents/0c5e4a3444c54f6d9e3446f44f88ad15?download=7b79a13cee8a432da99736d71b78fa04",
-          "id": "0c5e4a3444c54f6d9e3446f44f88ad15",
+          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/0e6beb9c9e304634b88ca7f97cfeede7/documents/a3724352c7ba4202a4897f2429a4794a?download=7b79a13cee8a432da99736d71b78fa04",
+          "id": "a3724352c7ba4202a4897f2429a4794a",
           "datePublished": "2027-01-01T00:00:00+02:00",
           "dateModified": "2027-01-01T00:00:00+02:00"
         }
       ],
-      "id": "8e3a5dc35d454c998240d46d1abc2579"
+      "id": "0e6beb9c9e304634b88ca7f97cfeede7"
     }
   ],
   "next_page": {
-    "offset": "1798754400.0.1.bf4436ca77364ecf2386b943a1ce0e09",
-    "path": "/api/2.5/qualifications?opt_fields=documents%2CframeworkID%2Cstatus&offset=1798754400.0.1.bf4436ca77364ecf2386b943a1ce0e09",
-    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications?opt_fields=documents%2CframeworkID%2Cstatus&offset=1798754400.0.1.bf4436ca77364ecf2386b943a1ce0e09"
+    "offset": "1798754400.0.1.caaa133e5cd79d9f5d05daebc7081e13",
+    "path": "/api/2.5/qualifications?opt_fields=documents%2CframeworkID%2Cstatus&offset=1798754400.0.1.caaa133e5cd79d9f5d05daebc7081e13",
+    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications?opt_fields=documents%2CframeworkID%2Cstatus&offset=1798754400.0.1.caaa133e5cd79d9f5d05daebc7081e13"
   }
 }
 

@@ -1,4 +1,4 @@
-PATCH /api/2.5/frameworks/260eb50431714dc5916fecbaab4e4aae?acc_token=e8b68517319b4d4699c42692c138e6a0 HTTP/1.0
+PATCH /api/2.5/frameworks/04a44ff47c7040e8a1455226dde954c1?acc_token=f489e57b2dbf4045944ed735a1c4ec2e HTTP/1.0
 Authorization: Bearer brokerr
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -18,7 +18,7 @@ Content-Type: application/json
     "prettyID": "UA-F-2027-01-01-000001",
     "title": "Узагальнена назва закупівлі",
     "description": "Назва предмета закупівлі",
-    "frameworkType": "dynamicPurchasingSystem",
+    "frameworkType": "defensePurchasingSystem",
     "status": "active",
     "procuringEntity": {
       "name": "Державне управління справами",
@@ -71,7 +71,7 @@ Content-Type: application/json
       "endDate": "2028-01-06T00:00:00+02:00"
     },
     "next_check": "2027-01-16T00:00:00+02:00",
-    "id": "260eb50431714dc5916fecbaab4e4aae"
+    "id": "04a44ff47c7040e8a1455226dde954c1"
   },
   "config": {
     "restrictedDerivatives": true,

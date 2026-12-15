@@ -428,7 +428,7 @@ test_docs_items_open = [
     },
 ]
 
-test_docs_items_dps = [
+test_docs_items_defense = [
     {
         "description": "футляри до державних нагород",
         "classification": {"scheme": "ДК021", "description": "Mustard seeds", "id": "03111600-8"},

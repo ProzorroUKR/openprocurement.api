@@ -1,0 +1,38 @@
+POST /api/2.5/submissions/e74685110a5c4e69ac853fcbc72a73f1/documents?acc_token=94441f3714764f168ae4743ae6893d09 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "title": "specs.doc",
+    "url": "http://public-docs-sandbox.prozorro.gov.ua/get/65c840f3967c4fd08f1ab0645f490ead?Signature=kcX7k3UFDTJox0aD0KIiBQRJg4S2o6%2BSkBXixPwFYv7D9aGGpWjhSgTTPPVo9ASdnQS80zj%2F8khAYhNcu7KyCg%3D%3D&KeyID=a8968c46",
+    "hash": "md5:00000000000000000000000000000000",
+    "format": "application/msword",
+    "documentType": "technicalSpecifications",
+    "confidentiality": "buyerOnly",
+    "confidentialityRationale": "Дуже конфіденційний файл, треба приховати"
+  }
+}
+
+
+HTTP/1.0 201 Created
+Content-Type: application/json
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/e74685110a5c4e69ac853fcbc72a73f1/documents/826a294676604c5682fb5191640595f5
+
+{
+  "data": {
+    "confidentiality": "buyerOnly",
+    "confidentialityRationale": "Дуже конфіденційний файл, треба приховати",
+    "documentType": "technicalSpecifications",
+    "title": "specs.doc",
+    "format": "application/msword",
+    "language": "uk",
+    "hash": "md5:00000000000000000000000000000000",
+    "url": "http://lb-api-sandbox.prozorro.gov.ua/api/2.5/submissions/e74685110a5c4e69ac853fcbc72a73f1/documents/826a294676604c5682fb5191640595f5?download=65c840f3967c4fd08f1ab0645f490ead",
+    "id": "826a294676604c5682fb5191640595f5",
+    "datePublished": "2027-01-17T00:00:00+02:00",
+    "dateModified": "2027-01-17T00:00:00+02:00"
+  }
+}
+

@@ -14,14 +14,14 @@ Content-Type: application/json
           "title": "Приховано",
           "format": "application/msword",
           "language": "uk",
-          "id": "1f1602a0db6047e58c494544a8f715e5",
+          "id": "45ac5f1776764d208a2c340c8b6f717b",
           "datePublished": "2027-01-01T00:00:00+02:00",
           "hash": "md5:00000000000000000000000000000000",
           "url": "Приховано",
           "dateModified": "2027-01-01T00:00:00+02:00"
         }
       ],
-      "frameworkID": "260eb50431714dc5916fecbaab4e4aae",
+      "frameworkID": "04a44ff47c7040e8a1455226dde954c1",
       "status": "active",
       "dateModified": "2027-01-01T00:00:00+02:00",
       "id": "018084c2862d4db5bf664b0cb47c67e0"
