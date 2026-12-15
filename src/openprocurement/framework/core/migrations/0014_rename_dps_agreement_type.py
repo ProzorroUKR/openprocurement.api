@@ -20,7 +20,7 @@ class Migration(PymongoCollectionMigration):
 
     append_revision = False
 
-    update_date_modified: bool = False
+    update_date_modified: bool = True
     update_feed_position: bool = True
 
     log_every: int = 100000
@@ -73,6 +73,11 @@ class Migration(PymongoCollectionMigration):
                         {
                             "$set": {
                                 "_rev": ANY,
+                            }
+                        },
+                        {
+                            "$set": {
+                                "dateModified": ANY,
                             }
                         },
                         {
