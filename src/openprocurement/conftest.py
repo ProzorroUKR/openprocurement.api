@@ -105,6 +105,15 @@ def disable_feed_watermark(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def save_mode_partial(monkeypatch):
+    """
+    The tests save only the changed fields of the documents (even with the new or the removed fields):
+    the fewer writes, the faster tests. The order of the fields isn't checked by the tests, unlike the docs.
+    """
+    monkeypatch.setattr(db_module, "SAVE_MODE", db_module.SAVE_MODE_PARTIAL)
+
+
+@pytest.fixture(autouse=True)
 def mock_dictionaries_api(monkeypatch):
     """
     Keep the tests off the network: the dictionaries of ProZorro Dictionaries API (КПК)

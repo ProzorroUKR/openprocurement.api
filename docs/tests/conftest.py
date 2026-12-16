@@ -3,6 +3,7 @@ from datetime import timedelta
 import pytest
 from dateutil.parser import parse
 
+import openprocurement.api.database as db_module
 from openprocurement.api import dictionaries
 from openprocurement.api.procedure import kind_details
 from openprocurement.api.tests.mock import mock_dictionaries_api_get
@@ -18,6 +19,13 @@ from tests.base.constants import MOCK_DATETIME
 # It's important to keep it as clean as possible.
 # So docs show real latest API functionality.
 # -------------------------------------------------
+
+
+@pytest.fixture(autouse=True)
+def save_mode_partial_strict(monkeypatch):
+    # the default mode (not the SAVE_MODE env of the run): the order of the fields of the documents is the same
+    # as with the replacement of the whole document, so the http files don't change
+    monkeypatch.setattr(db_module, "SAVE_MODE", db_module.SAVE_MODE_PARTIAL_STRICT)
 
 
 @pytest.fixture(autouse=True)

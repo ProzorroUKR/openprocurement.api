@@ -91,10 +91,11 @@ def prepare_patch(changes, orig, patch, basepath=""):
 
 def save_object(request, obj_name, modified: bool = True, insert: bool = False) -> bool:
     obj = request.validated[obj_name]
+    obj_src = request.validated[f"{obj_name}_src"]
     old_date_modified = obj.get("dateModified", get_request_real_now().isoformat())
     with handle_store_exceptions(request):
         collection = getattr(request.registry.mongodb, f"{obj_name}s")
-        collection.save(obj, insert=insert, modified=modified)
+        collection.save(obj, data_src=obj_src, insert=insert, modified=modified)
         LOGGER.info(
             f"Saved {obj_name} {obj['_id']}: dateModified {old_date_modified} -> {obj['dateModified']}",
             extra=context_unpack(
