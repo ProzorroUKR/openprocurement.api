@@ -8,6 +8,7 @@ os.environ["SANDBOX_MODE"] = "1"
 from datetime import timedelta
 
 import pytest
+from freezegun import api as freezegun_api
 
 import openprocurement.api.database as db_module
 from openprocurement.api import dictionaries
@@ -23,6 +24,22 @@ from openprocurement.tender.core.tests.base import BaseWebTest
 
 # the tests of a class start from the snapshot of setUp of the first of them (see class_cache)
 class_cache.install(BaseWebTest)
+
+
+def get_module_attributes_hash(module):
+    """
+    freezegun_api._get_module_attributes_hash: the key of the datetime attributes freezegun caches for a module.
+    freezegun hashes dir() of every imported module on every start (the time travel of every test);
+    the number of the attributes of a module changes when it gets new ones (the imports)
+    """
+    try:
+        return f"{id(module)}-{len(vars(module))}"
+    except TypeError:
+        return original_get_module_attributes_hash(module)
+
+
+original_get_module_attributes_hash = freezegun_api._get_module_attributes_hash  # pylint: disable=protected-access
+freezegun_api._get_module_attributes_hash = get_module_attributes_hash  # pylint: disable=protected-access
 
 
 @pytest.fixture(autouse=True)

@@ -3,7 +3,7 @@ from base64 import b64encode
 from contextlib import contextmanager
 from copy import deepcopy
 from datetime import datetime, timedelta
-from functools import partial
+from functools import lru_cache, partial
 from json import dumps
 from time import time as ttime
 from urllib.parse import urlencode, urlparse, urlunsplit
@@ -139,12 +139,31 @@ def is_read_only_request(request) -> bool:
     return request.method in ("GET", "HEAD")
 
 
+# the types of the values of the database documents copy_data keeps as they are
+IMMUTABLE_DATA_TYPES = (str, int, float, bool, type(None))
+
+
+def copy_data(data):
+    """
+    The copy of the data of a database document (dicts, lists, immutable values): ~2.5 times faster than deepcopy
+    (it doesn't track the shared and the recursive objects: the decoded documents have none of them)
+    """
+    data_type = type(data)
+    if data_type is dict:
+        return {key: copy_data(value) for key, value in data.items()}
+    if data_type is list:
+        return [copy_data(value) for value in data]
+    if data_type in IMMUTABLE_DATA_TYPES:
+        return data
+    return deepcopy(data)
+
+
 def request_init_object(request, obj_name, obj, obj_src=None):
     if obj is None:
         return
     if obj_src is None:
         # the source copy is needed only to diff changes on save
-        obj_src = obj if is_read_only_request(request) else deepcopy(obj)
+        obj_src = obj if is_read_only_request(request) else copy_data(obj)
     request.validated[obj_name] = obj
     request.validated[f"{obj_name}_src"] = obj_src
     init_object(request, obj_name, obj)
@@ -155,7 +174,7 @@ def request_init_objects(request, obj_name, objs_name, objs, objs_src=None):
     if objs is None:
         return
     if objs_src is None:
-        objs_src = objs if is_read_only_request(request) else deepcopy(objs)
+        objs_src = objs if is_read_only_request(request) else copy_data(objs)
     request.validated[objs_name] = objs
     request.validated[f"{objs_name}_srcs"] = objs_src
     for obj in objs:
@@ -394,6 +413,16 @@ def generate_id():
     return uuid4().hex
 
 
+def sign_message(signer, message):
+    return b64encode(signer.sign(message.encode()).signature)
+
+
+@lru_cache(maxsize=4096)
+def sign_docservice_message(signer, message):
+    """the signature of the message of a permanent document url (ed25519 signatures are deterministic)"""
+    return sign_message(signer, message)
+
+
 def generate_docservice_url(request, doc_id, temporary=True, prefix=None):
     signer = getattr(request.registry, "docservice_key", None)
     keyid = signer.verify_key.encode(encoder=HexEncoder)[:8].decode()
@@ -409,7 +438,8 @@ def generate_docservice_url(request, doc_id, temporary=True, prefix=None):
     if prefix:
         mess = "{}/{}".format(prefix, mess)
         query["Prefix"] = prefix
-    query["Signature"] = b64encode(signer.sign(mess.encode()).signature)
+    # (the permanent urls are the same for a document: the serializers sign them on every response)
+    query["Signature"] = sign_docservice_message(signer, mess) if not temporary else sign_message(signer, mess)
     query["KeyID"] = keyid
     return urlunsplit(
         (

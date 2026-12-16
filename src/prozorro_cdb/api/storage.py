@@ -1,6 +1,7 @@
 from base64 import b64decode, b64encode
 from binascii import Error as BinasciiError
 from collections.abc import Iterable, Iterator
+from functools import lru_cache
 from time import time
 from urllib.parse import parse_qsl, quote, unquote, urlencode, urlparse
 from uuid import uuid4
@@ -66,6 +67,16 @@ def check_document[DocumentDataT: PostDocument](doc_config: DocStorageConfig, do
         raise HTTPUnprocessableEntity(text="Document url invalid.")
 
 
+def sign_message(signer, message):
+    return b64encode(signer.sign(message.encode()).signature)
+
+
+@lru_cache(maxsize=4096)
+def sign_doc_service_message(signer, message):
+    """the signature of the message of a permanent document url (ed25519 signatures are deterministic)"""
+    return sign_message(signer, message)
+
+
 def generate_doc_service_url(config: DocStorageConfig, doc_id, temporary=True, prefix=None):
     signer = config.service_key
     keyid = config.service_key.verify_key.encode(encoder=HexEncoder)[:8].decode()
@@ -80,7 +91,8 @@ def generate_doc_service_url(config: DocStorageConfig, doc_id, temporary=True, p
     if prefix:
         mess = "{}/{}".format(prefix, mess)
         query["Prefix"] = prefix
-    query["Signature"] = b64encode(signer.sign(mess.encode()).signature)
+    # (the permanent urls are the same for a document)
+    query["Signature"] = sign_doc_service_message(signer, mess) if not temporary else sign_message(signer, mess)
     query["KeyID"] = keyid
     return f"{config.service_url}/{doc_id}?{urlencode(query)}"
 
