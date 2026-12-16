@@ -22,16 +22,13 @@ class OrganizationIdentifierFormatTestMixin:
     model = None
     extra_fields = {}
 
-    @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
-        # (the patch of the class: see class_cache)
-        patcher = mock.patch("openprocurement.api.procedure.models.identifier.EDR_FORMAT_VALIDATION_FROM", GATE)
-        patcher.start()
-        cls.addClassCleanup(patcher.stop)
-
     def setUp(self):
         set_request_now(GATE + timedelta(days=1))
+        self.patcher = mock.patch("openprocurement.api.procedure.models.identifier.EDR_FORMAT_VALIDATION_FROM", GATE)
+        self.patcher.start()
+
+    def tearDown(self):
+        self.patcher.stop()
 
     def _data(self, identifier_id):
         return {

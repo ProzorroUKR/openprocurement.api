@@ -176,17 +176,17 @@ def test_decimal_type_conversion(raw_input, expected_conversion_error):
 class IdentifierFormatTest(BaseWebTest):
     gate = TZ.localize(datetime(2024, 1, 1))
 
-    @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
-        # (the patch of the class: see class_cache)
-        patcher = mock.patch("openprocurement.api.procedure.models.identifier.EDR_FORMAT_VALIDATION_FROM", cls.gate)
-        patcher.start()
-        cls.addClassCleanup(patcher.stop)
-
     def setUp(self):
         super().setUp()
         set_request_now(self.gate + timedelta(days=1))
+        self.patcher = mock.patch(
+            "openprocurement.api.procedure.models.identifier.EDR_FORMAT_VALIDATION_FROM", self.gate
+        )
+        self.patcher.start()
+
+    def tearDown(self):
+        self.patcher.stop()
+        super().tearDown()
 
     def test_valid_formats_pass(self):
         for value in ("12345678", "1234567890", "АБ123456", "123456789"):
