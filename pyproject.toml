@@ -137,7 +137,8 @@ standards = { git = "https://github.com/ProzorroUKR/standards.git", rev = "1.0.3
 minversion = "6.0"
 # the repo root, so tests can import the top-level `tests` package (tests.factories etc.)
 pythonpath = ["."]
-addopts = "-ra -v"
+# with -n the tests of a class run in one xdist worker: the test class cache (see class_cache)
+addopts = "-ra -v --dist loadscope"
 log_cli_level = "INFO"
 python_files = [
     "tests/*.py",
