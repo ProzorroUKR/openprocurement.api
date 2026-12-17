@@ -334,14 +334,25 @@ test_tender_request_for_proposal:
     - .test_tender_request_for_proposal
 
 
-.test_tender_open_tendering:
+# open_tendering is split by the subpackages: it was the slowest job
+.test_tender_open_tendering_eu:
   variables:
-    TESTS_PATH: src/openprocurement/tender/open/tests/open_tendering
+    TESTS_PATH: src/openprocurement/tender/open/tests/open_tendering/eu
 
-test_tender_open_tendering:
+test_tender_open_tendering_eu:
   extends:
     - .test
-    - .test_tender_open_tendering
+    - .test_tender_open_tendering_eu
+
+
+.test_tender_open_tendering_ua:
+  variables:
+    TESTS_PATH: src/openprocurement/tender/open/tests/open_tendering/ua
+
+test_tender_open_tendering_ua:
+  extends:
+    - .test
+    - .test_tender_open_tendering_ua
 
 
 .test_tender_cfaselectionua:
