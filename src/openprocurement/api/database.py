@@ -175,7 +175,8 @@ def is_same_data(value, other):
     if value is other:
         return True
     value_type = type(value)
-    if value_type is not type(other):
+    # not isinstance: bool is an int (True == 1 would keep 1 in the database)
+    if value_type is not type(other):  # pylint: disable=unidiomatic-typecheck
         return False
     if value_type is dict:
         return list(value) == list(other) and all(is_same_data(v, other[k]) for k, v in value.items())
