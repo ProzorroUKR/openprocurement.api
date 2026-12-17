@@ -22,7 +22,24 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/fbfe31b86cf34dc0
     "reason": "cancellation reason",
     "id": "cf2454eca19741dcb4e290cf3dd54015",
     "date": "2027-01-20T00:00:01+02:00",
-    "cancellationOf": "tender"
+    "cancellationOf": "tender",
+    "title": "Виявлення порушень законодавства у сфері закупівель, які неможливо усунути, з описом таких порушень",
+    "title_en": "Violations of the public procurement legislation have been identified that cannot be remedied, together with a description of such violations",
+    "legislation": [
+      {
+        "version": "2026-05-27",
+        "scheme": "LAW4888",
+        "identifier": {
+          "id": "4888-IX",
+          "legalName": "Закон України \"Про публічні закупівлі\"",
+          "legalName_en": "Law of Ukraine \"On Public Procurement\"",
+          "uri": "https://zakon.rada.gov.ua/laws/show/4888-20"
+        },
+        "type": "NATIONAL_LEGISLATION",
+        "article": "Пункт 2 частини 1 статті 35",
+        "article_en": "Clause 2 part 1 article 35"
+      }
+    ]
   }
 }
 

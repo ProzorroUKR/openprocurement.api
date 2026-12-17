@@ -1,5 +1,7 @@
+from copy import deepcopy
 from datetime import timedelta
 
+from openprocurement.api.constants import LAW_4888_CANCELLATION_REASONS
 from openprocurement.api.constants_env import (
     CANCELLATION_REPORT_DOC_REQUIRED_FROM,
     NO_LOCALIZATION_CANCELLATION_REASON_FROM,
@@ -9,6 +11,7 @@ from openprocurement.api.context import get_request_now
 from openprocurement.api.procedure.context import get_tender
 from openprocurement.api.utils import get_first_revision_date, get_root_tender, raise_operation_error
 from openprocurement.api.validation import OPERATIONS
+from openprocurement.tender.core.constants import LAW_4888_CANCELLATION_GROUNDS
 from openprocurement.tender.core.procedure.context import get_request
 from openprocurement.tender.core.procedure.models.cancellation import (
     Cancellation,
@@ -17,6 +20,7 @@ from openprocurement.tender.core.procedure.models.cancellation import (
 )
 from openprocurement.tender.core.procedure.state.tender import TenderState
 from openprocurement.tender.core.procedure.utils import (
+    is_law_4888_tender,
     tender_created_after,
     tender_created_after_2020_rules,
 )
@@ -61,6 +65,14 @@ class CancellationStateMixin:
     cancellation_complete_lots_check = False
     # negotiation: the deprecated (immediate) activation is used when there is no active award
     cancellation_deprecated_activation_without_active_award = False
+    # The allowed reasonType values depend on procurementMethodType,
+    # title, title_en and legislation are set by the system from reasonType
+    # (from the cancellation reasons and the cancellation legislation dictionaries of the standards).
+    # Applied to the tenders of law 4888 only, see use_law_4888_reason_types
+    cancellation_law_4888_reason_types = False
+
+    def use_law_4888_reason_types(self, tender):
+        return self.cancellation_law_4888_reason_types and is_law_4888_tender(tender)
 
     def validate_cancellation_post_request(self):
         self.validate_item_owner("tender")
@@ -96,6 +108,8 @@ class CancellationStateMixin:
             self.validate_not_only_unsuccessful_awards_or_qualifications(request, tender, data)
         if self.cancellation_complete_lots_check:
             self.validate_absence_complete_lots_on_tender_cancel(request, tender, data)
+        if self.use_law_4888_reason_types(tender):
+            self.set_cancellation_reason_details(data)
 
     def validate_cancellation_patch(self, before, after):
         request, tender = get_request(), get_tender()
@@ -121,6 +135,8 @@ class CancellationStateMixin:
             self.validate_not_only_unsuccessful_awards_or_qualifications(request, tender, before)
         if self.cancellation_complete_lots_check:
             self.validate_absence_complete_lots_on_tender_cancel(request, tender, after)
+        if self.use_law_4888_reason_types(tender) and before.get("reasonType") != after.get("reasonType"):
+            self.set_cancellation_reason_details(after)
 
     @staticmethod
     def validate_absence_complete_lots_on_tender_cancel(request, tender, cancellation):
@@ -176,7 +192,11 @@ class CancellationStateMixin:
 
     def validate_possible_reason_types(self, request, tender, cancellation):
         reason_type = cancellation.get("reasonType")
-        if tender_created_after_2020_rules():
+        if self.use_law_4888_reason_types(tender):
+            choices = list(LAW_4888_CANCELLATION_GROUNDS.get(tender["procurementMethodType"], {}))
+            if not reason_type:
+                raise raise_operation_error(request, ["This field is required"], status=422, name="reasonType")
+        elif tender_created_after_2020_rules():
             choices = list(self._after_release_reason_types)
             if tender_created_after(NO_LOCALIZATION_CANCELLATION_REASON_FROM):
                 choices.append("noLocalization")
@@ -284,6 +304,17 @@ class CancellationStateMixin:
                 validate_complaint(c, award.get("lotID"), "an award")
 
     # END Validations
+
+    @staticmethod
+    def set_cancellation_reason_details(cancellation):
+        tender = get_tender()
+        reason_type = cancellation["reasonType"]
+        reason = LAW_4888_CANCELLATION_REASONS[reason_type]
+        cancellation["title"] = reason["title_uk"]
+        cancellation["title_en"] = reason["title_en"]
+        # the legislation norm of the reason depends on procurementMethodType
+        legislation = LAW_4888_CANCELLATION_GROUNDS[tender["procurementMethodType"]][reason_type]
+        cancellation["legislation"] = [deepcopy(legislation)]
 
     def cancel_draft_complaints_on_cancellation(self, cancellation):
         tender = get_tender()

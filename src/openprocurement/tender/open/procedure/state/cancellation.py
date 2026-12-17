@@ -92,6 +92,7 @@ class RFPCancellationState(RFPCancellationStateMixin, RFPTenderState):
 
 class OpenTenderingCancellationStateMixin(CancellationStateMixin):
     cancellation_unsuccessful_items_check = True
+    cancellation_law_4888_reason_types = True
 
 
 class OpenTenderingCancellationState(OpenTenderingCancellationStateMixin, OpenTenderingTenderState):

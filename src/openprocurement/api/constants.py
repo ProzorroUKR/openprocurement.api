@@ -273,6 +273,10 @@ REQUESTED_REMEDIES_TYPES = set(standards.load("AMCU/requested_remedies_type.json
 
 REJECTION_REASONS = standards.load("codelists/tender/rejection_reasons/rejection_reasons_4888.json")
 REJECTION_REASONS_RULES = standards.load("codelists/tender/rejection_reasons/rejection_reasons_rules.json")
+# {code: {title_uk, title_en}}
+LAW_4888_CANCELLATION_REASONS = standards.load("codelists/cancellation_reason_law_4888.json")
+# {code: [{procedures: [procurementMethodType], legislation}]}
+LAW_4888_CANCELLATION_LEGISLATION = standards.load("codelists/legislation_for_cancellation_law_4888.json")
 
 # Schemes
 INN_SCHEME = "INN"

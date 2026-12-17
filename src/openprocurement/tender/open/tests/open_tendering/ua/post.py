@@ -13,11 +13,11 @@ from openprocurement.tender.open.tests.above_threshold.post import (
     TenderComplaintPostResourceMixin,
 )
 from openprocurement.tender.open.tests.below_threshold.base import (
-    test_tender_below_cancellation,
     test_tender_below_draft_complaint,
 )
 from openprocurement.tender.open.tests.open_tendering.ua.base import (
     BaseTenderOpenTenderingUAContentWebTest,
+    test_tender_open_tendering_cancellation,
     test_tender_open_tendering_ua_bids,
 )
 
@@ -102,8 +102,7 @@ class TenderCancellationComplaintPostResourceTest(
         super().setUp()
 
         # Create cancellation
-        cancellation = deepcopy(test_tender_below_cancellation)
-        cancellation.update({"reasonType": "noDemand"})
+        cancellation = deepcopy(test_tender_open_tendering_cancellation)
         response = self.app.post_json(
             "/tenders/{}/cancellations?acc_token={}".format(self.tender_id, self.tender_token),
             {"data": cancellation},

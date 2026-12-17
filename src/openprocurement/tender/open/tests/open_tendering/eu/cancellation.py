@@ -34,9 +34,6 @@ from openprocurement.tender.open.tests.above_threshold_ua.cancellation_blanks im
     create_tender_cancellation_with_cancellation_lots,
     patch_tender_cancellation,
 )
-from openprocurement.tender.open.tests.below_threshold.base import (
-    test_tender_below_cancellation,
-)
 from openprocurement.tender.open.tests.below_threshold.cancellation import (
     TenderCancellationDocumentResourceTestMixin,
     TenderCancellationResourceTestMixin,
@@ -51,10 +48,16 @@ from openprocurement.tender.open.tests.open_tendering.eu.base import (
     test_tender_open_tendering_eu_bids,
     test_tender_open_tendering_eu_lots,
 )
+from openprocurement.tender.open.tests.open_tendering.ua.base import (
+    test_tender_open_tendering_cancellation,
+)
 from openprocurement.tender.open.tests.open_tendering.ua.cancellation import (
     TenderAwardsCancellationResourceTestMixin,
     TenderCancellationComplaintResourceTestMixin,
     TenderCancellationResourceNewReleaseTestMixin,
+)
+from openprocurement.tender.open.tests.open_tendering.ua.cancellation_blanks import (
+    create_tender_lot_cancellation_reason_type,
 )
 
 
@@ -100,7 +103,7 @@ class TenderCancellationBidsAvailabilityUtils:
     def _cancel_tender(self):
         orig_authorization = self.app.authorization
         self.app.authorization = ("Basic", ("broker", ""))
-        cancellation = deepcopy(test_tender_below_cancellation)
+        cancellation = deepcopy(test_tender_open_tendering_cancellation)
         cancellation.update(
             {
                 "status": "active",
@@ -329,6 +332,7 @@ class TenderLotsCancellationResourceTest(BaseTenderContentWebTest):
     test_create_tender_cancellation = snitch(create_tender_lots_cancellation)
     test_create_tender_cancellation_with_cancellation_lots = snitch(create_tender_cancellation_with_cancellation_lots)
     test_create_tender_lots_cancellation_complaint = snitch(create_tender_lots_cancellation_complaint)
+    test_create_tender_lot_cancellation_reason_type = snitch(create_tender_lot_cancellation_reason_type)
     # test_patch_tender_cancellation = snitch(patch_tender_lots_cancellation)
 
 
@@ -363,8 +367,7 @@ class TenderCancellationComplaintResourceTest(BaseTenderContentWebTest, TenderCa
         self.set_complaint_period_end()
 
         # Create cancellation
-        cancellation = deepcopy(test_tender_below_cancellation)
-        cancellation.update({"reasonType": "noDemand"})
+        cancellation = deepcopy(test_tender_open_tendering_cancellation)
         response = self.app.post_json(
             "/tenders/{}/cancellations?acc_token={}".format(self.tender_id, self.tender_token),
             {"data": cancellation},
@@ -386,7 +389,7 @@ class TenderCancellationDocumentResourceTest(BaseTenderContentWebTest, TenderCan
         # Create cancellation
         response = self.app.post_json(
             "/tenders/{}/cancellations?acc_token={}".format(self.tender_id, self.tender_token),
-            {"data": test_tender_below_cancellation},
+            {"data": test_tender_open_tendering_cancellation},
         )
         cancellation = response.json["data"]
         self.cancellation_id = cancellation["id"]

@@ -346,8 +346,6 @@ LegislationItem
     Передається в критеріях (див. :ref:`law4888_criteria`) та підставах відхилення (див. :ref:`RejectionReason`)
     за Законом № 4888.
 
-
-
 .. _Change:
 
 Change

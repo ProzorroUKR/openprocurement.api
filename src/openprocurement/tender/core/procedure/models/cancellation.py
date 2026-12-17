@@ -10,6 +10,7 @@ from openprocurement.api.procedure.types import (
     MD5,
     IsoDateTime,
 )
+from openprocurement.tender.core.procedure.models.criterion import LegislationItem
 from openprocurement.tender.core.procedure.models.document import Document
 from openprocurement.tender.core.procedure.utils import tender_created_after_2020_rules
 
@@ -69,3 +70,6 @@ class Cancellation(Model):
     complaints: Any = None
     complaintPeriod: Any = None
     documents: Any = None
+    title: str | None = None
+    title_en: str | None = None
+    legislation: list[LegislationItem] | None = None
