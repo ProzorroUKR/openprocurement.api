@@ -93,7 +93,10 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
 
         self.app.authorization = ("Basic", ("broker", ""))
         with open(TARGET_DIR + "tender-post-attempt-json-data.http", "w") as self.app.file_obj:
-            response = self.app.post_json("/tenders?opt_pretty=1", {"data": cfaua_data, "config": self.initial_config})
+            response = self.app.post_json(
+                "/tenders?opt_pretty=1",
+                {"data": cfaua_data, "config": self.initial_config},
+            )
             self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
