@@ -168,6 +168,48 @@ msgstr ""
 msgid "Не визначено вимоги щодо відповідності предмета закупівлі встановленому ступеню локалізації виробництва для товарів."
 msgstr "Does not define requirements for compliance of the procurement item with the established degree of localization of production for goods."
 
+msgid "Для процедур, до яких застосовуються підстави скасування відповідно до Закону №4888 (`openTendering`), можливі причини скасування:"
+msgstr "Possible cancellation reasons for the procedures with the cancellation grounds according to the Law No. 4888 (`openTendering`):"
+
+msgid "Відсутність подальшої потреби у закупівлі."
+msgstr "There is no longer any need for the procurement."
+
+msgid "Виявлення порушень законодавства у сфері закупівель, які неможливо усунути, з описом таких порушень."
+msgstr "Violations of the public procurement legislation have been identified that cannot be remedied, together with a description of such violations."
+
+msgid "Здійснення закупівлі стало неможливим внаслідок дії обставин непереборної сили."
+msgstr "The procurement has become impossible due to force majeure circumstances."
+
+msgid "Скорочення видатків на здійснення закупівлі."
+msgstr "The expenditure allocated for the procurement has been reduced."
+
+msgid "Не визначено вимоги щодо ступеня локалізації виробництва товару."
+msgstr "Localization degree requirements for goods were not defined."
+
+msgid "title"
+msgstr ""
+
+msgid "Назва причини скасування `reasonType` українською мовою з довідника `cancellation_reason_law_4888.json` (Закон №4888)."
+msgstr "The title of the `reasonType` cancellation reason in Ukrainian from the `cancellation_reason_law_4888.json` dictionary (Law No. 4888)."
+
+msgid "title_en"
+msgstr ""
+
+msgid "Назва причини скасування `reasonType` англійською мовою з довідника `cancellation_reason_law_4888.json` (Закон №4888)."
+msgstr "The title of the `reasonType` cancellation reason in English from the `cancellation_reason_law_4888.json` dictionary (Law No. 4888)."
+
+msgid "legislation"
+msgstr ""
+
+msgid "Список об’єктів :ref:`LegislationItem`. Генерується автоматично, лише для читання."
+msgstr "List of :ref:`LegislationItem` objects. Auto-generated, read-only."
+
+msgid "Норма законодавства, що регламентує скасування закупівлі з обраної причини `reasonType` (Закон №4888)."
+msgstr "The norm of the legislation that regulates the cancellation of the procurement for the chosen `reasonType` (Law No. 4888)."
+
+msgid "Поля `article` та `article_en` містять норму законодавства українською та англійською мовами (наприклад, `Пункт 1 частини 1 статті 35` та `Clause 1 part 1 article 35`) і визначаються видом процедури та `reasonType` згідно з довідником `legislation_for_cancellation_law_4888.json`."
+msgstr "The `article` and `article_en` fields contain the norm of the legislation in Ukrainian and English (e.g. `Пункт 1 частини 1 статті 35` and `Clause 1 part 1 article 35`) and are determined by the procedure type and `reasonType` according to the `legislation_for_cancellation_law_4888.json` dictionary."
+
 msgid "complaintPeriod"
 msgstr ""
 

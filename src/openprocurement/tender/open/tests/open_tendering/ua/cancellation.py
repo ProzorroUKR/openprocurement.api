@@ -5,25 +5,8 @@ from unittest.mock import patch
 
 from openprocurement.api.tests.base import snitch
 from openprocurement.api.utils import get_now
-from openprocurement.tender.open.tests.below_threshold.base import (
-    test_tender_below_cancellation,
-    test_tender_below_lots,
-)
-from openprocurement.tender.open.tests.below_threshold.cancellation import (
-    TenderCancellationDocumentResourceTestMixin,
-    TenderCancellationResourceTestMixin,
-)
-from openprocurement.tender.open.tests.below_threshold.cancellation_blanks import (
-    create_tender_lot_cancellation,
-    create_tender_lots_cancellation,
-    patch_tender_lot_cancellation,
-)
 from openprocurement.tender.open.tests.above_threshold.cancellation_blanks import (
     create_tender_lots_cancellation_complaint,
-)
-from openprocurement.tender.open.tests.open_tendering.ua.base import (
-    BaseTenderOpenTenderingUAContentWebTest,
-    test_tender_open_tendering_ua_bids,
 )
 from openprocurement.tender.open.tests.above_threshold_ua.cancellation_blanks import (
     access_create_tender_cancellation_complaint,
@@ -37,17 +20,35 @@ from openprocurement.tender.open.tests.above_threshold_ua.cancellation_blanks im
     create_cancellation_with_tender_complaint,
     create_lot_cancellation_with_tender_cancellation,
     create_tender_cancellation,
-    create_tender_cancellation_2020_04_19,
-    create_tender_cancellation_before_19_04_2020,
     create_tender_cancellation_complaint,
     create_tender_cancellation_with_cancellation_lots,
     get_tender_cancellation_complaints,
     patch_tender_cancellation,
-    patch_tender_cancellation_2020_04_19,
     patch_tender_cancellation_2020_04_19_to_pending,
-    patch_tender_cancellation_before_19_04_2020,
     patch_tender_cancellation_complaint,
     permission_cancellation_pending,
+)
+from openprocurement.tender.open.tests.below_threshold.base import (
+    test_tender_below_lots,
+)
+from openprocurement.tender.open.tests.below_threshold.cancellation import (
+    TenderCancellationDocumentResourceTestMixin,
+    TenderCancellationResourceTestMixin,
+)
+from openprocurement.tender.open.tests.below_threshold.cancellation_blanks import (
+    create_tender_lot_cancellation,
+    create_tender_lots_cancellation,
+    patch_tender_lot_cancellation,
+)
+from openprocurement.tender.open.tests.open_tendering.ua.base import (
+    BaseTenderOpenTenderingUAContentWebTest,
+    test_tender_open_tendering_cancellation,
+    test_tender_open_tendering_ua_bids,
+)
+from openprocurement.tender.open.tests.open_tendering.ua.cancellation_blanks import (
+    create_tender_cancellation_reason_type,
+    create_tender_lot_cancellation_reason_type,
+    patch_tender_cancellation_reason_type,
 )
 
 
@@ -61,10 +62,8 @@ class TenderCancellationComplaintResourceTestMixin:
 class TenderCancellationResourceNewReleaseTestMixin:
     valid_reasonType_choices = ["noDemand", "unFixable", "forceMajeure", "expensesCut", "noLocalization"]
 
-    test_create_tender_cancellation_before_19_04_2020 = snitch(create_tender_cancellation_before_19_04_2020)
-    test_patch_tender_cancellation_before_19_04_2020 = snitch(patch_tender_cancellation_before_19_04_2020)
-    test_create_tender_cancellation_2020_04_19 = snitch(create_tender_cancellation_2020_04_19)
-    test_patch_tender_cancellation_2020_04_19 = snitch(patch_tender_cancellation_2020_04_19)
+    test_create_tender_cancellation_reason_type = snitch(create_tender_cancellation_reason_type)
+    test_patch_tender_cancellation_reason_type = snitch(patch_tender_cancellation_reason_type)
     test_patch_tender_cancellation_2020_04_19_to_pending = snitch(patch_tender_cancellation_2020_04_19_to_pending)
     test_permission_cancellation_pending = snitch(permission_cancellation_pending)
     test_create_cancellation_with_tender_complaint = snitch(create_cancellation_with_tender_complaint)
@@ -101,6 +100,7 @@ class TenderLotsCancellationResourceTest(BaseTenderOpenTenderingUAContentWebTest
     test_create_tender_cancellation_with_cancellation_lots = snitch(create_tender_cancellation_with_cancellation_lots)
     test_create_lot_cancellation_with_tender_cancellation = snitch(create_lot_cancellation_with_tender_cancellation)
     test_create_tender_lots_cancellation_complaint = snitch(create_tender_lots_cancellation_complaint)
+    test_create_tender_lot_cancellation_reason_type = snitch(create_tender_lot_cancellation_reason_type)
     # test_patch_tender_lots_cancellation = snitch(patch_tender_lots_cancellation)
 
 
@@ -128,8 +128,7 @@ class TenderCancellationComplaintResourceTest(
         super().setUp()
 
         # Create cancellation
-        cancellation = deepcopy(test_tender_below_cancellation)
-        cancellation.update({"reasonType": "noDemand"})
+        cancellation = deepcopy(test_tender_open_tendering_cancellation)
         response = self.app.post_json(
             "/tenders/{}/cancellations?acc_token={}".format(self.tender_id, self.tender_token),
             {"data": cancellation},
@@ -151,7 +150,7 @@ class TenderCancellationDocumentResourceTest(
         # Create cancellation
         response = self.app.post_json(
             "/tenders/{}/cancellations?acc_token={}".format(self.tender_id, self.tender_token),
-            {"data": test_tender_below_cancellation},
+            {"data": test_tender_open_tendering_cancellation},
         )
         cancellation = response.json["data"]
         self.cancellation_id = cancellation["id"]

@@ -2,7 +2,14 @@ from datetime import datetime, timedelta
 from decimal import Decimal
 from enum import StrEnum
 
-from openprocurement.api.constants import ARTICLE_20, ARTICLE_21, TZ, ProcurementMethodType
+from openprocurement.api.constants import (
+    ARTICLE_20,
+    ARTICLE_21,
+    LAW_4888_CANCELLATION_LEGISLATION,
+    LAW_4888_CANCELLATION_REASONS,
+    TZ,
+    ProcurementMethodType,
+)
 from openprocurement.api.procedure.models.document import TenderDocumentType
 
 
@@ -34,6 +41,23 @@ LAW_4888_PROCUREMENT_METHOD_TYPES_ENABLED = [
 ]
 
 LAW_4888_PROCUREMENT_METHOD_TYPES_DISABLED = []
+
+
+def _law_4888_cancellation_grounds():
+    """
+    {procurementMethodType: {reasonType: legislation}}
+    the codes are ordered as in the cancellation reasons dictionary
+    """
+    grounds = {}
+    for code in LAW_4888_CANCELLATION_REASONS:
+        for norm in LAW_4888_CANCELLATION_LEGISLATION.get(code, []):
+            for procurement_method_type in norm["procedures"]:
+                grounds.setdefault(procurement_method_type, {})[code] = norm["legislation"]
+    return grounds
+
+
+LAW_4888_CANCELLATION_GROUNDS = _law_4888_cancellation_grounds()
+
 
 BIDDER_TIME = timedelta(minutes=6)
 SERVICE_TIME = timedelta(minutes=9)

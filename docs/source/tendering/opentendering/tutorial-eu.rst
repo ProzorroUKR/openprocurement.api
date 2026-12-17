@@ -524,6 +524,8 @@
 
 При скасуванні, замовник має визначити один з п'яти типів reasonType: `noDemand`, `unFixable`, `forceMajeure`, `expensesCut` або `noLocalization`.
 
+Поля `title`, `title_en` та `legislation` заповнюються системою автоматично відповідно до обраного `reasonType` (Закон №4888).
+
 `id` генерується автоматично і повертається у додатковому заголовку відповіді `Location`.
 
 .. http:example:: http/opentendering-eu/prepare-cancellation.http

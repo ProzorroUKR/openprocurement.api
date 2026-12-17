@@ -48,6 +48,7 @@ class CriterionClassification(BaseClassification):
 
 class LegislationItem(Model):
     version: str | None = None
+    scheme: str | None = None
     identifier: LegislationIdentifier
     type: Literal["NATIONAL_LEGISLATION"] = "NATIONAL_LEGISLATION"
     article: str | None = None

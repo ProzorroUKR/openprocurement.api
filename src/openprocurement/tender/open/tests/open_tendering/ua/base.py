@@ -83,6 +83,11 @@ test_tender_open_tendering_ua_multi_buyers_data = set_tender_multi_buyers(
     test_tender_below_buyer,
 )
 
+test_tender_open_tendering_cancellation = {
+    "reason": "cancellation reason",
+    "reasonType": "noDemand",
+}
+
 test_tender_open_tendering_ua_config = {
     "hasAuction": True,
     "hasAwardingOrder": True,

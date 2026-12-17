@@ -1,3 +1,8 @@
+from copy import deepcopy
+from datetime import timedelta
+from unittest.mock import patch
+
+from openprocurement.api.utils import get_now
 from openprocurement.tender.pricequotation.tests.data import test_tender_pq_cancellation
 
 
@@ -252,3 +257,48 @@ def tender_cancellation_activation_sign_docs(self):
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
     self.assertEqual(response.json["data"]["status"], "cancelled")
+
+
+def cancellation_reason_type_not_law_4888(self):
+    """
+    priceQuotation tender created before law 4888:
+    reasonType is validated by the previous rules, title, title_en and legislation aren't set
+    """
+    cancellations_path = "/tenders/{}/cancellations?acc_token={}".format(self.tender_id, self.tender_token)
+    law_4888_fields = ("title", "title_en", "legislation")
+
+    with patch(
+        "openprocurement.tender.core.procedure.utils.LAW_4888_TENDERS_FROM",
+        get_now() + timedelta(days=1),
+    ):
+        # the reasonType of law 4888 only
+        cancellation = deepcopy(test_tender_pq_cancellation)
+        cancellation["reasonType"] = "dateViolation"
+        response = self.app.post_json(cancellations_path, {"data": cancellation}, status=422)
+        self.assertEqual(
+            response.json["errors"],
+            [
+                {
+                    "description": [f"Value must be one of {self.valid_reasonType_choices}"],
+                    "location": "body",
+                    "name": "reasonType",
+                }
+            ],
+        )
+
+        response = self.app.post_json(cancellations_path, {"data": test_tender_pq_cancellation})
+        self.assertEqual(response.status, "201 Created")
+        cancellation = response.json["data"]
+        self.assertEqual(cancellation["reasonType"], "noDemand")
+        for field in law_4888_fields:
+            self.assertNotIn(field, cancellation)
+
+        response = self.app.patch_json(
+            "/tenders/{}/cancellations/{}?acc_token={}".format(self.tender_id, cancellation["id"], self.tender_token),
+            {"data": {"reasonType": "unFixable"}},
+        )
+        self.assertEqual(response.status, "200 OK")
+        cancellation = response.json["data"]
+        self.assertEqual(cancellation["reasonType"], "unFixable")
+        for field in law_4888_fields:
+            self.assertNotIn(field, cancellation)

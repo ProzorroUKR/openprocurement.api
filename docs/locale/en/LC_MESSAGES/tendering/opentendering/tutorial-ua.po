@@ -460,6 +460,9 @@ msgstr ""
 msgid "При скасуванні, замовник має визначити один з п'яти типів reasonType: `noDemand`, `unFixable`, `forceMajeure`, `expensesCut` або `noLocalization`."
 msgstr ""
 
+msgid "Поля `title`, `title_en` та `legislation` заповнюються системою автоматично відповідно до обраного `reasonType` (Закон №4888)."
+msgstr ""
+
 msgid "`id` генерується автоматично і повертається у додатковому заголовку відповіді `Location`."
 msgstr ""
 

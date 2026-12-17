@@ -10,6 +10,7 @@ from openprocurement.tender.open.tests.below_threshold.cancellation_blanks impor
 )
 from openprocurement.tender.pricequotation.tests.base import TenderContentWebTest
 from openprocurement.tender.pricequotation.tests.cancellation_blanks import (
+    cancellation_reason_type_not_law_4888,
     create_tender_cancellation,
     create_tender_cancellation_invalid,
     patch_tender_cancellation,
@@ -30,6 +31,7 @@ class TenderCancellationResourceTestMixin:
     test_get_tender_cancellation = snitch(get_tender_cancellation)
     test_get_tender_cancellations = snitch(get_tender_cancellations)
     test_tender_cancellation_activation_sign_docs = snitch(tender_cancellation_activation_sign_docs)
+    test_cancellation_reason_type_not_law_4888 = snitch(cancellation_reason_type_not_law_4888)
 
 
 class TenderCancellationActiveTenderingResourceTest(
