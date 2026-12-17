@@ -2679,8 +2679,8 @@ def guarantee(self):
             test_tender_guarantee_criteria_modified = deepcopy(test_tender_guarantee_criteria)
             # FIXME: hack, should be lot criteria, rewrite for lot
             test_tender_guarantee_criteria_modified[0]["relatesTo"] = "tender"
-            criteria = []
-            criteria.extend(getattr(self, "default_criteria", None) or test_default_criteria)
+            # (a copy: the criteria of the test data are shared)
+            criteria = deepcopy(getattr(self, "default_criteria", None) or test_default_criteria)
             set_tender_criteria(criteria, tender["lots"], tender["items"])
             self.set_criteria_evidences_doc(criteria, tender["id"], token)
             self.app.post_json(
@@ -3960,8 +3960,8 @@ def tender_with_guarantee_multilot(self):
 
     related_lot_id = response.json["data"]["lots"][0]["id"]
 
-    criteria = []
-    criteria.extend(getattr(self, "default_criteria", None) or test_default_criteria)
+    # (a copy: the criteria of the test data are shared)
+    criteria = deepcopy(getattr(self, "default_criteria", None) or test_default_criteria)
     criteria.extend(test_tender_guarantee_criteria)
     criteria = deepcopy(criteria)
     set_tender_criteria(criteria, tender["lots"], tender["items"])
@@ -4037,8 +4037,8 @@ def activate_bid_guarantee_multilot(self):
 
     related_lot_id = response.json["data"]["lots"][1]["id"]
 
-    criteria = []
-    criteria.extend(getattr(self, "default_criteria", None) or test_default_criteria)
+    # (a copy: the criteria of the test data are shared)
+    criteria = deepcopy(getattr(self, "default_criteria", None) or test_default_criteria)
     criteria.extend(test_tender_guarantee_criteria)
     criteria.extend(test_contract_guarantee_criteria)
     criteria = deepcopy(criteria)
@@ -5064,8 +5064,8 @@ def contract_template_name_set(self):
         criteria_statuses = criteria_status_map.get(pmt, default_criteria_statuses)
 
         if criteria_statuses and tender["status"] in criteria_statuses:
-            criteria = []
-            criteria.extend(getattr(self, "default_criteria", None) or test_default_criteria)
+            # (a copy: the criteria of the test data are shared)
+            criteria = deepcopy(getattr(self, "default_criteria", None) or test_default_criteria)
             set_tender_criteria(criteria, tender.get("lots", []), tender.get("items", []))
             self.set_criteria_evidences_doc(criteria)
             self.app.post_json(
