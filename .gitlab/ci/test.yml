@@ -56,8 +56,6 @@
 .test_relocation_api:
   variables:
     TESTS_PATH: src/openprocurement/relocation/api/tests
-    COV_PATH: src/openprocurement/relocation/api
-    COV_FILE: .coveragerc
 
 test_relocation_api:
   extends:
@@ -68,8 +66,6 @@ test_relocation_api:
 .test_tender_esco:
   variables:
     TESTS_PATH: src/openprocurement/tender/esco/tests
-    COV_PATH: src/openprocurement/tender/esco
-    COV_FILE: .coveragerc
 
 test_tender_esco:
   extends:
@@ -80,8 +76,6 @@ test_tender_esco:
 .test_tender_cfaua:
   variables:
     TESTS_PATH: src/openprocurement/tender/cfaua/tests
-    COV_PATH: src/openprocurement/tender/cfaua
-    COV_FILE: .coveragerc
 
 test_tender_cfaua:
   extends:
@@ -92,8 +86,6 @@ test_tender_cfaua:
 .test_tender_comp_stage2:
   variables:
     TESTS_PATH: src/openprocurement/tender/competitivedialogue/tests/stage2
-    COV_PATH: src/openprocurement/tender/competitivedialogue/
-    COV_FILE: src/openprocurement/tender/competitivedialogue/tests/stage2/.coveragerc
 
 test_tender_comp_stage2:
   extends:
@@ -104,8 +96,6 @@ test_tender_comp_stage2:
 .test_tender_core:
   variables:
     TESTS_PATH: src/openprocurement/tender/core/tests
-    COV_PATH: src/openprocurement/tender/core
-    COV_FILE: .coveragerc
 
 test_tender_core:
   extends:
@@ -116,8 +106,6 @@ test_tender_core:
 .test_api:
   variables:
     TESTS_PATH: src/openprocurement/api/tests
-    COV_PATH: src/openprocurement/api
-    COV_FILE: .coveragerc
 
 test_api:
   extends:
@@ -128,8 +116,6 @@ test_api:
 .test_contracting_core:
   variables:
     TESTS_PATH: src/openprocurement/contracting/core/tests
-    COV_PATH: src/openprocurement/contracting/core
-    COV_FILE: .coveragerc
 
 test_contracting_core:
   extends:
@@ -140,8 +126,6 @@ test_contracting_core:
 .test_contracting_contract:
   variables:
     TESTS_PATH: src/openprocurement/contracting/contract/tests
-    COV_PATH: src/openprocurement/contracting/contract
-    COV_FILE: .coveragerc
 
 test_contracting_contract:
   extends:
@@ -152,8 +136,6 @@ test_contracting_contract:
 .test_contracting_econtract:
   variables:
     TESTS_PATH: src/openprocurement/contracting/econtract/tests
-    COV_PATH: src/openprocurement/contracting/econtract
-    COV_FILE: .coveragerc
 
 test_contracting_econtract:
   extends:
@@ -164,8 +146,6 @@ test_contracting_econtract:
 .test_planning_api:
   variables:
     TESTS_PATH: src/openprocurement/planning/api/tests
-    COV_PATH: src/openprocurement/planning/api
-    COV_FILE: .coveragerc
 
 test_planning_api:
   extends:
@@ -176,8 +156,6 @@ test_planning_api:
 .test_historical_core:
   variables:
     TESTS_PATH: src/openprocurement/historical/core/tests
-    COV_PATH: src/openprocurement/historical/core
-    COV_FILE: .coveragerc
 
 test_historical_core:
   extends:
@@ -188,8 +166,6 @@ test_historical_core:
 .test_historical_tender:
   variables:
     TESTS_PATH: src/openprocurement/historical/tender/tests
-    COV_PATH: src/openprocurement/historical/tender
-    COV_FILE: .coveragerc
 
 test_historical_tender:
   extends:
@@ -200,8 +176,6 @@ test_historical_tender:
 .test_framework_core:
   variables:
     TESTS_PATH: src/openprocurement/framework/core/tests
-    COV_PATH: src/openprocurement/framework/core
-    COV_FILE: .coveragerc
 
 test_framework_core:
   extends:
@@ -212,8 +186,6 @@ test_framework_core:
 .test_framework_electroniccatalogue:
   variables:
     TESTS_PATH: src/openprocurement/framework/electroniccatalogue/tests
-    COV_PATH: src/openprocurement/framework/electroniccatalogue
-    COV_FILE: .coveragerc
 
 test_framework_electroniccatalogue:
   extends:
@@ -224,8 +196,6 @@ test_framework_electroniccatalogue:
 .test_framework_cfaua:
   variables:
     TESTS_PATH: src/openprocurement/framework/cfaua/tests
-    COV_PATH: src/openprocurement/framework/cfaua
-    COV_FILE: .coveragerc
 
 test_framework_cfaua:
   extends:
@@ -236,8 +206,6 @@ test_framework_cfaua:
 .test_framework_dps:
   variables:
     TESTS_PATH: src/openprocurement/framework/dps/tests
-    COV_PATH: src/openprocurement/framework/dps
-    COV_FILE: .coveragerc
 
 test_framework_dps:
   extends:
@@ -248,8 +216,6 @@ test_framework_dps:
 .test_framework_ifi:
   variables:
     TESTS_PATH: src/openprocurement/framework/ifi/tests
-    COV_PATH: src/openprocurement/framework/ifi
-    COV_FILE: .coveragerc
 
 test_framework_ifi:
   extends:
@@ -260,8 +226,6 @@ test_framework_ifi:
 .test_framework_arma:
   variables:
     TESTS_PATH: src/openprocurement/framework/arma/tests
-    COV_PATH: src/openprocurement/framework/arma
-    COV_FILE: .coveragerc
 
 test_framework_arma:
   extends:
@@ -272,8 +236,6 @@ test_framework_arma:
 .test_tender_comp_stage1:
   variables:
     TESTS_PATH: src/openprocurement/tender/competitivedialogue/tests/stage1
-    COV_PATH: src/openprocurement/tender/competitivedialogue/
-    COV_FILE: src/openprocurement/tender/competitivedialogue/tests/stage1/.coveragerc
 
 test_tender_comp_stage1:
   extends:
@@ -284,8 +246,6 @@ test_tender_comp_stage1:
 .test_tender_limited:
   variables:
     TESTS_PATH: src/openprocurement/tender/limited/tests
-    COV_PATH: src/openprocurement/tender/limited
-    COV_FILE: .coveragerc
 
 test_tender_limited:
   extends:
@@ -297,8 +257,6 @@ test_tender_limited:
 .test_tender_above_threshold:
   variables:
     TESTS_PATH: src/openprocurement/tender/open/tests/above_threshold
-    COV_PATH: src/openprocurement/tender/open
-    COV_FILE: .coveragerc
 
 test_tender_above_threshold:
   extends:
@@ -309,8 +267,6 @@ test_tender_above_threshold:
 .test_tender_above_threshold_ua:
   variables:
     TESTS_PATH: src/openprocurement/tender/open/tests/above_threshold_ua
-    COV_PATH: src/openprocurement/tender/open
-    COV_FILE: .coveragerc
 
 test_tender_above_threshold_ua:
   extends:
@@ -321,8 +277,6 @@ test_tender_above_threshold_ua:
 .test_tender_above_threshold_eu:
   variables:
     TESTS_PATH: src/openprocurement/tender/open/tests/above_threshold_eu
-    COV_PATH: src/openprocurement/tender/open
-    COV_FILE: .coveragerc
 
 test_tender_above_threshold_eu:
   extends:
@@ -333,8 +287,6 @@ test_tender_above_threshold_eu:
 .test_tender_above_threshold_ua_defense:
   variables:
     TESTS_PATH: src/openprocurement/tender/open/tests/above_threshold_ua_defense
-    COV_PATH: src/openprocurement/tender/open
-    COV_FILE: .coveragerc
 
 test_tender_above_threshold_ua_defense:
   extends:
@@ -345,8 +297,6 @@ test_tender_above_threshold_ua_defense:
 .test_tender_simple_defense:
   variables:
     TESTS_PATH: src/openprocurement/tender/open/tests/simple_defense
-    COV_PATH: src/openprocurement/tender/open
-    COV_FILE: .coveragerc
 
 test_tender_simple_defense:
   extends:
@@ -357,8 +307,6 @@ test_tender_simple_defense:
 .test_tender_competitive_ordering:
   variables:
     TESTS_PATH: src/openprocurement/tender/open/tests/competitive_ordering
-    COV_PATH: src/openprocurement/tender/open
-    COV_FILE: .coveragerc
 
 test_tender_competitive_ordering:
   extends:
@@ -369,8 +317,6 @@ test_tender_competitive_ordering:
 .test_tender_below_threshold:
   variables:
     TESTS_PATH: src/openprocurement/tender/open/tests/below_threshold
-    COV_PATH: src/openprocurement/tender/open
-    COV_FILE: .coveragerc
 
 test_tender_below_threshold:
   extends:
@@ -381,8 +327,6 @@ test_tender_below_threshold:
 .test_tender_request_for_proposal:
   variables:
     TESTS_PATH: src/openprocurement/tender/open/tests/request_for_proposal
-    COV_PATH: src/openprocurement/tender/open
-    COV_FILE: .coveragerc
 
 test_tender_request_for_proposal:
   extends:
@@ -390,23 +334,30 @@ test_tender_request_for_proposal:
     - .test_tender_request_for_proposal
 
 
-.test_tender_open_tendering:
+# open_tendering is split by the subpackages: it was the slowest job
+.test_tender_open_tendering_eu:
   variables:
-    TESTS_PATH: src/openprocurement/tender/open/tests/open_tendering
-    COV_PATH: src/openprocurement/tender/open
-    COV_FILE: .coveragerc
+    TESTS_PATH: src/openprocurement/tender/open/tests/open_tendering/eu
 
-test_tender_open_tendering:
+test_tender_open_tendering_eu:
   extends:
     - .test
-    - .test_tender_open_tendering
+    - .test_tender_open_tendering_eu
+
+
+.test_tender_open_tendering_ua:
+  variables:
+    TESTS_PATH: src/openprocurement/tender/open/tests/open_tendering/ua
+
+test_tender_open_tendering_ua:
+  extends:
+    - .test
+    - .test_tender_open_tendering_ua
 
 
 .test_tender_cfaselectionua:
   variables:
     TESTS_PATH: src/openprocurement/tender/cfaselectionua/tests
-    COV_PATH: src/openprocurement/tender/cfaselectionua
-    COV_FILE: .coveragerc
 
 test_tender_cfaselectionua:
   extends:
@@ -417,8 +368,6 @@ test_tender_cfaselectionua:
 .test_tender_pricequotation:
   variables:
     TESTS_PATH: src/openprocurement/tender/pricequotation/tests
-    COV_PATH: src/openprocurement/tender/pricequotation
-    COV_FILE: .coveragerc
 
 test_tender_pricequotation:
   extends:
@@ -429,8 +378,6 @@ test_tender_pricequotation:
 .test_violation_report:
   variables:
     TESTS_PATH: tests/violation_report
-    COV_PATH: src/prozorro_cdb
-    COV_FILE: .coveragerc
 
 test_violation_report:
   extends:
@@ -441,8 +388,6 @@ test_violation_report:
 .test_tender_arma_complex_asset:
   variables:
     TESTS_PATH: src/openprocurement/tender/arma/tests/complex_asset
-    COV_PATH: src/openprocurement/tender/arma
-    COV_FILE: .coveragerc
 
 test_tender_arma_complex_asset:
   extends:
@@ -453,8 +398,6 @@ test_tender_arma_complex_asset:
 .test_tender_arma_simple_asset:
   variables:
     TESTS_PATH: src/openprocurement/tender/arma/tests/simple_asset
-    COV_PATH: src/openprocurement/tender/arma
-    COV_FILE: .coveragerc
 
 test_tender_arma_simple_asset:
   extends:

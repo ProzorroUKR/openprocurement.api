@@ -37,16 +37,17 @@ class CFAUAAgreementResourceTest(BaseTenderWebTest, MockWebTestMixin):
         self.assertEqual(response.json["data"], [])
 
         # create cfaua tender, first prepare data
+        cfaua_data = deepcopy(test_tender_cfaua_data)
         lot = deepcopy(test_tender_cfaua_lots[0])
         lot["id"] = uuid4().hex
-        test_tender_cfaua_data["lots"] = [lot]
-        test_tender_cfaua_data["items"][0]["relatedLot"] = lot["id"]
-        test_tender_cfaua_data["tenderPeriod"]["endDate"] = calculate_date(get_now(), timedelta(days=31)).isoformat()
+        cfaua_data["lots"] = [lot]
+        cfaua_data["items"][0]["relatedLot"] = lot["id"]
+        cfaua_data["tenderPeriod"]["endDate"] = calculate_date(get_now(), timedelta(days=31)).isoformat()
 
         response = self.app.post_json(
             "/tenders",
             {
-                "data": test_tender_cfaua_data,
+                "data": cfaua_data,
                 "config": self.initial_config,
             },
         )

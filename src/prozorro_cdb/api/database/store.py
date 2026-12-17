@@ -73,9 +73,48 @@ SAVE_DATA_DURATION_WARNING_SECONDS = float(
 )
 
 
+# How save_data writes the document:
+# - "replace": the whole document is replaced;
+# - "partial_strict" (default): only the changed fields are written when the fields of the document are the same
+#   (the result is the same as the replacement), else the whole document is replaced;
+# - "partial": only the changed fields are written, the new fields are added after the others
+#   (the order of the fields differs from the replacement).
+# The update needs the document as the request has read it (data_src), else the whole document is replaced.
+SAVE_MODE_REPLACE = "replace"
+SAVE_MODE_PARTIAL_STRICT = "partial_strict"
+SAVE_MODE_PARTIAL = "partial"
+SAVE_MODES = (SAVE_MODE_REPLACE, SAVE_MODE_PARTIAL_STRICT, SAVE_MODE_PARTIAL)
+SAVE_MODE = os.environ.get("SAVE_MODE", SAVE_MODE_PARTIAL_STRICT)
+if SAVE_MODE not in SAVE_MODES:
+    raise ValueError(f"SAVE_MODE must be one of {SAVE_MODES}, got {SAVE_MODE!r}")
+
+
 def get_public_modified():
     public_modified = {"$divide": [{"$toLong": "$$NOW"}, 1000]}
     return public_modified
+
+
+# the fields save_data sets on every save (and the ones the reading excludes: is_public, is_test)
+SAVE_DATA_FIELDS = ("_id", "_rev", "is_public", "is_test", "public_modified", "public_ts")
+
+
+def is_same_data(value, other):
+    """
+    the values are the same in the database: the types and the order of the keys too (1 == 1.0, {a, b} == {b, a}),
+    the exponent of the decimals too (Decimal("0.1") == Decimal("0.10"))
+    """
+    if value is other:
+        return True
+    value_type = type(value)
+    if value_type is not type(other):
+        return False
+    if value_type is dict:
+        return list(value) == list(other) and all(is_same_data(v, other[k]) for k, v in value.items())
+    if value_type is list:
+        return len(value) == len(other) and all(is_same_data(v, o) for v, o in zip(value, other))
+    if value_type is Decimal:
+        return value.as_tuple() == other.as_tuple()
+    return value == other
 
 
 class MongodbStore:
@@ -246,9 +285,59 @@ class MongodbStore:
             self.rename_id(e)
         return results
 
-    async def save_data(self, collection, data, insert=False, modified=True):
+    @staticmethod
+    def get_save_pipeline(data, data_src):
+        if data_src is not None and SAVE_MODE != SAVE_MODE_REPLACE:
+            pipeline = MongodbStore.get_partial_update(data, data_src, SAVE_MODE)
+            if pipeline:
+                return pipeline
+        return [{"$replaceWith": {"$literal": data}}]
+
+    @staticmethod
+    def get_partial_update(data, data_src, mode):
+        """
+        The pipeline of the update of the fields of the document that have changed since the request has read it
+        (data_src, the revision the update replaces): mongodb doesn't get, parse and write the whole document again.
+        None if the update can't be partial (the whole document is replaced):
+        - mode "partial_strict" (SAVE_MODE): the fields are the same and in the same order,
+          so the result is the same as the replacement (the order of the fields of the API responses),
+          else ("partial") the new fields are added after the others and the removed ones are unset;
+        - the changed fields are written as they are (the strict comparison: the types, the order of the keys);
+        - the new revisions are appended (the request may have read only the first revision).
+        """
+        fields = [k for k in data if k not in SAVE_DATA_FIELDS]
+        src_fields = [k for k in data_src if k not in SAVE_DATA_FIELDS]
+        if mode == SAVE_MODE_PARTIAL_STRICT and fields != src_fields:
+            return None
+        changes = {}
+        revisions = None
+        for name, value in data.items():
+            if name in data_src and is_same_data(value, data_src[name]):
+                continue
+            if name == "revisions" and name in data_src:
+                src_revisions = data_src[name]
+                if len(value) >= len(src_revisions) and is_same_data(value[: len(src_revisions)], src_revisions):
+                    revisions = value[len(src_revisions) :]
+                    continue
+            changes[name] = {"$literal": value}
+        pipeline: list[dict] = [{"$set": changes}]
+        removed = [k for k in src_fields if k not in data]
+        if removed:
+            pipeline.append({"$unset": removed})
+        if revisions:
+            pipeline.append({"$set": {"revisions": {"$concatArrays": ["$revisions", {"$literal": revisions}]}}})
+        return pipeline
+
+    async def save_data(self, collection, data, data_src=None, insert=False, modified=True):
+        """
+        data_src: the document as the request has read it (the revision it saves), the update writes only the fields
+        that have changed since then (see SAVE_MODE, get_partial_update), the whole document is replaced without it
+        """
         uid = data.pop("id" if "id" in data else "_id")
         revision = data.pop("rev" if "rev" in data else "_rev", None)
+        # data_src is usable only as the document of the revision the update replaces (the update filters by it)
+        if insert or not data_src or data_src.get("_rev") != revision:
+            data_src = None
 
         data["_id"] = uid
         data["_rev"] = self.get_next_rev(revision)
@@ -257,14 +346,14 @@ class MongodbStore:
         if "is_masked" in data and data.get("is_masked") is not True:
             data.pop("is_masked")
 
-        pipeline = [
-            {"$replaceWith": {"$literal": data}},
-        ]
         # real time even with the sandbox time_offset: clients track the updates by it
         if insert:
             data["dateCreated"] = get_real_now_async().isoformat()  # TODO: THIS IS STATE CLASS RESPONSIBILITY
         if modified:
             data["dateModified"] = get_real_now_async().isoformat()  # TODO: THIS IS STATE CLASS RESPONSIBILITY
+
+        pipeline = self.get_save_pipeline(data, data_src)
+        if modified:
             pipeline.append(
                 {
                     "$set": {
@@ -392,9 +481,9 @@ class BaseCollection:
         if indexes:
             await self.collection.create_indexes(indexes)
 
-    async def save(self, obj: SaveDataT, insert=False, modified=True) -> SaveDataT:
+    async def save(self, obj: SaveDataT, data_src=None, insert=False, modified=True) -> SaveDataT:
         data = obj.model_dump(mode="json", warnings=False)
-        update = await self.store.save_data(self.collection, data, insert=insert, modified=modified)
+        update = await self.store.save_data(self.collection, data, data_src=data_src, insert=insert, modified=modified)
         update_obj = obj.model_copy(update=update)
         return update_obj
 

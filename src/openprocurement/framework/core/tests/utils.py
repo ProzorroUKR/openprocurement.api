@@ -4,6 +4,7 @@ from copy import deepcopy
 from datetime import datetime, timedelta
 from unittest.mock import MagicMock
 
+from openprocurement.api.context import set_request_now
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import get_now
 from openprocurement.framework.core.tests.base import (
@@ -22,6 +23,7 @@ class UtilsFrameworkTest(BaseFrameworkTest):
     framework_data = deepcopy(test_framework_data)
 
     def test_generate_framework_id(self):
+        set_request_now()
         ctime = get_now()
         request = MagicMock()
         request.registry.mongodb.get_next_sequence_value.return_value = 103

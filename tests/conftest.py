@@ -77,3 +77,14 @@ def disable_feed_watermark(monkeypatch):
     import prozorro_cdb.api.database.store as db_module
 
     monkeypatch.setattr(db_module, "FEED_WATERMARK_SECONDS", 0)
+
+
+@pytest.fixture(autouse=True)
+def save_mode_partial(monkeypatch):
+    """
+    The tests save only the changed fields of the documents (even with the new or the removed fields):
+    the fewer writes, the faster tests. The order of the fields isn't checked by the tests, unlike the docs.
+    """
+    import prozorro_cdb.api.database.store as db_module
+
+    monkeypatch.setattr(db_module, "SAVE_MODE", db_module.SAVE_MODE_PARTIAL)

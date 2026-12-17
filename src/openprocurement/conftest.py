@@ -9,6 +9,7 @@ os.environ["SANDBOX_MODE"] = "1"
 from datetime import timedelta
 
 import pytest
+from freezegun import api as freezegun_api
 
 import openprocurement.api.database as db_module
 from openprocurement.api import dictionaries
@@ -18,6 +19,27 @@ from openprocurement.api.utils import get_now
 from openprocurement.framework.core.procedure.state import framework
 from openprocurement.tender.core.procedure import validation as tender_validation
 from openprocurement.tender.core.procedure.state import tender
+from openprocurement.tender.core.tests import class_cache
+from openprocurement.tender.core.tests.base import BaseWebTest
+
+# the tests of a class start from the snapshot of setUp of the first of them (see class_cache)
+class_cache.install(BaseWebTest)
+
+
+def get_module_attributes_hash(module):
+    """
+    freezegun_api._get_module_attributes_hash: the key of the datetime attributes freezegun caches for a module.
+    freezegun hashes dir() of every imported module on every start (the time travel of every test);
+    the number of the attributes of a module changes when it gets new ones (the imports)
+    """
+    try:
+        return f"{id(module)}-{len(vars(module))}"
+    except TypeError:
+        return original_get_module_attributes_hash(module)
+
+
+original_get_module_attributes_hash = freezegun_api._get_module_attributes_hash  # pylint: disable=protected-access
+freezegun_api._get_module_attributes_hash = get_module_attributes_hash  # pylint: disable=protected-access
 
 
 @pytest.fixture(autouse=True)
@@ -68,6 +90,15 @@ def disable_feed_watermark(monkeypatch):
     that don't support $$NOW in find/$expr.
     """
     monkeypatch.setattr(db_module, "FEED_WATERMARK_SECONDS", 0)
+
+
+@pytest.fixture(autouse=True)
+def save_mode_partial(monkeypatch):
+    """
+    The tests save only the changed fields of the documents (even with the new or the removed fields):
+    the fewer writes, the faster tests. The order of the fields isn't checked by the tests, unlike the docs.
+    """
+    monkeypatch.setattr(db_module, "SAVE_MODE", db_module.SAVE_MODE_PARTIAL)
 
 
 @pytest.fixture(autouse=True)
