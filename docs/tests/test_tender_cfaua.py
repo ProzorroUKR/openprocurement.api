@@ -77,26 +77,23 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
 
         # Creating tender
 
+        cfaua_data = deepcopy(test_tender_cfaua_data)
         lot = deepcopy(test_lots[0])
         lot["id"] = uuid4().hex
-        lot["value"] = test_tender_cfaua_data["value"]
+        lot["value"] = cfaua_data["value"]
         lot["minimalStep"] = {"amount": 15, "currency": "UAH"}
-        second_item = deepcopy(test_tender_cfaua_data["items"][0])
+        second_item = deepcopy(cfaua_data["items"][0])
         second_item["unit"]["code"] = "GRM"
-        test_tender_cfaua_data["items"] = [test_tender_cfaua_data["items"][0], second_item]
-        test_tender_cfaua_data["lots"] = [lot]
-        for item in test_tender_cfaua_data["items"]:
+        cfaua_data["items"] = [cfaua_data["items"][0], second_item]
+        cfaua_data["lots"] = [lot]
+        for item in cfaua_data["items"]:
             item["relatedLot"] = lot["id"]
 
-        test_tender_cfaua_data.update(
-            {"tenderPeriod": {"endDate": calculate_date(get_now(), timedelta(days=31)).isoformat()}}
-        )
+        cfaua_data.update({"tenderPeriod": {"endDate": calculate_date(get_now(), timedelta(days=31)).isoformat()}})
 
         self.app.authorization = ("Basic", ("broker", ""))
         with open(TARGET_DIR + "tender-post-attempt-json-data.http", "w") as self.app.file_obj:
-            response = self.app.post_json(
-                "/tenders?opt_pretty=1", {"data": test_tender_cfaua_data, "config": self.initial_config}
-            )
+            response = self.app.post_json("/tenders?opt_pretty=1", {"data": cfaua_data, "config": self.initial_config})
             self.assertEqual(response.status, "201 Created")
 
         tender = response.json["data"]
@@ -981,7 +978,7 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
 
         # the cancellation: the other tender (in the tendering)
         self.app.authorization = ("Basic", ("broker", ""))
-        tender_data = deepcopy(test_tender_cfaua_data)
+        tender_data = deepcopy(cfaua_data)
         tender_data["tenderPeriod"] = {"endDate": calculate_date(get_now(), timedelta(days=31)).isoformat()}
         response = self.app.post_json("/tenders", {"data": tender_data, "config": self.initial_config})
         self.assertEqual(response.status, "201 Created")
@@ -1084,7 +1081,7 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin, TenderConfigCSVMix
 
         # the unsuccessful agreement: the other tender (awarded)
         self.app.authorization = ("Basic", ("broker", ""))
-        tender_data = deepcopy(test_tender_cfaua_data)
+        tender_data = deepcopy(cfaua_data)
         tender_data["tenderPeriod"] = {"endDate": calculate_date(get_now(), timedelta(days=31)).isoformat()}
         response = self.app.post_json("/tenders", {"data": tender_data, "config": self.initial_config})
         self.assertEqual(response.status, "201 Created")
