@@ -116,7 +116,7 @@ def patch_termination_details_pending_change_forbidden(self):
                 "rationale": "Опис причини змін контракту",
                 "rationale_en": "Contract change cause",
                 "modifications": {"title": "New title of contract"},
-                "rationaleTypes": ["priceReductionWithoutQuantity"],
+                "rationaleTypes": ["volumeCuts"],
             }
         },
     )

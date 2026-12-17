@@ -14,6 +14,7 @@ from openprocurement.api.constants import (
     MILESTONE_TITLES,
     RATIONALE_TYPES_DECREE_1178,
     RATIONALE_TYPES_LAW_922,
+    RATIONALE_TYPES_LAW_4888,
     ROUTE_PREFIX,
     TENDERS_CONTRACT_CHANGE_BASED_ON_DECREE_1178,
     TZ,
@@ -32,6 +33,7 @@ from openprocurement.api.tests.base import (
     with_kind_details,
 )
 from openprocurement.api.utils import calculate_date, get_first_revision_date, get_now
+from openprocurement.tender.core.constants import LAW_4888_PROCUREMENT_METHOD_TYPES_ENABLED
 from openprocurement.tender.core.procedure.models.tender_base import MainProcurementCategory
 from openprocurement.tender.core.tests.base import (
     ocds_release_schema,
@@ -46,6 +48,9 @@ from openprocurement.tender.core.tests.cancellation import (
 from openprocurement.tender.core.tests.criteria_utils import (
     add_criteria,
     build_missing_lot_criteria,
+)
+from openprocurement.tender.core.tests.rejection_reasons import (
+    LAW_4888_TENDERS_FROM_PATH,
 )
 from openprocurement.tender.core.tests.utils import (
     activate_contract,
@@ -5881,12 +5886,19 @@ def tender_contract_change_rationale_types(self):
     request_path = "/tenders"
     response = self.app.post_json(request_path, {"data": self.initial_data, "config": self.initial_config})
     tender = response.json["data"]
-    if tender["procurementMethodType"] in TENDERS_CONTRACT_CHANGE_BASED_ON_DECREE_1178:
-        rationale_types = RATIONALE_TYPES_DECREE_1178
-    else:
-        rationale_types = RATIONALE_TYPES_LAW_922
+    procurement_method_type = tender["procurementMethodType"]
     self.assertIn("contractChangeRationaleTypes", tender)
-    self.assertEqual(tender["contractChangeRationaleTypes"], rationale_types)
+    self.assertEqual(tender["contractChangeRationaleTypes"], RATIONALE_TYPES_LAW_4888)
+
+    with mock.patch(LAW_4888_TENDERS_FROM_PATH, calculate_date(get_now(), timedelta(days=1))):
+        response = self.app.post_json(request_path, {"data": self.initial_data, "config": self.initial_config})
+        if procurement_method_type in LAW_4888_PROCUREMENT_METHOD_TYPES_ENABLED:
+            rationale_types = RATIONALE_TYPES_LAW_4888
+        elif procurement_method_type in TENDERS_CONTRACT_CHANGE_BASED_ON_DECREE_1178:
+            rationale_types = RATIONALE_TYPES_DECREE_1178
+        else:
+            rationale_types = RATIONALE_TYPES_LAW_922
+        self.assertEqual(response.json["data"]["contractChangeRationaleTypes"], rationale_types)
 
     with mock.patch(
         "openprocurement.tender.core.procedure.state.tender_details.CONTRACT_CHANGE_RATIONALE_TYPES_SET_FROM",

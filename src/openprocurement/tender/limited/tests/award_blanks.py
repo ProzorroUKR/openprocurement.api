@@ -2,7 +2,7 @@ from copy import deepcopy
 from datetime import timedelta
 from unittest.mock import patch
 
-from openprocurement.api.constants import RATIONALE_TYPES_DECREE_1178
+from openprocurement.api.constants import RATIONALE_TYPES_LAW_4888
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.procedure.models.award_milestone import AwardMilestoneCode
 from openprocurement.tender.core.tests.mock import patch_market_category, patch_market_product
@@ -3954,7 +3954,7 @@ def complete_tender(self):
     self.assertEqual(tender["status"], "complete")
     self.assertEqual([a["status"] for a in tender["awards"]], ["pending", "active"])
     contract = self.app.get(f"/contracts/{contract_id}").json["data"]
-    self.assertEqual(contract["contractChangeRationaleTypes"].keys(), RATIONALE_TYPES_DECREE_1178.keys())
+    self.assertEqual(contract["contractChangeRationaleTypes"].keys(), RATIONALE_TYPES_LAW_4888.keys())
 
 
 def lot_awards_flow(self):

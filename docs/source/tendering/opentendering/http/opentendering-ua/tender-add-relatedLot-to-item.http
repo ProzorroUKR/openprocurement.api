@@ -66,77 +66,149 @@ Content-Type: application/json
       "endDate": "2027-01-28T00:00:00+02:00"
     },
     "contractChangeRationaleTypes": {
-      "durationExtension": {
-        "description_en": "Extension of the period of the procurement contract duration and the term of obligations fulfilment regarding the transfer of goods, implementation of works and provision of services in case of documented objective circumstances that led to such extension, including circumstances of force majeure, delays in funding of procuring entitys expenditures, provided that such changes will not increase the sum of money specified in the procurement contract",
-        "title_en": "Clause 4, Part 5, Article 41",
-        "description_uk": "Продовження строку дії договору про закупівлю та строку виконання зобов’язань щодо передачі товару, виконання робіт, надання послуг у разі виникнення документально підтверджених об’єктивних обставин, що спричинили таке продовження, у тому числі обставин непереборної сили, затримки фінансування витрат замовника, за умови що такі зміни не призведуть до збільшення суми, визначеної в договорі про закупівлю",
-        "title_uk": "Пункт 4 частини 5 статті 41",
-        "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
-        "scheme": "LAW922"
-      },
-      "fiscalYearExtension": {
-        "description_en": "Еffect of the procurement contract may be extended for a period sufficient for conduction of the procurement procedure/simplified procurement at the beginning of the next year in volume that does not exceed 20% of the sum specified in the initial procurement contract concluded in the previous year, if expenditures for achieving this goal are approved in the prescribed manner",
-        "title_en": "Part 6 of Article 41",
-        "description_uk": "Дія договору про закупівлю може бути продовжена на строк, достатній для проведення процедури закупівлі/спрощеної закупівлі на початку наступного року в обсязі, що не перевищує 20 відсотків суми, визначеної в початковому договорі про закупівлю, укладеному в попередньому році, якщо видатки на досягнення цієї цілі затверджено в установленому порядку",
-        "title_uk": "Частина 6 статті 41",
-        "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
-        "scheme": "LAW922"
-      },
-      "priceClarification": {
-        "description_en": "Drawing up a contract price, specified in accordance with the approved project documentation for the purchase contract, specified in paragraph three of part one of this article",
-        "title_en": "Clause 2, Part 7, Article 41",
-        "description_uk": "Складання договірної ціни, уточненої відповідно до затвердженої проектної документації до договору про закупівлю, зазначеного в абзаці третьому частини першої цієї статті",
-        "title_uk": "Пункт 2 частини 7 статті 41",
-        "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
-        "scheme": "LAW922"
-      },
-      "itemPriceVariation": {
-        "description_en": "An increase in the price per unit of goods by up to 10 percent in proportion to the increase in the market price of such goods in the event of fluctuations in the market price of such goods, provided that such a change does not lead to an increase in the amount specified in the procurement contract; - no more than once every 90 days from the date of signing the procurement contract/making changes to such a contract regarding an increase in the price per unit of goods. The restriction on the timing of changes in the price per unit of goods does not apply in cases of changes in the terms of the contract for the procurement of gasoline and diesel fuel, natural gas, and electricity",
-        "title_en": "Clause 2, Part 5, Article 41",
-        "description_uk": "Збільшення ціни за одиницю товару до 10 відсотків пропорційно збільшенню ціни такого товару на ринку у разі коливання ціни такого товару на ринку за умови, що така зміна не призведе до збільшення суми, визначеної в договорі про закупівлю, - не частіше ніж один раз на 90 днів з моменту підписання договору про закупівлю/внесення змін до такого договору щодо збільшення ціни за одиницю товару. Обмеження щодо строків зміни ціни за одиницю товару не застосовується у випадках зміни умов договору про закупівлю бензину та дизельного пального, природного газу та електричної енергії",
-        "title_uk": "Пункт 2 частини 5 статті 41",
-        "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
-        "scheme": "LAW922"
-      },
-      "priceReduction": {
-        "description_en": "Аpproval of price changes in the procurement contract in the direction of reduction (without changing the quantity (volume) and quality of goods, works and services), including in case of fluctuations in the price of goods on the market",
-        "title_en": "Clause 5, Part 5, Article 41",
-        "description_uk": "Погодження зміни ціни в договорі про закупівлю в бік зменшення (без зміни кількості (обсягу) та якості товарів, робіт і послуг), у тому числі у разі коливання ціни товару на ринку",
-        "title_uk": "Пункт 5 частини 5 статті 41",
-        "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
-        "scheme": "LAW922"
-      },
-      "qualityImprovement": {
-        "description_en": "Іmprovement of the item's quality, provided that such improvement will not increase the sum of money specified in the procurement contract",
-        "title_en": "Clause 3, Part 5, Article 41",
-        "description_uk": "Покращення якості предмета закупівлі, за умови що таке покращення не призведе до збільшення суми, визначеної в договорі про закупівлю",
-        "title_uk": "Пункт 3 частини 5 статті 41",
-        "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
-        "scheme": "LAW922"
-      },
-      "taxRate": {
-        "description_en": "Changes in the price in the purchase contract due to changes in tax and duty rates and/or changes in the conditions for granting tax benefits - in proportion to the change in such rates and/or tax benefits",
-        "title_en": "Clause 6, Part 5, Article 41",
-        "description_uk": "Зміни ціни в договорі про закупівлю у зв’язку зі зміною ставок податків і зборів та/або зміною умов щодо надання пільг з оподаткування - пропорційно до зміни таких ставок та/або пільг з оподаткування",
-        "title_uk": "Пункт 6 частини 5 статті 41",
-        "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
-        "scheme": "LAW922"
-      },
-      "thirdParty": {
-        "description_en": "Changes in the consumer price index established in accordance with the legislation by state statistics bodies, changes in foreign currency exchange rates, changes in stock market quotes or Platts, ARGUS indicators of regulated prices (tariffs) and standards applied in the procurement contract, if the procurement contract establishes the procedure for changing the price",
-        "title_en": "Clause 7, Part 5, Article 41",
-        "description_uk": "Зміни встановленого згідно із законодавством органами державної статистики індексу споживчих цін, зміни курсу іноземної валюти, зміни біржових котирувань або показників Platts, ARGUS регульованих цін (тарифів) і нормативів, що застосовуються в договорі про закупівлю, у разі встановлення в договорі про закупівлю порядку зміни ціни",
-        "title_uk": "Пункт 7 частини 5 статті 41",
-        "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
-        "scheme": "LAW922"
+      "externalIndicators": {
+        "description": "Зміна ціни публічного договору або ціни за одиницю товару / послуги внаслідок зміни таких показників: індексу цін, встановленого згідно із законодавством органами державної статистики; або курсу іноземної валюти; або біржових котирувань чи показників міжнародних цінових агентств, перелік яких визначається Кабінетом Міністрів України, регульованих цін (тарифів) і нормативів; або середньозважених цін на електроенергію на ринку \"на добу наперед\"; або ставок податків і зборів та/або умов щодо надання пільг з оподаткування - пропорційно до зміни таких ставок та/або пільг з оподаткування, а також у зв’язку із зміною системи оподаткування - пропорційно до зміни податкового навантаження внаслідок зміни системи оподаткування; або індикативів та умов, передбачених у типовому публічному договорі конкретного предмета закупівлі, затвердженого Кабінетом Міністрів України",
+        "description_en": "Amendment of the price of the public contract or of the unit price of the goods/services as a result of changes in the following indicators: the price index established in accordance with the legislation by the state statistical authorities; or the foreign exchange rate; or exchange quotations or the indicators of international price reporting agencies, the list of which shall be determined by the Cabinet of Ministers of Ukraine; regulated prices (tariffs) and standards; or weighted average electricity prices on the day-ahead market; or tax and duty rates and/or the conditions for granting tax relief, proportionate to changes in such rates and/or tax relief; as well as changes in the taxation system, proportionate to the change in the tax burden resulting from such change in the taxation system; or benchmark indicators and conditions provided for in the standard public contract for the particular subject matter of procurement approved by the Cabinet of Ministers of Ukraine",
+        "legislation": {
+          "scheme": "LAW4888",
+          "identifier": {
+            "id": "4888-IX",
+            "legalName": "Закон України «Про публічні закупівлі»",
+            "legalName_en": "Law of Ukraine “On Public Procurement”",
+            "uri": "https://zakon.rada.gov.ua/laws/show/4888-20"
+          },
+          "type": "NATIONAL_LEGISLATION",
+          "article": "Підпункт «а» пункту 1 частини 5 статті 56",
+          "article_en": "Item a of Clause 1 of Part 5 of Article 56"
+        }
       },
       "volumeCuts": {
-        "description_en": "Reduction of the procurement's volume, particularly taking into account the actual expenditures of the procuring entity",
-        "title_en": "Clause 1, Part 5, Article 41",
-        "description_uk": "Зменшення обсягів закупівлі, зокрема з урахуванням фактичного обсягу видатків замовника",
-        "title_uk": "Пункт 1 частини 5 статті 41",
-        "uri": "https://zakon.rada.gov.ua/laws/show/922-19/ed20241023#n1760",
-        "scheme": "LAW922"
+        "description": "Зменшення обсягів закупівлі з пропорційним зменшенням ціни публічного договору або вартості рамкової угоди, зокрема з урахуванням фактичного обсягу видатків замовника, або після проведення експертизи та затвердження проектної документації в установленому законодавством порядку",
+        "description_en": "Reduction of the procurement volume, with a corresponding reduction in the price of the public contract or the value of the framework agreement, including in the light of the procuring entity's actual expenditure, or following the expert examination and approval of the design documentation in accordance with the procedure laid down by law",
+        "legislation": {
+          "scheme": "LAW4888",
+          "identifier": {
+            "id": "4888-IX",
+            "legalName": "Закон України «Про публічні закупівлі»",
+            "legalName_en": "Law of Ukraine “On Public Procurement”",
+            "uri": "https://zakon.rada.gov.ua/laws/show/4888-20"
+          },
+          "type": "NATIONAL_LEGISLATION",
+          "article": "Абзац другий підпункту «б» пункту 1 частини 5 статті 56",
+          "article_en": "Paragraph 2 of Item b of Clause 1 of Part 5 of Article 56"
+        }
+      },
+      "fiscalYearExtension": {
+        "description": "Продовження строку дії публічного договору та/або строку виконання зобов’язань щодо передачі товару, виконання робіт, надання послуг на строк, достатній для проведення процедури закупівлі на початку наступного року в обсязі, що не перевищує 20 відсотків ціни початкового публічного договору на момент його підписання, укладеного в попередньому році, якщо видатки на досягнення цієї цілі затверджено в установленому порядку",
+        "description_en": "Extension of the term of the public contract and/or the period for performance of the obligations relating to the delivery of the goods, execution of the works or provision of the services for a period sufficient to conduct a procurement procedure at the beginning of the following year, in an amount not exceeding twenty (20) per cent of the price of the original public contract as at the date of its signature, concluded in the previous year, provided that expenditure for that purpose has been approved in accordance with the established procedure",
+        "legislation": {
+          "scheme": "LAW4888",
+          "identifier": {
+            "id": "4888-IX",
+            "legalName": "Закон України «Про публічні закупівлі»",
+            "legalName_en": "Law of Ukraine “On Public Procurement”",
+            "uri": "https://zakon.rada.gov.ua/laws/show/4888-20"
+          },
+          "type": "NATIONAL_LEGISLATION",
+          "article": "Абзац третій підпункту «б» пункту 1 частини 5 статті 56",
+          "article_en": "Paragraph 3 of Item b of Clause 1 of Part 5 of Article 56"
+        }
+      },
+      "durationExtension": {
+        "description": "Продовження строку дії рамкової угоди (за умови що загальний строк дії рамкової угоди внаслідок всіх внесених до неї змін не перевищує чотирьох років) та/або публічного договору та/або строку виконання зобов’язань щодо передачі товару, виконання робіт, надання послуг у разі виникнення документально підтверджених об’єктивних обставин, що спричинили таке продовження, у тому числі обставин непереборної сили, затримки фінансування витрат замовника, за умови що такі зміни не призведуть до збільшення ціни публічного договору або вартості рамкової угоди",
+        "description_en": "Extension of the term of the framework agreement (provided that, as a result of all amendments made to it, the total duration of the framework agreement does not exceed four (4) years) and/or the term of the public contract and/or the period for performance of the obligations relating to the delivery of the goods, execution of the works or provision of the services, where objectively justified circumstances, documented accordingly, have arisen and necessitated such extension, including force majeure or delays in the procuring entity's financing, provided that such amendments do not result in an increase in the price of the public contract or the value of the framework agreement",
+        "legislation": {
+          "scheme": "LAW4888",
+          "identifier": {
+            "id": "4888-IX",
+            "legalName": "Закон України «Про публічні закупівлі»",
+            "legalName_en": "Law of Ukraine “On Public Procurement”",
+            "uri": "https://zakon.rada.gov.ua/laws/show/4888-20"
+          },
+          "type": "NATIONAL_LEGISLATION",
+          "article": "Абзац четвертий підпункту «б» пункту 1 частини 5 статті 56",
+          "article_en": "Paragraph 4 of Item b of Clause 1 of Part 5 of Article 56"
+        }
+      },
+      "additionalPurchase": {
+        "description": "У разі виникнення необхідності закупівлі додаткової кількості того самого товару (товарів), додаткового обсягу робіт чи послуги (послуг) у того самого суб’єкта господарювання (постачальника товару (товарів) / виконавця робіт / надавача послуг), якщо таку кількість / обсяг не було включено до предмета закупівлі за публічним договором та при цьому: а) суб’єкта господарювання (постачальника товару (товарів) / виконавця робіт / надавача послуги (послуг) неможливо змінити з економічних або технічних причин, таких як вимоги щодо взаємозамінності чи сумісності з наявним обладнанням, послугами або установками, придбаними відповідно до укладеного публічного договору; та б) зміна суб’єкта господарювання спричинить суттєві незручності або значне дублювання витрат для замовника. Протягом строку дії публічного договору збільшення ціни публічного договору внаслідок внесення змін відповідно до цього пункту не може перевищувати 50 відсотків ціни початкового публічного договору, визначеної на момент його підписання",
+        "description_en": "Where it becomes necessary to procure an additional quantity of the same goods, an additional volume of works, or additional services from the same economic operator (supplier of the goods / contractor / service provider), provided that such quantity/volume was not included in the subject matter of procurement under the public contract, and provided that: a) the economic operator (supplier of the goods / contractor / service provider) cannot be replaced for economic or technical reasons, such as requirements relating to interchangeability or compatibility with existing equipment, services or installations procured under the concluded public contract; and b) replacing the economic operator would cause substantial inconvenience or significant duplication of costs for the procuring entity. During the term of the public contract, any increase in the price of the public contract resulting from amendments made pursuant to this Clause shall not exceed fifty (50) per cent of the price of the original public contract as determined at the time of its signing",
+        "legislation": {
+          "scheme": "LAW4888",
+          "identifier": {
+            "id": "4888-IX",
+            "legalName": "Закон України «Про публічні закупівлі»",
+            "legalName_en": "Law of Ukraine “On Public Procurement”",
+            "uri": "https://zakon.rada.gov.ua/laws/show/4888-20"
+          },
+          "type": "NATIONAL_LEGISLATION",
+          "article": "Пункт 2 частини 5 статті 56",
+          "article_en": "Clause 2 of Part 5 of Article 56"
+        }
+      },
+      "forceMajeure": {
+        "description": "У разі відповідності сукупно всім таким умовам: а) потреба у змінах зумовлена документально підтвердженими обставинами, які було неможливо передбачити під час добросовісного виконання публічного договору та які не є наслідком дій, рішень чи бездіяльності сторін публічного договору; б) внесення змін не змінює виду договірного зобов’язання та змісту договору (крім умов, виконання яких є неможливим через обставини, передбачені підпунктом \"а\" цього пункту); в) збільшення ціни публічного договору внаслідок будь-якої зміни або сукупності змін до нього не перевищує 50 відсотків ціни такого публічного договору, визначеної на момент його укладення; збільшення вартості рамкової угоди внаслідок будь-якої зміни або сукупності змін до неї не перевищує 50 відсотків її початкової вартості на момент укладення",
+        "description_en": "Where all of the following conditions are met: a) the need for the amendments arises from objectively justified circumstances, documented accordingly, which could not have been foreseen in the course of the diligent performance of the public contract, and which are not the result of the actions, decisions or omissions of the parties to the public contract; b) the amendments do not alter the nature of the contractual obligation or the content of the public contract (except for those terms and conditions the performance of which has become impossible due to the circumstances referred to in item “a” of this Clause); c) any increase in the price of the public contract resulting from any individual amendment or the cumulative effect of several amendments does not exceed fifty (50) per cent of the price of that public contract as determined at the time of its conclusion; any increase in the value of the framework agreement resulting from any individual amendment or the cumulative effect of several amendments does not exceed fifty (50) per cent of its original value as determined at the time of its conclusion",
+        "legislation": {
+          "scheme": "LAW4888",
+          "identifier": {
+            "id": "4888-IX",
+            "legalName": "Закон України «Про публічні закупівлі»",
+            "legalName_en": "Law of Ukraine “On Public Procurement”",
+            "uri": "https://zakon.rada.gov.ua/laws/show/4888-20"
+          },
+          "type": "NATIONAL_LEGISLATION",
+          "article": "Пункт 3 частини 5 статті 56",
+          "article_en": "Clause 3 of Part 5 of Article 56"
+        }
+      },
+      "supplierTransfer": {
+        "description": "У разі зміни суб’єкта господарювання (постачальника товару (товарів) / виконавця робіт / надавача послуги (послуг), з яким замовник уклав публічний договір, внаслідок правонаступництва (переходу прав та обов’язків до іншого суб’єкта господарювання), за умови що така зміна не призведе до зміни інших умов такого публічного договору та не має на меті ухилення від виконання положень цього Закону та умов публічного договору",
+        "description_en": "Where the economic operator (supplier of the goods / contractor / service provider) with whom the procuring entity concluded the public contract is replaced as a result of legal succession (transfer of rights and obligations to another economic operator), provided that such replacement does not result in amendments to any other terms and conditions of the public contract and is not intended to circumvent the provisions of this Law or the terms and conditions of the public contract",
+        "legislation": {
+          "scheme": "LAW4888",
+          "identifier": {
+            "id": "4888-IX",
+            "legalName": "Закон України «Про публічні закупівлі»",
+            "legalName_en": "Law of Ukraine “On Public Procurement”",
+            "uri": "https://zakon.rada.gov.ua/laws/show/4888-20"
+          },
+          "type": "NATIONAL_LEGISLATION",
+          "article": "Пункт 4 частини 5 статті 56",
+          "article_en": "Clause 4 of Part 5 of Article 56"
+        }
+      },
+      "itemPriceChange": {
+        "description": "У разі виникнення документально підтвердженої необхідності зміни ціни публічного договору / вартості рамкової угоди, за умови що вартість такої зміни є меншою за обидва такі значення: сума, еквівалентна 140 тисячам євро, у разі закупівлі товарів або послуг та сума, еквівалентна 5404 тисячам євро, у разі закупівлі робіт; 10 відсотків ціни початкового публічного договору на момент його укладення. Вартість зміни ціни публічного договору або вартості рамкової угоди дорівнює різниці між зміненою ціною (вартістю) і початковою ціною (вартістю), визначеної на момент укладення публічного договору / рамкової угоди. У разі внесення кількох послідовних змін вартість зміни ціни публічного договору або вартості рамкової угоди дорівнює чистій сукупній вартості всіх послідовних змін. Зміни, передбачені цим пунктом, не можуть містити положень, що змінюють вид договірного зобов’язання і предмет публічного договору або рамкової угоди, погіршують якість товару (товарів), робіт, послуги (послуг), зменшують кількість товару (товарів), обсяг послуги (послуг), робіт. Зміни, передбачені цим пунктом, можуть бути внесені виключно за наявності документального підтвердження обставин, що підтверджують необхідність зміни ціни публічного договору у відповідному розмірі",
+        "description_en": "Where there is a documented need to amend the price of the public contract/value of the framework agreement, provided that the value of such amendment is lower than both of the following thresholds: the amount equivalent to EUR 140,000, in the case of the procurement of goods or services, and the amount equivalent to EUR 5,404,000, in the case of the procurement of works; ten (10) per cent of the price of the original public contract as determined at the time of its conclusion. The value of the amendment to the price of the public contract or to the value of the framework agreement shall be equal to the difference between the amended price (value) and the original price (value) as determined at the time of conclusion of the public contract/framework agreement. Where several consecutive amendments are made, the value of the amendment to the price of the public contract or to the value of the framework agreement shall be equal to the net cumulative value of all such consecutive amendments. The amendments provided for in this Clause shall not contain provisions that alter the nature of the contractual obligation or the subject matter of the public contract or the framework agreement, reduce the quality of the goods, works or services, or reduce the quantity of the goods or the volume of the services or works. Such amendments may be made only where there is documentary evidence that confirm the circumstances justifying the amendment to the price of the public contract in the relevant amount",
+        "legislation": {
+          "scheme": "LAW4888",
+          "identifier": {
+            "id": "4888-IX",
+            "legalName": "Закон України «Про публічні закупівлі»",
+            "legalName_en": "Law of Ukraine “On Public Procurement”",
+            "uri": "https://zakon.rada.gov.ua/laws/show/4888-20"
+          },
+          "type": "NATIONAL_LEGISLATION",
+          "article": "Пункт 5 частини 5 статті 56",
+          "article_en": "Clause 5 of Part 5 of Article 56"
+        }
+      },
+      "nonEssentialTerm": {
+        "description": "Необхідність внесення інших змін до публічного договору, які не є суттєвими у значенні, наведеному в частині шостій цієї статті",
+        "description_en": "Where it is necessary to make other amendments to the public contract that are not material within the meaning of Part 6 of this Article",
+        "legislation": {
+          "scheme": "LAW4888",
+          "identifier": {
+            "id": "4888-IX",
+            "legalName": "Закон України «Про публічні закупівлі»",
+            "legalName_en": "Law of Ukraine “On Public Procurement”",
+            "uri": "https://zakon.rada.gov.ua/laws/show/4888-20"
+          },
+          "type": "NATIONAL_LEGISLATION",
+          "article": "Пункт 6 частини 5 статті 56",
+          "article_en": "Clause 6 of Part 5 of Article 56"
+        }
       }
     },
     "milestones": [

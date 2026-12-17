@@ -2,6 +2,7 @@ from copy import deepcopy
 from datetime import timedelta
 from unittest import mock
 
+from openprocurement.api.constants import RATIONALE_TYPES_LAW_4888
 from openprocurement.api.procedure.kind_details import get_kind_details_reference
 from openprocurement.api.utils import get_now
 
@@ -126,6 +127,7 @@ def create_tender_generated(self):
         assert_fields.add("title_en")
     self.assertEqual(set(tender), assert_fields)
     self.assertEqual(tender["procedure"], self.initial_data["procedure"])
+    self.assertEqual(tender["contractChangeRationaleTypes"], RATIONALE_TYPES_LAW_4888)
     self.assertNotEqual(data["id"], tender["id"])
 
 

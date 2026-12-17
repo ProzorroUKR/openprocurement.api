@@ -439,7 +439,7 @@ class TenderResourceTest(BaseTenderWebTest, MockWebTestMixin):
                     "data": {
                         "rationale": "Опис причини змін контракту",
                         "rationale_en": "Contract change cause",
-                        "rationaleTypes": ["volumeCuts", "priceReductionWithoutQuantity"],
+                        "rationaleTypes": ["volumeCuts", "itemPriceChange"],
                     }
                 },
             )

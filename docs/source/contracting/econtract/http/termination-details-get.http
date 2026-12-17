@@ -219,7 +219,7 @@ Content-Type: application/json
           "rationale": "причина зміни укр",
           "rationale_en": "change cause en",
           "rationaleTypes": [
-            "priceReductionWithoutQuantity"
+            "itemPriceChange"
           ],
           "id": "40c5b4ea9f0744eeb250396bedf42540",
           "status": "active",
