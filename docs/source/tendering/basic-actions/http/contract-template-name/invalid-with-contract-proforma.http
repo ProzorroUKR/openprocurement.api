@@ -5,7 +5,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 {
   "data": {
-    "contractTemplateName": "GENERAL.0001.01",
+    "contractTemplateName": "GENERAL.0002.01",
     "procuringEntity": {
       "name": "Державне управління справами",
       "identifier": {

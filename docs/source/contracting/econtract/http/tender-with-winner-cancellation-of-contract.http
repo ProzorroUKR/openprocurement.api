@@ -28,7 +28,7 @@ Content-Type: application/json
       }
     ],
     "procurementMethod": "selective",
-    "contractTemplateName": "GENERAL.0001.01",
+    "contractTemplateName": "GENERAL.0002.01",
     "criteria": [
       {
         "title": "Форма випуску",

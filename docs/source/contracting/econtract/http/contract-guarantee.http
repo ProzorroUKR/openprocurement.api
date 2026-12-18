@@ -217,7 +217,7 @@ Content-Type: application/json
     "tender_id": "78e1bb09d8994bb9ba86b638343969e0",
     "tenderID": "UA-2027-01-01-000001-a",
     "mainProcurementCategory": "goods",
-    "contractTemplateName": "GENERAL.0001.01",
+    "contractTemplateName": "GENERAL.0002.01",
     "milestones": [
       {
         "id": "cccccccccccccccccccccccccccccccc",

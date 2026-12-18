@@ -198,7 +198,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
     "tender_id": "a06dd76a2d8240c09ec16ee75906290e",
     "tenderID": "UA-2027-01-01-000002-a",
     "mainProcurementCategory": "goods",
-    "contractTemplateName": "GENERAL.0001.01",
+    "contractTemplateName": "GENERAL.0002.01",
     "milestones": [
       {
         "id": "cccccccccccccccccccccccccccccccc",
@@ -565,7 +565,7 @@ Content-Type: application/json
     "tender_id": "a06dd76a2d8240c09ec16ee75906290e",
     "tenderID": "UA-2027-01-01-000002-a",
     "mainProcurementCategory": "goods",
-    "contractTemplateName": "GENERAL.0001.01",
+    "contractTemplateName": "GENERAL.0002.01",
     "milestones": [
       {
         "id": "cccccccccccccccccccccccccccccccc",
