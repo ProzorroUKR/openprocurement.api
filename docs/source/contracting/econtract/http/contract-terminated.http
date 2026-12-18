@@ -200,7 +200,7 @@ Content-Type: application/json
         }
       }
     ],
-    "contractTemplateName": "GENERAL.0001.01",
+    "contractTemplateName": "GENERAL.0002.01",
     "changes": [
       {
         "rationale": "причина зміни укр",

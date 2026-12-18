@@ -274,7 +274,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "relatedItem": "24726f3002834ed287ec1c07b91606cf"
       }
     ],
-    "contractTemplateName": "GENERAL.0001.01"
+    "contractTemplateName": "GENERAL.0002.01"
   },
   "config": {
     "hasAuction": false,

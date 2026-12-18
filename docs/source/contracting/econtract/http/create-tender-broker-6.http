@@ -274,7 +274,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
         "relatedItem": "24726f3002834ed287ec1c07b91606cf"
       }
     ],
-    "contractTemplateName": "GENERAL.0001.01"
+    "contractTemplateName": "GENERAL.0002.01"
   },
   "config": {
     "hasAuction": false,
@@ -314,7 +314,7 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/tenders/a06dd76a2d8240c0
     "status": "draft",
     "title": "Комп’ютерне обладнання",
     "procurementMethod": "selective",
-    "contractTemplateName": "GENERAL.0001.01",
+    "contractTemplateName": "GENERAL.0002.01",
     "milestones": [
       {
         "id": "cccccccccccccccccccccccccccccccc",
