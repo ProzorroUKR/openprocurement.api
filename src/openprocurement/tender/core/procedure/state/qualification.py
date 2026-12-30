@@ -26,7 +26,10 @@ class QualificationState(RejectionReasonsMixin, QualificationRequirementResponse
     rejection_reason_types = ("tenderer",)
     # the state is shared by all the procedures with qualifications,
     # so the procedures with the rejection reasons are listed here
-    rejection_reasons_procurement_method_types: tuple = (ProcurementMethodType.OPEN_TENDERING,)
+    rejection_reasons_procurement_method_types: tuple = (
+        ProcurementMethodType.OPEN_TENDERING,
+        ProcurementMethodType.REQUEST_FOR_PROPOSAL,
+    )
 
     @property
     def rejection_reasons_enabled(self):

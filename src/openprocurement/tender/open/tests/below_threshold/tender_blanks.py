@@ -3230,7 +3230,7 @@ def one_invalid_bid_tender(self):
     # set award as unsuccessful
     self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(tender_id, award_id, owner_token),
-        {"data": {"status": "unsuccessful", "qualified": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False})},
     )
     # time travel
     self.end_awards_complaint_periods(self.tender_id)
@@ -3319,7 +3319,7 @@ def first_bid_tender(self):
     # set award as unsuccessful
     self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(tender_id, award_id, owner_token),
-        {"data": {"status": "unsuccessful", "qualified": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False})},
     )
     # get awards
     self.app.authorization = ("Basic", ("broker", ""))

@@ -53,8 +53,8 @@ msgstr ""
 msgid "|ocdsDescription| Опис рішення."
 msgstr "|ocdsDescription| Award description."
 
-msgid "Не використовується для процедур, до яких застосовуються підстави відхилення відповідно до Закону №4888 (`openTendering`, `competitiveOrdering`, `priceQuotation`), див. `rejectionReasons`."
-msgstr "Is not used for the procedures with the rejection reasons according to the Law No. 4888 (`openTendering`, `competitiveOrdering`, `priceQuotation`), see `rejectionReasons`."
+msgid "Не використовується для процедур, до яких застосовуються підстави відхилення (`openTendering`, `competitiveOrdering`, `priceQuotation`, `requestForProposal`), див. `rejectionReasons`."
+msgstr "Is not used for the procedures with the rejection reasons (`openTendering`, `competitiveOrdering`, `priceQuotation`, `requestForProposal`), see `rejectionReasons`."
 
 msgid "rejectionReasons"
 msgstr ""
@@ -62,8 +62,8 @@ msgstr ""
 msgid "Список об’єктів :ref:`RejectionReason`"
 msgstr "List of :ref:`RejectionReason` objects"
 
-msgid "Підстави відхилення відповідно до Закону №4888 для процедур `openTendering`, `competitiveOrdering`, `priceQuotation`. Обов'язкові при зміні статусу на `unsuccessful`."
-msgstr "The rejection reasons according to the Law No. 4888 for the `openTendering`, `competitiveOrdering`, `priceQuotation` procedures. Required on the status change to `unsuccessful`."
+msgid "Підстави відхилення для процедур `openTendering`, `competitiveOrdering`, `priceQuotation` (відповідно до Закону №4888) та `requestForProposal` (за правилами організатора). Обов'язкові при зміні статусу на `unsuccessful`."
+msgstr "The rejection reasons for the `openTendering`, `competitiveOrdering`, `priceQuotation` (according to the Law No. 4888) and `requestForProposal` (by the organizer rules) procedures. Required on the status change to `unsuccessful`."
 
 msgid "status"
 msgstr ""

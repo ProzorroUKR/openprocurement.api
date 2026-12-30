@@ -17,19 +17,19 @@ Qualification
 
     |ocdsDescription| Назва кваліфікації.
 
-    Не використовується для процедур, до яких застосовуються підстави відхилення відповідно до Закону №4888 (`openTendering`), див. `rejectionReasons`.
+    Не використовується для процедур, до яких застосовуються підстави відхилення (`openTendering`, `requestForProposal`), див. `rejectionReasons`.
 
 :description:
     рядок, багатомовний
 
     |ocdsDescription| Опис кваліфікації.
 
-    Не використовується для процедур, до яких застосовуються підстави відхилення відповідно до Закону №4888 (`openTendering`), див. `rejectionReasons`.
+    Не використовується для процедур, до яких застосовуються підстави відхилення (`openTendering`, `requestForProposal`), див. `rejectionReasons`.
 
 :rejectionReasons:
     Список об’єктів :ref:`RejectionReason`
 
-    Підстави відхилення відповідно до Закону №4888 для процедури `openTendering`. Обов'язкові при зміні статусу на `unsuccessful`.
+    Підстави відхилення для процедур `openTendering` (відповідно до Закону №4888) та `requestForProposal` (за правилами організатора). Обов'язкові при зміні статусу на `unsuccessful`.
 
 :eligible:
     bool

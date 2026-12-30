@@ -357,6 +357,9 @@ class BaseApiWebTest(BaseWebTest):
 
 
 class BaseTenderWebTest(BaseCoreWebTest):
+    # a tenderer rejection reason of the procedure is allowed for both the awards and the qualifications
+    # (the code is in the dictionary of Law 4888 as well, the details of the reasons are different)
+    rejection_reason_code = "REJECTION.OTHER.TECHNICAL_SPECIFICATION_MISMATCH"
     relative_to = os.path.dirname(__file__)
     initial_data = test_tender_rfp_data
     initial_config = test_tender_rfp_config

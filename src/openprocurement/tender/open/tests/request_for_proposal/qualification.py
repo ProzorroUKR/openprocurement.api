@@ -1,5 +1,10 @@
 from copy import deepcopy
 
+from openprocurement.api.tests.base import snitch
+from openprocurement.tender.core.tests.rejection_reasons import (
+    patch_tender_qualification_procedure_rejection_reasons,
+    patch_tender_qualification_rejection_reasons_before_law_4888,
+)
 from openprocurement.tender.open.tests.request_for_proposal.base import (
     TenderContentWebTest,
     test_tender_rfp_author,
@@ -29,3 +34,12 @@ class TenderQualificationBaseTestCase(TenderContentWebTest):
         self.assertEqual(response.content_type, "application/json")
         qualifications = response.json["data"]
         self.qualification_id = qualifications[0]["id"]
+
+
+class TenderQualificationRejectionReasonsResourceTest(TenderQualificationBaseTestCase):
+    test_patch_tender_qualification_procedure_rejection_reasons = snitch(
+        patch_tender_qualification_procedure_rejection_reasons
+    )
+    test_patch_tender_qualification_rejection_reasons_before_law_4888 = snitch(
+        patch_tender_qualification_rejection_reasons_before_law_4888
+    )

@@ -271,8 +271,17 @@ AMCU = set(standards.load("AMCU/amcu.json"))
 AMCU_24 = set(standards.load("AMCU/amcu_24.json"))
 REQUESTED_REMEDIES_TYPES = set(standards.load("AMCU/requested_remedies_type.json"))
 
-REJECTION_REASONS = standards.load("codelists/tender/rejection_reasons/rejection_reasons_4888.json")
+# {procedure: {dictionary, codes}} or {procedure: {dictionary, stage1: {codes}, stage2: {codes}}}
+# (procedure - procurementMethodType / frameworkType, dictionary - the file name of the rejection reasons dictionary)
 REJECTION_REASONS_RULES = standards.load("codelists/tender/rejection_reasons/rejection_reasons_rules.json")
+# {dictionary: {code: rejection reason}}
+# the codes are unique within a dictionary only: the same code of different dictionaries is a different reason
+REJECTION_REASONS_DICTIONARIES = {
+    dictionary: standards.load(f"codelists/tender/rejection_reasons/{dictionary}")
+    for dictionary in sorted(
+        {rules["dictionary"] for rules in REJECTION_REASONS_RULES.values() if rules.get("dictionary")}
+    )
+}
 # {code: {title_uk, title_en}}
 LAW_4888_CANCELLATION_REASONS = standards.load("codelists/cancellation_reason_law_4888.json")
 # {code: [{procedures: [procurementMethodType], legislation}]}

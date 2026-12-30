@@ -2,7 +2,7 @@ from datetime import timedelta
 from unittest import mock
 
 from openprocurement.api.constants import (
-    REJECTION_REASONS,
+    REJECTION_REASONS_DICTIONARIES,
     REJECTION_REASONS_RULES,
 )
 from openprocurement.api.utils import get_now
@@ -12,12 +12,17 @@ from openprocurement.tender.core.procedure.models.rejection_reason import (
 )
 from openprocurement.tender.core.tests.rejection_reasons import (
     LAW_4888_TENDERS_FROM_PATH,
+    get_rejection_reason_codes,
+    get_rejection_reasons_dictionary,
 )
 from openprocurement.tender.core.tests.utils import change_auth
 
 TENDERER_REASON_CODE = "REJECTION.OTHER.BID_EXPIRED"
 WINNER_REASON_CODE = "REJECTION.OTHER.REFUSAL_TO_SIGN_CONTRACT"
 PRICE_QUOTATION_REASON_CODE = "REJECTION.OTHER.MULTIPLE_PROPOSALS_PQ"
+
+# the rejection reasons dictionary of openTendering (Law 4888)
+REJECTION_REASONS = get_rejection_reasons_dictionary("openTendering")
 
 LAW_4888_LEGISLATION_IDENTIFIER = {
     "id": "4888-IX",
@@ -30,8 +35,8 @@ TENDERER_REASON = {
     "code": TENDERER_REASON_CODE,
     "title": "Закінчення строку дії тендерної пропозиції/варіанта",
     "title_en": "Expiration of the bid/variant validity period",
-    "description": "Тендерна пропозиція / варіант є такою/таким, строк дії якої/якого закінчився",
-    "description_en": "The bid/variant has expired",
+    "description": "Тендерна пропозиція / варіант є такою/таким, строк дії якої/якого закінчився.",
+    "description_en": "The bid/variant has expired.",
     "relatesTo": "tenderer",
     "scheme": "LAW4888",
     "legislation": [
@@ -72,22 +77,33 @@ WINNER_REASON = {
 
 def get_open_tendering_reason_codes(*relates_to):
     """the codes of the rules dictionary of openTendering with the `relatesTo` values"""
-    return [
-        code
-        for code in REJECTION_REASONS_RULES["openTendering"]["codes"]
-        if REJECTION_REASONS[code]["relatesTo"] in relates_to
-    ]
+    return get_rejection_reason_codes("openTendering", *relates_to)
 
 
 def rejection_reasons_dictionaries(self):
-    """the dictionary entries are valid rejection reasons, the rules refer to the dictionary codes"""
-    for code, entry in REJECTION_REASONS.items():
-        RejectionReason.validate_data({"code": code, **entry})
+    """the dictionary entries are valid rejection reasons, the rules refer to the codes of their dictionary"""
+    for dictionary, reasons in REJECTION_REASONS_DICTIONARIES.items():
+        for code, entry in reasons.items():
+            reason = {"code": code, **entry}
+            # the reason is kept as it is in the dictionary (the empty legislation as well)
+            self.assertEqual(RejectionReason.validate_data(reason), reason, (dictionary, code))
 
     for procedure, rules in REJECTION_REASONS_RULES.items():
-        for stage_rules in [rules] if "codes" in rules else rules.values():
+        stages_rules = [rules] if "codes" in rules else [rules[stage] for stage in ("stage1", "stage2")]
+        if rules["dictionary"] is None:
+            # the procedure is rejected without the rejection reasons
+            self.assertEqual([stage_rules["codes"] for stage_rules in stages_rules], [[]], procedure)
+            continue
+        reasons = REJECTION_REASONS_DICTIONARIES[rules["dictionary"]]
+        for stage_rules in stages_rules:
             for code in stage_rules["codes"]:
-                self.assertIn(code, REJECTION_REASONS, procedure)
+                self.assertIn(code, reasons, procedure)
+
+    # the dictionaries have the same codes with the different details
+    code = "REJECTION.OTHER.REFUSAL_TO_SIGN_CONTRACT"
+    self.assertEqual(get_rejection_reasons_dictionary("openTendering")[code]["scheme"], "LAW4888")
+    self.assertEqual(get_rejection_reasons_dictionary("requestForProposal")[code]["scheme"], "ORGANIZER_RULES")
+    self.assertEqual(get_rejection_reasons_dictionary("requestForProposal")[code]["legislation"], [])
 
     # openTendering: the bidder and the winner reasons
     self.assertEqual(len(get_open_tendering_reason_codes("tenderer")), 21)
