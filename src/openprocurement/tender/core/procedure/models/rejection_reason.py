@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import ClassVar, Literal
 
 from pydantic import Field, field_validator
 
@@ -22,6 +22,10 @@ class RejectionReasonsInputMixin(Model):
 
 
 class RejectionReason(Model):
+    # the reasons that are not defined by the legislation (scheme ORGANIZER_RULES) have the empty legislation:
+    # it is kept as the dictionary has it (the reasons of a decision can't be changed)
+    _keep_empty_names: ClassVar[frozenset[str]] = frozenset({"legislation"})
+
     # the fields except code and rationale are set by the system from the dictionary
     # (they are optional, as the patched object is validated before they are set)
     code: str

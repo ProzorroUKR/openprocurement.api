@@ -828,7 +828,7 @@ def review_request_multilot_unsuccessful(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award_1_id}/documents")
     response = self.app.patch_json(
         f"/tenders/{self.tender_id}/awards/{award_1_id}?acc_token={self.tender_token}",
-        {"data": {"status": "unsuccessful", "qualified": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -837,7 +837,7 @@ def review_request_multilot_unsuccessful(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{new_award_id}/documents")
     response = self.app.patch_json(
         f"/tenders/{self.tender_id}/awards/{new_award_id}?acc_token={self.tender_token}",
-        {"data": {"status": "unsuccessful", "qualified": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -845,7 +845,7 @@ def review_request_multilot_unsuccessful(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{award_2_id}/documents")
     response = self.app.patch_json(
         f"/tenders/{self.tender_id}/awards/{award_2_id}?acc_token={self.tender_token}",
-        {"data": {"status": "unsuccessful", "qualified": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -854,7 +854,7 @@ def review_request_multilot_unsuccessful(self):
     self.add_sign_doc(self.tender_id, self.tender_token, docs_url=f"/awards/{new_award_id}/documents")
     response = self.app.patch_json(
         f"/tenders/{self.tender_id}/awards/{new_award_id}?acc_token={self.tender_token}",
-        {"data": {"status": "unsuccessful", "qualified": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "unsuccessful")

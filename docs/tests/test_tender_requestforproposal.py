@@ -1,6 +1,7 @@
 import os
 from copy import deepcopy
 from datetime import datetime, timedelta
+from unittest.mock import patch
 from uuid import uuid4
 
 from dateutil.parser import parse
@@ -705,12 +706,50 @@ class TenderResourceTest(
                 status=422,
             )
 
-        with open(TARGET_DIR + "tutorial/confirm-qualification.http", "w") as self.app.file_obj:
-            self.app.patch_json(
-                "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, owner_token),
-                {"data": {"status": "active", "qualified": True}},
-            )
-            self.assertEqual(response.status, "200 OK")
+        # The decisions on the awards of the tenders created by the rules of Law 4888:
+        # the awards are rejected with rejectionReasons
+        with patch(
+            "openprocurement.tender.core.procedure.utils.LAW_4888_TENDERS_FROM",
+            parse(MOCK_DATETIME) - timedelta(days=1),
+        ):
+            # Rejecting the award with the rejection reasons
+
+            with open(
+                TARGET_DIR + "tutorial/award-unsuccessful-rejection-reasons-required.http", "w"
+            ) as self.app.file_obj:
+                self.app.patch_json(
+                    "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, owner_token),
+                    {"data": {"status": "unsuccessful", "qualified": False}},
+                    status=422,
+                )
+
+            rejection_data = {
+                "status": "unsuccessful",
+                "qualified": False,
+                "rejectionReasons": [
+                    {
+                        "code": "REJECTION.OTHER.TECHNICAL_SPECIFICATION_MISMATCH",
+                        "rationale": "Запропонований товар не відповідає вимогам технічної специфікації",
+                    }
+                ],
+            }
+            with open(TARGET_DIR + "tutorial/award-unsuccessful.http", "w") as self.app.file_obj:
+                response = self.app.patch_json(
+                    "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, owner_token),
+                    {"data": rejection_data},
+                )
+                self.assertEqual(response.status, "200 OK")
+
+            # get the pending award of the next bidder
+            response = self.app.get("/tenders/{}/awards".format(self.tender_id))
+            award_id = [i["id"] for i in response.json["data"] if i["status"] == "pending"][0]
+
+            with open(TARGET_DIR + "tutorial/confirm-qualification.http", "w") as self.app.file_obj:
+                self.app.patch_json(
+                    "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, owner_token),
+                    {"data": {"status": "active", "qualified": True}},
+                )
+                self.assertEqual(response.status, "200 OK")
 
         response = self.app.get("/tenders/{}/contracts".format(self.tender_id))
         self.contract_id = response.json["data"][0]["id"]

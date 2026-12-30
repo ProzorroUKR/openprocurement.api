@@ -2091,7 +2091,7 @@ def proc_2lot_2bid_0com_1can_before_auction(self):
     self.add_sign_doc(tender_id, owner_token, docs_url=f"/awards/{award_id}/documents")
     self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(tender_id, award_id, owner_token),
-        {"data": {"status": "unsuccessful", "qualified": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False})},
     )
     # the complaint periods of the awards end
     self.set_status("active.awarded", startend="end")
@@ -2174,7 +2174,7 @@ def proc_2lot_1bid_0com_1can(self):
     self.add_sign_doc(tender_id, owner_token, docs_url=f"/awards/{award_id}/documents")
     self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(tender_id, award_id, owner_token),
-        {"data": {"status": "unsuccessful", "qualified": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False})},
     )
     # the complaint periods of the awards end
     self.set_status("active.awarded", startend="end")
@@ -2314,7 +2314,7 @@ def proc_2lot_1bid_0com_0win(self):
         self.add_sign_doc(tender_id, owner_token, docs_url=f"/awards/{award_id}/documents")
         self.app.patch_json(
             "/tenders/{}/awards/{}?acc_token={}".format(tender_id, award_id, owner_token),
-            {"data": {"status": "unsuccessful", "qualified": False}},
+            {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False})},
         )
         # time travel
         tender = self.mongodb.tenders.get(tender_id)
@@ -2411,7 +2411,7 @@ def proc_2lot_1bid_1com_1win(self):
     self.add_sign_doc(tender_id, owner_token, docs_url=f"/awards/{award_id}/documents")
     self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(tender_id, award_id, owner_token),
-        {"data": {"status": "unsuccessful", "qualified": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False})},
     )
     # the complaint periods of the awards end
     self.set_status("active.awarded", startend="end")
@@ -2549,7 +2549,7 @@ def proc_2lot_2bid_2com_2win(self):
     self.add_sign_doc(tender_id, owner_token, docs_url=f"/awards/{award_id}/documents")
     self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(tender_id, award_id, owner_token),
-        {"data": {"status": "unsuccessful", "qualified": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False})},
     )
     # get awards
     self.app.authorization = ("Basic", ("broker", ""))

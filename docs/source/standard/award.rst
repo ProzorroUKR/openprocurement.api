@@ -27,19 +27,19 @@ Award
 
     |ocdsDescription| Назва рішення.
 
-    Не використовується для процедур, до яких застосовуються підстави відхилення відповідно до Закону №4888 (`openTendering`, `competitiveOrdering`, `priceQuotation`), див. `rejectionReasons`.
+    Не використовується для процедур, до яких застосовуються підстави відхилення (`openTendering`, `competitiveOrdering`, `priceQuotation`, `requestForProposal`), див. `rejectionReasons`.
 
 :description:
     рядок, багатомовний
 
     |ocdsDescription| Опис рішення.
 
-    Не використовується для процедур, до яких застосовуються підстави відхилення відповідно до Закону №4888 (`openTendering`, `competitiveOrdering`, `priceQuotation`), див. `rejectionReasons`.
+    Не використовується для процедур, до яких застосовуються підстави відхилення (`openTendering`, `competitiveOrdering`, `priceQuotation`, `requestForProposal`), див. `rejectionReasons`.
 
 :rejectionReasons:
     Список об’єктів :ref:`RejectionReason`
 
-    Підстави відхилення відповідно до Закону №4888 для процедур `openTendering`, `competitiveOrdering`, `priceQuotation`. Обов'язкові при зміні статусу на `unsuccessful`.
+    Підстави відхилення для процедур `openTendering`, `competitiveOrdering`, `priceQuotation` (відповідно до Закону №4888) та `requestForProposal` (за правилами організатора). Обов'язкові при зміні статусу на `unsuccessful`.
 
 :status:
     рядок, обов'язково

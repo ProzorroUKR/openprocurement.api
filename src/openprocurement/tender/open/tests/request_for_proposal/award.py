@@ -2,6 +2,10 @@ import unittest
 from copy import deepcopy
 
 from openprocurement.api.tests.base import change_auth, snitch
+from openprocurement.tender.core.tests.rejection_reasons import (
+    patch_tender_award_procedure_rejection_reasons,
+    patch_tender_award_rejection_reasons_before_law_4888,
+)
 from openprocurement.tender.open.tests.below_threshold.award_blanks import (
     award_confidential_documents,
     check_tender_award,
@@ -45,6 +49,7 @@ from openprocurement.tender.open.tests.below_threshold.award_blanks import (
 )
 from openprocurement.tender.open.tests.request_for_proposal.award_blanks import (
     award_sign_not_required,
+    patch_tender_award_rejection_reasons_dictionary,
     patch_tender_award_unsuccessful_to_cancelled_cancels_subsequent_award_complaints,
     patch_tender_award_unsuccessful_to_cancelled_cancels_subsequent_lot_awards,
     patch_tender_award_unsuccessful_to_cancelled_keeps_other_lot_awards,
@@ -153,6 +158,11 @@ class TenderLotAwardResourceTest(TenderContentWebTest):
     test_patch_tender_lot_award_unsuccessful = snitch(patch_tender_lot_award_unsuccessful)
     test_patch_tender_lot_award_lots_none = snitch(patch_tender_lot_award_lots_none)
     test_award_sign_not_required = snitch(award_sign_not_required)
+    test_patch_tender_award_procedure_rejection_reasons = snitch(patch_tender_award_procedure_rejection_reasons)
+    test_patch_tender_award_rejection_reasons_before_law_4888 = snitch(
+        patch_tender_award_rejection_reasons_before_law_4888
+    )
+    test_patch_tender_award_rejection_reasons_dictionary = snitch(patch_tender_award_rejection_reasons_dictionary)
 
 
 class Tender2LotAwardResourceTest(TenderContentWebTest):

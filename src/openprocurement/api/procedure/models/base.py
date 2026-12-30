@@ -109,6 +109,8 @@ class Model(PydanticBaseModel):
     _input_names: ClassVar[frozenset[str]] = frozenset()
     _computed_names: ClassVar[frozenset[str]] = frozenset()
     _any_names: ClassVar[frozenset[str]] = frozenset()
+    # the fields that are serialized with an empty value (list/dict), the other empty fields are skipped
+    _keep_empty_names: ClassVar[frozenset[str]] = frozenset()
 
     @classmethod
     def __pydantic_init_subclass__(cls, **kwargs: Any) -> None:
@@ -152,7 +154,12 @@ class Model(PydanticBaseModel):
         for key, value in data.items():
             if value is None:
                 continue
-            if isinstance(value, (list, dict)) and not value and key not in self._any_names:
+            if (
+                isinstance(value, (list, dict))
+                and not value
+                and key not in self._any_names
+                and key not in self._keep_empty_names
+            ):
                 continue
             result[key] = value
         return result

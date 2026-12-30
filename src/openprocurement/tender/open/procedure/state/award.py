@@ -57,6 +57,8 @@ class RFPAwardState(AwardStateMixin, RFPTenderState):
     award_cancel_lot_awards_on_satisfied_complaint = False
     award_has_eligible = False
     award_stand_still_working_days = True
+    # the reasons of the dictionary of the procedure (rejection_reasons_RFP)
+    rejection_reasons_enabled: bool = True
 
 
 class OpenTenderingAwardState(AwardStateMixin, OpenTenderingTenderState):

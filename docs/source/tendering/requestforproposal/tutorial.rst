@@ -351,6 +351,20 @@
 .. http:example:: http/tutorial/activate-non-qualified-award.http
    :code:
 
+Рішення про відхилення аварду в закупівлях, створених після набрання чинності Законом №4888, обґрунтовується підставами відхилення - масивом `rejectionReasons` (див. :ref:`RejectionReason`). Замовник обирає підстави за кодом `code` з довідника підстав відхилення процедури `rejection_reasons_RFP` (підстави щодо учасника `tenderer` та щодо переможця `winner`) та за потреби додає пояснення `rationale`. Інші поля підстав заповнюються системою з довідника: схема підстав - `ORGANIZER_RULES`, список законодавства `legislation` порожній. Закупівлі, створені раніше, відхиляються за попередніми правилами (без `rejectionReasons`).
+
+Без підстав відхилення змінити статус аварду на `unsuccessful` неможливо:
+
+.. http:example:: http/tutorial/award-unsuccessful-rejection-reasons-required.http
+   :code:
+
+Відхилимо `award` змінивши його статус на `unsuccessful`:
+
+.. http:example:: http/tutorial/award-unsuccessful.http
+   :code:
+
+В цьому випадку система приводить до оцінки наступного учасника - створюється новий авард в статусі `pending`.
+
 Кваліфікаційна комісія реєструє своє рішення через такий виклик:
 
 .. http:example:: http/tutorial/confirm-qualification.http

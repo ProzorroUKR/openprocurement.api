@@ -587,6 +587,18 @@ msgstr ""
 "Let's try to set `active` status for `non-qualified` award and we will see "
 "an error:"
 
+msgid "Рішення про відхилення аварду в закупівлях, створених після набрання чинності Законом №4888, обґрунтовується підставами відхилення - масивом `rejectionReasons` (див. :ref:`RejectionReason`). Замовник обирає підстави за кодом `code` з довідника підстав відхилення процедури `rejection_reasons_RFP` (підстави щодо учасника `tenderer` та щодо переможця `winner`) та за потреби додає пояснення `rationale`. Інші поля підстав заповнюються системою з довідника: схема підстав - `ORGANIZER_RULES`, список законодавства `legislation` порожній. Закупівлі, створені раніше, відхиляються за попередніми правилами (без `rejectionReasons`)."
+msgstr "The decision to reject an award of the tenders created after the Law No. 4888 came into force is justified with the rejection reasons - the `rejectionReasons` array (see :ref:`RejectionReason`). The procuring entity chooses the reasons by `code` from the dictionary of the rejection reasons of the procedure `rejection_reasons_RFP` (the reasons on the bidder `tenderer` and on the winner `winner`) and adds the explanation `rationale` if needed. The other fields of the reasons are set by the system from the dictionary: the scheme of the reasons is `ORGANIZER_RULES`, the `legislation` list is empty. The tenders created earlier are rejected by the previous rules (without `rejectionReasons`)."
+
+msgid "Без підстав відхилення змінити статус аварду на `unsuccessful` неможливо:"
+msgstr "An award can't be switched to the `unsuccessful` status without the rejection reasons:"
+
+msgid "Відхилимо `award` змінивши його статус на `unsuccessful`:"
+msgstr "Let's decline `award` by switching its status to `unsuccessful`:"
+
+msgid "В цьому випадку система приводить до оцінки наступного учасника - створюється новий авард в статусі `pending`."
+msgstr "In this case the system proceeds to the evaluation of the next bidder - a new award in the `pending` status is created."
+
 msgid "Кваліфікаційна комісія реєструє своє рішення через такий виклик:"
 msgstr ""
 "Qualification commission registers its decision via the following call:"

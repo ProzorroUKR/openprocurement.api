@@ -1,6 +1,10 @@
 from datetime import timedelta
 from unittest.mock import patch
 
+from openprocurement.api.constants import (
+    REJECTION_REASONS_DICTIONARIES,
+    REJECTION_REASONS_RULES,
+)
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import calculate_date, get_now
 from openprocurement.tender.core.procedure.utils import dt_from_iso
@@ -8,39 +12,148 @@ from openprocurement.tender.core.utils import calculate_tender_date
 from openprocurement.tender.open.tests.request_for_proposal.base import test_tender_rfp_claim
 
 
-def award_sign_not_required(self):
-    auth = self.app.authorization
-    # the award of the qualification (generated for the winner of the auction)
+def get_pending_award(self):
+    """the pending award of the first lot"""
     response = self.app.get(f"/tenders/{self.tender_id}/awards")
-    award = next(
+    return next(
         a for a in response.json["data"] if a["status"] == "pending" and a.get("lotID") == self.initial_lots[0]["id"]
     )
-    request_path = "/tenders/{}/awards".format(self.tender_id)
 
-    # try to make unsuccessful award without signing
-    response = self.app.patch_json(
-        "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False}},
+
+def patch_award(self, award_id, data, status=200):
+    return self.app.patch_json(
+        "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award_id, self.tender_token),
+        {"data": data},
+        status=status,
     )
-    self.assertEqual(response.status, "200 OK")
-    self.assertEqual(response.content_type, "application/json")
+
+
+def award_sign_not_required(self):
+    """the decision on the award is made without signing"""
+    award_id = get_pending_award(self)["id"]
+
+    # make unsuccessful award without signing
+    response = patch_award(self, award_id, self.get_rejection_data({"status": "unsuccessful", "qualified": False}))
+    self.assertEqual(response.json["data"]["status"], "unsuccessful")
+    self.assertNotIn("documents", response.json["data"])
     self.assertIn("Location", response.headers)
-    new_award_location = response.headers["Location"]
+    new_award_id = response.headers["Location"].split("/")[-1]
 
-    response = self.app.get(request_path)
-    self.assertEqual(response.status, "200 OK")
-    self.assertEqual(response.content_type, "application/json")
+    response = self.app.get(f"/tenders/{self.tender_id}/awards")
     self.assertEqual(len(response.json["data"]), 2)
-    self.assertIn(response.json["data"][-1]["id"], new_award_location)
-    new_award = response.json["data"][-1]
+    self.assertEqual(response.json["data"][-1]["id"], new_award_id)
 
-    # try to make active award without sign
-    response = self.app.patch_json(
-        "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, new_award["id"], self.tender_token),
-        {"data": {"status": "active", "qualified": True}},
-    )
-    self.assertEqual(response.status, "200 OK")
+    # make active award without signing
+    response = patch_award(self, new_award_id, {"status": "active", "qualified": True})
     self.assertEqual(response.json["data"]["status"], "active")
+    self.assertNotIn("documents", response.json["data"])
+
+
+def patch_tender_award_rejection_reasons_dictionary(self):
+    """
+    The awards are rejected with the reasons of the dictionary of the procedure (rejection_reasons_RFP):
+    the dictionary of Law 4888 has the same codes with the different details
+    """
+    winner_code = "REJECTION.OTHER.REFUSAL_TO_SIGN_CONTRACT"
+    law_4888_reasons = REJECTION_REASONS_DICTIONARIES["rejection_reasons_4888.json"]
+    reasons = REJECTION_REASONS_DICTIONARIES["rejection_reasons_RFP.json"]
+    codes = REJECTION_REASONS_RULES["requestForProposal"]["codes"]
+    for code in (self.rejection_reason_code, winner_code):
+        self.assertIn(code, law_4888_reasons)
+        self.assertNotEqual(reasons[code], law_4888_reasons[code])
+
+    award_id = get_pending_award(self)["id"]
+    unsuccessful_data = {"status": "unsuccessful", "qualified": False}
+
+    # the reasons of the dictionary of Law 4888 only can't be used
+    law_4888_code = "REJECTION.OTHER.BID_EXPIRED"
+    self.assertNotIn(law_4888_code, reasons)
+    response = patch_award(
+        self, award_id, {**unsuccessful_data, "rejectionReasons": [{"code": law_4888_code}]}, status=422
+    )
+    self.assertEqual(
+        response.json["errors"],
+        [
+            {
+                "location": "body",
+                "name": "rejectionReasons",
+                "description": [{"code": [f"Value must be one of {codes}."]}],
+            }
+        ],
+    )
+
+    # the award is rejected for the bidder and the winner reasons of the procedure
+    response = patch_award(
+        self,
+        award_id,
+        {
+            **unsuccessful_data,
+            "rejectionReasons": [
+                {"code": self.rejection_reason_code, "rationale": "Пояснення замовника"},
+                {"code": winner_code},
+            ],
+        },
+    )
+    expected_reasons = [
+        {
+            "code": self.rejection_reason_code,
+            "title": "Невідповідність технічній специфікації або вимогам до предмета закупівлі",
+            "title_en": "Technical specification or subject matter non-compliance",
+            "description": reasons[self.rejection_reason_code]["description"],
+            "description_en": reasons[self.rejection_reason_code]["description_en"],
+            "relatesTo": "tenderer",
+            "scheme": "ORGANIZER_RULES",
+            # the reasons are not defined by the legislation
+            "legislation": [],
+            "rationale": "Пояснення замовника",
+        },
+        {
+            "code": winner_code,
+            "title": "Відмова від підписання або непідписання договору",
+            "title_en": "Refusal or failure to sign the contract",
+            "description": reasons[winner_code]["description"],
+            "description_en": reasons[winner_code]["description_en"],
+            "relatesTo": "winner",
+            "scheme": "ORGANIZER_RULES",
+            "legislation": [],
+        },
+    ]
+    award = response.json["data"]
+    self.assertEqual(award["status"], "unsuccessful")
+    self.assertEqual(award["rejectionReasons"], expected_reasons)
+    self.assertNotIn("title", award)
+    self.assertNotIn("description", award)
+
+    response = self.app.get("/tenders/{}/awards/{}".format(self.tender_id, award_id))
+    self.assertEqual(response.json["data"]["rejectionReasons"], expected_reasons)
+    response = self.app.get("/tenders/{}".format(self.tender_id))
+    award = [a for a in response.json["data"]["awards"] if a["id"] == award_id][0]
+    self.assertEqual(award["rejectionReasons"], expected_reasons)
+
+    # the reasons of the decision can't be changed
+    response = patch_award(self, award_id, {"rejectionReasons": [{"code": winner_code}]}, status=403)
+    self.assertEqual(
+        response.json["errors"],
+        [
+            {
+                "location": "body",
+                "name": "data",
+                "description": "Can't update rejectionReasons in current (unsuccessful) status",
+            }
+        ],
+    )
+
+    # the decision is cancelled: the reasons stay with the cancelled award (the empty legislation as well)
+    response = patch_award(self, award_id, {"status": "cancelled"})
+    self.assertEqual(response.json["data"]["status"], "cancelled")
+    self.assertEqual(response.json["data"]["rejectionReasons"], expected_reasons)
+
+    # the awards generated instead of the cancelled one have no reasons
+    response = self.app.get("/tenders/{}/awards".format(self.tender_id))
+    awards = [award for award in response.json["data"] if award["id"] != award_id]
+    self.assertIn("pending", [award["status"] for award in awards])
+    for award in awards:
+        self.assertNotIn("rejectionReasons", award)
 
 
 def milestone_24h(self):
@@ -281,7 +394,7 @@ def patch_tender_award_unsuccessful_to_cancelled_cancels_subsequent_award_compla
 
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -362,7 +475,7 @@ def patch_tender_award_unsuccessful_to_cancelled_cancels_subsequent_lot_awards(s
 
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, first_award["id"], self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -371,7 +484,7 @@ def patch_tender_award_unsuccessful_to_cancelled_cancels_subsequent_lot_awards(s
 
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, second_award_id, self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "unsuccessful")
@@ -424,7 +537,7 @@ def patch_tender_award_unsuccessful_to_cancelled_keeps_other_lot_awards(self):
     # rejecting the first bid generates the next award of the first lot
     response = self.app.patch_json(
         "/tenders/{}/awards/{}?acc_token={}".format(self.tender_id, award["id"], self.tender_token),
-        {"data": {"status": "unsuccessful", "qualified": False}},
+        {"data": self.get_rejection_data({"status": "unsuccessful", "qualified": False})},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.json["data"]["status"], "unsuccessful")

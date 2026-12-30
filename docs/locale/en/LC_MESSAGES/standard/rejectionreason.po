@@ -12,23 +12,26 @@ msgstr ""
 msgid "RejectionReason"
 msgstr "RejectionReason"
 
-msgid "Підстава відхилення відповідно до Закону №4888. Використовується в полі `rejectionReasons` об'єктів :ref:`award` процедур `openTendering`, `competitiveOrdering`, `priceQuotation` та :ref:`qualification` процедури `openTendering`."
-msgstr "The rejection reason according to the Law No. 4888. Is used in the `rejectionReasons` field of the :ref:`award` objects of the `openTendering`, `competitiveOrdering`, `priceQuotation` procedures and of the :ref:`qualification` objects of the `openTendering` procedure."
+msgid "Підстава відхилення з довідника підстав відхилення процедури. Використовується в полі `rejectionReasons` об'єктів :ref:`award` процедур `openTendering`, `competitiveOrdering`, `priceQuotation`, `requestForProposal` та :ref:`qualification` процедур `openTendering`, `requestForProposal`."
+msgstr "The rejection reason from the dictionary of the rejection reasons of the procedure. Is used in the `rejectionReasons` field of the :ref:`award` objects of the `openTendering`, `competitiveOrdering`, `priceQuotation`, `requestForProposal` procedures and of the :ref:`qualification` objects of the `openTendering`, `requestForProposal` procedures."
 
-msgid "Підстави відхилення застосовуються до закупівель за Законом №4888: `openTendering` - завжди, `competitiveOrdering` та `priceQuotation` - якщо закупівлю створено після набрання чинності Законом №4888. Закупівлі цих процедур, створені раніше, відхиляються за попередніми правилами (поле `rejectionReasons` не використовується)."
-msgstr "The rejection reasons apply to the tenders under the Law No. 4888: `openTendering` - always, `competitiveOrdering` and `priceQuotation` - if the tender was created after the Law No. 4888 came into force. The tenders of these procedures created earlier are rejected by the previous rules (the `rejectionReasons` field is not used)."
+msgid "Підстави відхилення застосовуються до закупівель: `openTendering` - завжди, `competitiveOrdering`, `priceQuotation` та `requestForProposal` - якщо закупівлю створено після набрання чинності Законом №4888. Закупівлі цих процедур, створені раніше, відхиляються за попередніми правилами (поле `rejectionReasons` не використовується)."
+msgstr "The rejection reasons apply to the tenders: `openTendering` - always, `competitiveOrdering`, `priceQuotation` and `requestForProposal` - if the tender was created after the Law No. 4888 came into force. The tenders of these procedures created earlier are rejected by the previous rules (the `rejectionReasons` field is not used)."
 
-msgid "Замовник обирає підставу за кодом `code` та за потреби додає пояснення `rationale`. Інші поля підстави заповнюються системою з довідника підстав відхилення."
-msgstr "The procuring entity chooses the reason by its `code` and adds the explanation `rationale` if needed. The other fields of the reason are set by the system from the dictionary of the rejection reasons."
+msgid "Замовник обирає підставу за кодом `code` та за потреби додає пояснення `rationale`. Інші поля підстави заповнюються системою з довідника підстав відхилення процедури. Коди підстав у різних довідниках можуть збігатися, але зміст підстав відрізняється, тому підстава визначається кодом у межах довідника процедури."
+msgstr "The procuring entity chooses the reason by its `code` and adds the explanation `rationale` if needed. The other fields of the reason are set by the system from the dictionary of the rejection reasons of the procedure. The codes of the reasons of different dictionaries may be the same while the reasons are different, so a reason is defined by its code within the dictionary of the procedure."
 
 msgid "Довідники `standards <https://github.com/ProzorroUKR/standards>`_:"
 msgstr "The dictionaries of `standards <https://github.com/ProzorroUKR/standards>`_:"
 
-msgid "`codelists/tender/rejection_reasons/rejection_reasons_4888.json` - підстави відхилення;"
-msgstr "`codelists/tender/rejection_reasons/rejection_reasons_4888.json` - the rejection reasons;"
+msgid "`codelists/tender/rejection_reasons/rejection_reasons_rules.json` - довідник підстав відхилення процедури (`dictionary`) та коди підстав відхилення, доступні для процедури (`codes`);"
+msgstr "`codelists/tender/rejection_reasons/rejection_reasons_rules.json` - the dictionary of the rejection reasons of the procedure (`dictionary`) and the codes of the rejection reasons available for the procedure (`codes`);"
 
-msgid "`codelists/tender/rejection_reasons/rejection_reasons_rules.json` - коди підстав відхилення, доступні для процедури."
-msgstr "`codelists/tender/rejection_reasons/rejection_reasons_rules.json` - the codes of the rejection reasons available for the procedure."
+msgid "`codelists/tender/rejection_reasons/rejection_reasons_4888.json` - підстави відхилення відповідно до Закону №4888 (`openTendering`, `competitiveOrdering`, `priceQuotation`);"
+msgstr "`codelists/tender/rejection_reasons/rejection_reasons_4888.json` - the rejection reasons according to the Law No. 4888 (`openTendering`, `competitiveOrdering`, `priceQuotation`);"
+
+msgid "`codelists/tender/rejection_reasons/rejection_reasons_RFP.json` - підстави відхилення за правилами організатора (`requestForProposal`)."
+msgstr "`codelists/tender/rejection_reasons/rejection_reasons_RFP.json` - the rejection reasons by the organizer rules (`requestForProposal`)."
 
 msgid "Схема"
 msgstr "Schema"
@@ -39,8 +42,8 @@ msgstr ""
 msgid "рядок, обов'язковий"
 msgstr "string, required"
 
-msgid "Код підстави відхилення з довідника. Підстава має бути доступна для процедури та мати значення `relatesTo`, допустиме для об'єкта:"
-msgstr "The code of the rejection reason from the dictionary. The reason should be available for the procedure and have a `relatesTo` value allowed for the object:"
+msgid "Код підстави відхилення з довідника процедури. Підстава має бути доступна для процедури та мати значення `relatesTo`, допустиме для об'єкта:"
+msgstr "The code of the rejection reason from the dictionary of the procedure. The reason should be available for the procedure and have a `relatesTo` value allowed for the object:"
 
 msgid ":ref:`qualification` - `tenderer`;"
 msgstr ":ref:`qualification` - `tenderer`;"
@@ -105,8 +108,8 @@ msgstr "`candidate` - a reason concerning the candidate."
 msgid "scheme"
 msgstr ""
 
-msgid "Довідник підстав відхилення (`LAW4888`)."
-msgstr "The dictionary of the rejection reasons (`LAW4888`)."
+msgid "Схема підстав відхилення: `LAW4888` - підстави відповідно до Закону №4888, `ORGANIZER_RULES` - підстави за правилами організатора (`requestForProposal`)."
+msgstr "The scheme of the rejection reasons: `LAW4888` - the reasons according to the Law No. 4888, `ORGANIZER_RULES` - the reasons by the organizer rules (`requestForProposal`)."
 
 msgid "legislation"
 msgstr ""
@@ -114,8 +117,8 @@ msgstr ""
 msgid "Список об’єктів :ref:`LegislationItem`. Генерується автоматично, лише для читання."
 msgstr "List of :ref:`LegislationItem` objects. Auto-generated, read-only."
 
-msgid "Норма Закону №4888, що визначає підставу відхилення."
-msgstr "The norm of the Law No. 4888 that defines the rejection reason."
+msgid "Норма законодавства, що визначає підставу відхилення. Для підстав за правилами організатора (`ORGANIZER_RULES`) - порожній список."
+msgstr "The legislation that defines the rejection reason. An empty list for the reasons by the organizer rules (`ORGANIZER_RULES`)."
 
 msgid "Правила"
 msgstr "Rules"

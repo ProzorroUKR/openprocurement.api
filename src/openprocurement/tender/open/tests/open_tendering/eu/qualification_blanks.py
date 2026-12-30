@@ -1,6 +1,6 @@
-from openprocurement.api.constants import REJECTION_REASONS
 from openprocurement.tender.core.constants import QUALIFICATION_ACTIVATION_BLOCKING_CRITERIA
 from openprocurement.tender.open.tests.open_tendering.ua.award_blanks import (
+    REJECTION_REASONS,
     TENDERER_REASON,
     TENDERER_REASON_CODE,
     WINNER_REASON_CODE,

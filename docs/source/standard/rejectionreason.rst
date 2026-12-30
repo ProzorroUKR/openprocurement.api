@@ -6,16 +6,17 @@
 RejectionReason
 ===============
 
-Підстава відхилення відповідно до Закону №4888. Використовується в полі `rejectionReasons` об'єктів :ref:`award` процедур `openTendering`, `competitiveOrdering`, `priceQuotation` та :ref:`qualification` процедури `openTendering`.
+Підстава відхилення з довідника підстав відхилення процедури. Використовується в полі `rejectionReasons` об'єктів :ref:`award` процедур `openTendering`, `competitiveOrdering`, `priceQuotation`, `requestForProposal` та :ref:`qualification` процедур `openTendering`, `requestForProposal`.
 
-Підстави відхилення застосовуються до закупівель за Законом №4888: `openTendering` - завжди, `competitiveOrdering` та `priceQuotation` - якщо закупівлю створено після набрання чинності Законом №4888. Закупівлі цих процедур, створені раніше, відхиляються за попередніми правилами (поле `rejectionReasons` не використовується).
+Підстави відхилення застосовуються до закупівель: `openTendering` - завжди, `competitiveOrdering`, `priceQuotation` та `requestForProposal` - якщо закупівлю створено після набрання чинності Законом №4888. Закупівлі цих процедур, створені раніше, відхиляються за попередніми правилами (поле `rejectionReasons` не використовується).
 
-Замовник обирає підставу за кодом `code` та за потреби додає пояснення `rationale`. Інші поля підстави заповнюються системою з довідника підстав відхилення.
+Замовник обирає підставу за кодом `code` та за потреби додає пояснення `rationale`. Інші поля підстави заповнюються системою з довідника підстав відхилення процедури. Коди підстав у різних довідниках можуть збігатися, але зміст підстав відрізняється, тому підстава визначається кодом у межах довідника процедури.
 
 Довідники `standards <https://github.com/ProzorroUKR/standards>`_:
 
-* `codelists/tender/rejection_reasons/rejection_reasons_4888.json` - підстави відхилення;
-* `codelists/tender/rejection_reasons/rejection_reasons_rules.json` - коди підстав відхилення, доступні для процедури.
+* `codelists/tender/rejection_reasons/rejection_reasons_rules.json` - довідник підстав відхилення процедури (`dictionary`) та коди підстав відхилення, доступні для процедури (`codes`);
+* `codelists/tender/rejection_reasons/rejection_reasons_4888.json` - підстави відхилення відповідно до Закону №4888 (`openTendering`, `competitiveOrdering`, `priceQuotation`);
+* `codelists/tender/rejection_reasons/rejection_reasons_RFP.json` - підстави відхилення за правилами організатора (`requestForProposal`).
 
 Схема
 -----
@@ -23,7 +24,7 @@ RejectionReason
 :code:
     рядок, обов'язковий
 
-    Код підстави відхилення з довідника. Підстава має бути доступна для процедури та мати значення `relatesTo`, допустиме для об'єкта:
+    Код підстави відхилення з довідника процедури. Підстава має бути доступна для процедури та мати значення `relatesTo`, допустиме для об'єкта:
 
     * :ref:`qualification` - `tenderer`;
     * :ref:`award` - `tenderer` або `winner`.
@@ -67,12 +68,12 @@ RejectionReason
 :scheme:
     рядок, генерується автоматично, лише для читання
 
-    Довідник підстав відхилення (`LAW4888`).
+    Схема підстав відхилення: `LAW4888` - підстави відповідно до Закону №4888, `ORGANIZER_RULES` - підстави за правилами організатора (`requestForProposal`).
 
 :legislation:
     Список об’єктів :ref:`LegislationItem`. Генерується автоматично, лише для читання.
 
-    Норма Закону №4888, що визначає підставу відхилення.
+    Норма законодавства, що визначає підставу відхилення. Для підстав за правилами організатора (`ORGANIZER_RULES`) - порожній список.
 
 Правила
 -------
