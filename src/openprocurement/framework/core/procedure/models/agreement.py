@@ -16,8 +16,8 @@ from openprocurement.framework.core.procedure.models.contract import Contract
 from openprocurement.framework.core.procedure.models.framework import (
     AdditionalClassification,
     DKClassification,
-    Item,
 )
+from openprocurement.framework.core.procedure.models.item import Item
 
 
 class PatchAgreement(Model):

@@ -1,18 +1,16 @@
-import standards
 from pydantic import field_validator
 
 from openprocurement.api.procedure.errors import ValidationError
 from openprocurement.api.procedure.models.organization import (
     ProcuringEntityKind,
 )
+from openprocurement.framework.core.constants import AUTHORIZED_CPB
 from openprocurement.framework.core.procedure.models.address import FullAddress
 from openprocurement.framework.core.procedure.models.contact import PatchContactPoint
 from openprocurement.framework.core.procedure.models.identifier import Identifier
 from openprocurement.framework.core.procedure.models.organization import (
     ProcuringEntity as BaseProcuringEntity,
 )
-
-AUTHORIZED_CPB = standards.load("organizations/authorized_cpb.json")
 
 
 class CentralProcuringEntity(BaseProcuringEntity):

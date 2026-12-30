@@ -44,6 +44,7 @@ class QualificationsListResource(RestrictedResourceListingMixin, MongodbResource
         "status",
         "documents",
         "date",
+        "next_check",
         "public_modified",
         "public_ts",
     }
@@ -75,19 +76,25 @@ class QualificationsResource(FrameworkBaseResource):
             "config": qualification["config"],
         }
 
+    def fetch_related_objects(self, submission_id):
+        request_fetch_submission(self.request, submission_id)
+        framework = self.request.validated["framework"]
+        if agreement_id := framework.get("agreementID"):
+            request_fetch_agreement(self.request, agreement_id)
+
     def patch(self):
         self.state.qualification.validate_qualification_patch_request()
         updated = self.request.validated["data"]
         qualification = self.request.validated["qualification"]
         qualification_src = self.request.validated["qualification_src"]
-        if updated:
+        if self.request.authenticated_role == "chronograph":
+            self.fetch_related_objects(qualification["submissionID"])
+            self.state.qualification.on_chronograph_patch(qualification)
+            self.save_all_objects()
+        elif updated:
             qualification = self.request.validated["qualification"] = updated
 
-            # fetch related data
-            request_fetch_submission(self.request, updated["submissionID"])
-            framework = self.request.validated["framework"]
-            if agreement_id := framework.get("agreementID"):
-                request_fetch_agreement(self.request, agreement_id)
+            self.fetch_related_objects(updated["submissionID"])
 
             self.state.qualification.on_patch(qualification_src, qualification)
 

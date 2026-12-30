@@ -5,6 +5,7 @@ from openprocurement.api.context import get_request, get_request_now, get_reques
 from openprocurement.api.utils import context_unpack
 from openprocurement.framework.core.constants import (
     AGREEMENT_TERMINATION_DETAILS_NOT_ENOUGH_SUBMISSIONS,
+    DEFAULT_WORKING_DAYS_CONFIG,
 )
 from openprocurement.framework.core.procedure.utils import (
     get_framework_number_of_submissions,
@@ -33,9 +34,9 @@ class BaseChronographEventsMixing:
 
 
 class FrameworkChronographEventsMixing(BaseChronographEventsMixing):
+    working_days_config = DEFAULT_WORKING_DAYS_CONFIG
     min_submissions_number = 3
     min_submissions_number_days = 15
-    min_submissions_number_working_days = False
 
     def on_chronograph_patch(self, data):
         self.check_status(data)
@@ -75,7 +76,7 @@ class FrameworkChronographEventsMixing(BaseChronographEventsMixing):
                 dt_from_iso(period_start),
                 timedelta(days=self.min_submissions_number_days),
                 framework=data,
-                working_days=self.min_submissions_number_working_days,
+                working_days=self.working_days_config["minSubmissionsNumberDays"],
                 ceil=True,
             )
 

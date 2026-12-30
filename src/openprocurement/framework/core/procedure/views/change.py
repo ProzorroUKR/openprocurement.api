@@ -1,4 +1,4 @@
-from openprocurement.api.procedure.utils import get_items
+from openprocurement.api.procedure.utils import get_items, set_item
 from openprocurement.api.utils import context_unpack, json_view, update_logging_context
 from openprocurement.framework.core.procedure.serializers.change import ChangeSerializer
 from openprocurement.framework.core.procedure.serializers.framework import (
@@ -79,3 +79,27 @@ class CoreChangeResource(FrameworkBaseResource):
             change_id=change["id"],
         )
         return {"data": self.serializer_class(change).data}
+
+
+class CoreTenderingChangeResource(CoreChangeResource):
+    @json_view(
+        content_type="application/json",
+        permission="edit_framework",
+    )
+    def patch(self):
+        self.state.validate_change_patch_request()
+        updated = self.request.validated["data"]
+        if updated:
+            framework = self.request.validated["framework"]
+            change = self.request.validated["change"]
+            set_item(framework, "changes", change["id"], updated)
+            self.state.on_change_patch(change, updated, framework)
+            self.save_all_objects()
+            self.LOGGER.info(
+                f"Updated framework change {change['id']}",
+                extra=context_unpack(
+                    self.request,
+                    {"MESSAGE_ID": "framework_change_patch"},
+                ),
+            )
+            return {"data": self.serializer_class(updated, framework=framework).data}

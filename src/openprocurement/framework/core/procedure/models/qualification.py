@@ -3,7 +3,7 @@ from typing import Any, Literal
 from pydantic import Field
 
 from openprocurement.api.context import get_request_now
-from openprocurement.api.procedure.models.base import Model
+from openprocurement.api.procedure.models.base import DocumentIdMixin, Model
 from openprocurement.api.procedure.models.period import Period
 from openprocurement.api.procedure.types import (
     IsoDateTime,
@@ -35,7 +35,12 @@ class Qualification(FrameworkRootModel):
     attachments_: dict[str, Any] = Field(default_factory=dict, alias="_attachments")
     config: Any = None
     complaintPeriod: Period | None = None
+    next_check: Any = None
     mode: Literal["test"] | None = None
+
+
+class QualificationChronographData(DocumentIdMixin):
+    next_check: Any = None
 
 
 class QualificationConfig(Model):

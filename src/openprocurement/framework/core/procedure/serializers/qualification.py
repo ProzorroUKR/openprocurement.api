@@ -1,3 +1,5 @@
+from typing import Any
+
 from openprocurement.api.constants import FRAMEWORK_CONFIG_JSONSCHEMAS
 from openprocurement.api.context import get_request
 from openprocurement.api.procedure.serializers.base import (
@@ -9,6 +11,9 @@ from openprocurement.api.procedure.serializers.config import (
     none_is_false_serializer,
 )
 from openprocurement.api.utils import request_fetch_framework
+from openprocurement.framework.core.procedure.serializers.question import (
+    QuestionSerializer,
+)
 from openprocurement.tender.core.procedure.serializers.document import (
     DocumentSerializer,
 )
@@ -35,11 +40,16 @@ class QualificationSerializer(BaseUIDSerializer):
     }
     serializers = {
         "documents": ListSerializer(DocumentSerializer),
+        "questions": ListSerializer(QuestionSerializer),
     }
 
     def __init__(self, data: dict):
         super().__init__(data)
         self.private_fields = set(self.base_private_fields)
+
+    def serialize(self, data: dict[str, Any], **kwargs) -> dict[str, Any]:
+        kwargs["owner_token"] = self.raw.get("framework_token")
+        return super().serialize(data, **kwargs)
 
 
 def qualification_config_default_value(key):

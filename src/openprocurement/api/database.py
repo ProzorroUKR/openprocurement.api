@@ -312,7 +312,11 @@ class MongodbStore:
             self.rename_id(e)
         return results
 
-    def save_data(self, collection, data, insert=False, modified=True):
+    def build_save_pipeline(self, data, insert=False, modified=True):
+        """
+        The document and the pipeline that writes it as a whole: split from save_data,
+        so that a bulk write builds the same pipeline for many documents at once
+        """
         uid = data.pop("id" if "id" in data else "_id")
         revision = data.pop("rev" if "rev" in data else "_rev", None)
 
@@ -339,6 +343,10 @@ class MongodbStore:
                     }
                 }
             )
+        return uid, revision, pipeline
+
+    def save_data(self, collection, data, insert=False, modified=True):
+        uid, revision, pipeline = self.build_save_pipeline(data, insert=insert, modified=modified)
         session = get_db_session()
         started_at = monotonic()
         # update_one instead of find_one_and_update: the previous document is not needed,

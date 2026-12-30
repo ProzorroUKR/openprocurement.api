@@ -20,6 +20,8 @@ from openprocurement.framework.core.procedure.mask import (
 
 LOGGER = getLogger(__name__)
 
+BLOCKING_COMPLAINT_STATUSES = ("pending", "accepted", "satisfied")
+
 
 def extract_path(request):
     try:
@@ -74,6 +76,15 @@ def extract_agreement_doc(request):
     return extract_object_doc(request, "agreement", mask_mapping=AGREEMENT_MASK_MAPPING)
 
 
+def has_blocking_complaints(obj):
+    """a complaint under review stops the transitions of the object it is filed against"""
+    return any(complaint.get("status") in BLOCKING_COMPLAINT_STATUSES for complaint in obj.get("complaints") or [])
+
+
+def has_satisfied_complaints(obj):
+    return any(complaint.get("status") == "satisfied" for complaint in obj.get("complaints") or [])
+
+
 def get_framework_number_of_submissions(request, framework):
     framework_id = framework.get("_id") if isinstance(framework, dict) else framework.id
     result = request.registry.mongodb.submissions.count_total_submissions_by_framework_id(framework_id)
@@ -84,6 +95,11 @@ def get_framework_number_of_submissions(request, framework):
 def is_framework_owner(request, item):
     acc_token = extract_access_token(request)
     return request.authenticated_userid == item["framework_owner"] and acc_token == item["framework_token"]
+
+
+def is_submission_owner(request, item):
+    acc_token = extract_access_token(request)
+    return request.authenticated_userid == item["submission_owner"] and acc_token == item["submission_token"]
 
 
 def is_tender_owner(request, item):

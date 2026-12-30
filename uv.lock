@@ -1090,7 +1090,7 @@ requires-dist = [
     { name = "sentry-sdk", specifier = "==2.29.1" },
     { name = "setuptools", specifier = "==81.0.0" },
     { name = "simplejson", specifier = "==3.17.2" },
-    { name = "standards", git = "https://github.com/ProzorroUKR/standards.git?rev=5d50869330861a84bec3f8a8ede2f778a81791fe" },
+    { name = "standards", git = "https://github.com/ProzorroUKR/standards.git?rev=b58aa4b4fabdeb2750947ec2c85ae8078f4b500d" },
     { name = "tzlocal", specifier = "==2.1" },
     { name = "uvicorn", specifier = ">=0.35.0" },
     { name = "webob", specifier = "==1.8.11" },
@@ -2031,7 +2031,7 @@ wheels = [
 [[package]]
 name = "standards"
 version = "1.0.310"
-source = { git = "https://github.com/ProzorroUKR/standards.git?rev=5d50869330861a84bec3f8a8ede2f778a81791fe#5d50869330861a84bec3f8a8ede2f778a81791fe" }
+source = { git = "https://github.com/ProzorroUKR/standards.git?rev=b58aa4b4fabdeb2750947ec2c85ae8078f4b500d#b58aa4b4fabdeb2750947ec2c85ae8078f4b500d" }
 
 [[package]]
 name = "statsd"

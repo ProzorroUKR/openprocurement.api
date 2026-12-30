@@ -12,21 +12,17 @@ from openprocurement.api.constants import (
 )
 from openprocurement.api.context import get_request
 from openprocurement.api.procedure.errors import ConversionError, ValidationError
-from openprocurement.api.procedure.models.address import Address
 from openprocurement.api.procedure.models.base import DocumentIdMixin, Model, model_field_validator
-from openprocurement.api.procedure.models.item import (
-    AdditionalClassification as BaseAdditionalClassification,
-)
 from openprocurement.api.procedure.models.item import (
     Classification as BaseClassification,
 )
-from openprocurement.api.procedure.models.item import CPVClassification, validate_ccce_ua
-from openprocurement.api.procedure.models.item import Item as BaseItem
+from openprocurement.api.procedure.models.item import (
+    validate_ccce_ua,
+)
 from openprocurement.api.procedure.models.organization import (
     Organization as BaseOrganization,
 )
 from openprocurement.api.procedure.models.period import PeriodEndRequired
-from openprocurement.api.procedure.models.unit import ItemUnit
 from openprocurement.api.procedure.types import (
     IsoDateTime,
 )
@@ -36,6 +32,7 @@ from openprocurement.framework.core.procedure.models.document import (
     Document,
     PostDocument,
 )
+from openprocurement.framework.core.procedure.models.item import Item
 from openprocurement.framework.core.procedure.models.question import Question
 from openprocurement.framework.core.utils import generate_framework_pretty_id
 
@@ -44,14 +41,6 @@ def validate_sandbox_only(value):
     """a field allowed in the sandbox mode only"""
     if value and not SANDBOX_MODE:
         raise ConversionError("Rogue field")
-
-
-class Item(BaseItem):
-    classification: CPVClassification
-    additionalClassifications: list[BaseAdditionalClassification] = []
-    deliveryDate: PeriodEndRequired
-    deliveryAddress: Address
-    unit: ItemUnit
 
 
 class DKClassification(BaseClassification):
@@ -75,6 +64,25 @@ class AdditionalClassification(BaseClassification):
 
 class EnquiryPeriod(PeriodEndRequired):
     clarificationsUntil: IsoDateTime | None = None
+    invalidationDate: IsoDateTime | None = None
+
+
+TenderingFrameworkStatus = Literal[
+    "draft",
+    "active.tendering",
+    "active.qualification",
+    "active",
+    "complete",
+    "cancelled",
+]
+
+
+class TenderingFrameworkMixin(Model):
+    initialTenderPeriod: PeriodEndRequired
+
+
+class PatchTenderingFrameworkMixin(Model):
+    initialTenderPeriod: PeriodEndRequired | None = None
 
 
 class PostFramework(Model):
@@ -177,6 +185,7 @@ class Framework(FrameworkRootModel):
     period: PeriodEndRequired | None = None
     qualificationPeriod: PeriodEndRequired
     enquiryPeriod: EnquiryPeriod | None = None
+    complaintPeriod: PeriodEndRequired | None = None
     changes: list[Change] | None = None
     attachments_: dict[str, Any] = Field(default_factory=dict, alias="_attachments")
     next_check: Any = None

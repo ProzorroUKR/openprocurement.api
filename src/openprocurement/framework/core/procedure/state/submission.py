@@ -59,6 +59,10 @@ class SubmissionState(SubmissionConfigMixin, BaseState):
     submission_patch_owner_exempt_roles: tuple = ("Administrator",)
     # submission status changes allowed by its owner
     submission_status_changes: dict = {"draft": ("draft", "active", "deleted")}
+    # the status the tenderer submits its submission with
+    activation_status: str = "active"
+    # the framework statuses a submission can be added / updated in
+    submission_framework_statuses: tuple = ("active",)
 
     def __init__(self, request, framework=None):
         super().__init__(request)
@@ -124,7 +128,7 @@ class SubmissionState(SubmissionConfigMixin, BaseState):
 
     def validate_submission_framework_status(self):
         framework_status = self.request.validated["framework"].get("status", "")
-        if framework_status != "active":
+        if framework_status not in self.submission_framework_statuses:
             raise_operation_error(
                 self.request,
                 f"Can't {OPERATIONS.get(self.request.method)} submission in current ({framework_status}) framework status",
@@ -167,11 +171,13 @@ class SubmissionState(SubmissionConfigMixin, BaseState):
         submission = request.validated["submission"]
         old_status = submission["status"]
         new_status = request.validated["data"].get("status", old_status)
-        if new_status != "active" or old_status == new_status:
+        if new_status != self.activation_status or old_status == new_status:
             return
         framework_id = submission["frameworkID"]
         identifier_id = submission["tenderers"][0]["identifier"]["id"]
-        if request.registry.mongodb.submissions.count_active_submissions_by_framework_id(framework_id, identifier_id):
+        if request.registry.mongodb.submissions.count_submissions_by_framework_id(
+            framework_id, identifier_id, self.activation_status
+        ):
             raise_operation_error(request, f"Tenderer already have active submission for framework {framework_id}")
         if request.registry.mongodb.agreements.has_active_suspended_contracts(framework_id, identifier_id):
             raise_operation_error(

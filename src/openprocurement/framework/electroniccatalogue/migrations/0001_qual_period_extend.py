@@ -13,12 +13,10 @@ from openprocurement.api.migrations.base import (
 )
 from openprocurement.api.procedure.utils import parse_date
 from openprocurement.api.utils import get_now
+from openprocurement.framework.core.constants import SUBMISSION_STAND_STILL_DURATION
 from openprocurement.framework.core.procedure.state.agreement import AgreementState
 from openprocurement.framework.core.procedure.state.framework import FrameworkState
-from openprocurement.framework.core.utils import (
-    SUBMISSION_STAND_STILL_DURATION,
-    calculate_framework_full_date,
-)
+from openprocurement.framework.core.utils import calculate_framework_full_date
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 logger = logging.getLogger(__name__)

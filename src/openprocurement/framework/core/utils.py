@@ -29,13 +29,6 @@ from openprocurement.framework.core.procedure.utils import save_object
 from openprocurement.tender.core.utils import ACCELERATOR_RE
 
 LOGGER = getLogger("openprocurement.framework.core")
-ENQUIRY_PERIOD_DURATION = 10
-SUBMISSION_STAND_STILL_DURATION = 30
-ENQUIRY_STAND_STILL_TIME = 3
-MILESTONE_CONTRACT_STATUSES = {
-    "ban": "suspended",
-    "terminated": "terminated",
-}
 
 
 class FrameworkTypePredicate:

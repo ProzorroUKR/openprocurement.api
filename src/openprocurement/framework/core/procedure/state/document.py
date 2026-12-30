@@ -86,10 +86,30 @@ class FrameworkChangeDocumentState(FrameworkDocumentStateMixin, FrameworkState):
 
     def validate_document_operation_allowed(self):
         status = self.request.validated["framework"].get("status", "")
-        if status != "active":
+        if status not in self.change_framework_statuses:
             raise_operation_error(
                 self.request,
                 f"Can't {OPERATIONS.get(self.request.method)} change in current ({status}) framework status",
+            )
+
+
+class FrameworkCancellationDocumentState(FrameworkDocumentStateMixin, FrameworkState):
+    item_name = "cancellation"
+    document_owner_item_name = "framework"
+
+    def validate_document_operation_allowed(self):
+        status = self.request.validated["framework"].get("status", "")
+        if status not in self.cancellation_framework_statuses:
+            raise_operation_error(
+                self.request,
+                f"Can't {OPERATIONS.get(self.request.method)} document in current ({status}) framework status",
+            )
+        cancellation_status = self.request.validated["cancellation"]["status"]
+        if cancellation_status not in ("draft", "pending"):
+            raise_operation_error(
+                self.request,
+                f"Can't {OPERATIONS.get(self.request.method)} document "
+                f"in current ({cancellation_status}) cancellation status",
             )
 
 

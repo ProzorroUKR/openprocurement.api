@@ -8,11 +8,13 @@ from openprocurement.framework.core.procedure.utils import save_object
 from openprocurement.framework.core.procedure.views.base import FrameworkBaseResource
 
 
-def resolve_question(request):
+def resolve_question(request, container=None):
     match_dict = request.matchdict
     if match_dict.get("question_id"):
         question_id = match_dict["question_id"]
-        question = get_items(request, request.validated["framework"], "questions", question_id)
+        if container is None:
+            container = request.validated["framework"]
+        question = get_items(request, container, "questions", question_id)
         request.validated["question"] = question[0]
 
 

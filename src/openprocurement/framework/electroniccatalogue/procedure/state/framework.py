@@ -1,5 +1,8 @@
 from openprocurement.api.context import get_request
 from openprocurement.api.validation import validate_json_data
+from openprocurement.framework.core.constants import (
+    ELECTRONIC_CATALOGUE_WORKING_DAYS_CONFIG,
+)
 from openprocurement.framework.core.procedure.models.framework import (
     FrameworkChronographData,
 )
@@ -24,10 +27,9 @@ class ElectronicDialogueFrameworkState(FrameworkState):
 
     qualification_class = ElectronicDialogueQualificationState
     submission_class = ElectronicDialogueSubmissionState
-    working_days = True
+    working_days_config = ELECTRONIC_CATALOGUE_WORKING_DAYS_CONFIG
     min_submissions_number = 1
     min_submissions_number_days = 20
-    min_submissions_number_working_days = True
 
     def get_patch_data_model(self):
         request = get_request()

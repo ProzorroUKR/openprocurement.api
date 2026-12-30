@@ -7,6 +7,9 @@ from openprocurement.api.procedure.serializers.base import (
     ListSerializer,
 )
 from openprocurement.api.procedure.serializers.config import BaseConfigSerializer
+from openprocurement.framework.core.procedure.serializers.cancellation import (
+    CancellationSerializer,
+)
 from openprocurement.framework.core.procedure.serializers.change import ChangeSerializer
 from openprocurement.framework.core.procedure.serializers.question import (
     QuestionSerializer,
@@ -37,6 +40,7 @@ class FrameworkSerializer(BaseUIDSerializer):
         "documents": ListSerializer(DocumentSerializer),
         "questions": ListSerializer(QuestionSerializer),
         "changes": ListSerializer(ChangeSerializer),
+        "cancellations": ListSerializer(CancellationSerializer),
     }
 
     def __init__(self, data: dict):
@@ -71,4 +75,5 @@ class FrameworkConfigSerializer(BaseConfigSerializer):
         "clarificationUntilDuration": framework_config_default_serializer("clarificationUntilDuration"),
         "qualificationComplainDuration": framework_config_default_serializer("qualificationComplainDuration"),
         "hasItems": framework_config_default_serializer("hasItems"),
+        "hasMarketplace": framework_config_default_serializer("hasMarketplace"),
     }

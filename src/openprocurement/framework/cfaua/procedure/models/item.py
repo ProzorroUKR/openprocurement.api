@@ -4,7 +4,7 @@ from openprocurement.api.procedure.models.item import TechFeatureItemMixin
 from openprocurement.api.procedure.types import (
     MD5,
 )
-from openprocurement.framework.core.procedure.models.framework import Item as BaseItem
+from openprocurement.framework.core.procedure.models.item import Item as BaseItem
 
 
 class Item(TechFeatureItemMixin, BaseItem):

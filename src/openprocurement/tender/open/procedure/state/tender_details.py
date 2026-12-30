@@ -108,10 +108,7 @@ class SimpleDefenseTenderDetailsState(TenderDetailsMixin, TenderState):
 
 class COTenderDetailsState(TenderDetailsMixin, COTenderState):
     agreement_procuring_entity_match_except_defense = True
-    agreement_allowed_types = [
-        AgreementType.DEFENSE_PURCHASING_SYSTEM,
-        AgreementType.DYNAMIC_PURCHASING_SYSTEM,
-    ]
+    agreement_allowed_types = [AgreementType.DEFENSE_PURCHASING_SYSTEM]
     contract_template_required = True
     working_days_config = CALENDAR_DAYS_CONFIG
 

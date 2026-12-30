@@ -48,6 +48,7 @@ class FrameworkBaseResource(BaseResource):  # TODO: make more specific classes
             (Allow, Everyone, "view_qualification"),
             (Allow, "g:bots", "create_qualification"),
             (Allow, "g:bots", "edit_qualification"),
+            (Allow, "g:chronograph", "edit_qualification"),
             (Allow, "g:framework_owner", "edit_qualification"),
             (Allow, "g:brokers", "edit_qualification"),
             (Allow, "g:Administrator", "edit_qualification"),

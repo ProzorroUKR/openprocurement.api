@@ -7,9 +7,9 @@ from openprocurement.api.procedure.serializers.base import BaseSerializer
 
 
 class HiddenAuthorSerializer(BaseHiddenAuthorSerializer):
-    def serialize(self, data: dict[str, Any], framework=None, **kwargs) -> dict[str, Any]:
+    def serialize(self, data: dict[str, Any], framework=None, owner_token=None, **kwargs) -> dict[str, Any]:
         data = data.copy()
-        data["hash"] = self.get_hash(framework["owner_token"])
+        data["hash"] = self.get_hash(owner_token or framework["owner_token"])
         return super().serialize(data, **kwargs)
 
 
