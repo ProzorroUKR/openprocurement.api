@@ -1,0 +1,32 @@
+POST /api/2.5/frameworks/5cb1eccc7603418289dc2ea54528f587/cancellations/1df5887b6b0f44f9b01f6851e65989b7/documents?acc_token=e4c3b05f066142acbc5ad4ef40800ab8 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "title": "cancellation.p7s",
+    "url": "http://public-docs-sandbox.prozorro.gov.ua/get/4429f1737fcf4feaaef9d31def03c888?Signature=fB7RnAM%2FcRWt9CfcmweUTPn4zHz67GdCsQAP6uOUvTj5vly%2BKpsH52ehKzxAPRguxfNGWAm2GGfvr9J1a3c5DA%3D%3D&KeyID=a8968c46",
+    "hash": "md5:00000000000000000000000000000000",
+    "format": "application/pkcs7-signature"
+  }
+}
+
+
+HTTP/1.0 201 Created
+Content-Type: application/json
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/5cb1eccc7603418289dc2ea54528f587/cancellations/1df5887b6b0f44f9b01f6851e65989b7/documents/579184e63f4b495d89e7c46921d762d5
+
+{
+  "data": {
+    "title": "cancellation.p7s",
+    "format": "application/pkcs7-signature",
+    "language": "uk",
+    "hash": "md5:00000000000000000000000000000000",
+    "url": "http://public-docs-sandbox.prozorro.gov.ua/get/4429f1737fcf4feaaef9d31def03c888?Signature=QjlkghAPkPQm4AR7o%2B0YVb0AN07lUhbqWztHHUxB1sgNBoxO4Dt%2BVWWdvgOT6ydXeeAQCaOA5hUydYeOe5CACQ%3D%3D&KeyID=a8968c46",
+    "id": "579184e63f4b495d89e7c46921d762d5",
+    "datePublished": "2027-01-01T00:00:00+02:00",
+    "dateModified": "2027-01-01T00:00:00+02:00"
+  }
+}
+

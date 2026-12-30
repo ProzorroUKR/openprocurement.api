@@ -70,7 +70,8 @@ Content-Type: application/json
     "restrictedDerivatives": true,
     "clarificationUntilDuration": 3,
     "qualificationComplainDuration": 0,
-    "hasItems": false
+    "hasItems": false,
+    "hasMarketplace": false
   }
 }
 

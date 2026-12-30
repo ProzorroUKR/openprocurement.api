@@ -1,0 +1,29 @@
+POST /api/2.5/frameworks/5cb1eccc7603418289dc2ea54528f587/cancellations?acc_token=e4c3b05f066142acbc5ad4ef40800ab8 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "reason": "Відсутня подальша потреба в закупівлі з використанням рамкової угоди",
+    "reasonType": "noDemand"
+  }
+}
+
+
+HTTP/1.0 201 Created
+Content-Type: application/json
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/5cb1eccc7603418289dc2ea54528f587/cancellations/1df5887b6b0f44f9b01f6851e65989b7
+
+{
+  "data": {
+    "reason": "Відсутня подальша потреба в закупівлі з використанням рамкової угоди",
+    "reasonType": "noDemand",
+    "status": "draft",
+    "id": "1df5887b6b0f44f9b01f6851e65989b7",
+    "dateCreated": "2027-01-01T00:00:00+02:00",
+    "date": "2027-01-01T00:00:00+02:00",
+    "dateModified": "2027-01-01T00:00:00+02:00"
+  }
+}
+

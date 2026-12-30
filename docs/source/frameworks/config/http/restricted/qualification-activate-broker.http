@@ -1,4 +1,4 @@
-PATCH /api/2.5/qualifications/0e6beb9c9e304634b88ca7f97cfeede7?acc_token=f489e57b2dbf4045944ed735a1c4ec2e HTTP/1.0
+PATCH /api/2.5/qualifications/44f60eecb8ae4a9da813b33304523c18?acc_token=f489e57b2dbf4045944ed735a1c4ec2e HTTP/1.0
 Authorization: Bearer brokerr
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -44,7 +44,7 @@ Content-Type: application/json
     "date": "2027-01-01T00:00:00+02:00",
     "dateModified": "2027-01-01T00:00:00+02:00",
     "qualificationType": "defensePurchasingSystem",
-    "id": "0e6beb9c9e304634b88ca7f97cfeede7"
+    "id": "44f60eecb8ae4a9da813b33304523c18"
   },
   "config": {
     "restricted": true,

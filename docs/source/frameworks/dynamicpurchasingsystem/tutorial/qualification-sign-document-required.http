@@ -1,0 +1,26 @@
+PATCH /api/2.5/qualifications/cf53fd273ae24794aab173667cb946b5?acc_token=2978af795d7e432b8e82f6ffcce68e46 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "status": "active"
+  }
+}
+
+
+HTTP/1.0 422 Unprocessable Entity
+Content-Type: application/json
+
+{
+  "status": "error",
+  "errors": [
+    {
+      "location": "body",
+      "name": "documents",
+      "description": "Document with type 'evaluationReports' and format pkcs7-signature is required"
+    }
+  ]
+}
+

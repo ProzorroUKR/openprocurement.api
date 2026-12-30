@@ -1,0 +1,122 @@
+GET /api/2.5/frameworks/795561aa0e224edd9a9d4df194fcd737 HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "prettyID": "UA-F-2027-01-01-000001",
+    "title": "Ноутбуки та монітори",
+    "description": "Закупівля комп'ютерної техніки та моніторів",
+    "frameworkType": "dynamicPurchasingSystem",
+    "status": "active.qualification",
+    "procuringEntity": {
+      "name": "Державне управління справами",
+      "identifier": {
+        "scheme": "UA-EDR",
+        "id": "40996564",
+        "legalName": "Назва організації"
+      },
+      "address": {
+        "streetAddress": "вул. Банкова, 11, корпус 1",
+        "locality": "м. Київ",
+        "region": "м. Київ",
+        "postalCode": "01220",
+        "countryName": "Україна"
+      },
+      "contactPoint": {
+        "name": "Державне управління справами",
+        "email": "aa@aa.com",
+        "telephone": "+0440000000"
+      },
+      "kind": "central"
+    },
+    "items": [
+      {
+        "id": "803dba90636e4e5b99926d618caea05a",
+        "description": "Ноутбуки",
+        "classification": {
+          "scheme": "ДК021",
+          "id": "03111600-8",
+          "description": "Mustard seeds"
+        },
+        "profile": "655360-30000000-889652-40000777",
+        "category": "655360-30000000-889652",
+        "active": true
+      },
+      {
+        "id": "b75c30a76f3d45c5b523e21b15a01071",
+        "description": "Монітори",
+        "classification": {
+          "scheme": "ДК021",
+          "id": "03111600-8",
+          "description": "Mustard seeds"
+        },
+        "profile": "655360-30000000-889652-40000777",
+        "category": "655360-30000000-889652",
+        "active": true
+      }
+    ],
+    "classification": {
+      "scheme": "ДК021",
+      "id": "03111600-8",
+      "description": "Mustard seeds"
+    },
+    "additionalClassifications": [
+      {
+        "scheme": "ДК003",
+        "id": "17.21.1",
+        "description": "папір і картон гофровані, паперова й картонна тара"
+      }
+    ],
+    "documents": [
+      {
+        "title": "framework.doc",
+        "format": "application/msword",
+        "language": "uk",
+        "id": "f6718afc2fdb4aa5a7909796e55545fa",
+        "datePublished": "2027-01-01T00:00:00+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/a23a7e032fda41899f0bb585cfef9244?Signature=cX2gw4fj8ghHHoVP9N%2BCAk%2BD47MWUfjHsvVZ4PtliT3Ij2QV1csGuXULKIpHistPNDkOLwjbv9Docx6P0UhnAg%3D%3D&KeyID=a8968c46",
+        "dateModified": "2027-01-01T00:00:00+02:00"
+      }
+    ],
+    "owner": "broker",
+    "date": "2027-01-01T00:00:00+02:00",
+    "dateCreated": "2027-01-01T00:00:00+02:00",
+    "dateModified": "2027-02-11T00:00:01+02:00",
+    "period": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2028-02-05T00:00:00+02:00"
+    },
+    "qualificationPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2028-02-05T00:00:00+02:00"
+    },
+    "enquiryPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-02-01T00:00:00+02:00",
+      "invalidationDate": "2027-01-02T00:00:00+02:00"
+    },
+    "complaintPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-02-07T00:00:00+02:00"
+    },
+    "initialTenderPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-02-11T00:00:00+02:00"
+    },
+    "id": "795561aa0e224edd9a9d4df194fcd737"
+  },
+  "config": {
+    "restrictedDerivatives": false,
+    "clarificationUntilDuration": 0,
+    "qualificationComplainDuration": 10,
+    "hasItems": true,
+    "hasMarketplace": true
+  }
+}
+

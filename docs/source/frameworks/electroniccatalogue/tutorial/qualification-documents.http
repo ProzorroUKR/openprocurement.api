@@ -1,4 +1,4 @@
-GET /api/2.5/qualifications/6fce332a98dc49939a6a6f0dc2fa33c6/documents HTTP/1.0
+GET /api/2.5/qualifications/6e51744664dd4c9d9c8511622ffe89c0/documents HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 

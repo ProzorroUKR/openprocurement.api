@@ -1,0 +1,239 @@
+GET /api/2.5/frameworks/5b609561dbef406a93936c40b3441d22 HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "prettyID": "UA-F-2027-01-01-000001",
+    "title": "Узагальнена назва закупівлі",
+    "description": "Назва предмета закупівлі",
+    "frameworkType": "dynamicPurchasingSystem",
+    "status": "active",
+    "procuringEntity": {
+      "name": "Державне управління справами",
+      "identifier": {
+        "scheme": "UA-EDR",
+        "id": "40996564",
+        "legalName": "Назва організації"
+      },
+      "address": {
+        "streetAddress": "вул. Банкова, 11, корпус 1",
+        "locality": "м. Київ",
+        "region": "м. Київ",
+        "postalCode": "01220",
+        "countryName": "Україна"
+      },
+      "contactPoint": {
+        "name": "Державне управління справами",
+        "email": "aa@aa.com",
+        "telephone": "+0440000000"
+      },
+      "kind": "central"
+    },
+    "items": [
+      {
+        "id": "1ae11540272f4a018c3897029072aa61",
+        "description": "Ноутбуки",
+        "classification": {
+          "scheme": "ДК021",
+          "id": "03111600-8",
+          "description": "Mustard seeds"
+        },
+        "profile": "655360-30000000-889652-40000777",
+        "category": "655360-30000000-889652",
+        "active": false
+      },
+      {
+        "id": "4f12a862cdd942cab8d186c63b1c1172",
+        "description": "Монітори",
+        "classification": {
+          "scheme": "ДК021",
+          "id": "03111600-8",
+          "description": "Mustard seeds"
+        },
+        "profile": "655360-30000000-889652-40000777",
+        "category": "655360-30000000-889652",
+        "active": true
+      }
+    ],
+    "classification": {
+      "scheme": "ДК021",
+      "id": "03111600-8",
+      "description": "Mustard seeds"
+    },
+    "additionalClassifications": [
+      {
+        "scheme": "ДК003",
+        "id": "17.21.1",
+        "description": "папір і картон гофровані, паперова й картонна тара"
+      }
+    ],
+    "owner": "broker",
+    "date": "2027-01-01T00:00:00+02:00",
+    "dateCreated": "2027-01-01T00:00:00+02:00",
+    "dateModified": "2027-03-10T00:00:01+02:00",
+    "qualificationPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2028-05-15T00:00:00+02:00"
+    },
+    "initialTenderPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-02-05T00:00:00+02:00"
+    },
+    "period": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2028-05-15T00:00:00+02:00"
+    },
+    "enquiryPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-01-26T00:00:00+02:00"
+    },
+    "complaintPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-02-01T00:00:00+02:00"
+    },
+    "agreementID": "38c663532b7245c18fa2800af69a6c84",
+    "next_check": "2028-05-15T00:00:00+02:00",
+    "changes": [
+      {
+        "rationale": "...",
+        "rationaleType": "prolongationFramework",
+        "modifications": {
+          "qualificationPeriod": {
+            "endDate": "2028-05-15T00:00:00+02:00"
+          }
+        },
+        "id": "83941a27aff049698bfb60d088ebd800",
+        "status": "active",
+        "dateCreated": "2027-02-05T00:00:01+02:00",
+        "date": "2027-02-16T00:00:01+02:00",
+        "dateModified": "2027-02-16T00:00:01+02:00",
+        "complaintPeriod": {
+          "startDate": "2027-02-05T00:00:01+02:00",
+          "endDate": "2027-02-16T00:00:00+02:00"
+        },
+        "documents": [
+          {
+            "title": "rationale.p7s",
+            "format": "application/pkcs7-signature",
+            "language": "uk",
+            "hash": "md5:00000000000000000000000000000000",
+            "url": "http://public-docs-sandbox.prozorro.gov.ua/get/218d655a515e4d03b72d7d4a7020f72e?Signature=W0NsJlMzGYYjyMdLO0fiszG27Uh9mD8drt7cH085Ho00dwh0o8kkMb8S0nMyAQvSjuEfQzUSlBso%2B3M%2FWOHXCA%3D%3D&KeyID=a8968c46",
+            "id": "767b985747eb42b1941d46c6991be5f0",
+            "datePublished": "2027-02-05T00:00:01+02:00",
+            "dateModified": "2027-02-05T00:00:01+02:00"
+          }
+        ],
+        "questions": [
+          {
+            "id": "25ff93d3f8604e89a34db41a82ef6bb9",
+            "author": {
+              "hash": "187bf6f4405c6f95a438257102afeb96"
+            },
+            "title": "Продовження строку",
+            "description": "Чи поширюється продовження строку на вже подані заявки?",
+            "date": "2027-02-05T00:00:01+02:00",
+            "answer": "Строк продовжено через потребу замовників",
+            "dateAnswered": "2027-02-05T00:00:01+02:00"
+          }
+        ],
+        "previous": {
+          "qualificationPeriod": {
+            "startDate": "2027-01-01T00:00:00+02:00",
+            "endDate": "2028-02-05T00:00:00+02:00"
+          }
+        }
+      },
+      {
+        "rationale": "...",
+        "rationaleType": "addCategoriesFramework",
+        "modifications": {
+          "items": [
+            {
+              "id": "4f12a862cdd942cab8d186c63b1c1172",
+              "description": "Монітори",
+              "classification": {
+                "scheme": "ДК021",
+                "id": "03111600-8",
+                "description": "Mustard seeds"
+              },
+              "profile": "655360-30000000-889652-40000777",
+              "category": "655360-30000000-889652",
+              "active": true
+            }
+          ]
+        },
+        "id": "13f3a6cd38a642c0bf6cd870b9dedc4e",
+        "status": "active",
+        "dateCreated": "2027-02-16T00:00:01+02:00",
+        "date": "2027-02-27T00:00:01+02:00",
+        "dateModified": "2027-02-27T00:00:01+02:00",
+        "complaintPeriod": {
+          "startDate": "2027-02-16T00:00:01+02:00",
+          "endDate": "2027-02-27T00:00:00+02:00"
+        },
+        "previous": {
+          "items": []
+        }
+      },
+      {
+        "rationale": "...",
+        "rationaleType": "removeCategoriesFramework",
+        "modifications": {
+          "items": [
+            {
+              "id": "1ae11540272f4a018c3897029072aa61",
+              "description": "Ноутбуки",
+              "classification": {
+                "scheme": "ДК021",
+                "id": "03111600-8",
+                "description": "Mustard seeds"
+              },
+              "profile": "655360-30000000-889652-40000777",
+              "category": "655360-30000000-889652",
+              "active": false
+            }
+          ]
+        },
+        "id": "c4f316cb7a054216805f59a607fde957",
+        "status": "active",
+        "dateCreated": "2027-02-27T00:00:01+02:00",
+        "date": "2027-03-10T00:00:01+02:00",
+        "dateModified": "2027-03-10T00:00:01+02:00",
+        "complaintPeriod": {
+          "startDate": "2027-02-27T00:00:01+02:00",
+          "endDate": "2027-03-10T00:00:00+02:00"
+        },
+        "previous": {
+          "items": [
+            {
+              "id": "1ae11540272f4a018c3897029072aa61",
+              "description": "Ноутбуки",
+              "classification": {
+                "scheme": "ДК021",
+                "id": "03111600-8",
+                "description": "Mustard seeds"
+              },
+              "profile": "655360-30000000-889652-40000777",
+              "category": "655360-30000000-889652",
+              "active": true
+            }
+          ]
+        }
+      }
+    ],
+    "id": "5b609561dbef406a93936c40b3441d22"
+  },
+  "config": {
+    "restrictedDerivatives": false,
+    "clarificationUntilDuration": 0,
+    "qualificationComplainDuration": 10,
+    "hasItems": true,
+    "hasMarketplace": true
+  }
+}
+

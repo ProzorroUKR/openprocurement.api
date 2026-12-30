@@ -10,17 +10,17 @@ Content-Type: application/json
   "data": [
     {
       "dateModified": "2027-01-17T00:00:00+02:00",
-      "id": "c29c75f727f0469ca356ae64ef463048"
+      "id": "992657617c084097bd66d37c4d44709d"
     },
     {
       "dateModified": "2027-01-17T00:00:00+02:00",
-      "id": "61dc59b287624d04b766b14b9200ff28"
+      "id": "5ad6de834b7642f1901ac481bbf78de2"
     }
   ],
   "next_page": {
-    "offset": "1800136800.0.2.eb92502a703461f9c01946ecfc6d6459",
-    "path": "/api/2.5/qualifications?offset=1800136800.0.2.eb92502a703461f9c01946ecfc6d6459",
-    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications?offset=1800136800.0.2.eb92502a703461f9c01946ecfc6d6459"
+    "offset": "1800136800.0.2.cf622fa5ab2e34aa7eeb06d37dc9cc10",
+    "path": "/api/2.5/qualifications?offset=1800136800.0.2.cf622fa5ab2e34aa7eeb06d37dc9cc10",
+    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications?offset=1800136800.0.2.cf622fa5ab2e34aa7eeb06d37dc9cc10"
   }
 }
 

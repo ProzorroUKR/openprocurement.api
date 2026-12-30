@@ -1,0 +1,133 @@
+GET /api/2.5/frameworks/795561aa0e224edd9a9d4df194fcd737/submissions HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": [
+    {
+      "tenderers": [
+        {
+          "name": "ДКП «Школяр»",
+          "identifier": {
+            "scheme": "UA-EDR",
+            "id": "00137256",
+            "legalName": "Державне комунальне підприємство громадського харчування «Школяр»",
+            "uri": "http://www.sc.gov.ua/"
+          },
+          "address": {
+            "streetAddress": "вул. Островського, 33",
+            "locality": "м. Вінниця",
+            "region": "Вінницька область",
+            "postalCode": "21100",
+            "countryName": "Україна"
+          },
+          "contactPoint": {
+            "name": "Сергій Олексюк",
+            "email": "soleksuk@gmail.com",
+            "telephone": "+380432216930"
+          },
+          "scale": "micro"
+        }
+      ],
+      "documents": [
+        {
+          "confidentiality": "public",
+          "title": "submission.doc",
+          "format": "application/msword",
+          "language": "uk",
+          "id": "36c9ec138c8e40fa8cd3411b2cff831f",
+          "datePublished": "2027-01-01T00:00:00+02:00",
+          "hash": "md5:00000000000000000000000000000000",
+          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/submissions/1cdb6bf013d64345843a518ef502c8ce/documents/36c9ec138c8e40fa8cd3411b2cff831f?download=69e9b9730fd841c0b4dae2225103a1cb",
+          "dateModified": "2027-01-01T00:00:00+02:00"
+        }
+      ],
+      "frameworkID": "795561aa0e224edd9a9d4df194fcd737",
+      "status": "active",
+      "dateCreated": "2027-01-01T00:00:00+02:00",
+      "dateModified": "2027-02-11T00:00:01+02:00",
+      "date": "2027-02-11T00:00:00+02:00",
+      "qualificationID": "cf53fd273ae24794aab173667cb946b5",
+      "datePublished": "2027-02-11T00:00:00+02:00",
+      "id": "1cdb6bf013d64345843a518ef502c8ce"
+    },
+    {
+      "tenderers": [
+        {
+          "name": "ДКП «Школяр»",
+          "identifier": {
+            "scheme": "UA-EDR",
+            "id": "00137257",
+            "legalName": "Державне комунальне підприємство громадського харчування «Школяр»",
+            "uri": "http://www.sc.gov.ua/"
+          },
+          "address": {
+            "streetAddress": "вул. Островського, 33",
+            "locality": "м. Вінниця",
+            "region": "Вінницька область",
+            "postalCode": "21100",
+            "countryName": "Україна"
+          },
+          "contactPoint": {
+            "name": "Сергій Олексюк",
+            "email": "soleksuk@gmail.com",
+            "telephone": "+380432216930"
+          },
+          "scale": "micro"
+        }
+      ],
+      "frameworkID": "795561aa0e224edd9a9d4df194fcd737",
+      "status": "active",
+      "dateCreated": "2027-01-02T00:00:00+02:00",
+      "dateModified": "2027-02-11T00:00:01+02:00",
+      "date": "2027-02-11T00:00:00+02:00",
+      "qualificationID": "37e62d15b11248dc8d8c3640ca2c6509",
+      "datePublished": "2027-02-11T00:00:00+02:00",
+      "id": "0ff147f2155b486eb3c09279f364caba"
+    },
+    {
+      "tenderers": [
+        {
+          "name": "ДКП «Школяр»",
+          "identifier": {
+            "scheme": "UA-EDR",
+            "id": "00137258",
+            "legalName": "Державне комунальне підприємство громадського харчування «Школяр»",
+            "uri": "http://www.sc.gov.ua/"
+          },
+          "address": {
+            "streetAddress": "вул. Островського, 33",
+            "locality": "м. Вінниця",
+            "region": "Вінницька область",
+            "postalCode": "21100",
+            "countryName": "Україна"
+          },
+          "contactPoint": {
+            "name": "Сергій Олексюк",
+            "email": "soleksuk@gmail.com",
+            "telephone": "+380432216930"
+          },
+          "scale": "micro"
+        }
+      ],
+      "frameworkID": "795561aa0e224edd9a9d4df194fcd737",
+      "status": "active",
+      "dateCreated": "2027-01-02T00:00:00+02:00",
+      "dateModified": "2027-02-11T00:00:01+02:00",
+      "date": "2027-02-11T00:00:00+02:00",
+      "qualificationID": "96fc10ea30b048c49cf5f643b823a039",
+      "datePublished": "2027-02-11T00:00:00+02:00",
+      "id": "73ec1d2e2322431c9ae4b5c5e6feedfa"
+    }
+  ],
+  "next_page": {
+    "offset": "1802296801.0.3.54e1779257fbe246e9c0dfe00d88cb17",
+    "path": "/api/2.5/submissions?offset=1802296801.0.3.54e1779257fbe246e9c0dfe00d88cb17",
+    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/submissions?offset=1802296801.0.3.54e1779257fbe246e9c0dfe00d88cb17"
+  }
+}
+

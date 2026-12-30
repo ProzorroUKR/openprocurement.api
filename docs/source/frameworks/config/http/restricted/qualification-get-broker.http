@@ -1,4 +1,4 @@
-GET /api/2.5/qualifications/0e6beb9c9e304634b88ca7f97cfeede7 HTTP/1.0
+GET /api/2.5/qualifications/44f60eecb8ae4a9da813b33304523c18 HTTP/1.0
 Authorization: Bearer brokerr
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -26,7 +26,7 @@ Content-Type: application/json
         "dateModified": "2027-01-01T00:00:00+02:00"
       }
     ],
-    "id": "0e6beb9c9e304634b88ca7f97cfeede7"
+    "id": "44f60eecb8ae4a9da813b33304523c18"
   },
   "config": {
     "restricted": true,

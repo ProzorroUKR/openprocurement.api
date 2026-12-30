@@ -1,0 +1,29 @@
+PATCH /api/2.5/frameworks/5b609561dbef406a93936c40b3441d22/changes/83941a27aff049698bfb60d088ebd800/questions/25ff93d3f8604e89a34db41a82ef6bb9?acc_token=7b29f21bf2ea4df99d87a22b44f86ee6 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "answer": "Строк продовжено через потребу замовників"
+  }
+}
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "id": "25ff93d3f8604e89a34db41a82ef6bb9",
+    "author": {
+      "hash": "187bf6f4405c6f95a438257102afeb96"
+    },
+    "title": "Продовження строку",
+    "description": "Чи поширюється продовження строку на вже подані заявки?",
+    "date": "2027-02-05T00:00:01+02:00",
+    "answer": "Строк продовжено через потребу замовників",
+    "dateAnswered": "2027-02-05T00:00:01+02:00"
+  }
+}
+

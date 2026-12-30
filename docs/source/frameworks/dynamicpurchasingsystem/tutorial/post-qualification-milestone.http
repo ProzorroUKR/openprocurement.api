@@ -1,0 +1,26 @@
+POST /api/2.5/qualifications/cf53fd273ae24794aab173667cb946b5/milestones?acc_token=2978af795d7e432b8e82f6ffcce68e46 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "code": "extensionPeriod",
+    "description": "Необхідні додаткові документи"
+  }
+}
+
+
+HTTP/1.0 201 Created
+Content-Type: application/json
+
+{
+  "data": {
+    "code": "extensionPeriod",
+    "description": "Необхідні додаткові документи",
+    "id": "1f782b35ee1647c6afe12ba34ce50c19",
+    "date": "2027-02-11T00:00:01+02:00",
+    "dueDate": "2027-03-25T00:00:00+02:00"
+  }
+}
+

@@ -1,4 +1,4 @@
-PATCH /api/2.5/qualifications/c2579ad5c86d4c5a8f56b1376c8bd1ae?acc_token=cee9eb6518094660a3f497fa88a6bb33 HTTP/1.0
+PATCH /api/2.5/qualifications/57d4604c3e1b4914a1ab25c80de4ce0f?acc_token=cee9eb6518094660a3f497fa88a6bb33 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -44,7 +44,7 @@ Content-Type: application/json
     "date": "2027-01-17T00:00:00+02:00",
     "dateModified": "2027-01-17T00:00:00+02:00",
     "qualificationType": "assetRecoveryManagementAgency",
-    "id": "c2579ad5c86d4c5a8f56b1376c8bd1ae"
+    "id": "57d4604c3e1b4914a1ab25c80de4ce0f"
   },
   "config": {
     "restricted": false,

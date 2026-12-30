@@ -1,4 +1,4 @@
-GET /api/2.5/qualifications/61da52d3fbea49129c50b9171ce98c39 HTTP/1.0
+GET /api/2.5/qualifications/f781a5c40b5e4af887cd0731ed8576d1 HTTP/1.0
 Authorization: Bearer broker
 Host: public-api-sandbox.prozorro.gov.ua
 
@@ -14,7 +14,7 @@ Content-Type: application/json
     "status": "pending",
     "date": "2027-01-17T00:00:00+02:00",
     "dateModified": "2027-01-17T00:00:00+02:00",
-    "id": "61da52d3fbea49129c50b9171ce98c39"
+    "id": "f781a5c40b5e4af887cd0731ed8576d1"
   },
   "config": {
     "restricted": false,

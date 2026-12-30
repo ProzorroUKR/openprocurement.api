@@ -1,0 +1,65 @@
+POST /api/2.5/frameworks/5b609561dbef406a93936c40b3441d22/changes?acc_token=7b29f21bf2ea4df99d87a22b44f86ee6 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "rationale": "...",
+    "rationaleType": "removeCategoriesFramework",
+    "modifications": {
+      "items": [
+        {
+          "id": "1ae11540272f4a018c3897029072aa61",
+          "description": "Ноутбуки",
+          "classification": {
+            "scheme": "ДК021",
+            "id": "03111600-8",
+            "description": "Mustard seeds"
+          },
+          "profile": "655360-30000000-889652-40000777",
+          "category": "655360-30000000-889652",
+          "active": false
+        }
+      ]
+    }
+  }
+}
+
+
+HTTP/1.0 201 Created
+Content-Type: application/json
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/5b609561dbef406a93936c40b3441d22/changes/c4f316cb7a054216805f59a607fde957
+
+{
+  "data": {
+    "rationale": "...",
+    "rationaleType": "removeCategoriesFramework",
+    "modifications": {
+      "items": [
+        {
+          "id": "1ae11540272f4a018c3897029072aa61",
+          "description": "Ноутбуки",
+          "classification": {
+            "scheme": "ДК021",
+            "id": "03111600-8",
+            "description": "Mustard seeds"
+          },
+          "profile": "655360-30000000-889652-40000777",
+          "category": "655360-30000000-889652",
+          "active": false
+        }
+      ]
+    },
+    "id": "c4f316cb7a054216805f59a607fde957",
+    "status": "pending",
+    "dateCreated": "2027-02-27T00:00:01+02:00",
+    "date": "2027-02-27T00:00:01+02:00",
+    "dateModified": "2027-02-27T00:00:01+02:00",
+    "complaintPeriod": {
+      "startDate": "2027-02-27T00:00:01+02:00",
+      "endDate": "2027-03-10T00:00:00+02:00"
+    }
+  }
+}
+

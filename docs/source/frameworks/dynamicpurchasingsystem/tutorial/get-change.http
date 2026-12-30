@@ -1,0 +1,60 @@
+GET /api/2.5/frameworks/5b609561dbef406a93936c40b3441d22/changes/83941a27aff049698bfb60d088ebd800 HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "rationale": "...",
+    "rationaleType": "prolongationFramework",
+    "modifications": {
+      "qualificationPeriod": {
+        "endDate": "2028-05-15T00:00:00+02:00"
+      }
+    },
+    "id": "83941a27aff049698bfb60d088ebd800",
+    "status": "active",
+    "dateCreated": "2027-02-05T00:00:01+02:00",
+    "date": "2027-02-16T00:00:01+02:00",
+    "dateModified": "2027-02-16T00:00:01+02:00",
+    "complaintPeriod": {
+      "startDate": "2027-02-05T00:00:01+02:00",
+      "endDate": "2027-02-16T00:00:00+02:00"
+    },
+    "documents": [
+      {
+        "title": "rationale.p7s",
+        "format": "application/pkcs7-signature",
+        "language": "uk",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/218d655a515e4d03b72d7d4a7020f72e?Signature=W0NsJlMzGYYjyMdLO0fiszG27Uh9mD8drt7cH085Ho00dwh0o8kkMb8S0nMyAQvSjuEfQzUSlBso%2B3M%2FWOHXCA%3D%3D&KeyID=a8968c46",
+        "id": "767b985747eb42b1941d46c6991be5f0",
+        "datePublished": "2027-02-05T00:00:01+02:00",
+        "dateModified": "2027-02-05T00:00:01+02:00"
+      }
+    ],
+    "questions": [
+      {
+        "id": "25ff93d3f8604e89a34db41a82ef6bb9",
+        "author": {
+          "hash": "187bf6f4405c6f95a438257102afeb96"
+        },
+        "title": "Продовження строку",
+        "description": "Чи поширюється продовження строку на вже подані заявки?",
+        "date": "2027-02-05T00:00:01+02:00",
+        "answer": "Строк продовжено через потребу замовників",
+        "dateAnswered": "2027-02-05T00:00:01+02:00"
+      }
+    ],
+    "previous": {
+      "qualificationPeriod": {
+        "startDate": "2027-01-01T00:00:00+02:00",
+        "endDate": "2028-02-05T00:00:00+02:00"
+      }
+    }
+  }
+}
+

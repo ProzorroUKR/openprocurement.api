@@ -1,0 +1,137 @@
+GET /api/2.5/frameworks/5cb1eccc7603418289dc2ea54528f587 HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "prettyID": "UA-F-2027-01-01-000001",
+    "title": "Узагальнена назва закупівлі",
+    "description": "Назва предмета закупівлі",
+    "frameworkType": "dynamicPurchasingSystem",
+    "status": "cancelled",
+    "procuringEntity": {
+      "name": "Державне управління справами",
+      "identifier": {
+        "scheme": "UA-EDR",
+        "id": "40996564",
+        "legalName": "Назва організації"
+      },
+      "address": {
+        "streetAddress": "вул. Банкова, 11, корпус 1",
+        "locality": "м. Київ",
+        "region": "м. Київ",
+        "postalCode": "01220",
+        "countryName": "Україна"
+      },
+      "contactPoint": {
+        "name": "Державне управління справами",
+        "email": "aa@aa.com",
+        "telephone": "+0440000000"
+      },
+      "kind": "central"
+    },
+    "items": [
+      {
+        "id": "f9bd4f34c15945759cfd3a954e1a4b60",
+        "description": "Ноутбуки",
+        "classification": {
+          "scheme": "ДК021",
+          "id": "03111600-8",
+          "description": "Mustard seeds"
+        },
+        "profile": "655360-30000000-889652-40000777",
+        "category": "655360-30000000-889652",
+        "active": true
+      }
+    ],
+    "classification": {
+      "scheme": "ДК021",
+      "id": "03111600-8",
+      "description": "Mustard seeds"
+    },
+    "additionalClassifications": [
+      {
+        "scheme": "ДК003",
+        "id": "17.21.1",
+        "description": "папір і картон гофровані, паперова й картонна тара"
+      }
+    ],
+    "owner": "broker",
+    "date": "2027-01-01T00:00:00+02:00",
+    "dateCreated": "2027-01-01T00:00:00+02:00",
+    "dateModified": "2027-01-11T00:00:01+02:00",
+    "qualificationPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2028-02-05T00:00:00+02:00"
+    },
+    "initialTenderPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-02-05T00:00:00+02:00"
+    },
+    "period": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2028-02-05T00:00:00+02:00"
+    },
+    "enquiryPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-01-26T00:00:00+02:00"
+    },
+    "complaintPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-02-01T00:00:00+02:00"
+    },
+    "cancellations": [
+      {
+        "reason": "Відсутня подальша потреба в закупівлі з використанням рамкової угоди",
+        "reasonType": "noDemand",
+        "id": "1df5887b6b0f44f9b01f6851e65989b7",
+        "status": "active",
+        "dateCreated": "2027-01-01T00:00:00+02:00",
+        "date": "2027-01-11T00:00:01+02:00",
+        "dateModified": "2027-01-11T00:00:01+02:00",
+        "documents": [
+          {
+            "title": "cancellation.p7s",
+            "format": "application/pkcs7-signature",
+            "language": "uk",
+            "id": "579184e63f4b495d89e7c46921d762d5",
+            "datePublished": "2027-01-01T00:00:00+02:00",
+            "hash": "md5:00000000000000000000000000000000",
+            "url": "http://public-docs-sandbox.prozorro.gov.ua/get/4429f1737fcf4feaaef9d31def03c888?Signature=QjlkghAPkPQm4AR7o%2B0YVb0AN07lUhbqWztHHUxB1sgNBoxO4Dt%2BVWWdvgOT6ydXeeAQCaOA5hUydYeOe5CACQ%3D%3D&KeyID=a8968c46",
+            "dateModified": "2027-01-01T00:00:00+02:00"
+          }
+        ],
+        "complaintPeriod": {
+          "startDate": "2027-01-01T00:00:00+02:00",
+          "endDate": "2027-01-11T00:00:00+02:00"
+        },
+        "questions": [
+          {
+            "id": "9f3e580bf826435099660de3e7d93b62",
+            "author": {
+              "hash": "f8a937550ec147364c71a34f0ec17a56"
+            },
+            "title": "Підстава відміни",
+            "description": "Просимо пояснити, чому відбір відміняється",
+            "date": "2027-01-01T00:00:00+02:00",
+            "answer": "Потреба в закупівлі відпала",
+            "dateAnswered": "2027-01-01T00:00:00+02:00"
+          }
+        ]
+      }
+    ],
+    "id": "5cb1eccc7603418289dc2ea54528f587"
+  },
+  "config": {
+    "restrictedDerivatives": false,
+    "clarificationUntilDuration": 0,
+    "qualificationComplainDuration": 10,
+    "hasItems": true,
+    "hasMarketplace": true
+  }
+}
+

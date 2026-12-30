@@ -1,4 +1,4 @@
-POST /api/2.5/qualifications/c2579ad5c86d4c5a8f56b1376c8bd1ae/documents?acc_token=cee9eb6518094660a3f497fa88a6bb33 HTTP/1.0
+POST /api/2.5/qualifications/57d4604c3e1b4914a1ab25c80de4ce0f/documents?acc_token=cee9eb6518094660a3f497fa88a6bb33 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -16,7 +16,7 @@ Host: lb-api-sandbox.prozorro.gov.ua
 
 HTTP/1.0 201 Created
 Content-Type: application/json
-Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/c2579ad5c86d4c5a8f56b1376c8bd1ae/documents/6b8fe4448eef4a999b0cdbcaa0d2d31f
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/57d4604c3e1b4914a1ab25c80de4ce0f/documents/6b8fe4448eef4a999b0cdbcaa0d2d31f
 
 {
   "data": {

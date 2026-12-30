@@ -1,0 +1,54 @@
+PATCH /api/2.5/qualifications/96fc10ea30b048c49cf5f643b823a039?acc_token=2978af795d7e432b8e82f6ffcce68e46 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "status": "unsuccessful"
+  }
+}
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "documents": [
+      {
+        "documentType": "evaluationReports",
+        "title": "sign.p7s",
+        "format": "application/pkcs7-signature",
+        "language": "uk",
+        "id": "7eda046c14e642b88ac92228685f65d1",
+        "datePublished": "2027-02-11T00:00:01+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/3da9f131069242358deb150959416bcf?Signature=HdkBoKCx9FJTr1M%2FA7c4Jyjc6IFi4kfW%2BWmAV%2F3ZvpSBCgFVrKapWvooLwY%2FHGpVdmkeyqtCpVe2OtKSkUB3AA%3D%3D&KeyID=a8968c46",
+        "dateModified": "2027-02-11T00:00:01+02:00"
+      }
+    ],
+    "submissionID": "73ec1d2e2322431c9ae4b5c5e6feedfa",
+    "frameworkID": "795561aa0e224edd9a9d4df194fcd737",
+    "status": "unsuccessful",
+    "date": "2027-02-11T00:00:01+02:00",
+    "dateModified": "2027-02-11T00:00:01+02:00",
+    "next_check": "2027-02-22T00:00:00+02:00",
+    "qualificationType": "dynamicPurchasingSystem",
+    "period": {
+      "startDate": "2027-02-11T00:00:00+02:00",
+      "endDate": "2027-03-11T00:00:00+02:00"
+    },
+    "complaintPeriod": {
+      "startDate": "2027-02-11T00:00:01+02:00",
+      "endDate": "2027-02-22T00:00:00+02:00"
+    },
+    "id": "96fc10ea30b048c49cf5f643b823a039"
+  },
+  "config": {
+    "restricted": false,
+    "qualificationComplainDuration": 10,
+    "initialSubmission": true
+  }
+}
+

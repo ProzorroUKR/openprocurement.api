@@ -1,0 +1,63 @@
+POST /api/2.5/frameworks/5b609561dbef406a93936c40b3441d22/changes?acc_token=7b29f21bf2ea4df99d87a22b44f86ee6 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "rationale": "...",
+    "rationaleType": "addCategoriesFramework",
+    "modifications": {
+      "items": [
+        {
+          "description": "Монітори",
+          "classification": {
+            "scheme": "ДК021",
+            "description": "Mustard seeds",
+            "id": "03111600-8"
+          },
+          "category": "655360-30000000-889652",
+          "profile": "655360-30000000-889652-40000777"
+        }
+      ]
+    }
+  }
+}
+
+
+HTTP/1.0 201 Created
+Content-Type: application/json
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/5b609561dbef406a93936c40b3441d22/changes/13f3a6cd38a642c0bf6cd870b9dedc4e
+
+{
+  "data": {
+    "rationale": "...",
+    "rationaleType": "addCategoriesFramework",
+    "modifications": {
+      "items": [
+        {
+          "id": "4f12a862cdd942cab8d186c63b1c1172",
+          "description": "Монітори",
+          "classification": {
+            "scheme": "ДК021",
+            "id": "03111600-8",
+            "description": "Mustard seeds"
+          },
+          "profile": "655360-30000000-889652-40000777",
+          "category": "655360-30000000-889652",
+          "active": true
+        }
+      ]
+    },
+    "id": "13f3a6cd38a642c0bf6cd870b9dedc4e",
+    "status": "pending",
+    "dateCreated": "2027-02-16T00:00:01+02:00",
+    "date": "2027-02-16T00:00:01+02:00",
+    "dateModified": "2027-02-16T00:00:01+02:00",
+    "complaintPeriod": {
+      "startDate": "2027-02-16T00:00:01+02:00",
+      "endDate": "2027-02-27T00:00:00+02:00"
+    }
+  }
+}
+

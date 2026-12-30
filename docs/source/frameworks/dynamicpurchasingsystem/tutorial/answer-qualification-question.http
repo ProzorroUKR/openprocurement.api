@@ -1,0 +1,29 @@
+PATCH /api/2.5/qualifications/cf53fd273ae24794aab173667cb946b5/questions/48237004e31e4942b085bdf116507eee?acc_token=2978af795d7e432b8e82f6ffcce68e46 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "answer": "Заявка відповідає умовам відбору"
+  }
+}
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "id": "48237004e31e4942b085bdf116507eee",
+    "author": {
+      "hash": "b2545234426f993a5795a49fe48373e4"
+    },
+    "title": "Включення постачальника",
+    "description": "Просимо оприлюднити підстави включення постачальника до системи",
+    "date": "2027-02-11T00:00:01+02:00",
+    "answer": "Заявка відповідає умовам відбору",
+    "dateAnswered": "2027-02-11T00:00:01+02:00"
+  }
+}
+

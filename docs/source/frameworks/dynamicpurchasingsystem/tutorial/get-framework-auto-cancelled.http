@@ -1,0 +1,108 @@
+GET /api/2.5/frameworks/f81afcc7f3674f23adc416972d31bb7a HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "prettyID": "UA-F-2027-01-01-000001",
+    "title": "Узагальнена назва закупівлі",
+    "description": "Назва предмета закупівлі",
+    "frameworkType": "dynamicPurchasingSystem",
+    "status": "cancelled",
+    "procuringEntity": {
+      "name": "Державне управління справами",
+      "identifier": {
+        "scheme": "UA-EDR",
+        "id": "40996564",
+        "legalName": "Назва організації"
+      },
+      "address": {
+        "streetAddress": "вул. Банкова, 11, корпус 1",
+        "locality": "м. Київ",
+        "region": "м. Київ",
+        "postalCode": "01220",
+        "countryName": "Україна"
+      },
+      "contactPoint": {
+        "name": "Державне управління справами",
+        "email": "aa@aa.com",
+        "telephone": "+0440000000"
+      },
+      "kind": "central"
+    },
+    "items": [
+      {
+        "id": "8624e2cf8a2043779520d720f6e9a654",
+        "description": "Ноутбуки",
+        "classification": {
+          "scheme": "ДК021",
+          "id": "03111600-8",
+          "description": "Mustard seeds"
+        },
+        "profile": "655360-30000000-889652-40000777",
+        "category": "655360-30000000-889652",
+        "active": true
+      }
+    ],
+    "classification": {
+      "scheme": "ДК021",
+      "id": "03111600-8",
+      "description": "Mustard seeds"
+    },
+    "additionalClassifications": [
+      {
+        "scheme": "ДК003",
+        "id": "17.21.1",
+        "description": "папір і картон гофровані, паперова й картонна тара"
+      }
+    ],
+    "owner": "broker",
+    "date": "2027-01-01T00:00:00+02:00",
+    "dateCreated": "2027-01-01T00:00:00+02:00",
+    "dateModified": "2027-02-05T00:00:01+02:00",
+    "qualificationPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2028-02-05T00:00:00+02:00"
+    },
+    "initialTenderPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-02-05T00:00:00+02:00"
+    },
+    "period": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2028-02-05T00:00:00+02:00"
+    },
+    "enquiryPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-01-26T00:00:00+02:00"
+    },
+    "complaintPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-02-01T00:00:00+02:00"
+    },
+    "cancellations": [
+      {
+        "id": "991a108e14de45c2ae4c82df88fb832d",
+        "status": "active",
+        "reason": "На момент закінчення строку подання заявок подано менше трьох заявок",
+        "reasonType": "insufficientSubmissions",
+        "dateCreated": "2027-02-05T00:00:01+02:00",
+        "date": "2027-02-05T00:00:01+02:00",
+        "dateModified": "2027-02-05T00:00:01+02:00"
+      }
+    ],
+    "id": "f81afcc7f3674f23adc416972d31bb7a"
+  },
+  "config": {
+    "restrictedDerivatives": false,
+    "clarificationUntilDuration": 0,
+    "qualificationComplainDuration": 10,
+    "hasItems": true,
+    "hasMarketplace": true
+  }
+}
+

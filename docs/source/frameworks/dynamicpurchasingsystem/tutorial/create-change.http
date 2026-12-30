@@ -1,0 +1,43 @@
+POST /api/2.5/frameworks/5b609561dbef406a93936c40b3441d22/changes?acc_token=7b29f21bf2ea4df99d87a22b44f86ee6 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "rationale": "...",
+    "rationaleType": "prolongationFramework",
+    "modifications": {
+      "qualificationPeriod": {
+        "endDate": "2028-05-15T00:00:00+02:00"
+      }
+    }
+  }
+}
+
+
+HTTP/1.0 201 Created
+Content-Type: application/json
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/5b609561dbef406a93936c40b3441d22/changes/83941a27aff049698bfb60d088ebd800
+
+{
+  "data": {
+    "rationale": "...",
+    "rationaleType": "prolongationFramework",
+    "modifications": {
+      "qualificationPeriod": {
+        "endDate": "2028-05-15T00:00:00+02:00"
+      }
+    },
+    "id": "83941a27aff049698bfb60d088ebd800",
+    "status": "pending",
+    "dateCreated": "2027-02-05T00:00:01+02:00",
+    "date": "2027-02-05T00:00:01+02:00",
+    "dateModified": "2027-02-05T00:00:01+02:00",
+    "complaintPeriod": {
+      "startDate": "2027-02-05T00:00:01+02:00",
+      "endDate": "2027-02-16T00:00:00+02:00"
+    }
+  }
+}
+

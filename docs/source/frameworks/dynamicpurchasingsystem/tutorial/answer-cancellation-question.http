@@ -1,0 +1,29 @@
+PATCH /api/2.5/frameworks/5cb1eccc7603418289dc2ea54528f587/cancellations/1df5887b6b0f44f9b01f6851e65989b7/questions/9f3e580bf826435099660de3e7d93b62?acc_token=e4c3b05f066142acbc5ad4ef40800ab8 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "answer": "Потреба в закупівлі відпала"
+  }
+}
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "id": "9f3e580bf826435099660de3e7d93b62",
+    "author": {
+      "hash": "f8a937550ec147364c71a34f0ec17a56"
+    },
+    "title": "Підстава відміни",
+    "description": "Просимо пояснити, чому відбір відміняється",
+    "date": "2027-01-01T00:00:00+02:00",
+    "answer": "Потреба в закупівлі відпала",
+    "dateAnswered": "2027-01-01T00:00:00+02:00"
+  }
+}
+

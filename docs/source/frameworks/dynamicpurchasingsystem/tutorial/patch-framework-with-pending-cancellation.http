@@ -1,0 +1,26 @@
+PATCH /api/2.5/frameworks/5cb1eccc7603418289dc2ea54528f587?acc_token=e4c3b05f066142acbc5ad4ef40800ab8 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "description": "Оновлений предмет відбору"
+  }
+}
+
+
+HTTP/1.0 403 Forbidden
+Content-Type: application/json
+
+{
+  "status": "error",
+  "errors": [
+    {
+      "location": "body",
+      "name": "data",
+      "description": "Can't update framework while cancellation is pending"
+    }
+  ]
+}
+

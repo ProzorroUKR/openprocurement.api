@@ -1,0 +1,29 @@
+PATCH /api/2.5/frameworks/795561aa0e224edd9a9d4df194fcd737?acc_token=2978af795d7e432b8e82f6ffcce68e46 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "initialTenderPeriod": {
+      "endDate": "2027-01-21T00:00:00+02:00"
+    },
+    "status": "active.tendering"
+  }
+}
+
+
+HTTP/1.0 422 Unprocessable Entity
+Content-Type: application/json
+
+{
+  "status": "error",
+  "errors": [
+    {
+      "location": "body",
+      "name": "initialTenderPeriod",
+      "description": "initialTenderPeriod couldn't be less than 30 full calendar days long"
+    }
+  ]
+}
+

@@ -111,7 +111,8 @@ Content-Type: application/json
     "restrictedDerivatives": false,
     "clarificationUntilDuration": 3,
     "qualificationComplainDuration": 0,
-    "hasItems": true
+    "hasItems": true,
+    "hasMarketplace": false
   }
 }
 

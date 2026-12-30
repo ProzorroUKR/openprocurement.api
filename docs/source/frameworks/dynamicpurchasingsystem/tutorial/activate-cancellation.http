@@ -1,0 +1,43 @@
+PATCH /api/2.5/frameworks/5cb1eccc7603418289dc2ea54528f587/cancellations/1df5887b6b0f44f9b01f6851e65989b7?acc_token=e4c3b05f066142acbc5ad4ef40800ab8 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "status": "pending"
+  }
+}
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "reason": "Відсутня подальша потреба в закупівлі з використанням рамкової угоди",
+    "reasonType": "noDemand",
+    "id": "1df5887b6b0f44f9b01f6851e65989b7",
+    "status": "pending",
+    "dateCreated": "2027-01-01T00:00:00+02:00",
+    "date": "2027-01-01T00:00:00+02:00",
+    "dateModified": "2027-01-01T00:00:00+02:00",
+    "documents": [
+      {
+        "title": "cancellation.p7s",
+        "format": "application/pkcs7-signature",
+        "language": "uk",
+        "id": "579184e63f4b495d89e7c46921d762d5",
+        "datePublished": "2027-01-01T00:00:00+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/4429f1737fcf4feaaef9d31def03c888?Signature=QjlkghAPkPQm4AR7o%2B0YVb0AN07lUhbqWztHHUxB1sgNBoxO4Dt%2BVWWdvgOT6ydXeeAQCaOA5hUydYeOe5CACQ%3D%3D&KeyID=a8968c46",
+        "dateModified": "2027-01-01T00:00:00+02:00"
+      }
+    ],
+    "complaintPeriod": {
+      "startDate": "2027-01-01T00:00:00+02:00",
+      "endDate": "2027-01-11T00:00:00+02:00"
+    }
+  }
+}
+

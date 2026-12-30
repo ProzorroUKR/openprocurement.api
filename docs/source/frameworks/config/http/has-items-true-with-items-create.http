@@ -82,7 +82,8 @@ Host: lb-api-sandbox.prozorro.gov.ua
     "restrictedDerivatives": false,
     "clarificationUntilDuration": 3,
     "qualificationComplainDuration": 0,
-    "hasItems": true
+    "hasItems": true,
+    "hasMarketplace": false
   }
 }
 
@@ -182,7 +183,8 @@ Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/b29fd8a94ac74
     "restrictedDerivatives": false,
     "clarificationUntilDuration": 3,
     "qualificationComplainDuration": 0,
-    "hasItems": true
+    "hasItems": true,
+    "hasMarketplace": false
   }
 }
 

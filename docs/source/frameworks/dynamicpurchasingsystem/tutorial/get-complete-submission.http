@@ -1,0 +1,63 @@
+GET /api/2.5/submissions/1cdb6bf013d64345843a518ef502c8ce HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "tenderers": [
+      {
+        "name": "ДКП «Школяр»",
+        "identifier": {
+          "scheme": "UA-EDR",
+          "id": "00137256",
+          "legalName": "Державне комунальне підприємство громадського харчування «Школяр»",
+          "uri": "http://www.sc.gov.ua/"
+        },
+        "address": {
+          "streetAddress": "вул. Островського, 33",
+          "locality": "м. Вінниця",
+          "region": "Вінницька область",
+          "postalCode": "21100",
+          "countryName": "Україна"
+        },
+        "contactPoint": {
+          "name": "Сергій Олексюк",
+          "email": "soleksuk@gmail.com",
+          "telephone": "+380432216930"
+        },
+        "scale": "micro"
+      }
+    ],
+    "documents": [
+      {
+        "confidentiality": "public",
+        "title": "submission.doc",
+        "format": "application/msword",
+        "language": "uk",
+        "id": "36c9ec138c8e40fa8cd3411b2cff831f",
+        "datePublished": "2027-01-01T00:00:00+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/69e9b9730fd841c0b4dae2225103a1cb?Signature=1pFAYN%2BIRNNzIXVV5c40Lfircn7FA4q6dxt%2B08fnAkpECecRfelWWSB%2B3z1UVv88cR1fUQMNbYhj2v5U9%2FQfAA%3D%3D&KeyID=a8968c46",
+        "dateModified": "2027-01-01T00:00:00+02:00"
+      }
+    ],
+    "frameworkID": "795561aa0e224edd9a9d4df194fcd737",
+    "status": "complete",
+    "dateModified": "2027-02-22T00:00:01+02:00",
+    "date": "2027-02-11T00:00:00+02:00",
+    "owner": "broker",
+    "submissionType": "dynamicPurchasingSystem",
+    "qualificationID": "cf53fd273ae24794aab173667cb946b5",
+    "datePublished": "2027-02-11T00:00:00+02:00",
+    "id": "1cdb6bf013d64345843a518ef502c8ce"
+  },
+  "config": {
+    "restricted": false,
+    "initialSubmission": true
+  }
+}
+

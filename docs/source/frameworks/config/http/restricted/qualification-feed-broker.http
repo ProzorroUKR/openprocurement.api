@@ -18,19 +18,19 @@ Content-Type: application/json
           "format": "application/msword",
           "language": "uk",
           "hash": "md5:00000000000000000000000000000000",
-          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/0e6beb9c9e304634b88ca7f97cfeede7/documents/a3724352c7ba4202a4897f2429a4794a?download=7b79a13cee8a432da99736d71b78fa04",
+          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/44f60eecb8ae4a9da813b33304523c18/documents/a3724352c7ba4202a4897f2429a4794a?download=7b79a13cee8a432da99736d71b78fa04",
           "id": "a3724352c7ba4202a4897f2429a4794a",
           "datePublished": "2027-01-01T00:00:00+02:00",
           "dateModified": "2027-01-01T00:00:00+02:00"
         }
       ],
-      "id": "0e6beb9c9e304634b88ca7f97cfeede7"
+      "id": "44f60eecb8ae4a9da813b33304523c18"
     }
   ],
   "next_page": {
-    "offset": "1798754400.0.1.caaa133e5cd79d9f5d05daebc7081e13",
-    "path": "/api/2.5/qualifications?opt_fields=documents%2CframeworkID%2Cstatus&offset=1798754400.0.1.caaa133e5cd79d9f5d05daebc7081e13",
-    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications?opt_fields=documents%2CframeworkID%2Cstatus&offset=1798754400.0.1.caaa133e5cd79d9f5d05daebc7081e13"
+    "offset": "1798754400.0.1.48bb4f15ffa541d343c241121e7c1df1",
+    "path": "/api/2.5/qualifications?opt_fields=documents%2CframeworkID%2Cstatus&offset=1798754400.0.1.48bb4f15ffa541d343c241121e7c1df1",
+    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications?opt_fields=documents%2CframeworkID%2Cstatus&offset=1798754400.0.1.48bb4f15ffa541d343c241121e7c1df1"
   }
 }
 

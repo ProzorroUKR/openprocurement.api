@@ -17,7 +17,7 @@ Content-Type: application/json
           "id": "b698abaeefaa40c9989b8f82a920a712",
           "datePublished": "2027-01-17T00:00:00+02:00",
           "hash": "md5:00000000000000000000000000000000",
-          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/c2579ad5c86d4c5a8f56b1376c8bd1ae/documents/b698abaeefaa40c9989b8f82a920a712?download=d38d2094d2714494aa389ccfc17ef0e9",
+          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/57d4604c3e1b4914a1ab25c80de4ce0f/documents/b698abaeefaa40c9989b8f82a920a712?download=d38d2094d2714494aa389ccfc17ef0e9",
           "dateModified": "2027-01-17T00:00:00+02:00"
         },
         {
@@ -28,7 +28,7 @@ Content-Type: application/json
           "id": "6b8fe4448eef4a999b0cdbcaa0d2d31f",
           "datePublished": "2027-01-17T00:00:00+02:00",
           "hash": "md5:00000000000000000000000000000000",
-          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/c2579ad5c86d4c5a8f56b1376c8bd1ae/documents/6b8fe4448eef4a999b0cdbcaa0d2d31f?download=9c97ab9f4bec426092784d12850f9078",
+          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/57d4604c3e1b4914a1ab25c80de4ce0f/documents/6b8fe4448eef4a999b0cdbcaa0d2d31f?download=9c97ab9f4bec426092784d12850f9078",
           "dateModified": "2027-01-17T00:00:00+02:00"
         }
       ],
@@ -38,7 +38,7 @@ Content-Type: application/json
       "date": "2027-01-17T00:00:00+02:00",
       "dateCreated": "2027-01-17T00:00:00+02:00",
       "dateModified": "2027-01-17T00:00:00+02:00",
-      "id": "c2579ad5c86d4c5a8f56b1376c8bd1ae"
+      "id": "57d4604c3e1b4914a1ab25c80de4ce0f"
     },
     {
       "documents": [
@@ -50,7 +50,7 @@ Content-Type: application/json
           "id": "94c757a7f7f74109983a66d627acbe72",
           "datePublished": "2027-01-17T00:00:00+02:00",
           "hash": "md5:00000000000000000000000000000000",
-          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/9c914725c97747e985a307738c228ced/documents/94c757a7f7f74109983a66d627acbe72?download=080b2e8fe4054713aeb4d481e52bd0ad",
+          "url": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/9d34a308a36043bb8ec32cbaa5e4a30f/documents/94c757a7f7f74109983a66d627acbe72?download=080b2e8fe4054713aeb4d481e52bd0ad",
           "dateModified": "2027-01-17T00:00:00+02:00"
         }
       ],
@@ -60,13 +60,13 @@ Content-Type: application/json
       "date": "2027-01-17T00:00:00+02:00",
       "dateCreated": "2027-01-17T00:00:00+02:00",
       "dateModified": "2027-01-17T00:00:00+02:00",
-      "id": "9c914725c97747e985a307738c228ced"
+      "id": "9d34a308a36043bb8ec32cbaa5e4a30f"
     }
   ],
   "next_page": {
-    "offset": "1800136800.0.2.17b76c96268416d1d33f216923606218",
-    "path": "/api/2.5/qualifications?offset=1800136800.0.2.17b76c96268416d1d33f216923606218",
-    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications?offset=1800136800.0.2.17b76c96268416d1d33f216923606218"
+    "offset": "1800136800.0.2.2cca51c2a3a52ff87ef786719d8b54de",
+    "path": "/api/2.5/qualifications?offset=1800136800.0.2.2cca51c2a3a52ff87ef786719d8b54de",
+    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications?offset=1800136800.0.2.2cca51c2a3a52ff87ef786719d8b54de"
   }
 }
 

@@ -1,0 +1,726 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the openprocurement.api package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: openprocurement.api 2.5\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 17:00+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: en <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.17.0\n"
+
+msgid "Туторіал"
+msgstr "Tutorial"
+
+msgid "Життєвий цикл відбору"
+msgstr "Framework lifecycle"
+
+msgid "Відбір проходить такі статуси:"
+msgstr "The framework goes through the following statuses:"
+
+msgid ""
+"`draft` -> `active.tendering` -> `active.qualification` -> `active` -> "
+"`complete`"
+msgstr ""
+
+msgid ""
+"і може бути відмінений (`cancelled`) із `active.tendering` або "
+"`active.qualification`. Статусу `unsuccessful` у ДСЗ немає: відбір, який не "
+"відбувся, отримує `cancelled` із відповідною причиною відміни."
+msgstr ""
+"and it can be cancelled (`cancelled`) from `active.tendering` or "
+"`active.qualification`. There is no `unsuccessful` status in DPS: the "
+"framework that did not take place gets `cancelled` with the corresponding "
+"cancellation reason."
+
+msgid "Статус"
+msgstr "Status"
+
+msgid "Що відбувається"
+msgstr "What happens"
+
+msgid "`draft`"
+msgstr ""
+
+msgid "чернетка, редагується будь-яке поле"
+msgstr "a draft, any field can be changed"
+
+msgid "`active.tendering`"
+msgstr ""
+
+msgid ""
+"відбір опубліковано, постачальники подають заявки (`initialTenderPeriod`)"
+msgstr ""
+"the framework is published, the suppliers submit their applications "
+"(`initialTenderPeriod`)"
+
+msgid "`active.qualification`"
+msgstr ""
+
+msgid ""
+"строк подання ранніх заявок завершився, заявки розкрито, замовник їх "
+"розглядає"
+msgstr ""
+"the period of the early submissions has ended, the submissions are disclosed"
+" and the framework owner reviews them"
+
+msgid "`active`"
+msgstr ""
+
+msgid ""
+"усі ранні заявки розглянуто, система працює й приймає нові (пізні) заявки"
+msgstr ""
+"all the early submissions are reviewed, the system works and accepts new "
+"(late) submissions"
+
+msgid "`complete`"
+msgstr ""
+
+msgid "завершено з настанням `qualificationPeriod.endDate`"
+msgstr "completed with the `qualificationPeriod.endDate`"
+
+msgid "`cancelled`"
+msgstr ""
+
+msgid "відмінено замовником або системою (подано менше трьох заявок)"
+msgstr ""
+"cancelled by the framework owner or by the system (less than three "
+"submissions)"
+
+msgid "Створення відбору"
+msgstr "Framework creation"
+
+msgid ""
+"Відбір створює адміністратор електронного каталогу: "
+"`procuringEntity.identifier.id` звіряється з довідником `authorized_cpb`, і "
+"відбір може створити лише активний адміністратор каталогу."
+msgstr ""
+"The framework is created by the administrator of the electronic catalogue: "
+"`procuringEntity.identifier.id` is checked against the `authorized_cpb` "
+"dictionary, and only an active catalogue administrator can create the "
+"framework."
+
+msgid "Обов'язкові строки задає замовник:"
+msgstr "The framework owner sets the required dates:"
+
+msgid "`initialTenderPeriod.endDate` - до коли подаються ранні заявки;"
+msgstr ""
+"`initialTenderPeriod.endDate` - the deadline of the early submissions;"
+
+msgid "`qualificationPeriod.endDate` - до коли працює система."
+msgstr "`qualificationPeriod.endDate` - the date the system works until."
+
+msgid ""
+"Перелік категорій (`items`) обов'язковий (`config.hasItems: true`). У "
+"кожного `item` має бути `category`, а хоча б в одного активного - ще й "
+"`profile` (`config.hasMarketplace: true`)."
+msgstr ""
+"The list of the categories (`items`) is required (`config.hasItems: true`). "
+"Every `item` should have a `category`, and at least one active item should "
+"also have a `profile` (`config.hasMarketplace: true`)."
+
+msgid ""
+"Ми отримали код відповіді `201 Created`, заголовок `Location` і тіло з "
+"додатковими полями."
+msgstr ""
+"We have `201 Created` response code, `Location` header and body with extra "
+"properties."
+
+msgid ""
+"Відбір створено у статусі `draft`. У цьому статусі можна змінити будь-яке "
+"поле, окрім технічних:"
+msgstr ""
+"The framework was created in `draft` status. In this status any field, "
+"except technical, can be changed:"
+
+msgid "Завантаження документації"
+msgstr "Uploading documentation"
+
+msgid ""
+"Замовник може завантажити файл до створеного відбору. Завантаження повинно "
+"відбуватись згідно правил :ref:`upload`."
+msgstr ""
+"The framework owner can upload a file into the created framework. Uploading "
+"should follow the :ref:`upload` rules."
+
+msgid ""
+"Код відповіді `201 Created` та заголовок `Location` підтверджують, що "
+"документ було створено. Додатково можна зробити запит точки входу API "
+"колекції документів, щоб підтвердити дію:"
+msgstr ""
+"`201 Created` response code and `Location` header confirm document creation."
+" We can additionally query the `documents` collection API endpoint to "
+"confirm the action:"
+
+msgid "Публікація відбору"
+msgstr "Framework publication"
+
+msgid "Наступний крок - перевести відбір у статус `active.tendering`."
+msgstr "The next step is moving the framework to `active.tendering` status."
+
+msgid "На публікації перевіряються строки:"
+msgstr "The dates are validated on the publication:"
+
+msgid ""
+"`initialTenderPeriod.endDate` - не менше 30 календарних днів від моменту "
+"публікації;"
+msgstr ""
+"`initialTenderPeriod.endDate` - not less than 30 full calendar days from the"
+" publication;"
+
+msgid "`qualificationPeriod.endDate` - від 365 до 1461 календарного дня."
+msgstr ""
+"`qualificationPeriod.endDate` - between 365 and 1461 full calendar days."
+
+msgid "Спробуємо опублікувати відбір із закоротким строком подання заявок:"
+msgstr ""
+"Let's try to publish the framework with too short a period of the "
+"submissions:"
+
+msgid "Тепер опублікуємо відбір:"
+msgstr "Now let's publish the framework:"
+
+msgid "Після публікації розраховуються періоди:"
+msgstr "The periods are calculated on the publication:"
+
+msgid "Період"
+msgstr "Period"
+
+msgid "Формула"
+msgstr "Formula"
+
+msgid "`period`"
+msgstr ""
+
+msgid "від публікації до `qualificationPeriod.endDate`"
+msgstr "from the publication to `qualificationPeriod.endDate`"
+
+msgid "`enquiryPeriod`"
+msgstr ""
+
+msgid "до `initialTenderPeriod.endDate` мінус 10 календарних днів"
+msgstr "`initialTenderPeriod.endDate` minus 10 calendar days"
+
+msgid "`complaintPeriod`"
+msgstr ""
+
+msgid "до `initialTenderPeriod.endDate` мінус 4 календарні дні"
+msgstr "`initialTenderPeriod.endDate` minus 4 calendar days"
+
+msgid ""
+"Поле `next_check` показує, коли відбором займеться система: на публікації це"
+" завершення `initialTenderPeriod`."
+msgstr ""
+"The `next_check` field shows when the system handles the framework next: on "
+"the publication it is the end of `initialTenderPeriod`."
+
+msgid "Перевіримо, що містить реєстр відборів:"
+msgstr "Let's check what the framework listing contains:"
+
+msgid "Подання заявки"
+msgstr "Submission of the application"
+
+msgid ""
+"Після публікації постачальники подають заявки. Заявка, подана до "
+"`initialTenderPeriod.endDate`, є **ранньою**: вона отримує "
+"`config.initialSubmission: true` і її зміст не розкривається, поки строк "
+"подання не завершиться."
+msgstr ""
+"The suppliers submit their applications after the publication. The "
+"submission made before `initialTenderPeriod.endDate` is an **early** one: it"
+" gets `config.initialSubmission: true` and its content is not disclosed "
+"until the period of the submissions ends."
+
+msgid "Документи можливо завантажити лише до заявки у статусі `draft`:"
+msgstr ""
+"The documents can be uploaded to the submission in `draft` status only:"
+
+msgid "Рання заявка подається переходом у статус `pending`:"
+msgstr "The early submission is submitted by moving it to `pending` status:"
+
+msgid "Зміна умов відбору"
+msgstr "Changing the conditions of the framework"
+
+msgid ""
+"Поки відбір у статусі `active.tendering`, замовник може змінювати його тіло "
+"безпосередньо. Кожна така зміна:"
+msgstr ""
+"The framework owner can change the body of the framework directly while it "
+"is in `active.tendering` status. Every such change:"
+
+msgid "фіксує `enquiryPeriod.invalidationDate` і знецінює всі подані заявки;"
+msgstr ""
+"sets `enquiryPeriod.invalidationDate` and invalidates all the submitted "
+"applications;"
+
+msgid ""
+"вимагає, щоб до `initialTenderPeriod.endDate` лишалось не менше 14 "
+"календарних днів, інакше строк подання треба продовжити тим самим запитом."
+msgstr ""
+"requires at least 14 calendar days left until `initialTenderPeriod.endDate`,"
+" otherwise the period of the submissions should be extended by the same "
+"request."
+
+msgid ""
+"Подана заявка перейшла у статус `invalid`, а її `date` дорівнює даті "
+"інвалідації:"
+msgstr ""
+"The submitted application has moved to `invalid` status, and its `date` "
+"equals the invalidation date:"
+
+msgid "Учасник переглядає заявку й подає її повторно:"
+msgstr "The participant reviews the submission and submits it again:"
+
+msgid "Розкриття заявок"
+msgstr "Disclosure of the submissions"
+
+msgid ""
+"На `initialTenderPeriod.endDate` система перевіряє кількість поданих заявок:"
+msgstr ""
+"The system checks the number of the submitted applications on "
+"`initialTenderPeriod.endDate`:"
+
+msgid "якщо їх менше трьох - відбір відміняється (`cancelled`);"
+msgstr ""
+"if there are less than three of them, the framework is cancelled "
+"(`cancelled`);"
+
+msgid ""
+"якщо три або більше - усі ранні заявки розкриваються одночасно, за кожною "
+"створюється рішення (`qualification`), а відбір переходить у "
+"`active.qualification`."
+msgstr ""
+"if there are three or more, all the early submissions are disclosed at once,"
+" a qualification is created for each of them, and the framework moves to "
+"`active.qualification`."
+
+msgid "Подивимось на відбір після розкриття:"
+msgstr "Let's look at the framework after the disclosure:"
+
+msgid ""
+"Розкритим заявкам проставляється `datePublished`, що дорівнює "
+"`initialTenderPeriod.endDate`: для майданчиків розкриття є одномоментною "
+"подією, навіть якщо заявок тисячі."
+msgstr ""
+"The disclosed submissions get `datePublished` equal to "
+"`initialTenderPeriod.endDate`: for the brokers the disclosure is a single "
+"event, even if there are thousands of the submissions."
+
+msgid ""
+"За кожною розкритою заявкою система створила рішення у статусі `pending`:"
+msgstr ""
+"The system has created a qualification in `pending` status for every "
+"disclosed submission:"
+
+msgid "Розгляд заявки"
+msgstr "Review of the submission"
+
+msgid ""
+"Рішення по заявці має власний строк: `period` - 20 робочих днів від "
+"створення рішення."
+msgstr ""
+"The qualification has its own period: `period` is 20 working days from the "
+"creation of the qualification."
+
+msgid ""
+"Замовник може один раз продовжити розгляд до 30 робочих днів, додавши "
+"майлстоун `extensionPeriod`. Після цього `period.endDate` рішення дорівнює "
+"`dueDate` майлстоуна:"
+msgstr ""
+"The framework owner can extend the review up to 30 working days once, by "
+"adding the `extensionPeriod` milestone. After that `period.endDate` of the "
+"qualification equals `dueDate` of the milestone:"
+
+msgid "Пізня заявка"
+msgstr "Late submission"
+
+msgid ""
+"Заявка, подана після розкриття, є **пізньою**: вона отримує "
+"`config.initialSubmission: false`."
+msgstr ""
+"The submission made after the disclosure is a **late** one: it gets "
+"`config.initialSubmission: false`."
+
+msgid ""
+"Пізня заявка не проходить через `pending`: вона активується одразу, і "
+"рішення за нею створюється тієї ж миті."
+msgstr ""
+"The late submission does not go through `pending`: it is activated at once, "
+"and its qualification is created at the same moment."
+
+msgid ""
+"У вікні між `initialTenderPeriod.endDate` і розкриттям заявок жодна заявка "
+"не активується: ранню вже не подати, пізню - ще не подати."
+msgstr ""
+"No submission is activated in the window between "
+"`initialTenderPeriod.endDate` and the disclosure: an early one can no longer"
+" be submitted, a late one can not be submitted yet."
+
+msgid "Рішення по заявці"
+msgstr "Qualification decision"
+
+msgid ""
+"Рішення ухвалює власник відбору. Перед цим до рішення треба додати документ "
+"із `documentType: evaluationReports` та підписом (`*.p7s`), інакше побачимо "
+"помилку:"
+msgstr ""
+"The decision is made by the framework owner. A document with `documentType: "
+"evaluationReports` and a sign (`*.p7s`) should be added to the qualification"
+" before that, otherwise we will see an error:"
+
+msgid "Додамо такий документ:"
+msgstr "Let's add such a document:"
+
+msgid "Тепер можна включити постачальника до системи:"
+msgstr "Now the supplier can be included into the system:"
+
+msgid ""
+"Після рішення відкривається `complaintPeriod` - 10 календарних днів "
+"(`config.qualificationComplainDuration`). Якщо замовник не ухвалив рішення "
+"до `period.endDate`, строк оскарження відкривається від `period.endDate`, а "
+"після рішення перераховується."
+msgstr ""
+"`complaintPeriod` of 10 calendar days "
+"(`config.qualificationComplainDuration`) opens after the decision. If the "
+"framework owner has not made the decision before `period.endDate`, the "
+"complaint period opens from `period.endDate` and is recalculated after the "
+"decision."
+
+msgid "Звернення щодо рішення"
+msgstr "Questions about the qualification"
+
+msgid "Звернення по рішенню подають:"
+msgstr "The questions about the qualification are asked:"
+
+msgid ""
+"на `active` - будь-хто, окрім власника заявки (звернення щодо включення "
+"конкурента);"
+msgstr ""
+"in `active` status - by everybody but the submission owner (a question about"
+" the inclusion of a competitor);"
+
+msgid ""
+"на `unsuccessful` або на `pending` після завершення `period` - лише власник "
+"заявки (звернення щодо відхилення чи бездіяльності замовника)."
+msgstr ""
+"in `unsuccessful` status or in `pending` after the end of `period` - by the "
+"submission owner only (a question about the rejection or about the inaction "
+"of the framework owner)."
+
+msgid ""
+"Відповідає завжди власник відбору. Поки є звернення без відповіді, заявка не"
+" завершується: `next_check` рішення знімається і повертається разом із "
+"відповіддю."
+msgstr ""
+"The framework owner always answers. The submission does not complete while "
+"there is a question without an answer: `next_check` of the qualification is "
+"removed and comes back with the answer."
+
+msgid "Відхилення заявки"
+msgstr "Rejection of the submission"
+
+msgid "Відхилення оформлюється так само - з документом `evaluationReports`:"
+msgstr ""
+"The rejection is made the same way, with an `evaluationReports` document:"
+
+msgid "Власник відхиленої заявки може поставити запитання щодо рішення:"
+msgstr ""
+"The owner of the rejected submission can ask a question about the decision:"
+
+msgid ""
+"Скасувати власне рішення (`active`/`unsuccessful` -> `cancelled`) замовник "
+"може, лише поки заявка в статусі `active`, тобто поки постачальник ще не "
+"потрапив до угоди. На скасування система створює нове рішення `pending` за "
+"тією самою заявкою."
+msgstr ""
+"The framework owner can cancel its own decision (`active`/`unsuccessful` -> "
+"`cancelled`) only while the submission is in `active` status, that is while "
+"the supplier has not got into the agreement yet. The system creates a new "
+"`pending` qualification of the same submission on the cancellation."
+
+msgid "Перехід відбору в active"
+msgstr "Moving the framework to active"
+
+msgid ""
+"Коли ухвалено рішення за останньою ранньою заявкою, відбір переходить у "
+"статус `active`. Це не робота хронографа: перехід відбувається в тому ж "
+"запиті, що й останнє рішення."
+msgstr ""
+"The framework moves to `active` status when the decision on the last early "
+"submission is made. It is not the work of the chronograph: the transition "
+"happens in the same request as the last decision."
+
+msgid ""
+"У відборі з'явилось поле `agreementID`. Угода створюється на першому "
+"позитивному рішенні й одразу активна, але контрактів у ній ще немає:"
+msgstr ""
+"The `agreementID` field has appeared in the framework. The agreement is "
+"created on the first positive decision and is active at once, but it has no "
+"contracts yet:"
+
+msgid "Завершення заявки"
+msgstr "Completion of the submission"
+
+msgid ""
+"Заявка переходить у `complete` після завершення `complaintPeriod` рішення - "
+"і лише тоді, коли всі звернення по рішенню мають відповідь."
+msgstr ""
+"The submission moves to `complete` after the end of `complaintPeriod` of the"
+" qualification, and only when all the questions about the qualification are "
+"answered."
+
+msgid "Саме на цьому переході в угоді з'являється контракт постачальника:"
+msgstr ""
+"It is this transition that brings the contract of the supplier into the "
+"agreement:"
+
+msgid ""
+"Закупівлі другого етапу можна оголошувати, лише коли відбір у статусі "
+"`active` і в угоді є щонайменше три активні контракти."
+msgstr ""
+"The procurements of the second stage can be announced only when the "
+"framework is in `active` status and the agreement has at least three active "
+"contracts."
+
+msgid "Завершення відбору"
+msgstr "Completion of the framework"
+
+msgid ""
+"Відбір завершується автоматично з настанням `qualificationPeriod.endDate`."
+msgstr ""
+"The framework completes automatically with the "
+"`qualificationPeriod.endDate`."
+
+msgid "Зміни до відбору"
+msgstr "Changes of the framework"
+
+msgid ""
+"Після переходу в `active.qualification` тіло відбору більше не редагується: "
+"умови змінюються через ресурс змін. Зміна створюється у статусі `pending`, "
+"набуває чинності після `complaintPeriod` (10 календарних днів) і до того "
+"моменту може бути скасована власником."
+msgstr ""
+"The body of the framework is no longer editable after the transition to "
+"`active.qualification`: the conditions are changed through the changes "
+"resource. The change is created in `pending` status, takes effect after "
+"`complaintPeriod` (10 calendar days) and can be cancelled by the owner until"
+" that moment."
+
+msgid "Підстава зміни жорстко визначає поле `modifications`:"
+msgstr ""
+"The rationale type of the change strictly defines the field of "
+"`modifications`:"
+
+msgid "Підстава (`rationaleType`)"
+msgstr "Rationale (`rationaleType`)"
+
+msgid "Поле `modifications`"
+msgstr "Field of `modifications`"
+
+msgid "`prolongationFramework`"
+msgstr ""
+
+msgid "`qualificationPeriod`"
+msgstr ""
+
+msgid "`noDemandFramework`"
+msgstr ""
+
+msgid "`forceMajeureFramework`"
+msgstr ""
+
+msgid "`addCategoriesFramework`"
+msgstr ""
+
+msgid "`items`"
+msgstr ""
+
+msgid "`removeCategoriesFramework`"
+msgstr ""
+
+msgid ""
+"Будь-яке інше поле в `modifications` відхиляється як `Rogue field`, а "
+"`rationale` має дорівнювати тексту підстави з довідника "
+"`framework_period_change_causes`."
+msgstr ""
+"Any other field in `modifications` is rejected as a `Rogue field`, and "
+"`rationale` should be equal to the text of the rationale from the "
+"`framework_period_change_causes` dictionary."
+
+msgid "Створимо зміну, яка продовжує строк дії системи:"
+msgstr "Let's create a change that prolongs the period of the system:"
+
+msgid "До зміни можна додати документи:"
+msgstr "The documents can be added to the change:"
+
+msgid "Поки зміна в статусі `pending`, щодо неї можна поставити запитання:"
+msgstr ""
+"A question about the change can be asked while it is in `pending` status:"
+
+msgid "Відповідає власник відбору:"
+msgstr "The framework owner answers:"
+
+msgid ""
+"Після завершення `complaintPeriod` зміна застосовується. Поле `previous` "
+"заповнюється саме на застосуванні й містить попередні значення змінених "
+"полів:"
+msgstr ""
+"The change is applied after the end of `complaintPeriod`. The `previous` "
+"field is filled in exactly on the application and contains the previous "
+"values of the changed fields:"
+
+msgid "Нові строки відбору перераховано, а разом із ними - і період угоди:"
+msgstr ""
+"The new dates of the framework are recalculated, and the period of the "
+"agreement with them:"
+
+msgid "Додавання категорії"
+msgstr "Adding a category"
+
+msgid ""
+"У `modifications.items` передається повне тіло лише тих `item`, яких "
+"стосується зміна: вони зливаються з переліком відбору за `id`."
+msgstr ""
+"`modifications.items` carries the whole body of the items the change is "
+"about, and only of them: they are merged into the list of the framework by "
+"`id`."
+
+msgid "Після застосування зміни нова категорія стоїть у переліку відбору:"
+msgstr ""
+"The new category is in the list of the framework after the change is "
+"applied:"
+
+msgid "Видалення категорії"
+msgstr "Removing a category"
+
+msgid ""
+"Видалення категорії - це не видалення запису, а `active: false`: на "
+"категорію можуть посилатись закупівлі другого етапу."
+msgstr ""
+"Removing a category is not the deletion of the record, but `active: false`: "
+"the procurements of the second stage can refer to the category."
+
+msgid "Категорія лишилась у відборі, але вже неактивна:"
+msgstr ""
+"The category has stayed in the framework, but it is not active anymore:"
+
+msgid "Скасування зміни"
+msgstr "Cancelling a change"
+
+msgid ""
+"Поки зміна в `pending`, власник відбору може її скасувати. Строк оскарження "
+"такої зміни закривається поточним часом:"
+msgstr ""
+"The framework owner can cancel the change while it is in `pending`. The "
+"complaint period of such a change is closed by the current time:"
+
+msgid ""
+"Одночасно може існувати будь-яка кількість змін у `pending`. Зміни одного "
+"поля застосовуються в порядку створення, тож виграє остання. Незастосовані "
+"зміни закриваються разом із завершенням або відміною відбору."
+msgstr ""
+"Any number of the changes can be in `pending` at the same time. The changes "
+"of the same field are applied in the order of their creation, so the last "
+"one wins. The changes that have not been applied are closed together with "
+"the completion or the cancellation of the framework."
+
+msgid "Перевіримо перелік змін відбору:"
+msgstr "Let's check the list of the changes of the framework:"
+
+msgid "Відміна відбору"
+msgstr "Cancellation of the framework"
+
+msgid ""
+"Відміну створює власник відбору у статусах `active.tendering` і "
+"`active.qualification`. Відбір, який дійшов до `active`, відмінити вже не "
+"можна."
+msgstr ""
+"The cancellation is created by the framework owner in `active.tendering` and"
+" `active.qualification` statuses. The framework that has reached `active` "
+"can no longer be cancelled."
+
+msgid ""
+"Відміна проходить статуси `draft` -> `pending` -> `active`; за задоволеною "
+"скаргою вона може стати `unsuccessful`."
+msgstr ""
+"The cancellation goes through `draft` -> `pending` -> `active` statuses; it "
+"can become `unsuccessful` by a satisfied complaint."
+
+msgid ""
+"`reason` має дорівнювати тексту причини з довідника "
+"`cancellation_reason_type`. Замовнику доступні `noDemand` і `forceMajeure`, "
+"причина `insufficientSubmissions` належить системі."
+msgstr ""
+"`reason` should be equal to the text of the reason from the "
+"`cancellation_reason_type` dictionary. `noDemand` and `forceMajeure` are "
+"available to the framework owner, the `insufficientSubmissions` reason "
+"belongs to the system."
+
+msgid ""
+"Поки відміна у статусі `draft`, вона нічого не блокує, а її підставу ще "
+"можна правити. До відміни додаються документи:"
+msgstr ""
+"The cancellation blocks nothing while it is in `draft` status, and its "
+"reason can still be edited. The documents are added to the cancellation:"
+
+msgid ""
+"Подання відміни - це перехід у `pending`, з якого починається "
+"`complaintPeriod` (10 календарних днів):"
+msgstr ""
+"The submission of the cancellation is the transition to `pending`, which "
+"starts `complaintPeriod` (10 calendar days):"
+
+msgid "Щодо поданої відміни можна поставити запитання:"
+msgstr "A question about the submitted cancellation can be asked:"
+
+msgid ""
+"Поки відміна в `pending`, відбір завмирає: не редагується його тіло, не "
+"створюються й не застосовуються зміни, не подається друга відміна і не "
+"відбувається перехід `active.qualification` -> `active`."
+msgstr ""
+"The framework freezes while the cancellation is in `pending`: its body is "
+"not edited, the changes are neither created nor applied, the second "
+"cancellation is not submitted and the `active.qualification` -> `active` "
+"transition does not happen."
+
+msgid "Після завершення `complaintPeriod` відміна набуває чинності:"
+msgstr "The cancellation takes effect after the end of `complaintPeriod`:"
+
+msgid "Відбір переходить у статус `cancelled`. Разом із цим:"
+msgstr "The framework moves to `cancelled` status. Together with that:"
+
+msgid "угода термінується;"
+msgstr "the agreement is terminated;"
+
+msgid "незастосовані зміни переходять у `cancelled`;"
+msgstr "the changes that have not been applied move to `cancelled`;"
+
+msgid "рішення у статусі `pending` переходять у `cancelled`;"
+msgstr "the qualifications in `pending` status move to `cancelled`;"
+
+msgid "заявки у статусах `pending` та `invalid` лишаються без змін."
+msgstr "the submissions in `pending` and `invalid` statuses stay unchanged."
+
+msgid "Відміна через недостатню кількість заявок"
+msgstr "Cancellation because of insufficient submissions"
+
+msgid ""
+"Якщо на момент завершення `initialTenderPeriod` подано менше трьох заявок, "
+"відбір відміняє система. Причину відміни видно в тому самому об'єкті "
+"`cancellations`: вона створюється одразу у статусі `active` з `reasonType: "
+"insufficientSubmissions`."
+msgstr ""
+"The system cancels the framework if less than three submissions are made by "
+"the end of `initialTenderPeriod`. The reason of the cancellation is visible "
+"in the same `cancellations` object: it is created in `active` status at "
+"once, with `reasonType: insufficientSubmissions`."

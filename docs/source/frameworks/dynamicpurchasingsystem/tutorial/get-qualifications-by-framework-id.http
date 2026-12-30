@@ -1,0 +1,45 @@
+GET /api/2.5/frameworks/795561aa0e224edd9a9d4df194fcd737/qualifications HTTP/1.0
+Authorization: Bearer broker
+Host: public-api-sandbox.prozorro.gov.ua
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": [
+    {
+      "frameworkID": "795561aa0e224edd9a9d4df194fcd737",
+      "submissionID": "1cdb6bf013d64345843a518ef502c8ce",
+      "status": "pending",
+      "date": "2027-02-11T00:00:00+02:00",
+      "dateCreated": "2027-02-11T00:00:01+02:00",
+      "dateModified": "2027-02-11T00:00:01+02:00",
+      "id": "cf53fd273ae24794aab173667cb946b5"
+    },
+    {
+      "frameworkID": "795561aa0e224edd9a9d4df194fcd737",
+      "submissionID": "0ff147f2155b486eb3c09279f364caba",
+      "status": "pending",
+      "date": "2027-02-11T00:00:00+02:00",
+      "dateCreated": "2027-02-11T00:00:01+02:00",
+      "dateModified": "2027-02-11T00:00:01+02:00",
+      "id": "37e62d15b11248dc8d8c3640ca2c6509"
+    },
+    {
+      "frameworkID": "795561aa0e224edd9a9d4df194fcd737",
+      "submissionID": "73ec1d2e2322431c9ae4b5c5e6feedfa",
+      "status": "pending",
+      "date": "2027-02-11T00:00:00+02:00",
+      "dateCreated": "2027-02-11T00:00:01+02:00",
+      "dateModified": "2027-02-11T00:00:01+02:00",
+      "id": "96fc10ea30b048c49cf5f643b823a039"
+    }
+  ],
+  "next_page": {
+    "offset": "1802296801.0.3.4d60ca74d44344006185e8a3de80404c",
+    "path": "/api/2.5/qualifications?offset=1802296801.0.3.4d60ca74d44344006185e8a3de80404c",
+    "uri": "http://public-api-sandbox.prozorro.gov.ua/api/2.5/qualifications?offset=1802296801.0.3.4d60ca74d44344006185e8a3de80404c"
+  }
+}
+

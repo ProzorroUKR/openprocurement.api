@@ -1,0 +1,57 @@
+PATCH /api/2.5/submissions/788b3af12d5845a98e6089571d506fa7?acc_token=c8de47c4b6704d26a3a870c92f6a1a97 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "status": "active"
+  }
+}
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "tenderers": [
+      {
+        "name": "ДКП «Школяр»",
+        "identifier": {
+          "scheme": "UA-EDR",
+          "id": "00137259",
+          "legalName": "Державне комунальне підприємство громадського харчування «Школяр»",
+          "uri": "http://www.sc.gov.ua/"
+        },
+        "address": {
+          "streetAddress": "вул. Островського, 33",
+          "locality": "м. Вінниця",
+          "region": "Вінницька область",
+          "postalCode": "21100",
+          "countryName": "Україна"
+        },
+        "contactPoint": {
+          "name": "Сергій Олексюк",
+          "email": "soleksuk@gmail.com",
+          "telephone": "+380432216930"
+        },
+        "scale": "micro"
+      }
+    ],
+    "frameworkID": "795561aa0e224edd9a9d4df194fcd737",
+    "status": "active",
+    "dateModified": "2027-02-11T00:00:01+02:00",
+    "date": "2027-02-11T00:00:01+02:00",
+    "owner": "broker",
+    "submissionType": "dynamicPurchasingSystem",
+    "qualificationID": "a3e2f0c08dd3420a8c089198cb060353",
+    "datePublished": "2027-02-11T00:00:01+02:00",
+    "id": "788b3af12d5845a98e6089571d506fa7"
+  },
+  "config": {
+    "restricted": false,
+    "initialSubmission": false
+  }
+}
+

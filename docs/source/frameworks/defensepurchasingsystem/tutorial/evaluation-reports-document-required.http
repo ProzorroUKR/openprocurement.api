@@ -1,4 +1,4 @@
-PATCH /api/2.5/qualifications/61dc59b287624d04b766b14b9200ff28?acc_token=d00c03d5b7cf4acbbe171539fae3bd95 HTTP/1.0
+PATCH /api/2.5/qualifications/5ad6de834b7642f1901ac481bbf78de2?acc_token=d00c03d5b7cf4acbbe171539fae3bd95 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua

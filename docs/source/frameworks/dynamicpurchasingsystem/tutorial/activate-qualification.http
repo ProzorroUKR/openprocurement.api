@@ -1,0 +1,63 @@
+PATCH /api/2.5/qualifications/cf53fd273ae24794aab173667cb946b5?acc_token=2978af795d7e432b8e82f6ffcce68e46 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "status": "active"
+  }
+}
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "documents": [
+      {
+        "documentType": "evaluationReports",
+        "title": "sign.p7s",
+        "format": "application/pkcs7-signature",
+        "language": "uk",
+        "id": "990754f4a64f47e0b8cc989e36bbd420",
+        "datePublished": "2027-02-11T00:00:01+02:00",
+        "hash": "md5:00000000000000000000000000000000",
+        "url": "http://public-docs-sandbox.prozorro.gov.ua/get/f4b879ad0fda45729d01352ef1818f5b?Signature=IcX6ESv8IXLW8zxoVPBhmr%2FOF32%2B0HBhLTwGuIBlu6nn8%2FlV3AxBiA%2B9Z63%2BegtnupJOdtukE%2BbpyHKJrN9GBA%3D%3D&KeyID=a8968c46",
+        "dateModified": "2027-02-11T00:00:01+02:00"
+      }
+    ],
+    "submissionID": "1cdb6bf013d64345843a518ef502c8ce",
+    "frameworkID": "795561aa0e224edd9a9d4df194fcd737",
+    "status": "active",
+    "date": "2027-02-11T00:00:01+02:00",
+    "dateModified": "2027-02-11T00:00:01+02:00",
+    "next_check": "2027-02-22T00:00:00+02:00",
+    "milestones": [
+      {
+        "id": "1f782b35ee1647c6afe12ba34ce50c19",
+        "code": "extensionPeriod",
+        "description": "Необхідні додаткові документи",
+        "dueDate": "2027-03-25T00:00:00+02:00",
+        "date": "2027-02-11T00:00:01+02:00"
+      }
+    ],
+    "qualificationType": "dynamicPurchasingSystem",
+    "period": {
+      "startDate": "2027-02-11T00:00:00+02:00",
+      "endDate": "2027-03-25T00:00:00+02:00"
+    },
+    "complaintPeriod": {
+      "startDate": "2027-02-11T00:00:01+02:00",
+      "endDate": "2027-02-22T00:00:00+02:00"
+    },
+    "id": "cf53fd273ae24794aab173667cb946b5"
+  },
+  "config": {
+    "restricted": false,
+    "qualificationComplainDuration": 10,
+    "initialSubmission": true
+  }
+}
+

@@ -12,6 +12,7 @@ Frameworks API для операцій з відбором до закупівл
    basic-actions/index
    config/index
    defensepurchasingsystem/index
+   dynamicpurchasingsystem/index
    electroniccatalogue/index
    ifi/index
    arma/index

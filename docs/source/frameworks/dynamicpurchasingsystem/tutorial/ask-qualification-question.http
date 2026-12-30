@@ -1,0 +1,50 @@
+POST /api/2.5/qualifications/cf53fd273ae24794aab173667cb946b5/questions HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "description": "Просимо оприлюднити підстави включення постачальника до системи",
+    "title": "Включення постачальника",
+    "author": {
+      "address": {
+        "countryName": "Україна",
+        "locality": "м. Львів",
+        "postalCode": "79013",
+        "region": "Львівська область",
+        "streetAddress": "вул. Островського, 34"
+      },
+      "contactPoint": {
+        "email": "aagt@gmail.com",
+        "name": "Андрій Олексюк",
+        "telephone": "+380322916930"
+      },
+      "identifier": {
+        "scheme": "UA-EDR",
+        "legalName": "Державне комунальне підприємство громадського харчування «Школяр 2»",
+        "id": "00137226",
+        "uri": "http://www.sc.gov.ua/"
+      },
+      "name": "ДКП «Книга»"
+    }
+  }
+}
+
+
+HTTP/1.0 201 Created
+Content-Type: application/json
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/qualifications/cf53fd273ae24794aab173667cb946b5/questions/48237004e31e4942b085bdf116507eee
+
+{
+  "data": {
+    "author": {
+      "hash": "b2545234426f993a5795a49fe48373e4"
+    },
+    "title": "Включення постачальника",
+    "description": "Просимо оприлюднити підстави включення постачальника до системи",
+    "id": "48237004e31e4942b085bdf116507eee",
+    "date": "2027-02-11T00:00:01+02:00"
+  }
+}
+

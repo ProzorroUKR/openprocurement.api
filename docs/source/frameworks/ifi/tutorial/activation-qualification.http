@@ -1,4 +1,4 @@
-PATCH /api/2.5/qualifications/78d4a13a5f274438a568fb8e618862a7?acc_token=c029ed2daf2c446a9adf956529cf0bc3 HTTP/1.0
+PATCH /api/2.5/qualifications/3c1531b477c24d5981262c403530f166?acc_token=c029ed2daf2c446a9adf956529cf0bc3 HTTP/1.0
 Authorization: Bearer broker
 Content-Type: application/json
 Host: lb-api-sandbox.prozorro.gov.ua
@@ -34,7 +34,7 @@ Content-Type: application/json
     "date": "2027-01-17T00:00:00+02:00",
     "dateModified": "2027-01-17T00:00:00+02:00",
     "qualificationType": "internationalFinancialInstitutions",
-    "id": "78d4a13a5f274438a568fb8e618862a7"
+    "id": "3c1531b477c24d5981262c403530f166"
   },
   "config": {
     "restricted": false,

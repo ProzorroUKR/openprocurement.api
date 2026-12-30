@@ -1,0 +1,54 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the openprocurement.api package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: openprocurement.api 2.5\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 17:00+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: en <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.17.0\n"
+
+msgid "Огляд"
+msgstr "Overview"
+
+msgid ""
+"The Open Procurement `dynamicPurchasingSystem` framework is plugin to Open "
+"Procurement API software."
+msgstr ""
+
+msgid "Основні задачі"
+msgstr "Main tasks"
+
+msgid ""
+"`dynamicPurchasingSystem` - це динамічна система закупівель (ДСЗ) за "
+"статтями 52-55 Закону України № 4888-IX. Відбір оголошує адміністратор "
+"електронного каталогу, а постачальники подають заявки на включення до "
+"системи. Результатом відбору є угода (`agreement`) з переліком "
+"кваліфікованих постачальників, за якою на другому етапі оголошуються "
+"закупівлі."
+msgstr ""
+"`dynamicPurchasingSystem` is a dynamic purchasing system (DPS) under "
+"articles 52-55 of the Law of Ukraine № 4888-IX. The framework is announced "
+"by the administrator of the electronic catalogue, and the suppliers submit "
+"their applications to be included into the system. The result of the "
+"framework is an `agreement` with the list of the qualified suppliers, which "
+"is used to announce the procurements of the second stage."
+
+msgid ""
+"Ця документація описує перший етап - подання заявок і кваліфікацію "
+"постачальників. Закупівлі за угодою ДСЗ є окремим процесом."
+msgstr ""
+"This documentation covers the first stage: the submission of the "
+"applications and the qualification of the suppliers. The procurements based "
+"on the DPS agreement are a separate process."

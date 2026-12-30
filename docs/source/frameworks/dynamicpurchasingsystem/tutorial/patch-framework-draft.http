@@ -1,0 +1,91 @@
+PATCH /api/2.5/frameworks/795561aa0e224edd9a9d4df194fcd737?acc_token=2978af795d7e432b8e82f6ffcce68e46 HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "title": "Ноутбуки та монітори",
+    "description": "Закупівля комп'ютерної техніки"
+  }
+}
+
+
+HTTP/1.0 200 OK
+Content-Type: application/json
+
+{
+  "data": {
+    "prettyID": "UA-F-2027-01-01-000001",
+    "title": "Ноутбуки та монітори",
+    "description": "Закупівля комп'ютерної техніки",
+    "frameworkType": "dynamicPurchasingSystem",
+    "status": "draft",
+    "procuringEntity": {
+      "name": "Державне управління справами",
+      "identifier": {
+        "scheme": "UA-EDR",
+        "id": "40996564",
+        "legalName": "Назва організації"
+      },
+      "address": {
+        "streetAddress": "вул. Банкова, 11, корпус 1",
+        "locality": "м. Київ",
+        "region": "м. Київ",
+        "postalCode": "01220",
+        "countryName": "Україна"
+      },
+      "contactPoint": {
+        "name": "Державне управління справами",
+        "email": "aa@aa.com",
+        "telephone": "+0440000000"
+      },
+      "kind": "central"
+    },
+    "items": [
+      {
+        "id": "dc4ecd999b6f4db1a4f63b3a484ae080",
+        "description": "Ноутбуки",
+        "classification": {
+          "scheme": "ДК021",
+          "id": "03111600-8",
+          "description": "Mustard seeds"
+        },
+        "profile": "655360-30000000-889652-40000777",
+        "category": "655360-30000000-889652",
+        "active": true
+      }
+    ],
+    "classification": {
+      "scheme": "ДК021",
+      "id": "03111600-8",
+      "description": "Mustard seeds"
+    },
+    "additionalClassifications": [
+      {
+        "scheme": "ДК003",
+        "id": "17.21.1",
+        "description": "папір і картон гофровані, паперова й картонна тара"
+      }
+    ],
+    "owner": "broker",
+    "date": "2027-01-01T00:00:00+02:00",
+    "dateCreated": "2027-01-01T00:00:00+02:00",
+    "dateModified": "2027-01-01T00:00:00+02:00",
+    "qualificationPeriod": {
+      "endDate": "2028-02-05T00:00:00+02:00"
+    },
+    "initialTenderPeriod": {
+      "endDate": "2027-02-05T00:00:00+02:00"
+    },
+    "id": "795561aa0e224edd9a9d4df194fcd737"
+  },
+  "config": {
+    "restrictedDerivatives": false,
+    "clarificationUntilDuration": 0,
+    "qualificationComplainDuration": 10,
+    "hasItems": true,
+    "hasMarketplace": true
+  }
+}
+

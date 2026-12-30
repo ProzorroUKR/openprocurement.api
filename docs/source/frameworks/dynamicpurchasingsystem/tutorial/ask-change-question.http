@@ -1,0 +1,50 @@
+POST /api/2.5/frameworks/5b609561dbef406a93936c40b3441d22/changes/83941a27aff049698bfb60d088ebd800/questions HTTP/1.0
+Authorization: Bearer broker
+Content-Type: application/json
+Host: lb-api-sandbox.prozorro.gov.ua
+
+{
+  "data": {
+    "description": "Чи поширюється продовження строку на вже подані заявки?",
+    "title": "Продовження строку",
+    "author": {
+      "address": {
+        "countryName": "Україна",
+        "locality": "м. Львів",
+        "postalCode": "79013",
+        "region": "Львівська область",
+        "streetAddress": "вул. Островського, 34"
+      },
+      "contactPoint": {
+        "email": "aagt@gmail.com",
+        "name": "Андрій Олексюк",
+        "telephone": "+380322916930"
+      },
+      "identifier": {
+        "scheme": "UA-EDR",
+        "legalName": "Державне комунальне підприємство громадського харчування «Школяр 2»",
+        "id": "00137226",
+        "uri": "http://www.sc.gov.ua/"
+      },
+      "name": "ДКП «Книга»"
+    }
+  }
+}
+
+
+HTTP/1.0 201 Created
+Content-Type: application/json
+Location: http://lb-api-sandbox.prozorro.gov.ua/api/2.5/frameworks/5b609561dbef406a93936c40b3441d22/changes/83941a27aff049698bfb60d088ebd800/questions/25ff93d3f8604e89a34db41a82ef6bb9
+
+{
+  "data": {
+    "author": {
+      "hash": "187bf6f4405c6f95a438257102afeb96"
+    },
+    "title": "Продовження строку",
+    "description": "Чи поширюється продовження строку на вже подані заявки?",
+    "id": "25ff93d3f8604e89a34db41a82ef6bb9",
+    "date": "2027-02-05T00:00:01+02:00"
+  }
+}
+
