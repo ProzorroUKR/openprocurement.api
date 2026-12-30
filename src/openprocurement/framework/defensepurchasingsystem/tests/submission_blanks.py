@@ -36,7 +36,7 @@ def listing(self):
         self.assertEqual(response.content_type, "application/json")
         response = self.app.patch_json(
             "/submissions/{}?acc_token={}".format(response.json["data"]["id"], response.json["access"]["token"]),
-            {"data": {"status": "active"}},
+            {"data": {"status": self.submission_activation_status}},
         )
         self.assertEqual(response.status, "200 OK")
         self.assertEqual(response.content_type, "application/json")
@@ -144,7 +144,7 @@ def listing_changes(self):
         self.assertEqual(response.content_type, "application/json")
         response = self.app.patch_json(
             "/submissions/{}?acc_token={}".format(response.json["data"]["id"], response.json["access"]["token"]),
-            {"data": {"status": "active"}},
+            {"data": {"status": self.submission_activation_status}},
         )
         self.assertEqual(response.status, "200 OK")
         self.assertEqual(response.content_type, "application/json")
@@ -249,7 +249,7 @@ def listing_draft(self):
         self.assertEqual(response.content_type, "application/json")
         response = self.app.patch_json(
             "/submissions/{}?acc_token={}".format(response.json["data"]["id"], response.json["access"]["token"]),
-            {"data": {"status": "active"}},
+            {"data": {"status": self.submission_activation_status}},
         )
         self.assertEqual(response.status, "200 OK")
         self.assertEqual(response.content_type, "application/json")
@@ -505,7 +505,8 @@ def create_submission_draft(self):
     self.assertNotIn("qualificationID", submission)
 
     response = self.app.patch_json(
-        "/submissions/{}?acc_token={}".format(submission["id"], token), {"data": {"status": "active"}}
+        "/submissions/{}?acc_token={}".format(submission["id"], token),
+        {"data": {"status": self.submission_activation_status}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -951,7 +952,8 @@ def patch_submission_draft_to_active(self):
     self.assertNotIn("qualificationID", submission)
 
     response = self.app.patch_json(
-        "/submissions/{}?acc_token={}".format(submission["id"], token), {"data": {"status": "active"}}
+        "/submissions/{}?acc_token={}".format(submission["id"], token),
+        {"data": {"status": self.submission_activation_status}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -997,7 +999,7 @@ def patch_submission_draft_to_active_invalid(self):
 
     response = self.app.patch_json(
         "/submissions/{}?acc_token={}".format(submission["id"], token),
-        {"data": {"status": "active"}},
+        {"data": {"status": self.submission_activation_status}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -1018,7 +1020,7 @@ def patch_submission_draft_to_active_invalid(self):
 
     response = self.app.patch_json(
         "/submissions/{}?acc_token={}".format(submission["id"], token),
-        {"data": {"status": "active"}},
+        {"data": {"status": self.submission_activation_status}},
         status=403,
     )
     self.assertEqual(response.status, "403 Forbidden")
@@ -1051,7 +1053,8 @@ def patch_submission_active(self):
     self.assertEqual(submission["status"], "draft")
 
     response = self.app.patch_json(
-        "/submissions/{}?acc_token={}".format(submission["id"], token), {"data": {"status": "active"}}
+        "/submissions/{}?acc_token={}".format(submission["id"], token),
+        {"data": {"status": self.submission_activation_status}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -1120,7 +1123,7 @@ def patch_submission_active_fast(self):
     with mock.patch(target, self.framework_id):
         response = self.app.patch_json(
             "/submissions/{}?acc_token={}".format(submission["id"], token),
-            {"data": {"status": "active"}},
+            {"data": {"status": self.submission_activation_status}},
         )
 
     self.assertEqual(response.status, "200 OK")
@@ -1247,7 +1250,8 @@ def patch_submission_complete(self):
     self.assertEqual(submission["status"], "draft")
 
     response = self.app.patch_json(
-        "/submissions/{}?acc_token={}".format(submission["id"], token), {"data": {"status": "active"}}
+        "/submissions/{}?acc_token={}".format(submission["id"], token),
+        {"data": {"status": self.submission_activation_status}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -1304,7 +1308,8 @@ def submission_fields(self):
     self.assertIn("submissionType", submission)
 
     response = self.app.patch_json(
-        "/submissions/{}?acc_token={}".format(submission["id"], token), {"data": {"status": "active"}}
+        "/submissions/{}?acc_token={}".format(submission["id"], token),
+        {"data": {"status": self.submission_activation_status}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -1430,7 +1435,8 @@ def dateModified_submission(self):
     self.assertEqual(response.json["data"]["dateModified"], dateModified)
 
     response = self.app.patch_json(
-        "/submissions/{}?acc_token={}".format(submission["id"], token), {"data": {"status": "active"}}
+        "/submissions/{}?acc_token={}".format(submission["id"], token),
+        {"data": {"status": self.submission_activation_status}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -1479,7 +1485,8 @@ def datePublished_submission(self):
     self.assertNotIn("datePublished", response.json["data"])
 
     response = self.app.patch_json(
-        "/submissions/{}?acc_token={}".format(submission["id"], token), {"data": {"status": "active"}}
+        "/submissions/{}?acc_token={}".format(submission["id"], token),
+        {"data": {"status": self.submission_activation_status}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")

@@ -42,6 +42,7 @@ test_framework_arma_config = {
     "clarificationUntilDuration": 5,
     "qualificationComplainDuration": 0,
     "hasItems": False,
+    "hasMarketplace": False,
 }
 
 test_submission_data = {

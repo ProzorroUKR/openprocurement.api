@@ -245,6 +245,18 @@ test_framework_defensepurchasingsystem:
     - .test_framework_defensepurchasingsystem
 
 
+.test_framework_dynamicpurchasingsystem:
+  variables:
+    TESTS_PATH: src/openprocurement/framework/dynamicpurchasingsystem/tests
+    COV_PATH: src/openprocurement/framework/dynamicpurchasingsystem
+    COV_FILE: .coveragerc
+
+test_framework_dynamicpurchasingsystem:
+  extends:
+    - .test
+    - .test_framework_dynamicpurchasingsystem
+
+
 .test_framework_ifi:
   variables:
     TESTS_PATH: src/openprocurement/framework/ifi/tests

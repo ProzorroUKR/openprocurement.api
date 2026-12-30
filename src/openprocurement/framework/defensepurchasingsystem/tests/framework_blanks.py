@@ -5,7 +5,7 @@ from uuid import uuid4
 
 from freezegun import freeze_time
 
-from openprocurement.api.constants import PERIOD_CHANGE_CAUSES, ROUTE_PREFIX
+from openprocurement.api.constants import ROUTE_PREFIX
 from openprocurement.api.context import set_request_now
 from openprocurement.api.procedure.kind_details import get_kind_details_reference
 from openprocurement.api.procedure.models.organization import (
@@ -73,7 +73,7 @@ def listing(self):
         self.assertEqual(response.content_type, "application/json")
         response = self.app.patch_json(
             "/frameworks/{}?acc_token={}".format(response.json["data"]["id"], response.json["access"]["token"]),
-            {"data": {"status": "active"}},
+            {"data": {"status": self.publication_status}},
         )
         self.assertEqual(response.status, "200 OK")
         self.assertEqual(response.content_type, "application/json")
@@ -166,7 +166,7 @@ def listing(self):
     self.assertEqual(response.content_type, "application/json")
     response = self.app.patch_json(
         "/frameworks/{}?acc_token={}".format(response.json["data"]["id"], response.json["access"]["token"]),
-        {"data": {"status": "active"}},
+        {"data": {"status": self.publication_status}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -202,7 +202,7 @@ def listing_changes(self):
         self.assertEqual(response.content_type, "application/json")
         response = self.app.patch_json(
             "/frameworks/{}?acc_token={}".format(response.json["data"]["id"], response.json["access"]["token"]),
-            {"data": {"status": "active"}},
+            {"data": {"status": self.publication_status}},
         )
         self.assertEqual(response.status, "200 OK")
         self.assertEqual(response.content_type, "application/json")
@@ -292,7 +292,7 @@ def listing_changes(self):
     self.assertEqual(response.content_type, "application/json")
     response = self.app.patch_json(
         "/frameworks/{}?acc_token={}".format(response.json["data"]["id"], response.json["access"]["token"]),
-        {"data": {"status": "active"}},
+        {"data": {"status": self.publication_status}},
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -330,7 +330,7 @@ def listing_draft(self):
         self.assertEqual(response.content_type, "application/json")
         response = self.app.patch_json(
             "/frameworks/{}?acc_token={}".format(response.json["data"]["id"], response.json["access"]["token"]),
-            {"data": {"status": "active"}},
+            {"data": {"status": self.publication_status}},
         )
         self.assertEqual(response.status, "200 OK")
         self.assertEqual(response.content_type, "application/json")
@@ -1452,7 +1452,7 @@ def date_framework(self):
     self.assertEqual(response.json["data"]["date"], date)
 
     response = self.app.patch_json(
-        "/frameworks/{}?acc_token={}".format(framework["id"], token), {"data": {"status": "active"}}
+        "/frameworks/{}?acc_token={}".format(framework["id"], token), {"data": {"status": self.publication_status}}
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -1497,7 +1497,7 @@ def dateModified_framework(self):
     self.assertEqual(response.json["data"]["dateModified"], dateModified)
 
     response = self.app.patch_json(
-        "/frameworks/{}?acc_token={}".format(framework["id"], token), {"data": {"status": "active"}}
+        "/frameworks/{}?acc_token={}".format(framework["id"], token), {"data": {"status": self.publication_status}}
     )
     self.assertEqual(response.status, "200 OK")
     self.assertEqual(response.content_type, "application/json")
@@ -1994,7 +1994,7 @@ def modify_framework_period(self):
             {
                 "location": "body",
                 "name": "rationaleType",
-                "description": [f"Value must be one of {list(PERIOD_CHANGE_CAUSES.keys())}."],
+                "description": ["Value must be one of ['noDemandFramework', 'forceMajeureFramework', 'other']."],
             },
         ],
     )

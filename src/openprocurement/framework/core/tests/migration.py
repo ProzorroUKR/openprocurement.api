@@ -27,3 +27,7 @@ test_0014_rename_dps_agreement_type = create_collection_migration_test(
 test_0015_rename_dps_framework_type = create_collection_migration_test(
     "openprocurement.framework.core.migrations.0015_rename_dps_framework_type.Migration"
 )
+
+test_0016_add_framework_config_has_marketplace = create_collection_migration_test(
+    "openprocurement.framework.core.migrations.0016_add_framework_config_has_marketplace.Migration"
+)

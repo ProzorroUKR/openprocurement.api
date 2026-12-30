@@ -147,6 +147,9 @@ class BaseFrameworkTest(BaseApiWebTest):
 
 
 class FrameworkActionsTestMixin:
+    publication_status = "active"
+    submission_activation_status = "active"
+
     def get_auth(self, role=None):
         if role:
             return ("Basic", (role, ""))
@@ -179,7 +182,7 @@ class FrameworkActionsTestMixin:
     def activate_framework(self):
         response = self.app.patch_json(
             "/frameworks/{}?acc_token={}".format(self.framework_id, self.framework_token),
-            {"data": {"status": "active"}},
+            {"data": {"status": self.publication_status}},
         )
         self.assertEqual(response.status, "200 OK")
         self.assertEqual(response.json["data"]["frameworkType"], self.framework_type)
@@ -215,11 +218,12 @@ class FrameworkActionsTestMixin:
     def activate_submission(self):
         response = self.app.patch_json(
             "/submissions/{}?acc_token={}".format(self.submission_id, self.submission_token),
-            {"data": {"status": "active"}},
+            {"data": {"status": self.submission_activation_status}},
         )
         self.assertEqual(response.status, "200 OK")
         self.assertEqual(response.json["data"]["submissionType"], self.framework_type)
-        self.qualification_id = response.json["data"]["qualificationID"]
+        if "qualificationID" in response.json["data"]:
+            self.qualification_id = response.json["data"]["qualificationID"]
         return response
 
     def activate_qualification(self, qualification_id=None):

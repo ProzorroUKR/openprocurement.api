@@ -14,7 +14,7 @@ from openprocurement.framework.core.tests.base import (
     ban_milestone_data,
     ban_milestone_data_with_documents,
 )
-from openprocurement.framework.core.utils import MILESTONE_CONTRACT_STATUSES
+from openprocurement.framework.core.constants import MILESTONE_CONTRACT_STATUSES
 
 
 def create_agreement(self):

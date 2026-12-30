@@ -15,6 +15,7 @@ from openprocurement.api import dictionaries
 from openprocurement.api.procedure import kind_details
 from openprocurement.api.tests.mock import mock_dictionaries_api_get
 from openprocurement.api.utils import get_now
+from openprocurement.framework.core.procedure import validation as framework_validation
 from openprocurement.framework.core.procedure.state import framework
 from openprocurement.tender.core.procedure import validation as tender_validation
 from openprocurement.tender.core.procedure.state import tender
@@ -42,6 +43,16 @@ def patch_law_4888_procurement_method_types_constants(monkeypatch):
     """
     monkeypatch.setattr(tender_validation, "LAW_4888_PROCUREMENT_METHOD_TYPES_ENABLED", [])
     monkeypatch.setattr(tender_validation, "LAW_4888_PROCUREMENT_METHOD_TYPES_DISABLED", [])
+
+
+@pytest.fixture(autouse=True)
+def patch_law_4888_framework_types_constants(monkeypatch):
+    """
+    Function patches constant:
+    - openprocurement.framework.core.procedure.validation.LAW_4888_FRAMEWORK_TYPES_ENABLED
+    in order to disable validation function regardless of LAW_4888_TENDERS_FROM
+    """
+    monkeypatch.setattr(framework_validation, "LAW_4888_FRAMEWORK_TYPES_ENABLED", [])
 
 
 @pytest.fixture(autouse=True)

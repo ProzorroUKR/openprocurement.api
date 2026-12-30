@@ -45,6 +45,7 @@ test_framework_ifi_config = {
     "clarificationUntilDuration": 3,
     "qualificationComplainDuration": 0,
     "hasItems": False,
+    "hasMarketplace": False,
 }
 
 test_submission_data = {

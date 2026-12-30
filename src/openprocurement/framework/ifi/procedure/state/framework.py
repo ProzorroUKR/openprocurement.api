@@ -1,5 +1,6 @@
 from openprocurement.api.context import get_request
 from openprocurement.api.validation import validate_json_data
+from openprocurement.framework.core.constants import IFI_WORKING_DAYS_CONFIG
 from openprocurement.framework.core.procedure.models.framework import (
     FrameworkChronographData,
 )
@@ -24,12 +25,10 @@ class IFIFrameworkState(FrameworkState):
 
     qualification_class = IFIQualificationState
     submission_class = IFISubmissionState
-    working_days = True
+    working_days_config = IFI_WORKING_DAYS_CONFIG
     min_qualification_duration = 40
-    enquiry_period_working_days = False
     min_submissions_number = 1
     min_submissions_number_days = 10
-    min_submissions_number_working_days = False
 
     def get_patch_data_model(self):
         request = get_request()

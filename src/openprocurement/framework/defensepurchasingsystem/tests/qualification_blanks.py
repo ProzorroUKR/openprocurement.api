@@ -602,7 +602,7 @@ def patch_qualification_active_mock(self):
     end_date = calculate_full_date(
         get_now(),
         timedelta(days=self.initial_config["qualificationComplainDuration"]),
-        working_days=True,
+        working_days=False,
         ceil=True,
     )
     assert end_date.isoformat() == complaint_period["endDate"]
